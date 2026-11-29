@@ -15,6 +15,7 @@ from .data import assistant_message, oai_tools, tool_messages
 TOOL_CALL = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.DOTALL)
 MAX_NEW_TOKENS = 320
 MAX_PROMPT_TOKENS = 7500
+MAX_IDLE_TURNS = 3  # consecutive turns without a well-formed tool call before giving up
 _REQUIRED = {t["name"]: set(t["input_schema"]["required"]) for t in TOOLS}
 _KNOWN = {t["name"]: set(t["input_schema"]["properties"]) for t in TOOLS}
 
@@ -49,9 +50,11 @@ class MLXBackend:
         self.name = name or (model_id.split("/")[-1] + ("+lora" if adapter else ""))
         self._messages: list[dict[str, Any]] = []
         self._n = 0
+        self._idle = 0
 
     def start(self, system: str, tools: list[dict], prompt: str) -> None:
         self._messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
+        self._idle = 0
 
     def _render(self) -> list[int]:
         ids = self.tokenizer.apply_chat_template(self._messages, tools=oai_tools(),
@@ -84,6 +87,8 @@ class MLXBackend:
         for c in calls:
             self._n += 1
             out.append(ToolCall(f"c{self._n}", c["name"], c["args"]))
+        self._idle = 0 if calls else self._idle + 1
         return Turn(text="" if calls else text[:500], calls=out,
+                    error="no_tool_calls" if self._idle >= MAX_IDLE_TURNS else None,
                     usage={"input_tokens": len(ids), "output_tokens": len(self.tokenizer.encode(text)),
                            "malformed_calls": bad, "gen_ms": int(1000 * (time.time() - t0))})

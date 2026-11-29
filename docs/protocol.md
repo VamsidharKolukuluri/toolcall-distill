@@ -38,3 +38,7 @@ well-formed tool call, turns and seconds per report on an M3 Pro, adapter size.
 - 2026-11-29, before training: 65 of 558 examples were longer than the 4096-token training
   window. The trainer cuts a long sequence at the end, which would remove the target, so examples
   above 4000 tokens are dropped when the dataset is built. No setting was changed.
+- 2026-11-29, before any test evaluation: a three-report smoke test on the train split showed the
+  base model writing prose for all 12 turns and never calling a tool (about 55 s per report). Local
+  runs now stop after 3 consecutive turns with no well-formed tool call and count as wrong. The
+  rule applies to every local model, fine-tuned or not.
