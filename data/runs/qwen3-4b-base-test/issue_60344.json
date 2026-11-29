@@ -1,0 +1,152 @@
+{
+ "task_id": "issue:60344",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 42.25,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c160",
+     "name": "find_files",
+     "args": {
+      "pattern": "validate_regex_is_buildable"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1505,
+    "output_tokens": 31,
+    "malformed_calls": 0,
+    "gen_ms": 3538
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c160",
+     "name": "find_files",
+     "content": "No files match 'validate_regex_is_buildable'."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c161",
+     "name": "search_commits",
+     "args": {
+      "query": "validate_regex_is_buildable SUBPATTERN",
+      "path": "vllm/v1/structured_output"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1551,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 3825
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c161",
+     "name": "search_commits",
+     "content": "No commits match (searched 38 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c162",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/structured_output/backend_outlines.py",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1618,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 3902
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c162",
+     "name": "file_history",
+     "content": "54db759ee  2026-10-13  [Bugfix][Structured Output] Reject structural_tag and unhandled specs in backend validation (#58862)\ne0cb3efce  2026-10-09  [Bugfix][Structured Output] Decode choice specs as JSON in outlines and LMFE (#60748)\n28d76f3ba  2026-10-09  [Bugfix][Structured Output] Reject unsupported regex inside groups (#60359)\n21d975845  2026-10-08  Remove Python 3.10 support now that it is EOL (#60402)\n36f94d5fe  2026-09-24  [Bugfix][Outlines] Fix EOS termination and unconstrained masks after rejected drafts (#58612)\na811738a6  2026-09-24  [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c163",
+     "name": "show_commit",
+     "args": {
+      "ref": "60359",
+      "diff_path": "vllm/v1/structured_output/backend_outlines.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1972,
+    "output_tokens": 115,
+    "malformed_calls": 0,
+    "gen_ms": 6308
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c163",
+     "name": "show_commit",
+     "content": "commit 28d76f3ba\nmerged 2026-10-09T14:16:13+03:00\nauthor Shreyansh Jain\nsubject [Bugfix][Structured Output] Reject unsupported regex inside groups (#60359)\n\nSigned-off-by: Shreyansh Jain <shreyanshjain646@gmail.com>\nSigned-off-by: Artem Perevedentsev <aperevedents@nvidia.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (2):\n  tests/v1/structured_output/test_backend_outlines.py\n  vllm/v1/structured_output/backend_outlines.py\n\ndiff of vllm/v1/structured_output/backend_outlines.py:\ndiff --git a/vllm/v1/structured_output/backend_outlines.py b/vllm/v1/structured_output/backend_outlines.py\nindex 655b8b146..1cfc6c8f5 100644\n--- a/vllm/v1/structured_output/backend_outlines.py\n+++ b/vllm/v1/structured_output/backend_outlines.py\n@@ -327,9 +327,11 @@ def _check_unsupported(parsed) -> None:\n             for branch in tval[1]:\n                 _check_unsupported(branch)\n \n-        # tval is (min, max, subpattern)\n-        elif ttype == _parser.MAX_REPEAT:\n-            _check_unsupported(tval[2])\n+        else:\n+            nested = tval if isinstance(tval, tuple) else (tval,)\n+            for sub in nested:\n+                if isinstance(sub, _parser.SubPattern):\n+                    _check_unsupported(sub)\n \n \n def validate_regex_is_buildable(pattern: str) -> None:\n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `28d76f3ba` (PR #60359) modifies `validate_regex_is_buildable` to recursively check `SUBPATTERN` nodes by iterating over nested subpatterns, which directly addresses the bug where regex features like `\\b` and backreferences inside groups were being accepted incorrectly.\n\nThis fix ensures that unsupported features (like `\\b` and backreferences) are rejected when they appear inside groups, matching the expected behavior described in the bug report.\n\nI am confident this is the fix.\n\nsubm",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2429,
+    "output_tokens": 190,
+    "malformed_calls": 0,
+    "gen_ms": 8918
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 60359, \"confidence\": \"high\", \"reason\": \"The commit 28d76f3ba (PR #60359) modifies `validate_regex_is_buildable` to recursively check `SUBPATTERN` nodes by iterating over nested subpatterns, which fixes the issue where regex features like \\\\b and backreferences inside groups were being accepted. This directly addresses the bug report's core issue of missing validation for such features in groups.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2562,
+    "output_tokens": 103,
+    "malformed_calls": 0,
+    "gen_ms": 7391
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 60359, \"confidence\": \"high\", \"reason\": \"The commit 28d76f3ba (PR #60359) modifies `validate_regex_is_buildable` to recursively check `SUBPATTERN` nodes by iterating over nested subpatterns, which fixes the issue where regex features like \\\\b and backreferences inside groups were being accepted. This directly addresses the bug report's core issue of missing validation for such features in groups.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2688,
+    "output_tokens": 103,
+    "malformed_calls": 0,
+    "gen_ms": 7603
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

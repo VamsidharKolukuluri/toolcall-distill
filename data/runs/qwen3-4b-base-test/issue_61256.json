@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:61256",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 43.95,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c273",
+     "name": "find_files",
+     "args": {
+      "pattern": "gpt_oss"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1407,
+    "output_tokens": 30,
+    "malformed_calls": 0,
+    "gen_ms": 3522
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c273",
+     "name": "find_files",
+     "content": "tests/evals/gpt_oss/README.md\ntests/evals/gpt_oss/__init__.py\ntests/evals/gpt_oss/configs/gpt-oss-20b-baseline.yaml\ntests/evals/gpt_oss/configs/gpt-oss-20b-flashinfer-mxfp4-bf16-cutlass.yaml\ntests/evals/gpt_oss/configs/gpt-oss-20b-flashinfer-mxfp4-bf16-trtllm.yaml\ntests/evals/gpt_oss/configs/gpt-oss-20b-flashinfer-mxfp4-mxfp8-cutlass.yaml\ntests/evals/gpt_oss/configs/gpt-oss-20b-humming-mxfp4-mxfp8.yaml\ntests/evals/gpt_oss/configs/gpt-oss-20b-marlin.yaml\ntests/evals/gpt_oss/configs/gpt-oss-20b-rocm-baseline.yaml\ntests/evals/gpt_oss/configs/gpt-oss-20b-rocm-quark-mxfp4-bf16-aiter.yaml\ntests/evals/gpt_oss/configs/gpt-oss-20b-rocm-quark-mxfp4-bf16-triton.yaml\ntests/evals/gpt_oss/configs/gpt-oss-20b-rocm-quark-mxfp4-fp8-triton.yaml\ntests/evals/gpt_oss/configs/gpt-oss-20b-sm100-fi-mxfp4-mxfp8-trtllm-deepep-v2.yaml\ntests/evals/gpt_oss/configs/gpt-oss-20b-sm100-fi-mxfp4-mxfp8-trtllm.yaml\ntests/evals/gpt_oss/configs/gpt-oss-20b-sm120.yaml\ntests/evals/gpt_oss/configs/gpt-oss-20b-xpu-baseline.yaml\ntests/evals/gpt_oss/configs/gpt-oss-20b-xpu-triton-attn.yaml\ntests/evals/gpt_oss/configs/models-b200-deepep-v2.txt\ntests/evals/gpt_oss/configs/models-b200.txt\ntests/evals/gpt_oss/configs/models-gfx942.txt\ntests/evals/gpt_oss/configs/models-gfx950.txt\ntests/evals/gpt_oss/configs/models-h100.txt\ntests/evals/gpt_oss/configs/models-spark.txt\ntests/evals/gpt_oss/configs/models-xpu.txt\ntests/evals/gpt_oss/conftest.py\ntests/evals/gpt_oss/run_gpqa_eval.py\ntests/evals/gpt_oss/test_gpqa_correctness.py\ntests/kernels/moe/test_gpt_oss_triton_kernels.py\ntests/model_executor/model_loader/test_gpt_oss_weight_loading.py\ntests/models/quantization/test_gpt_oss.py\nvllm/model_executor/layers/fused_moe/experts/gpt_oss_triton_kernels_moe.py\nvllm/model_executor/models/gpt_oss.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c274",
+     "name": "search_commits",
+     "args": {
+      "query": "batch-sharded sampling gpt-oss",
+      "path": "vllm/model_executor/models/gpt_oss.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2164,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "gen_ms": 5490
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c274",
+     "name": "search_commits",
+     "content": "2c74fd187  2026-10-14  [Model Runner V2] Enable batch-sharded sampling for GPT-OSS (#61257)\ne12291d73  2026-10-01  [CPU][Zen] Add DA8W4 (W4A8) int4 support for dense and MoE layers (#54024)\nb936e1427  2026-11-09  [Spec Decode][PP] Centralize auxiliary hidden-state relay (#66177)\n19aba3e4d  2026-10-14  [Bugfix][RL] Load attention sinks through weight_loader for layerwise reload (#57797)\nde6674b00  2026-09-23  [MoE] Use GateLinear for all MoE models (#58234)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c275",
+     "name": "show_commit",
+     "args": {
+      "ref": "61257",
+      "diff_path": "vllm/model_executor/models/gpt_oss.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2531,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 6268
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c275",
+     "name": "show_commit",
+     "content": "commit 2c74fd187\nmerged 2026-10-14T10:11:11-07:00\nauthor Taimys\nsubject [Model Runner V2] Enable batch-sharded sampling for GPT-OSS (#61257)\n\nCo-authored-by: OpenAI Codex <codex@openai.com>\n\nfiles changed (2):\n  tests/v1/e2e/general/test_sharded_sampling.py\n  vllm/model_executor/models/gpt_oss.py\n\ndiff of vllm/model_executor/models/gpt_oss.py:\ndiff --git a/vllm/model_executor/models/gpt_oss.py b/vllm/model_executor/models/gpt_oss.py\nindex 912e3aa18..e557634a4 100644\n--- a/vllm/model_executor/models/gpt_oss.py\n+++ b/vllm/model_executor/models/gpt_oss.py\n@@ -1440,6 +1440,9 @@ class GptOssForCausalLM(\n         logits = self.logits_processor(self.lm_head, hidden_states)\n         return logits\n \n+    def compute_logits_local(self, hidden_states: torch.Tensor) -> torch.Tensor:\n+        return self.logits_processor(self.lm_head, hidden_states, skip_gather=True)\n+\n     def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:\n         loader = AutoWeightsLoader(self)\n         return loader.load_weights(weights, mapper=self.hf_to_vllm_mapper)\n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `2c74fd187` (PR #61257) directly addresses the bug report by adding the `compute_logits_local` method to the `GptOssForCausalLM` class, enabling batch-sharded sampling for GPT-OSS by exposing rank-local logits with `skip_gather=True`. This matches the reported requirement to support the `compute_logits_local` interface and aligns with the motivation to distribute sampling work across TP ranks.\n\nI am confident this is the fix.\n\n```json\n{\"pr_number\": 61257, \"confidence\": \"high\", \"reason",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2927,
+    "output_tokens": 194,
+    "malformed_calls": 0,
+    "gen_ms": 10897
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 61257, \"confidence\": \"high\", \"reason\": \"The commit adds the required `compute_logits_local` method to GptOssForCausalLM with `skip_gather=True`, enabling batch-sharded sampling for GPT-OSS as described in the bug report. This directly addresses the missing interface and matches the feature pitch to distribute sampling work across TP ranks.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3079,
+    "output_tokens": 85,
+    "malformed_calls": 0,
+    "gen_ms": 8713
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 61257, \"confidence\": \"high\", \"reason\": \"The commit adds the required `compute_logits_local` method to GptOssForCausalLM with `skip_gather=True`, enabling batch-sharded sampling for GPT-OSS as described in the bug report. This directly addresses the missing interface and matches the feature pitch to distribute sampling work across TP ranks.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3187,
+    "output_tokens": 85,
+    "malformed_calls": 0,
+    "gen_ms": 8958
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

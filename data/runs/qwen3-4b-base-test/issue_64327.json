@@ -1,0 +1,304 @@
+{
+ "task_id": "issue:64327",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": null,
+ "seconds": 122.23,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c512",
+     "name": "find_files",
+     "args": {
+      "pattern": "HiSparse"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2149,
+    "output_tokens": 28,
+    "malformed_calls": 0,
+    "gen_ms": 5132
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c512",
+     "name": "find_files",
+     "content": "benchmarks/kernels/benchmark_hisparse_gather.py\ncsrc/hisparse_kernels.cu\ndocs/design/hisparse.md\ntests/evals/gsm8k/configs/GLM-5.2-NVFP4-HiSparse.yaml\ntests/evals/gsm8k/configs/models-hisparse.txt\ntests/v1/e2e/general/test_hisparse.py\ntests/v1/kv_connector/unit/test_hisparse_connector.py\ntests/v1/kv_connector/unit/test_hisparse_stats.py\nvllm/distributed/kv_transfer/kv_connector/v1/hisparse/__init__.py\nvllm/distributed/kv_transfer/kv_connector/v1/hisparse/connector.py\nvllm/distributed/kv_transfer/kv_connector/v1/hisparse/stats.py\nvllm/distributed/kv_transfer/kv_connector/v1/hisparse/worker.py\nvllm/v1/hisparse/__init__.py\nvllm/v1/hisparse/backend.py\nvllm/v1/hisparse/binding.py\nvllm/v1/hisparse/block_pool.py\nvllm/v1/hisparse/coordinator.py\nvllm/v1/hisparse/layout.py\nvllm/v1/hisparse/runtime.py\nvllm/v1/hisparse/types.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c513",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse spill host launch failure",
+      "path": "vllm/v1/hisparse",
+      "limit": 5
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2467,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 6471
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c513",
+     "name": "search_commits",
+     "content": "ff1b87cca  2026-09-30  [Bugfix][HiSparse] Preserve host prefix publication after request completion (#59007)\n8493b34b7  2026-10-30  [Bugfix][HiSparse] Reserve in-flight imports' host pages at admission (#62979)\nefad40009  2026-10-14  [HiSparse] Prefault the shared host pool in parallel (#60869)\n49f944be3  2026-10-15  [Perf][HiSparse] Reuse pinned host pool after graph profiling (#61668)\n90e13fc75  2026-09-30  [Bugfix][HiSparse] Never allocate GPU pages without host backing (#59036)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c514",
+     "name": "show_commit",
+     "args": {
+      "ref": "62979",
+      "diff_path": "vllm/v1/hisparse/connector.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2733,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 6748
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c514",
+     "name": "show_commit",
+     "content": "commit 8493b34b7\nmerged 2026-10-30T08:56:05-04:00\nauthor Matthew Bonanni\nsubject [Bugfix][HiSparse] Reserve in-flight imports' host pages at admission (#62979)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (4):\n  tests/v1/core/test_prefix_caching.py\n  vllm/distributed/kv_transfer/kv_connector/v1/hisparse/connector.py\n  vllm/v1/core/single_type_kv_cache_manager.py\n  vllm/v1/hisparse/coordinator.py\n\ndiff of vllm/v1/hisparse/connector.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c515",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse spill host launch failure",
+      "path": "vllm/v1/hisparse/connector.py",
+      "limit": 5
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2993,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 7392
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c515",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c516",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/hisparse/connector.py",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3066,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 7331
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c516",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/hisparse/connector.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c517",
+     "name": "find_files",
+     "args": {
+      "pattern": "kv_connector.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3141,
+    "output_tokens": 21,
+    "malformed_calls": 0,
+    "gen_ms": 7215
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c517",
+     "name": "find_files",
+     "content": "tests/v1/kv_connector/unit/test_flexkv_connector.py\ntests/v1/worker/cpu/test_cpu_kv_connector.py\ntests/v1/worker/test_gpu_kv_connector.py\nvllm/distributed/kv_transfer/kv_connector/v1/flexkv_connector.py\nvllm/v1/worker/cpu/kv_connector.py\nvllm/v1/worker/gpu/kv_connector.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c518",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse spill host launch failure",
+      "path": "vllm/v1/worker/gpu/kv_connector.py",
+      "limit": 5
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3258,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "gen_ms": 8332
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c518",
+     "name": "search_commits",
+     "content": "No commits match (searched 2 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c519",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu/kv_connector.py",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3333,
+    "output_tokens": 38,
+    "malformed_calls": 0,
+    "gen_ms": 9462
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c519",
+     "name": "file_history",
+     "content": "0c5dd18e7  2026-10-17  [MRV2] Collect KV transfer results before the drafter runs (#62041)\n7d1d8660d  2026-10-09  [MRV2] Miscellaneous code structure updates (#60754)"
+    }
+   ]
+  },
+  {
+   "text": "The bug report describes a CUDA \"unspecified launch failure\" in HiSparse when KV spills to host during decode, specifically in a TP8 B200 setup with GLM-5.3. The failure occurs when the GPU KV pool is exceeded and HiSparse must spill to host, and the error is tied to the `kv_connector` during the first wave of requests.\n\nWe searched for commits related to \"HiSparse spill host launch failure\" in relevant files (`vllm/v1/hisparse/connector.py`, `vllm/v1/worker/gpu/kv_connector.py`), but found no d",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3464,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 21978
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "The bug report describes a CUDA \"unspecified launch failure\" in HiSparse when KV spills to host during decode, specifically in a TP8 B200 setup with GLM-5.3. The failure occurs when the GPU KV pool is exceeded and HiSparse must spill to host, and the error is tied to the `kv_connector` during the first wave of requests.\n\nWe searched for commits related to \"HiSparse spill host launch failure\" in relevant files (`vllm/v1/hisparse/connector.py`, `vllm/v1/worker/gpu/kv_connector.py`), but found no d",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3614,
+    "output_tokens": 267,
+    "malformed_calls": 0,
+    "gen_ms": 20976
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c520",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse host spill CUDA launch failure",
+      "limit": 5
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3764,
+    "output_tokens": 32,
+    "malformed_calls": 0,
+    "gen_ms": 10295
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c520",
+     "name": "search_commits",
+     "content": "ff1b87cca  2026-09-30  [Bugfix][HiSparse] Preserve host prefix publication after request completion (#59007)\nfe341a53d  2026-10-12  [HiSparse] Report host pool in KV cache capacity logs (#60285)\n8493b34b7  2026-10-30  [Bugfix][HiSparse] Reserve in-flight imports' host pages at admission (#62979)\n4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\nefad40009  2026-10-14  [HiSparse] Prefault the shared host pool in parallel (#60869)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c521",
+     "name": "show_commit",
+     "args": {
+      "ref": "62979",
+      "diff_path": "vllm/v1/hisparse/coordinator.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4037,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 10642
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c521",
+     "name": "show_commit",
+     "content": "commit 8493b34b7\nmerged 2026-10-30T08:56:05-04:00\nauthor Matthew Bonanni\nsubject [Bugfix][HiSparse] Reserve in-flight imports' host pages at admission (#62979)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (4):\n  tests/v1/core/test_prefix_caching.py\n  vllm/distributed/kv_transfer/kv_connector/v1/hisparse/connector.py\n  vllm/v1/core/single_type_kv_cache_manager.py\n  vllm/v1/hisparse/coordinator.py\n\ndiff of vllm/v1/hisparse/coordinator.py:\ndiff --git a/vllm/v1/hisparse/coordinator.py b/vllm/v1/hisparse/coordinator.py\nindex 374f100bc..fddb57cba 100644\n--- a/vllm/v1/hisparse/coordinator.py\n+++ b/vllm/v1/hisparse/coordinator.py\n@@ -104,9 +104,12 @@ class HiSparseCoordinator:\n         max_model_len: int,\n         *,\n         num_reprefillable_tokens: int,\n+        import_step_tokens: int = 0,\n     ) -> None:\n         self.managers = managers\n         self.max_model_len = max_model_len\n+        # Spec decode step tokens an import needs beyond its sequence.\n+        self.import_step_tokens = import_step_tokens\n         self.num_reprefillable_tokens = num_reprefillable_tokens\n         groups = kv_cache_config.kv_cache_groups\n \n@@ -173,6 +176,14 @@ class HiSparseCoordinator:\n         self._retained_copies: dict[int, tuple[KVCacheBlock, KVCacheBlock]] = {}\n         # request -> prefix length an external load is still filling in.\n         self._pending_imports: dict[str, int] = {}\n+        # request -> full-sequence host pages of an admitted import. A waiting\n+        # import holds host pages and is never preempted, so the pages it has\n+        # yet to allocate stay reserved against later admissions.\n+        self._import_pages: dict[str, int] = {}\n+        self._import_reservations: dict[str, int] = {}\n+        self._num_reserved_import_pages = 0\n+        # The import the admission gate last sized, kept for its allocation.\n+        self._sized_import: \n... (truncated)"
+    }
+   ]
+  }
+ ]
+}

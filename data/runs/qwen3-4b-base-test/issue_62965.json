@@ -1,0 +1,121 @@
+{
+ "task_id": "issue:62965",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 63155,
+  "confidence": "high",
+  "reason": "The commit 274a5e19a (PR #63155) introduces a stream parameter in DecoderReplayCudaGraphManager.capture_replay_graphs(), aligning with the proposal to reuse the model graphs' stream for replay graph capture. This directly addresses the bug where replay graphs were using a separate graph pool and cannot reuse free blocks from the model graphs' stream. The change is in the specified file and matches the reported issue of sharing the graph pool by reusing the model graphs' stream."
+ },
+ "failed": null,
+ "seconds": 28.16,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c398",
+     "name": "find_files",
+     "args": {
+      "pattern": "decoder_replay_cudagraph.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2147,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 5191
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c398",
+     "name": "find_files",
+     "content": "vllm/models/deepseek_v41/nvidia/decoder_replay_cudagraph.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c399",
+     "name": "search_commits",
+     "args": {
+      "query": "decoder replay graph stream sharing",
+      "path": "decoder_replay_cudagraph.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2206,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 5336
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c399",
+     "name": "search_commits",
+     "content": "274a5e19a  2026-10-27  [Perf][DSv4.1] Capture the decoder replay graphs on the model graphs' stream (#63155)\neb2901b73  2026-10-05  [Perf][DSv4.1] Run decoder replay layers in CUDA graphs and trim in PIECEWISE graphs (#59532)\nffec22127  2026-10-12  [Bugfix][DSv4.1] Match decoder-replay input_ids dtype for FlashInfer MegaMoE (#61041)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\nb389f03ff  2026-11-09  [Perf][DSv4.1] Replay one row for far prefill chunks (#65524)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c400",
+     "name": "show_commit",
+     "args": {
+      "ref": "63155",
+      "diff_path": "vllm/models/deepseek_v41/nvidia/decoder_replay_cudagraph.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2550,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "gen_ms": 6412
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c400",
+     "name": "show_commit",
+     "content": "commit 274a5e19a\nmerged 2026-10-27T13:45:57-07:00\nauthor Qing\nsubject [Perf][DSv4.1] Capture the decoder replay graphs on the model graphs' stream (#63155)\n\nSigned-off-by: Qing <xqoasis@gmail.com>\nSigned-off-by: qing.xiao <qing.xiao@bytedance.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\nCo-authored-by: qing.xiao <qing.xiao@bytedance.com>\n\nfiles changed (13):\n  tests/models/test_deepseek_v41_decoder_replay_layers.py\n  tests/v1/cudagraph/test_breakable_cudagraph.py\n  tests/v1/worker/test_gpu_model_runner_v2.py\n  vllm/distributed/parallel_state.py\n  vllm/models/deepseek_v41/amd/model.py\n  vllm/models/deepseek_v41/decoder_replay_layers.py\n  vllm/models/deepseek_v41/nvidia/decoder_replay_cudagraph.py\n  vllm/models/deepseek_v41/nvidia/model.py\n  vllm/models/deepseek_v41/nvidia/model_state.py\n  vllm/models/deepseek_v41/nvidia/specialized_decode/runtime/model_state.py\n  vllm/v1/worker/gpu/cudagraph_utils.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/model_states/interface.py\n\ndiff of vllm/models/deepseek_v41/nvidia/decoder_replay_cudagraph.py:\ndiff --git a/vllm/models/deepseek_v41/nvidia/decoder_replay_cudagraph.py b/vllm/models/deepseek_v41/nvidia/decoder_replay_cudagraph.py\nindex c985f973b..e8a8e2c33 100644\n--- a/vllm/models/deepseek_v41/nvidia/decoder_replay_cudagraph.py\n+++ b/vllm/models/deepseek_v41/nvidia/decoder_replay_cudagraph.py\n@@ -68,9 +68,21 @@ class DecoderReplayCudaGraphManager(CudaGraphManager):\n         ]\n \n     def capture_replay_graphs(\n-        self, prepare: Callable[[BatchExecutionDescriptor], None]\n+        self,\n+        prepare: Callable[[BatchExecutionDescriptor], None],\n+        stream: torch.cuda.Stream | None = None,\n     ) -> None:\n-        \"\"\"Capture each size on the replay batch ``prepare`` sets on the layers.\"\"\"\n+        \"\"\"Capture each size on the replay batch ``prepare`` sets on the layers.\n+\n+        On the model graphs' ``stream`` they share its free blocks of the graph\n+        pool: a replay graph runs in a model g\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c401",
+     "name": "submit",
+     "args": {
+      "pr_number": 63155,
+      "confidence": "high",
+      "reason": "The commit 274a5e19a (PR #63155) introduces a stream parameter in DecoderReplayCudaGraphManager.capture_replay_graphs(), aligning with the proposal to reuse the model graphs' stream for replay graph capture. This directly addresses the bug where replay graphs were using a separate graph pool and cannot reuse free blocks from the model graphs' stream. The change is in the specified file and matches the reported issue of sharing the graph pool by reusing the model graphs' stream."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3267,
+    "output_tokens": 142,
+    "malformed_calls": 0,
+    "gen_ms": 10425
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c401",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

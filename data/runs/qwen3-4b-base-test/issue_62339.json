@@ -1,0 +1,160 @@
+{
+ "task_id": "issue:62339",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 62371,
+  "confidence": "high",
+  "reason": "The commit introduces a new MLAAttnFp8StaticQuantPattern that handles AITER static FP8 quant fusion for MLA attention, matching the required behavior when rocm_aiter_ops.is_enabled() is true. It directly fixes the issue where the quantization was not being fused in the ROCm backend with AITER enabled."
+ },
+ "failed": null,
+ "seconds": 35.13,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c345",
+     "name": "find_files",
+     "args": {
+      "pattern": "mla_attn_quant_fusion.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1411,
+    "output_tokens": 34,
+    "malformed_calls": 0,
+    "gen_ms": 3609
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c345",
+     "name": "find_files",
+     "content": "tests/compile/passes/test_mla_attn_quant_fusion.py\nvllm/compilation/passes/fusion/mla_attn_quant_fusion.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c346",
+     "name": "search_commits",
+     "args": {
+      "query": "mla_attn_quant_fusion",
+      "path": "mla_attn_quant_fusion.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1484,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 3864
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c346",
+     "name": "search_commits",
+     "content": "No commits match (searched 4 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c347",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/compilation/passes/fusion/mla_attn_quant_fusion.py",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1549,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "gen_ms": 4067
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c347",
+     "name": "file_history",
+     "content": "6a0b146c1  2026-10-19  [ROCm][Compile] Fuse AITER static FP8 quant into MLA attention output (#62371)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c348",
+     "name": "show_commit",
+     "args": {
+      "ref": "62371",
+      "diff_path": "vllm/compilation/passes/fusion/mla_attn_quant_fusion.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1651,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 4365
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c348",
+     "name": "show_commit",
+     "content": "commit 6a0b146c1\nmerged 2026-10-19T04:23:43Z\nauthor Andreas Karatzas\nsubject [ROCm][Compile] Fuse AITER static FP8 quant into MLA attention output (#62371)\n\nSigned-off-by: Andreas Karatzas <akaratza@amd.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/compile/passes/test_mla_attn_quant_fusion.py\n  vllm/compilation/passes/fusion/mla_attn_quant_fusion.py\n  vllm/model_executor/layers/attention/mla_attention.py\n\ndiff of vllm/compilation/passes/fusion/mla_attn_quant_fusion.py:\ndiff --git a/vllm/compilation/passes/fusion/mla_attn_quant_fusion.py b/vllm/compilation/passes/fusion/mla_attn_quant_fusion.py\nindex 982d90726..48ebcb0d9 100644\n--- a/vllm/compilation/passes/fusion/mla_attn_quant_fusion.py\n+++ b/vllm/compilation/passes/fusion/mla_attn_quant_fusion.py\n@@ -6,6 +6,7 @@ from collections.abc import Callable\n import torch\n from torch._higher_order_ops.auto_functionalize import auto_functionalized\n \n+from vllm._aiter_ops import rocm_aiter_ops\n from vllm.config import VllmConfig, get_layers_from_vllm_config\n from vllm.logger import init_logger\n from vllm.model_executor.layers.attention.mla_attention import MLAAttention\n@@ -32,7 +33,9 @@ FP4_DTYPE = torch.uint8\n MLA_ATTN_OP = torch.ops.vllm.unified_mla_attention_with_output.default\n \n \n-class MLAAttnFp8StaticQuantPattern(VllmPatternReplacement[..., torch.Tensor]):\n+class MLAAttnFp8StaticQuantPattern(\n+    VllmPatternReplacement[..., torch.Tensor | tuple[torch.Tensor, torch.Tensor]]\n+):\n     \"\"\"Fusion for MLA Attention+Fp8StaticQuant.\n \n     Matches the pattern: MLA attention -> static FP8 quant, and replaces\n@@ -50,8 +53,20 @@ class MLAAttnFp8StaticQuantPattern(VllmPatternReplacement[..., torch.Tensor]):\n         self._dtype = dtype\n         self._quant_matcher = MatcherQuantFP8(kFp8StaticTensorSym)\n \n+    def _quantize(\n+        self, value: torch.Tensor, scale: torch.Tensor\n+    ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:\n+        retu\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `6a0b146c1` (PR #62371) introduces a new `MLAAttnFp8StaticQuantPattern` class that handles the fusion of AITER static FP8 quant with MLA attention output. It adds support for the `rocm_aiter_ops.is_enabled()` check and properly matches the AITER FP8 linear case, ensuring the quantization scale is preserved and fused into the MLA attention output. This directly addresses the bug where the MLA output quant was not being fused when AITER FP8 linear is enabled.\n\nThe changes in `mla_attn_q",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2335,
+    "output_tokens": 271,
+    "malformed_calls": 0,
+    "gen_ms": 11045
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c349",
+     "name": "submit",
+     "args": {
+      "pr_number": 62371,
+      "confidence": "high",
+      "reason": "The commit introduces a new MLAAttnFp8StaticQuantPattern that handles AITER static FP8 quant fusion for MLA attention, matching the required behavior when rocm_aiter_ops.is_enabled() is true. It directly fixes the issue where the quantization was not being fused in the ROCm backend with AITER enabled."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2486,
+    "output_tokens": 101,
+    "malformed_calls": 0,
+    "gen_ms": 7469
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c349",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

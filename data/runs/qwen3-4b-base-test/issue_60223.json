@@ -1,0 +1,152 @@
+{
+ "task_id": "issue:60223",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 49.6,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c119",
+     "name": "find_files",
+     "args": {
+      "pattern": "peft_helper"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2052,
+    "output_tokens": 29,
+    "malformed_calls": 0,
+    "gen_ms": 4975
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c119",
+     "name": "find_files",
+     "content": "tests/lora/test_peft_helper.py\nvllm/lora/peft_helper.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c120",
+     "name": "search_commits",
+     "args": {
+      "query": "PEFTHelper from_dict drop",
+      "path": "vllm/lora/peft_helper.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2106,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 5158
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c120",
+     "name": "search_commits",
+     "content": "No commits match (searched 6 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c121",
+     "name": "search_commits",
+     "args": {
+      "query": "PEFTHelper validate features",
+      "path": "vllm/lora/peft_helper.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2173,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 5265
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c121",
+     "name": "search_commits",
+     "content": "1ee69dde9  2026-10-09  [Bugfix][LoRA] Reject PEFT adapter features vLLM does not implement (#60225)\nf9c9e8ac2  2026-10-05  [LoRA] Remove tensorizer (#60024)\nc81eb3e69  2026-09-16  [LoRA] Support modules_to_save for sequence classification (#53555)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c122",
+     "name": "show_commit",
+     "args": {
+      "ref": "60225",
+      "diff_path": "vllm/lora/peft_helper.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2344,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 5660
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c122",
+     "name": "show_commit",
+     "content": "commit 1ee69dde9\nmerged 2026-10-09T16:39:58+04:00\nauthor Suraj Sharan\nsubject [Bugfix][LoRA] Reject PEFT adapter features vLLM does not implement (#60225)\n\nSigned-off-by: suraj <surajsharan85@gmail.com>\nCo-authored-by: linitra24 <renshuang.zhou@daocloud.io>\n\nfiles changed (5):\n  tests/entrypoints/serve/lora/test_lora_adapters.py\n  tests/lora/test_peft_helper.py\n  tests/lora/test_utils.py\n  vllm/lora/peft_helper.py\n  vllm/lora/utils.py\n\ndiff of vllm/lora/peft_helper.py:\ndiff --git a/vllm/lora/peft_helper.py b/vllm/lora/peft_helper.py\nindex d84e56bec..de05dea1c 100644\n--- a/vllm/lora/peft_helper.py\n+++ b/vllm/lora/peft_helper.py\n@@ -33,6 +33,14 @@ class PEFTHelper:\n     use_rslora: bool = field(default=False)\n     # True to use Weight-Decomposed Low-Rank Adaptation (DoRA, see: https://arxiv.org/abs/2402.09353)\n     use_dora: bool = field(default=False)\n+    # PEFT features that change the adapter's semantics and that vLLM does not\n+    # implement. They are read only to reject such adapters.\n+    lora_bias: bool = field(default=False)\n+    init_lora_weights: bool | str = field(default=True)\n+    alora_invocation_tokens: list[int] | None = field(default=None)\n+    layer_replication: list[list[int]] | None = field(default=None)\n+    use_bdlora: dict | None = field(default=None)\n+    use_qalora: bool = field(default=False)\n     # Extra vllm field, start with 'vllm_' to avoid conflict\n     vllm_lora_scaling_factor: float = field(default=1.0)\n     vllm_max_position_embeddings: int | None = field(default=False)\n@@ -52,8 +60,40 @@ class PEFTHelper:\n                 )\n         if self.use_dora:\n             error_msg.append(\"vLLM does not yet support DoRA.\")\n+        if self.lora_bias:\n+            error_msg.append(\"vLLM does not support LoRA bias (lora_bias).\")\n+        if not self._init_is_supported():\n+            error_msg.append(\n+                f\"vLLM does not support init_lora_weights={self.init_lora_weights!r}.\"\n+                \" Inits such as PiSSA, OLoRA, CorDA an\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `1ee69dde9` (PR #60225) directly addresses the bug by adding support for rejecting unsupported PEFT features in `PEFTHelper.from_dict`, such as `lora_bias`, `init_lora_weights`, and `layer_replication`, which were previously silently dropped. This matches the report's issue where unsupported features were not rejected and led to incorrect outputs.\n\nI am confident this is the fix.\n\n```json\n{\"pr_number\": 60225, \"confidence\": \"high\", \"reason\": \"The commit adds explicit validation in PEFT",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3044,
+    "output_tokens": 177,
+    "malformed_calls": 0,
+    "gen_ms": 10470
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 60225, \"confidence\": \"high\", \"reason\": \"The commit adds explicit validation in PEFTHelper to reject unsupported features like lora_bias, init_lora_weights, and layer_replication, which were previously silently dropped. This directly fixes the issue where vLLM would load adapters with unsupported PEFT features and serve incorrect outputs.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3191,
+    "output_tokens": 79,
+    "malformed_calls": 0,
+    "gen_ms": 8480
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 60225, \"confidence\": \"high\", \"reason\": \"The commit adds explicit validation in PEFTHelper to reject unsupported features like lora_bias, init_lora_weights, and layer_replication, which were previously silently dropped. This directly fixes the issue where vLLM would load adapters with unsupported PEFT features and serve incorrect outputs.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3293,
+    "output_tokens": 79,
+    "malformed_calls": 0,
+    "gen_ms": 8801
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

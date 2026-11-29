@@ -1,0 +1,121 @@
+{
+ "task_id": "issue:63514",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 63614,
+  "confidence": "high",
+  "reason": "The commit fixes the hadacore transform by correcting the logic for handling odd row counts in the kernel. It ensures proper wait_group synchronization when a partial last warp occurs, preventing out-of-bounds memory access. The fix directly addresses the reported issue where odd row counts led to garbage K/V values and illegal memory access."
+ },
+ "failed": null,
+ "seconds": 25.42,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c457",
+     "name": "find_files",
+     "args": {
+      "pattern": "hadacore"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2118,
+    "output_tokens": 29,
+    "malformed_calls": 0,
+    "gen_ms": 5164
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c457",
+     "name": "find_files",
+     "content": "csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\ntests/kernels/quantization/test_hadacore.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c458",
+     "name": "search_commits",
+     "args": {
+      "query": "hadacore transform odd row",
+      "path": "csrc/quantization/hadamard/hadacore"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2185,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 5419
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c458",
+     "name": "search_commits",
+     "content": "a625e6206  2026-11-03  [Bugfix][Kernel] hadacore: fix skipped wait_group on partial-chunk warp for odd row counts (#[this-report]) (#63614)\n08a65e287  2026-10-17  [Bugfix][Kernel] hadacore: don't load past the input on a partial last warp (#61944)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c459",
+     "name": "show_commit",
+     "args": {
+      "ref": "63614",
+      "diff_path": "csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2347,
+    "output_tokens": 48,
+    "malformed_calls": 0,
+    "gen_ms": 5957
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c459",
+     "name": "show_commit",
+     "content": "commit a625e6206\nmerged 2026-11-03T14:57:31+02:00\nauthor Bandham Manikanta\nsubject [Bugfix][Kernel] hadacore: fix skipped wait_group on partial-chunk warp for odd row counts (#[this-report]) (#63614)\n\nSigned-off-by: Manikanta Bandham <bandham.manikanta@gmail.com>\nSigned-off-by: Manikanta Bandham <bandhammanikanta@gmail.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (2):\n  csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\n  tests/kernels/quantization/test_hadacore.py\n\ndiff of csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu:\ndiff --git a/csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu b/csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\nindex e86c51820..fba25ea56 100644\n--- a/csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\n+++ b/csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu\n@@ -118,7 +118,7 @@ hadamard_transform_kernel(b16* a, b16* out, int total_num_chunks) {\n     int64_t threadid = threadIdx.x % 32;\n     extern __shared__ b32 bfrag_arr[]; // num_chunks * warps_per_block * 128\n     int64_t real_num_chunks = ((blockid + 1) * num_chunks) > total_num_chunks ? (total_num_chunks - (blockid * num_chunks)) : num_chunks;\n-    int64_t diff_num_chunks = real_num_chunks - num_chunks;\n+    int64_t diff_num_chunks = num_chunks - real_num_chunks;\n \n     b32* a_start_ptr = (b32*) (a + blockid * num_chunks * 256); // offset a to where this warp starts\n     b32* out_start_ptr = (b32*) (out + blockid * num_chunks * 256);\n@@ -389,6 +389,9 @@ hadamard_transform_kernel(b16* a, b16* out, int total_num_chunks) {\n                         SWITCH_WAIT_ASYNC_LOAD_GROUP(29)\n                         SWITCH_WAIT_ASYNC_LOAD_GROUP(30)\n                         SWITCH_WAIT_ASYNC_LOAD_GROUP(31)\n+                        default:\n+                            asm volatile(\"cp.async.wait_group 0;\\n\");\n+                            break;\n                     }\n                 } else {\n\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c460",
+     "name": "submit",
+     "args": {
+      "pr_number": 63614,
+      "confidence": "high",
+      "reason": "The commit fixes the hadacore transform by correcting the logic for handling odd row counts in the kernel. It ensures proper wait_group synchronization when a partial last warp occurs, preventing out-of-bounds memory access. The fix directly addresses the reported issue where odd row counts led to garbage K/V values and illegal memory access."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3042,
+    "output_tokens": 98,
+    "malformed_calls": 0,
+    "gen_ms": 8778
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c460",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

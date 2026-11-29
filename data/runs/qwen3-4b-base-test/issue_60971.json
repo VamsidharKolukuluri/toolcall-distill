@@ -1,0 +1,148 @@
+{
+ "task_id": "issue:60971",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 60982,
+  "confidence": "high",
+  "reason": "The commit introduces `enable_log_outputs` and `enable_log_deltas` as parameters in `AnthropicServingMessages` and forwards them to the parent class, directly fixing the issue where the flag was being ignored."
+ },
+ "failed": null,
+ "seconds": 34.76,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c239",
+     "name": "find_files",
+     "args": {
+      "pattern": "anthropic/serving.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1906,
+    "output_tokens": 31,
+    "malformed_calls": 0,
+    "gen_ms": 4328
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c239",
+     "name": "find_files",
+     "content": "vllm/entrypoints/anthropic/serving.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c240",
+     "name": "search_commits",
+     "args": {
+      "query": "AnthropicServingMessages enable_log_outputs",
+      "path": "vllm/entrypoints/anthropic/serving.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1955,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 4729
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c240",
+     "name": "search_commits",
+     "content": "No commits match (searched 23 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c241",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/entrypoints/anthropic/serving.py",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2026,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 4819
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c241",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\nfd7701142  2026-11-06  [Bugfix][Frontend] Count prompts over max_model_len in Anthropic count_tokens (#65697)\nbeb72da79  2026-11-05  [Bugfix][Frontend] Accept Anthropic thinking.type=between_tools on the Messages API (#65954)\nc3fd4ff44  2026-11-03  [Bugfix][Frontend] Support min_tokens in the Anthropic Messages API (#65459)\nc215f1483  2026-11-02  [Bugfix][Frontend] Fix tool_reference results on DeepSeek V4.1 and /v1/messages (#64971)\n971378f46  2026-10-29  [Bugfix][Frontend] Probe non-jinja renderers for inline system message support (Anthropic API) (#63594)\nb766f1598  2026-10-28  [Bugfix][Frontend] fix Anthropic inline-system probe crashing startup (#64020)\nf0abb2f82  2026-10-22  [Bugfix][Anthropic] Map vLLM error types to Anthropic error.type vocabulary (#62294)\nd9fcde70f  2026-10-22  [Bugfix] Resolve disabled thinking effort in Anthropic render (#61984)\n5be4266f5  2026-10-17  [Bugfix][Frontend] Preserve Cohere and Anthropic streaming errors (#61947)\n8fa5ae844  2026-10-15  [Frontend] Let an unset `--tool-strict-level` fall back to the tool parser's default (#61328)\n187a0eb98  2026-10-10  [Bugfix][Frontend] Forward --enable-log-outputs to the Anthropic handler (#60982)\nc1692c85f  2026-10-10  [Misc] mv chat_utils.py to renderers. (#60522)\n1995c0fcd  2026-10-08  [Bugfix][Frontend] Apply output_config and thinking in Anthropic count_tokens (#59180)\nc32495d58  2026-10-05  [watermark] compatibility validation (#56801)\n28c57456d  2026-10-01  [Bugfix][Frontend] Accept Anthropic tool_addition and tool_removal content blocks (#57693)\n329e6eee3  2026-09-30  [Bugfix][Frontend] Report named Anthropic tool calls as tool_use (#47598)\n61349e342  2026-09-29  [Misc] Avoid repeated warnings for merged Anthropic system messages (#59172)\ndfab50433  2026-09-26  [Bugfix][Frontend] Detect Anthropic inline-system merge against the resolved chat template (#58754)\n5a2ed2e7e \n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c242",
+     "name": "show_commit",
+     "args": {
+      "ref": "60982",
+      "diff_path": "vllm/entrypoints/anthropic/serving.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2940,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 6745
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c242",
+     "name": "show_commit",
+     "content": "commit 187a0eb98\nmerged 2026-10-10T16:36:03Z\nauthor Yufeng He\nsubject [Bugfix][Frontend] Forward --enable-log-outputs to the Anthropic handler (#60982)\n\nSigned-off-by: Yufeng He <40085740+he-yufeng@users.noreply.github.com>\n\nfiles changed (2):\n  vllm/entrypoints/anthropic/serving.py\n  vllm/entrypoints/generate/api_router.py\n\ndiff of vllm/entrypoints/anthropic/serving.py:\ndiff --git a/vllm/entrypoints/anthropic/serving.py b/vllm/entrypoints/anthropic/serving.py\nindex 7b1cf95e9..22319f1c7 100644\n--- a/vllm/entrypoints/anthropic/serving.py\n+++ b/vllm/entrypoints/anthropic/serving.py\n@@ -163,6 +163,8 @@ class AnthropicServingMessages(OpenAIServingChat):\n         tool_strict_level: str = \"auto\",\n         enable_prompt_tokens_details: bool = False,\n         enable_force_include_usage: bool = False,\n+        enable_log_outputs: bool = False,\n+        enable_log_deltas: bool = True,\n         default_chat_template_kwargs: dict[str, Any] | None = None,\n         disabled_thinking_effort: AnthropicDisabledThinkingEffortOption = \"auto\",\n     ):\n@@ -181,6 +183,8 @@ class AnthropicServingMessages(OpenAIServingChat):\n             tool_parser=tool_parser,\n             enable_prompt_tokens_details=enable_prompt_tokens_details,\n             enable_force_include_usage=enable_force_include_usage,\n+            enable_log_outputs=enable_log_outputs,\n+            enable_log_deltas=enable_log_deltas,\n             default_chat_template_kwargs=default_chat_template_kwargs,\n         )\n         self._merge_inline_system = self._should_merge_inline_system(online_renderer)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c243",
+     "name": "submit",
+     "args": {
+      "pr_number": 60982,
+      "confidence": "high",
+      "reason": "The commit introduces `enable_log_outputs` and `enable_log_deltas` as parameters in `AnthropicServingMessages` and forwards them to the parent class, directly fixing the issue where the flag was being ignored."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3447,
+    "output_tokens": 273,
+    "malformed_calls": 0,
+    "gen_ms": 13313
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c243",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

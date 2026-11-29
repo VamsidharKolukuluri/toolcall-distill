@@ -1,0 +1,178 @@
+{
+ "task_id": "issue:65573",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 45.38,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c607",
+     "name": "find_files",
+     "args": {
+      "pattern": "Gemma4ForConditionalGeneration"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1533,
+    "output_tokens": 32,
+    "malformed_calls": 0,
+    "gen_ms": 3587
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c607",
+     "name": "find_files",
+     "content": "No files match 'Gemma4ForConditionalGeneration'."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c608",
+     "name": "search_commits",
+     "args": {
+      "query": "Gemma4ForConditionalGeneration",
+      "limit": 5
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1581,
+    "output_tokens": 31,
+    "malformed_calls": 0,
+    "gen_ms": 3685
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c608",
+     "name": "search_commits",
+     "content": "No commits match (searched 2616 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c609",
+     "name": "search_commits",
+     "args": {
+      "query": "mm_device_do_normalize Gemma",
+      "limit": 5
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1641,
+    "output_tokens": 31,
+    "malformed_calls": 0,
+    "gen_ms": 3809
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c609",
+     "name": "search_commits",
+     "content": "495c61cfd  2026-11-05  [MM] Support mm_device_do_normalize for Gemma 4 (#65577)\nbec08b701  2026-11-10  [MM] Support mm_device_do_normalize for Gemma 4 Unified (#65724)\n1eec157dc  2026-11-03  [MM] Support mm_device_do_normalize for gemma3. (#64487)\n7abe72472  2026-11-10  [MM] Support mm_device_do_normalize for Qwen2.5-Omni (#66690)\n34b780fe6  2026-11-08  [Transformers backend] Migrate Gemma and StableLM (#66393)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c610",
+     "name": "show_commit",
+     "args": {
+      "ref": "65577"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1890,
+    "output_tokens": 23,
+    "malformed_calls": 0,
+    "gen_ms": 4174
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c610",
+     "name": "show_commit",
+     "content": "commit 495c61cfd\nmerged 2026-11-05T02:40:48Z\nauthor A&W\nsubject [MM] Support mm_device_do_normalize for Gemma 4 (#65577)\n\nSigned-off-by: Alex-Wengg <hanweng9@gmail.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (7):\n  docs/design/mm_processing.md\n  tests/models/multimodal/generation_ppl_test/gemma.py\n  tests/models/multimodal/processing/test_gemma4.py\n  vllm/model_executor/models/diffusion_gemma.py\n  vllm/model_executor/models/embedding_gemma2.py\n  vllm/model_executor/models/gemma4_mm.py\n  vllm/model_executor/models/gemma4_unified.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c611",
+     "name": "show_commit",
+     "args": {
+      "ref": "65577",
+      "diff_path": "vllm/model_executor/models/gemma4_mm.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2139,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 5004
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c611",
+     "name": "show_commit",
+     "content": "commit 495c61cfd\nmerged 2026-11-05T02:40:48Z\nauthor A&W\nsubject [MM] Support mm_device_do_normalize for Gemma 4 (#65577)\n\nSigned-off-by: Alex-Wengg <hanweng9@gmail.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (7):\n  docs/design/mm_processing.md\n  tests/models/multimodal/generation_ppl_test/gemma.py\n  tests/models/multimodal/processing/test_gemma4.py\n  vllm/model_executor/models/diffusion_gemma.py\n  vllm/model_executor/models/embedding_gemma2.py\n  vllm/model_executor/models/gemma4_mm.py\n  vllm/model_executor/models/gemma4_unified.py\n\ndiff of vllm/model_executor/models/gemma4_mm.py:\ndiff --git a/vllm/model_executor/models/gemma4_mm.py b/vllm/model_executor/models/gemma4_mm.py\nindex 85f271b83..a3c5aca78 100644\n--- a/vllm/model_executor/models/gemma4_mm.py\n+++ b/vllm/model_executor/models/gemma4_mm.py\n@@ -39,6 +39,7 @@ from vllm.config.model import get_served_model_name\n from vllm.config.multimodal import MultiModalDummyOptions, VideoDummyOptions\n from vllm.inputs import MultiModalDataDict\n from vllm.logger import init_logger\n+from vllm.model_executor.layers.fusion.mm_input_norm import build_mm_input_norm\n from vllm.model_executor.layers.layernorm import RMSNorm\n from vllm.model_executor.layers.linear import ReplicatedLinear\n from vllm.model_executor.models.gemma3n_mm import batch_audio_features\n@@ -1049,6 +1050,7 @@ class Gemma4ForConditionalGeneration(\n     # causal-only for images larger than the sliding window).\n     mm_prefix_clamp_sliding_window: bool = True\n     supports_tower_connector_lora = True\n+    supports_mm_device_do_normalize = True\n \n     packed_modules_mapping: dict[str, list[str]] = {\n         \"qkv_proj\": [\n@@ -1100,6 +1102,7 @@ class Gemma4ForConditionalGeneration(\n         # ---- Vision tower (shared by image and video) ----\n         with self._mark_tower_model(vllm_config, {\"image\", \"video\"}):\n             self.vision_tower = AutoModel.from_config(config=confi\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `495c61cfd` (PR #65577) introduces support for `mm_device_do_normalize` in Gemma 4 by adding the `supports_mm_device_do_normalize` flag to the `Gemma4ForConditionalGeneration` model. This directly addresses the bug report's request to support `mm_device_do_normalize` for Gemma 4, including the addition of the flag and integration with the vision tower preprocessing.\n\nI am confident this is the fix.\n\npr_number: 65577\nconfidence: high\nreason: The commit explicitly adds `supports_mm_devi",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2797,
+    "output_tokens": 184,
+    "malformed_calls": 0,
+    "gen_ms": 9648
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 65577, \"confidence\": \"high\", \"reason\": \"The commit adds `supports_mm_device_do_normalize` to Gemma4ForConditionalGeneration and integrates it with the vision tower preprocessing, directly addressing the feature request for Gemma 4 support.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2947,
+    "output_tokens": 60,
+    "malformed_calls": 0,
+    "gen_ms": 7251
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 65577, \"confidence\": \"high\", \"reason\": \"The commit adds `supports_mm_device_do_normalize` to Gemma4ForConditionalGeneration and integrates it with the vision tower preprocessing, directly addressing the feature request for Gemma 4 support.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3030,
+    "output_tokens": 60,
+    "malformed_calls": 0,
+    "gen_ms": 7408
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

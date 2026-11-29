@@ -1,0 +1,301 @@
+{
+ "task_id": "issue:65587",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": null,
+ "seconds": 96.88,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c612",
+     "name": "find_files",
+     "args": {
+      "pattern": "sliding_window"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2091,
+    "output_tokens": 29,
+    "malformed_calls": 0,
+    "gen_ms": 4706
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c612",
+     "name": "find_files",
+     "content": "tests/v1/attention/test_group_sliding_window.py\ntests/v1/e2e/general/test_correctness_sliding_window.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c613",
+     "name": "search_commits",
+     "args": {
+      "query": "VLLM_BATCH_INVARIANT",
+      "path": "sliding_window"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2152,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 4925
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c613",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c614",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/attention/sliding_window.py",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2211,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 5123
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c614",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/attention/sliding_window.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c615",
+     "name": "find_files",
+     "args": {
+      "pattern": "sliding_window.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2286,
+    "output_tokens": 22,
+    "malformed_calls": 0,
+    "gen_ms": 4971
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c615",
+     "name": "find_files",
+     "content": "tests/v1/attention/test_group_sliding_window.py\ntests/v1/e2e/general/test_correctness_sliding_window.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c616",
+     "name": "search_commits",
+     "args": {
+      "query": "sliding_window",
+      "path": "vllm/v1/attention"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2348,
+    "output_tokens": 34,
+    "malformed_calls": 0,
+    "gen_ms": 5352
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c616",
+     "name": "search_commits",
+     "content": "No commits match (searched 183 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c617",
+     "name": "search_commits",
+     "args": {
+      "query": "CUDA graphs",
+      "path": "vllm/v1/engine"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2410,
+    "output_tokens": 32,
+    "malformed_calls": 0,
+    "gen_ms": 5445
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c617",
+     "name": "search_commits",
+     "content": "aac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c618",
+     "name": "show_commit",
+     "args": {
+      "ref": "aac1b2a4f",
+      "diff_path": "vllm/v1/engine/cuda_graphs.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2523,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 5877
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c618",
+     "name": "show_commit",
+     "content": "commit aac1b2a4f\nmerged 2026-11-07T14:50:30-08:00\nauthor Woosuk Kwon\nsubject [Core] Remove Model Runner V1 (#63373)\n\nSigned-off-by: Woosuk Kwon <woosuk@inferact.ai>\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Nick Hill <nickhill123@gmail.com>\n\nfiles changed (435):\n  .buildkite/hardware_tests/cpu.yaml\n  .buildkite/intel_jobs/entrypoints_intel.yaml\n  .buildkite/intel_jobs/misc_intel.yaml\n  .buildkite/intel_jobs/test-intel.yaml\n  .buildkite/scripts/initialized-snapshot-e2e.sh\n  .buildkite/test-amd.yaml\n  .buildkite/test_areas/cuda.yaml\n  .buildkite/test_areas/disaggregated.yaml\n  .buildkite/test_areas/disaggregated_mooncake.yaml\n  .buildkite/test_areas/distributed.yaml\n  .buildkite/test_areas/engine.yaml\n  .buildkite/test_areas/misc.yaml\n  .buildkite/test_areas/rust_frontend.yaml\n  .buildkite/test_areas/spec_decode.yaml\n  .github/CODEOWNERS\n  .github/mergify.yml\n  benchmarks/benchmark_ngram_proposer.py\n  benchmarks/benchmark_pin_memory.py\n  docs/design/cuda_graphs.md\n  docs/design/dbo.md\n  docs/design/logits_processors.md\n  docs/features/automatic_prefix_caching.md\n  docs/features/cross_encoder_cache.md\n  docs/features/custom_logitsprocs.md\n  docs/features/ec_cpu_connector.md\n  docs/features/sleep_mode.md\n  docs/features/speculative_decoding/README.md\n  docs/features/speculative_decoding/adaptive_verification.md\n  docs/features/speculative_decoding/draft_model.md\n  docs/features/speculative_decoding/dynamic_speculative_decoding.md\n  docs/features/speculative_decoding/fly.md\n  docs/features/speculative_decoding/lilicorr.md\n  docs/features/speculative_decoding/parallel_draft_model.md\n  docs/features/speculative_decoding/suffix.md\n  docs/features/watermarking.md\n  docs/models/generative_models.md\n  docs/models/supported_models.md\n  docs/serving/expert_parallel_deployment.md\n  docs/serving/online_serving/trace_replay.md\n  docs/training/prompt_token_id_logprobs.md\n  docs/training/routed_experts.md\n\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c619",
+     "name": "search_commits",
+     "args": {
+      "query": "batch invariant CUDA graphs",
+      "path": "vllm/v1/attention"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3160,
+    "output_tokens": 299,
+    "malformed_calls": 0,
+    "gen_ms": 13112
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c619",
+     "name": "search_commits",
+     "content": "e0317b28c  2026-10-12  [Feature] Support batch invariance on ROCm (#52231)\n9226d6e59  2026-11-03  [Feature] Support batch invariance for ShortConv (LFM2) models (#62367)\nd1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n692cf2d75  2026-11-09  [Bugfix][Kernel] Preserve batch invariance in Triton unified attention on SM100 (#60531)\n35b4c82ee  2026-11-07  [Bugfix][MRV2] Use promised max_query_len for encoder-only FULL CUDA graphs (#65275)\n30ab42823  2026-10-06  [Bugfix][Attention] Restrict FlashInfer sparse MLA FULL graphs to decode (#59751)\n8697bbae4  2026-10-27  [Bugfix][Attention] Fix FlashInfer MLA DCP decode on ragged spec-decode batches (#59392)\nd79b52b18  2026-10-12  [Misc] Consolidate csrc shared headers and prune dead code (#60721)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c620",
+     "name": "show_commit",
+     "args": {
+      "ref": "d1879210a",
+      "diff_path": "vllm/v1/attention/sliding_window.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3658,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 8484
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c620",
+     "name": "show_commit",
+     "content": "commit d1879210a\nmerged 2026-11-08T09:10:05+08:00\nauthor anhtra3889\nsubject [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n\nSigned-off-by: anhtra3889 <288260823+anhtra3889@users.noreply.github.com>\nSigned-off-by: aoshen02 <aoshen02@users.noreply.github.com>\nCo-authored-by: anhtra3889 <288260823+anhtra3889@users.noreply.github.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: aoshen02 <aoshen02@users.noreply.github.com>\nCo-authored-by: aoshen02 <aoshen@inferact.ai>\n\nfiles changed (2):\n  tests/v1/determinism/test_batch_invariance.py\n  vllm/v1/attention/backends/flash_attn.py\n\ndiff of vllm/v1/attention/sliding_window.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c621",
+     "name": "show_commit",
+     "args": {
+      "ref": "d1879210a",
+      "diff_path": "vllm/v1/attention/backends/flash_attn.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3994,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 9309
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c621",
+     "name": "show_commit",
+     "content": "commit d1879210a\nmerged 2026-11-08T09:10:05+08:00\nauthor anhtra3889\nsubject [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n\nSigned-off-by: anhtra3889 <288260823+anhtra3889@users.noreply.github.com>\nSigned-off-by: aoshen02 <aoshen02@users.noreply.github.com>\nCo-authored-by: anhtra3889 <288260823+anhtra3889@users.noreply.github.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: aoshen02 <aoshen02@users.noreply.github.com>\nCo-authored-by: aoshen02 <aoshen@inferact.ai>\n\nfiles changed (2):\n  tests/v1/determinism/test_batch_invariance.py\n  vllm/v1/attention/backends/flash_attn.py\n\ndiff of vllm/v1/attention/backends/flash_attn.py:\ndiff --git a/vllm/v1/attention/backends/flash_attn.py b/vllm/v1/attention/backends/flash_attn.py\nindex d8e4bc9aa..2a8391cc8 100755\n--- a/vllm/v1/attention/backends/flash_attn.py\n+++ b/vllm/v1/attention/backends/flash_attn.py\n@@ -831,6 +831,8 @@ class FlashAttentionMetadataBuilder(AttentionMetadataBuilder[FlashAttentionMetad\n         num_actual_tokens = common_attn_metadata.num_actual_tokens\n         max_query_len = common_attn_metadata.max_query_len\n         max_seq_len = common_attn_metadata.max_seq_len\n+        if envs.VLLM_BATCH_INVARIANT:\n+            max_seq_len = self.model_config.max_model_len\n         query_start_loc = common_attn_metadata.query_start_loc\n         seq_lens = common_attn_metadata.seq_lens\n         block_table_tensor = common_attn_metadata.block_table_tensor\n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `d1879210a` fixes the issue by ensuring that when `VLLM_BATCH_INVARIANT=1`, the `max_seq_len` is set to `self.model_config.max_model_len` instead of being influenced by the batch's query lengths. This change ensures that the FlashAttention sliding window behavior remains consistent across different batch compositions, which directly addresses the bug where outputs depended on batch composition.\n\nThe fix is confirmed by the diff, which shows the addition of logic to override `max_seq_l",
+   "calls": [],
+   "usage": {
+    "input_tokens": 4550,
+    "output_tokens": 315,
+    "malformed_calls": 1,
+    "gen_ms": 17122
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 65627, \"confidence\": \"high\", \"reason\": \"The commit d1879210a (PR #65627) adds logic to set max_seq_len to max_model_len when VLLM_BATCH_INVARIANT=1, ensuring FlashAttention's sliding window behavior is batch-invariant. This directly fixes the reported issue where greedy outputs depended on batch composition, as verified by the diff in flash_attn.py.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 4683,
+    "output_tokens": 100,
+    "malformed_calls": 0,
+    "gen_ms": 12270
+   },
+   "error": null,
+   "results": []
+  }
+ ]
+}

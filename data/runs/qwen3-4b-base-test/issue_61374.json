@@ -1,0 +1,146 @@
+{
+ "task_id": "issue:61374",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 62133,
+  "confidence": "high",
+  "reason": "The commit fixes the regression by excluding Triton MoE backend for SM110 (Jetson Thor) in the gpt-oss MXFP4 model, as evidenced by the change in vllm/model_executor/layers/fused_moe/oracle/mxfp4.py that explicitly removes Triton for SM110 devices."
+ },
+ "failed": null,
+ "seconds": 57.52,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c283",
+     "name": "search_commits",
+     "args": {
+      "query": "MoE backend selection Jetson Thor SM110 gpt-oss",
+      "path": "vllm/model_executor"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2213,
+    "output_tokens": 53,
+    "malformed_calls": 0,
+    "gen_ms": 5764
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c283",
+     "name": "search_commits",
+     "content": "f03b704da  2026-10-27  [Bugfix][Kernel] Fix OAI Triton MXFP4 MoE on SM110 (#62133)\n97b6a67d9  2026-10-23  [Quantization] Honor MoE activation override for Humming MXFP4 (#62751)\n2308b6f00  2026-10-14  [Perf][MoE] Cheaper triton_kernels 3.8 routing build in the OAI Triton MoE (#58897)\n3e267bae7  2026-09-16  [ROCm] triton+triton_kernels 3.8 mxfp4 MoE support (gpt-oss + DeepSeek-V4) (#55934)\n364bc81a9  2026-10-10  [Bugfix][LoRA] Fix GPT-OSS gate/up interleaving with mixed MoE LoRA formats (#60812)\n40c86ae1c  2026-10-06  [Kernel] Enable OAI Triton MXFP4 MoE on SM12x (#58877)\n6e4efafc6  2026-10-02  [Model] Migrate GPT-NeoX, Phi, Seed-OSS and Jais2 to the Transformers modeling backend (#59701)\n2c74fd187  2026-10-14  [Model Runner V2] Enable batch-sharded sampling for GPT-OSS (#61257)\nfef55fd26  2026-09-17  [ROCm][CI] Adapt MoE tests to the triton_kernels 3.8 API (#57385)\n536854bf1  2026-10-26  [ROCm] Enable expert parallelism for AITER Triton W4A16 MoE (#59255)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c284",
+     "name": "show_commit",
+     "args": {
+      "ref": "62133",
+      "diff_path": "vllm/model_executor/gpu/gpu_model_runner.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2767,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 6702
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c284",
+     "name": "show_commit",
+     "content": "commit f03b704da\nmerged 2026-10-27T10:27:09Z\nauthor lazymio\nsubject [Bugfix][Kernel] Fix OAI Triton MXFP4 MoE on SM110 (#62133)\n\nSigned-off-by: lazymio <mio@lazym.io>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: Shengqi Chen <harry-chen@outlook.com>\n\nfiles changed (4):\n  tests/kernels/moe/test_gpt_oss_triton_kernels.py\n  vllm/model_executor/layers/fused_moe/experts/gpt_oss_triton_kernels_moe.py\n  vllm/model_executor/layers/fused_moe/oracle/mxfp4.py\n  vllm/model_executor/layers/quantization/utils/mxfp4_utils.py\n\ndiff of vllm/model_executor/gpu/gpu_model_runner.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"show_commit\", \"arguments={\"ref\": \"62133\", \"diff_path\": \"vllm/model_executor/layers/fused_moe/experts/gpt_oss_triton_kernels_moe.py\"}}\n</tool_call>",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3057,
+    "output_tokens": 52,
+    "malformed_calls": 1,
+    "gen_ms": 7643
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c285",
+     "name": "show_commit",
+     "args": {
+      "ref": "62133",
+      "diff_path": "vllm/model_executor/layers/fused_moe/oracle/mxfp4.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3132,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 8074
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c285",
+     "name": "show_commit",
+     "content": "commit f03b704da\nmerged 2026-10-27T10:27:09Z\nauthor lazymio\nsubject [Bugfix][Kernel] Fix OAI Triton MXFP4 MoE on SM110 (#62133)\n\nSigned-off-by: lazymio <mio@lazym.io>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: Shengqi Chen <harry-chen@outlook.com>\n\nfiles changed (4):\n  tests/kernels/moe/test_gpt_oss_triton_kernels.py\n  vllm/model_executor/layers/fused_moe/experts/gpt_oss_triton_kernels_moe.py\n  vllm/model_executor/layers/fused_moe/oracle/mxfp4.py\n  vllm/model_executor/layers/quantization/utils/mxfp4_utils.py\n\ndiff of vllm/model_executor/layers/fused_moe/oracle/mxfp4.py:\ndiff --git a/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py b/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py\nindex 4c54595b5..9de3732f0 100644\n--- a/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py\n+++ b/vllm/model_executor/layers/fused_moe/oracle/mxfp4.py\n@@ -423,10 +423,14 @@ def _get_priority_backends_for_gpt_oss() -> list[Mxfp4MoeBackend]:\n         Mxfp4MoeBackend.CPU,\n         Mxfp4MoeBackend.EMULATION,\n     ]\n-    if current_platform.is_cuda() and current_platform.is_device_capability_family(120):\n-        # Consumer Blackwell: the OAI Triton kernels run but their 99KB shared\n-        # memory budget caps them at small tiles, so MARLIN prefills ~10%\n-        # faster at equal decode throughput. Keep TRITON as an opt-in.\n+    if current_platform.is_cuda() and (\n+        current_platform.is_device_capability_family(110)\n+        or current_platform.is_device_capability_family(120)\n+    ):\n+        # Keep TRITON as an opt-in. Consumer Blackwell: the OAI Triton kernels\n+        # run but their 99KB shared memory budget caps them at small tiles, so\n+        # MARLIN prefills ~10% faster at equal decode throughput. Jetson Thor\n+        # (SM110): MARLIN stays the default as it has not been benchmarked.\n         _AVAILABLE_BACKENDS.remove(Mxfp4MoeBackend.TRITON)\n         _AVAILABLE_BACKENDS.insert(\n             _AVAILABLE_BACKENDS.index(Mxfp4Mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `f03b704da` (PR #62133) directly addresses the issue by modifying the MoE backend selection logic to exclude Triton for SM110 (Jetson Thor) devices, which aligns with the bug report's observation of failure on Thor (SM110). The change ensures that MARLIN is used as the default for SM110, avoiding the problematic Triton MoE backend.\n\n**Evidence**:  \n- The commit modifies `mxfp4.py` to explicitly exclude Triton for SM110 (`is_device_capability_family(110)`) and SM120 (`is_device_capabil",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3848,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 17645
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c286",
+     "name": "submit",
+     "args": {
+      "pr_number": 62133,
+      "confidence": "high",
+      "reason": "The commit fixes the regression by excluding Triton MoE backend for SM110 (Jetson Thor) in the gpt-oss MXFP4 model, as evidenced by the change in vllm/model_executor/layers/fused_moe/oracle/mxfp4.py that explicitly removes Triton for SM110 devices."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4011,
+    "output_tokens": 103,
+    "malformed_calls": 0,
+    "gen_ms": 10822
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c286",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

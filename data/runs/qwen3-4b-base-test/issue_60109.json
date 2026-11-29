@@ -1,0 +1,302 @@
+{
+ "task_id": "issue:60109",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": null,
+ "seconds": 108.83,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c101",
+     "name": "find_files",
+     "args": {
+      "pattern": "hisparse"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1960,
+    "output_tokens": 28,
+    "malformed_calls": 0,
+    "gen_ms": 4393
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c101",
+     "name": "find_files",
+     "content": "benchmarks/kernels/benchmark_hisparse_gather.py\ncsrc/hisparse_kernels.cu\ndocs/design/hisparse.md\ntests/evals/gsm8k/configs/GLM-5.2-NVFP4-HiSparse.yaml\ntests/evals/gsm8k/configs/models-hisparse.txt\ntests/v1/e2e/general/test_hisparse.py\ntests/v1/kv_connector/unit/test_hisparse_connector.py\ntests/v1/kv_connector/unit/test_hisparse_stats.py\nvllm/distributed/kv_transfer/kv_connector/v1/hisparse/__init__.py\nvllm/distributed/kv_transfer/kv_connector/v1/hisparse/connector.py\nvllm/distributed/kv_transfer/kv_connector/v1/hisparse/stats.py\nvllm/distributed/kv_transfer/kv_connector/v1/hisparse/worker.py\nvllm/v1/hisparse/__init__.py\nvllm/v1/hisparse/backend.py\nvllm/v1/hisparse/binding.py\nvllm/v1/hisparse/block_pool.py\nvllm/v1/hisparse/coordinator.py\nvllm/v1/hisparse/layout.py\nvllm/v1/hisparse/runtime.py\nvllm/v1/hisparse/types.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c102",
+     "name": "search_commits",
+     "args": {
+      "query": "illegal memory access hisparse",
+      "path": "v1/hisparse"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2278,
+    "output_tokens": 34,
+    "malformed_calls": 0,
+    "gen_ms": 5197
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c102",
+     "name": "search_commits",
+     "content": "4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n39dbf5183  2026-11-03  [Perf][HiSparse] Prefetch speculative groups with bounded copy workers (#63801)\n2e3154aa1  2026-10-05  [HiSparse] Log steady-state max concurrency and expose host-tier utilization gauges (#58949)\n29332cf93  2026-09-12  [4/N] Expose HiSparse cache metrics via KV connector stats (#56061)\n38ca7a899  2026-09-15  [Bugfix][HiSparse] Preserve per-layer offsets in KV cache bindings (#57027)\nff1b87cca  2026-09-30  [Bugfix][HiSparse] Preserve host prefix publication after request completion (#59007)\nd5f356dae  2026-10-09  [HiSparse] Own GPU residency instead of editing core block-table rows (#60647)\n5b0b8f251  2026-10-12  [Bugfix][HiSparse] Fix TP group hang on steps without scheduled tokens (#60941)\nf7999d2e4  2026-10-02  [Bugfix][HiSparse] Size the KV cache from the groups HiSparse allocates (#59450)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c103",
+     "name": "show_commit",
+     "args": {
+      "ref": "59485",
+      "diff_path": "v1/hisparse/runtime.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2750,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 6201
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c103",
+     "name": "show_commit",
+     "content": "commit 4c43254d5\nmerged 2026-10-09T16:45:34-06:00\nauthor Matthew Bonanni\nsubject [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (7):\n  docs/usage/metrics.md\n  tests/v1/kv_connector/unit/test_hisparse_connector.py\n  tests/v1/kv_connector/unit/test_hisparse_stats.py\n  tests/v1/worker/test_utils.py\n  vllm/distributed/kv_transfer/kv_connector/v1/hisparse/connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/hisparse/stats.py\n  vllm/v1/core/single_type_kv_cache_manager.py\n\ndiff of v1/hisparse/runtime.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c104",
+     "name": "show_commit",
+     "args": {
+      "ref": "61263",
+      "diff_path": "v1/hisparse/runtime.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3028,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 6827
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c104",
+     "name": "show_commit",
+     "content": "commit a2ecc8ac4\nmerged 2026-10-26T20:44:15Z\nauthor Itay Etelis\nsubject [Perf][HiSparse] Reduce residency hash probes (#61263)\n\nSigned-off-by: Itay Etelis <92247226+Etelis@users.noreply.github.com>\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (3):\n  csrc/hisparse_kernels.cu\n  tests/v1/attention/test_sparse_mla_backends.py\n  vllm/v1/hisparse/runtime.py\n\ndiff of v1/hisparse/runtime.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c105",
+     "name": "show_commit",
+     "args": {
+      "ref": "63801",
+      "diff_path": "v1/hisparse/runtime.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3275,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 7397
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c105",
+     "name": "show_commit",
+     "content": "commit 39dbf5183\nmerged 2026-11-03T10:55:26-08:00\nauthor zhenwenqi2024\nsubject [Perf][HiSparse] Prefetch speculative groups with bounded copy workers (#63801)\n\nSigned-off-by: zhenwenqi2024 <zhenwenqi_2022@qq.com>\nCo-authored-by: Codex <noreply@openai.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\nCo-authored-by: Matthew Bonanni <mbonanni@redhat.com>\n\nfiles changed (7):\n  .buildkite/test_areas/attention.yaml\n  benchmarks/kernels/benchmark_hisparse_gather.py\n  csrc/hisparse_kernels.cu\n  docs/design/hisparse.md\n  tests/v1/attention/test_sparse_mla_backends.py\n  tests/v1/worker/test_utils.py\n  vllm/v1/hisparse/runtime.py\n\ndiff of v1/hisparse/runtime.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c106",
+     "name": "show_commit",
+     "args": {
+      "ref": "57027",
+      "diff_path": "v1/hisparse/runtime.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3570,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 8058
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c106",
+     "name": "show_commit",
+     "content": "commit 38ca7a899\nmerged 2026-09-15T20:27:11Z\nauthor Lucas Wilkinson\nsubject [Bugfix][HiSparse] Preserve per-layer offsets in KV cache bindings (#57027)\n\nSigned-off-by: Lucas Wilkinson <lwilkins@redhat.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\n\nfiles changed (4):\n  .buildkite/test_areas/lm_eval.yaml\n  tests/evals/gsm8k/configs/GLM-5.2-NVFP4-HiSparse.yaml\n  tests/evals/gsm8k/configs/models-hisparse.txt\n  vllm/v1/hisparse/binding.py\n\ndiff of v1/hisparse/runtime.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c107",
+     "name": "show_commit",
+     "args": {
+      "ref": "59007",
+      "diff_path": "v1/hisparse/runtime.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3803,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 8570
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c107",
+     "name": "show_commit",
+     "content": "commit ff1b87cca\nmerged 2026-09-30T16:14:51Z\nauthor Yueh-Ting (eop) Chen\nsubject [Bugfix][HiSparse] Preserve host prefix publication after request completion (#59007)\n\nSigned-off-by: Yueh-Ting Chen <yueh.ting.chen@gmail.com>\nCo-authored-by: Matthew Bonanni <mbonanni@redhat.com>\n\nfiles changed (3):\n  tests/v1/core/test_prefix_caching.py\n  tests/v1/e2e/general/test_hisparse.py\n  vllm/v1/hisparse/coordinator.py\n\ndiff of v1/hisparse/runtime.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c108",
+     "name": "show_commit",
+     "args": {
+      "ref": "59450",
+      "diff_path": "v1/hisparse/runtime.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4014,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 9187
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c108",
+     "name": "show_commit",
+     "content": "commit f7999d2e4\nmerged 2026-10-02T04:11:55Z\nauthor Matthew Bonanni\nsubject [Bugfix][HiSparse] Size the KV cache from the groups HiSparse allocates (#59450)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nSigned-off-by: Lucas Wilkinson <lwilkins@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Lucas Wilkinson <LucasWilkinson@users.noreply.github.com>\n\nfiles changed (8):\n  tests/v1/core/test_kv_cache_utils.py\n  tests/v1/worker/test_attn_utils.py\n  vllm/v1/attention/backends/utils.py\n  vllm/v1/core/kv_cache_utils.py\n  vllm/v1/hisparse/binding.py\n  vllm/v1/hisparse/layout.py\n  vllm/v1/kv_cache_interface.py\n  vllm/v1/worker/gpu/attn_utils.py\n\ndiff of v1/hisparse/runtime.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c109",
+     "name": "show_commit",
+     "args": {
+      "ref": "60941",
+      "diff_path": "v1/hisparse/runtime.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4322,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 10133
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c109",
+     "name": "show_commit",
+     "content": "commit 5b0b8f251\nmerged 2026-10-12T17:38:12Z\nauthor Maroon Ayoub\nsubject [Bugfix][HiSparse] Fix TP group hang on steps without scheduled tokens (#60941)\n\nSigned-off-by: Maroon Ayoub <mayoub@redhat.com>\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Robert Shaw <114415538+robertgshaw2-redhat@users.noreply.github.com>\nCo-authored-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (2):\n  tests/v1/kv_connector/unit/test_hisparse_connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/hisparse/worker.py\n\ndiff of v1/hisparse/runtime.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c110",
+     "name": "show_commit",
+     "args": {
+      "ref": "60647",
+      "diff_path": "v1/hisparse/runtime.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4595,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 10581
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c110",
+     "name": "show_commit",
+     "content": "commit d5f356dae\nmerged 2026-10-09T21:25:44-07:00\nauthor Matthew Bonanni\nsubject [HiSparse] Own GPU residency instead of editing core block-table rows (#60647)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (15):\n  csrc/libtorch_stable/hisparse_kernels.cu\n  tests/v1/attention/test_sparse_mla_backends.py\n  tests/v1/core/test_prefix_caching.py\n  tests/v1/kv_connector/unit/test_hisparse_connector.py\n  tests/v1/worker/test_utils.py\n  vllm/distributed/kv_transfer/kv_connector/v1/hisparse/connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/hisparse/worker.py\n  vllm/v1/attention/backends/mla/index_group.py\n  vllm/v1/core/sched/output.py\n  vllm/v1/core/single_type_kv_cache_manager.py\n  vllm/v1/hisparse/binding.py\n  vllm/v1/hisparse/coordinator.py\n  vllm/v1/hisparse/runtime.py\n  vllm/v1/hisparse/types.py\n  vllm/v1/worker/gpu/model_runner.py\n\ndiff of v1/hisparse/runtime.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "The bug report describes an illegal memory access during HiSparse residency resolution when admitting a new request wave after an earlier wave finishes. The error occurs in `v1/hisparse/runtime.py` during `swap_in` and `_resolve_and_stage_group`.\n\nWe examined several commits touching `v1/hisparse/runtime.py`:\n- `59485`, `61263`, `63801`: Performance-related, no direct fix for memory access.\n- `57027`, `59007`: Fix per-layer offsets and host prefix publication \u2014 not directly related.\n- `59450`: K",
+   "calls": [],
+   "usage": {
+    "input_tokens": 4981,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 18528
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 60647, \"confidence\": \"high\", \"reason\": \"The commit 60647 modifies `v1/hisparse/runtime.py` and addresses GPU residency management, directly relevant to the illegal memory access during piecewise-graph replay when admitting new request waves. The bug manifests in HiSparse's residency resolution, and this commit introduces ownership of GPU residency, which is critical for safe handling of request waves and their interaction with CUDA graphs.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 5141,
+    "output_tokens": 99,
+    "malformed_calls": 0,
+    "gen_ms": 13512
+   },
+   "error": null,
+   "results": []
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "task_id": "issue:60859",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 60885,
+  "confidence": "high",
+  "reason": "The commit fixes the bug by adding validation in CacheConfig to ensure kv_cache_dtype (like float16) matches the model's dtype (like bfloat16). It explicitly rejects mismatched combinations during config validation, preventing the CUDA assertion in flash_attn. This matches the reported issue where a bfloat16 model with float16 kv_cache_dtype crashes due to dtype mismatch in flash_attn."
+ },
+ "failed": null,
+ "seconds": 25.32,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c225",
+     "name": "find_files",
+     "args": {
+      "pattern": "cache.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2073,
+    "output_tokens": 28,
+    "malformed_calls": 0,
+    "gen_ms": 4600
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c225",
+     "name": "find_files",
+     "content": "benchmarks/kernels/benchmark_reshape_and_cache.py\nexamples/disaggregated/lmcache/cpu_offload_lmcache.py\ntests/kernels/attention/test_cache.py\ntests/kernels/attention/test_kimi_k3_mla_key_concat_kv_cache.py\ntests/kernels/test_compressor_kv_cache.py\ntests/kernels/test_fused_qknorm_rope_cache.py\ntests/model_executor/model_loader/test_weight_cache.py\ntests/models/kimi_k3/test_prefix_cache.py\ntests/models/quantization/test_per_token_kv_cache.py\ntests/models/step5/test_strided_summary_cache.py\ntests/multimodal/test_cache.py\ntests/quantization/test_per_token_kv_cache.py\ntests/utils_/test_cache.py\ntests/v1/e2e/general/test_mamba_prefix_cache.py\ntests/v1/ec_connector/unit/cpu/scheduler/test_embedding_cache.py\ntests/v1/ec_connector/unit/test_cross_encoder_cache.py\ntests/v1/kv_connector/nixl_integration/test_mamba_prefix_cache.py\ntests/v1/structured_output/test_outlines_cache.py\ntests/v1/worker/cpu/test_cpu_encoder_cache.py\ntests/v1/worker/test_extensible_kv_cache.py\nvllm/config/cache.py\nvllm/distributed/ec_transfer/ec_connector/cpu/scheduler/embedding_cache.py\nvllm/model_executor/layers/quantization/kv_cache.py\nvllm/model_executor/warmup/flashinfer_autotune_cache.py\nvllm/models/deepseek_v4/common/ops/fused_compress_quant_cache.py\nvllm/models/deepseek_v41/common/ops/fused_compress_quant_cache.py\nvllm/models/kimi_k3/common/dsa_cache.py\nvllm/models/kimi_k3/nvidia/ops/fused_mla_key_concat_kv_cache.py\nvllm/models/step5/amd/csa_cache.py\nvllm/models/step5/common/sparse_summary_cache.py\nvllm/utils/cache.py\nvllm/v1/worker/cpu/encoder_cache.py\nvllm/v1/worker/extensible_kv_cache.py\nvllm/v1/worker/gpu/mm/encoder_cache.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c226",
+     "name": "search_commits",
+     "args": {
+      "query": "kv_cache_dtype bfloat16 flash_attn",
+      "path": "vllm/config/cache.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2555,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 5879
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c226",
+     "name": "search_commits",
+     "content": "48f17b77b  2026-10-15  [Bugfix] Reject mismatched float16/bfloat16 KV cache dtype (#60885)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c227",
+     "name": "show_commit",
+     "args": {
+      "ref": "60885",
+      "diff_path": "vllm/config/cache.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2654,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 5971
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c227",
+     "name": "show_commit",
+     "content": "commit 48f17b77b\nmerged 2026-10-15T08:06:59Z\nauthor Akshat Anand\nsubject [Bugfix] Reject mismatched float16/bfloat16 KV cache dtype (#60885)\n\nSigned-off-by: cipheraxat <cipheraxat@users.noreply.github.com>\nCo-authored-by: cipheraxat <cipheraxat@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (3):\n  tests/test_config.py\n  vllm/config/cache.py\n  vllm/config/vllm.py\n\ndiff of vllm/config/cache.py:\ndiff --git a/vllm/config/cache.py b/vllm/config/cache.py\nindex 9bb716621..fb00622ed 100644\n--- a/vllm/config/cache.py\n+++ b/vllm/config/cache.py\n@@ -121,6 +121,7 @@ class CacheConfig:\n \n     cache_dtype: CacheDType = \"auto\"\n     \"\"\"Data type for kv cache storage. If \"auto\", will use model data type.\n+    An explicit float16 or bfloat16 must match the model data type.\n     CUDA 11.8+ supports fp8 (=fp8_e4m3) and fp8_e5m2. ROCm (AMD GPU) supports\n     fp8 (=fp8_e4m3). Intel Gaudi (HPU) supports fp8 (using fp8_inc).\n     Some models (namely DeepSeekV3.2) default to fp8, set to bfloat16 to use\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c228",
+     "name": "submit",
+     "args": {
+      "pr_number": 60885,
+      "confidence": "high",
+      "reason": "The commit fixes the bug by adding validation in CacheConfig to ensure kv_cache_dtype (like float16) matches the model's dtype (like bfloat16). It explicitly rejects mismatched combinations during config validation, preventing the CUDA assertion in flash_attn. This matches the reported issue where a bfloat16 model with float16 kv_cache_dtype crashes due to dtype mismatch in flash_attn."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3083,
+    "output_tokens": 116,
+    "malformed_calls": 0,
+    "gen_ms": 8826
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c228",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

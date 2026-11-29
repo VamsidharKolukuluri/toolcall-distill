@@ -1,0 +1,226 @@
+{
+ "task_id": "issue:60691",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 60759,
+  "confidence": "high",
+  "reason": "The commit ff5a91a45 (PR #60759) directly implements the proposed feature by integrating model-owned shard selection (via is_unused_checkpoint_weight) into RunaiModelStreamerLoader, filtering shards before they are passed to the streamer. This matches the bug report's requirement for shard-level selection before streaming, and is the only commit that explicitly addresses this use case."
+ },
+ "failed": null,
+ "seconds": 81.02,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c200",
+     "name": "find_files",
+     "args": {
+      "pattern": "runai_streamer_loader"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1867,
+    "output_tokens": 31,
+    "malformed_calls": 0,
+    "gen_ms": 4903
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c200",
+     "name": "find_files",
+     "content": "tests/model_executor/model_loader/runai_streamer_loader/__init__.py\ntests/model_executor/model_loader/runai_streamer_loader/conftest.py\ntests/model_executor/model_loader/runai_streamer_loader/test_runai_model_streamer_loader.py\ntests/model_executor/model_loader/runai_streamer_loader/test_runai_model_streamer_s3.py\ntests/model_executor/model_loader/runai_streamer_loader/test_runai_utils.py\ntests/model_executor/model_loader/runai_streamer_loader/test_weight_utils.py\nvllm/model_executor/model_loader/runai_streamer_loader.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c201",
+     "name": "search_commits",
+     "args": {
+      "query": "runai_streamer",
+      "path": "runai_streamer_loader"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2017,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 5322
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c201",
+     "name": "search_commits",
+     "content": "c83935b30  2026-10-07  [Bugfix][Model Loader] Support reload_weights with runai_streamer load format (#58124)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c202",
+     "name": "show_commit",
+     "args": {
+      "ref": "58124",
+      "diff_path": "vllm/model_executor/model_loader/runai_streamer_loader.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2109,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 5395
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c202",
+     "name": "show_commit",
+     "content": "commit c83935b30\nmerged 2026-10-07T14:04:35Z\nauthor viktorkou\nsubject [Bugfix][Model Loader] Support reload_weights with runai_streamer load format (#58124)\n\nSigned-off-by: Viktor Koukouliev <vkoukouliev@nvidia.com>\nCo-authored-by: Claude Fable 5.1 <noreply@anthropic.com>\nCo-authored-by: Isotr0py <Isotr0py@outlook.com>\n\nfiles changed (5):\n  tests/model_executor/model_loader/runai_streamer_loader/test_runai_model_streamer_loader.py\n  tests/model_executor/model_loader/runai_streamer_loader/test_runai_model_streamer_s3.py\n  tests/v1/worker/test_gpu_model_runner.py\n  vllm/model_executor/model_loader/runai_streamer_loader.py\n  vllm/v1/worker/gpu_model_runner.py\n\ndiff of vllm/model_executor/model_loader/runai_streamer_loader.py:\ndiff --git a/vllm/model_executor/model_loader/runai_streamer_loader.py b/vllm/model_executor/model_loader/runai_streamer_loader.py\nindex 2f18a2e3a..e00116006 100644\n--- a/vllm/model_executor/model_loader/runai_streamer_loader.py\n+++ b/vllm/model_executor/model_loader/runai_streamer_loader.py\n@@ -134,11 +134,16 @@ class RunaiModelStreamerLoader(BaseModelLoader):\n         \"\"\"Download model if necessary.\"\"\"\n         self._prepare_weights(model_config.model, model_config.revision)\n \n-    def load_weights(self, model: nn.Module, model_config: ModelConfig) -> None:\n-        \"\"\"Load weights into a model.\"\"\"\n+    def get_all_weights(\n+        self,\n+        model_config: ModelConfig,\n+        model: nn.Module,\n+    ) -> Generator[tuple[str, torch.Tensor], None, None]:\n         model_weights = model_config.model\n         if model_weights_override := model_config.model_weights:\n             model_weights = model_weights_override\n-        model.load_weights(\n-            self._get_weights_iterator(model_weights, model_config.revision)\n-        )\n+        yield from self._get_weights_iterator(model_weights, model_config.revision)\n+\n+    def load_weights(self, model: nn.Module, model_config: ModelConfig) -> None:\n+        \"\"\"Load weights into a model.\"\"\"\n+    \n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c203",
+     "name": "search_commits",
+     "args": {
+      "query": "is_unused_checkpoint_weight",
+      "path": "runai_streamer_loader"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2708,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 6688
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c203",
+     "name": "search_commits",
+     "content": "No commits match (searched 8 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "The commit `c83935b30` (PR #58124) modifies the `RunaiModelStreamerLoader` to use a generator-based approach for loading weights, which allows for potential integration with model-owned shard selection hooks like `is_unused_checkpoint_weight(name)`. While it does not explicitly include the `is_unused_checkpoint_weight` hook, the change to `get_all_weights` as a generator enables the possibility of filtering shards before they are passed to the streamer \u2014 aligning with the proposed feature to reu",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2767,
+    "output_tokens": 291,
+    "malformed_calls": 0,
+    "gen_ms": 13626
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c204",
+     "name": "search_commits",
+     "args": {
+      "query": "shard selection runai",
+      "path": "runai_streamer_loader"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2901,
+    "output_tokens": 34,
+    "malformed_calls": 0,
+    "gen_ms": 7654
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c204",
+     "name": "search_commits",
+     "content": "ff5a91a45  2026-10-15  [Feature][Model Loader] Apply model-owned MTP shard selection to RunAI ModelStreamer (#60759)\nc83935b30  2026-10-07  [Bugfix][Model Loader] Support reload_weights with runai_streamer load format (#58124)\n344fcc252  2026-09-24  [Bugfix] Resolve the Hub revision once per repo (#56092)\n50f622bdc  2026-10-31  Skip redundant weight tensor clones for loaders that yield owned tensors (#63174)\nd6fbd9478  2026-10-29  [Models] Deprecate `torch.compile` for Qwen3.5 models (#51012)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\ncc8a41f32  2026-10-20  [MyPy][4/N] Fix mypy errors in medium-hard tests/ dirs (#55485)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c205",
+     "name": "show_commit",
+     "args": {
+      "ref": "60759",
+      "diff_path": "vllm/model_executor/model_loader/runai_streamer_loader.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3302,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 8201
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c205",
+     "name": "show_commit",
+     "content": "commit ff5a91a45\nmerged 2026-10-15T12:23:11+08:00\nauthor Haiyu Zuo\nsubject [Feature][Model Loader] Apply model-owned MTP shard selection to RunAI ModelStreamer (#60759)\n\nSigned-off-by: \u6d69\u97f5 <zuohaiyu.zhy@alibaba-inc.com>\nCo-authored-by: Kevin H. Luu <khluu000@gmail.com>\n\nfiles changed (6):\n  docs/models/extensions/runai_model_streamer.md\n  tests/model_executor/model_loader/runai_streamer_loader/test_runai_model_streamer_loader.py\n  tests/models/test_language_model_cache_is_weak.py\n  vllm/model_executor/model_loader/runai_streamer_loader.py\n  vllm/model_executor/models/interfaces.py\n  vllm/model_executor/models/interfaces_base.py\n\ndiff of vllm/model_executor/model_loader/runai_streamer_loader.py:\ndiff --git a/vllm/model_executor/model_loader/runai_streamer_loader.py b/vllm/model_executor/model_loader/runai_streamer_loader.py\nindex e00116006..2f0f76f14 100644\n--- a/vllm/model_executor/model_loader/runai_streamer_loader.py\n+++ b/vllm/model_executor/model_loader/runai_streamer_loader.py\n@@ -1,7 +1,12 @@\n # SPDX-License-Identifier: Apache-2.0\n # SPDX-FileCopyrightText: Copyright contributors to the vLLM project\n+import json\n import os\n-from collections.abc import Generator\n+import posixpath\n+import tempfile\n+from collections.abc import Callable, Generator\n+from typing import Any\n+from urllib.parse import urlsplit\n \n import torch\n from torch import nn\n@@ -9,14 +14,110 @@ from transformers.utils import SAFE_WEIGHTS_INDEX_NAME\n \n from vllm.config import ModelConfig\n from vllm.config.load import LoadConfig\n+from vllm.distributed import get_pp_group, get_world_group\n+from vllm.logger import init_logger\n from vllm.model_executor.model_loader.base_loader import BaseModelLoader\n from vllm.model_executor.model_loader.weight_utils import (\n     download_safetensors_index_file_from_hf,\n     download_weights_from_hf,\n+    filter_safetensors_files_by_weight_name,\n     runai_safetensors_weights_iterator,\n )\n from vllm.transformers_utils.repo_utils import resolve_revision\n-from vllm.tran\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `ff5a91a45` (PR #60759) directly implements the proposed feature by integrating model-owned shard selection into the `RunaiModelStreamerLoader`. It introduces support for using the `is_unused_checkpoint_weight(name)` hook by leveraging `filter_safetensors_files_by_weight_name`, and modifies the loader to filter shards before passing them to the streamer. This matches the bug report's requirement to apply model-owned MTP shard selection before the streamer receives the weights.\n\n**Evid",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3912,
+    "output_tokens": 295,
+    "malformed_calls": 0,
+    "gen_ms": 16723
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c206",
+     "name": "submit",
+     "args": {
+      "pr_number": 60759,
+      "confidence": "high",
+      "reason": "The commit ff5a91a45 (PR #60759) directly implements the proposed feature by integrating model-owned shard selection (via is_unused_checkpoint_weight) into RunaiModelStreamerLoader, filtering shards before they are passed to the streamer. This matches the bug report's requirement for shard-level selection before streaming, and is the only commit that explicitly addresses this use case."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4044,
+    "output_tokens": 115,
+    "malformed_calls": 0,
+    "gen_ms": 11702
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c206",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

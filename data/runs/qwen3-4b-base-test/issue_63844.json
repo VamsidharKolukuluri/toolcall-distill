@@ -1,0 +1,146 @@
+{
+ "task_id": "issue:63844",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 63251,
+  "confidence": "high",
+  "reason": "The commit 37cf71255 (PR #63251) introduces the _limit_max_model_len_to_draft method that lowers max_model_len after try_verify_and_update_config, causing the pydantic validator to incorrectly detect a mismatch between mamba_block_size and max_model_len when prefix caching is disabled. This directly explains the reported error: 'Value error, --mamba-block-size can only be set with --enable-prefix-caching'."
+ },
+ "failed": null,
+ "seconds": 49.81,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c485",
+     "name": "search_commits",
+     "args": {
+      "query": "hybrid Mamba/GDN target + shorter drafter fails config validation",
+      "path": "vllm/config/vllm.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2058,
+    "output_tokens": 55,
+    "malformed_calls": 0,
+    "gen_ms": 5194
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c485",
+     "name": "search_commits",
+     "content": "784d1fff0  2026-10-15  [MRV2][Spec Decode] Quantized draft lm_head for drafters that share the target head (#59973)\n37cf71255  2026-10-23  [Spec Decode] Keep drafters within their rotary cache on the V2 model runner (#63251)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\n2cc2e68d1  2026-10-13  [Core][Mamba] Remove leftovers of mamba_cache_mode=\"all\" (#60043)\n8e11a8a49  2026-10-24  [LoRA] Reject incompatible MegaMoE backends during config validation (#63496)\n8ecf86ba8  2026-10-31  [Feature] Default EPLB num_redundant_experts to minimum valid value (#30614)\n0e7ce4596  2026-11-07  [Bugfix][Step5][Spec Decode] Skip VllmConfig re-validation for the MTP draft config (#66000)\n432b1003f  2026-10-22  [Bugfix] Defer MRV2 Triton validation to worker startup (#62576)\nd6fbd9478  2026-10-29  [Models] Deprecate `torch.compile` for Qwen3.5 models (#51012)\ndeb148e73  2026-09-30  [Mamba] Add FlashInfer ReplaySSM support for MTP (#52928)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c486",
+     "name": "show_commit",
+     "args": {
+      "ref": "63251",
+      "diff_path": "vllm/v1/engine/vllm.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2570,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 5943
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c486",
+     "name": "show_commit",
+     "content": "commit 37cf71255\nmerged 2026-10-23T17:06:48Z\nauthor Nick Hill\nsubject [Spec Decode] Keep drafters within their rotary cache on the V2 model runner (#63251)\n\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: Tianyao Wu <rayroy31@gmail.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (6):\n  docs/features/speculative_decoding/README.md\n  tests/config/test_speculative_draft_limits_max_model_len.py\n  tests/config/test_speculative_draft_max_position_embeddings.py\n  tests/test_config.py\n  vllm/config/speculative.py\n  vllm/config/vllm.py\n\ndiff of vllm/v1/engine/vllm.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"show_commit\", \"arguments={\"ref\": \"63251\", \"diff_path\": \"vllm/config/vllm.py\"}}\n</tool_call>",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2844,
+    "output_tokens": 36,
+    "malformed_calls": 1,
+    "gen_ms": 6421
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c487",
+     "name": "show_commit",
+     "args": {
+      "ref": "63251",
+      "diff_path": "vllm/config/vllm.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2903,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 6573
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c487",
+     "name": "show_commit",
+     "content": "commit 37cf71255\nmerged 2026-10-23T17:06:48Z\nauthor Nick Hill\nsubject [Spec Decode] Keep drafters within their rotary cache on the V2 model runner (#63251)\n\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: Tianyao Wu <rayroy31@gmail.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (6):\n  docs/features/speculative_decoding/README.md\n  tests/config/test_speculative_draft_limits_max_model_len.py\n  tests/config/test_speculative_draft_max_position_embeddings.py\n  tests/test_config.py\n  vllm/config/speculative.py\n  vllm/config/vllm.py\n\ndiff of vllm/config/vllm.py:\ndiff --git a/vllm/config/vllm.py b/vllm/config/vllm.py\nindex 343907484..991ecc386 100644\n--- a/vllm/config/vllm.py\n+++ b/vllm/config/vllm.py\n@@ -1534,6 +1534,8 @@ class VllmConfig:\n \n             self.parallel_config.is_moe_model = self.model_config.is_moe\n \n+        self._limit_max_model_len_to_draft()\n+\n         if (\n             self.model_config is not None\n             and self.model_config.multimodal_config is not None\n@@ -3002,6 +3004,34 @@ class VllmConfig:\n \n         mm_config.validate_mm_processor_device(self.ec_transfer_config)\n \n+    def _limit_max_model_len_to_draft(self) -> None:\n+        \"\"\"Lower max_model_len to the draft model's when the V2 model runner\n+        can't serve longer sequences.\n+        \"\"\"\n+        spec_config = self.speculative_config\n+        if (\n+            spec_config is None\n+            or spec_config.draft_model_config is None\n+            or self.model_config is None\n+            or not self.use_v2_model_runner\n+            # The draft's positional capacity was raised to match the target.\n+            or spec_config.draft_shares_target_positions()\n+        ):\n+            return\n+        draft_max_model_len = spec_config.draft_model_config.max_model_len\n+        target_max_model_len = self.model_config.max_model_len\n+        if draft_max_model_len >= target_max_model_len\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `37cf71255` (PR #63251) introduces the `_limit_max_model_len_to_draft` method, which is directly responsible for lowering `max_model_len` to the draft model's value in the V2 model runner. This change is the root cause of the bug described: it runs after `try_verify_and_update_config()`, which has already set `cache_config.mamba_block_size = model_config.max_model_len` when prefix caching is disabled. As a result, the pydantic validator `validate_mamba_block_size` incorrectly infers t",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3528,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 14410
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c488",
+     "name": "submit",
+     "args": {
+      "pr_number": 63251,
+      "confidence": "high",
+      "reason": "The commit 37cf71255 (PR #63251) introduces the _limit_max_model_len_to_draft method that lowers max_model_len after try_verify_and_update_config, causing the pydantic validator to incorrectly detect a mismatch between mamba_block_size and max_model_len when prefix caching is disabled. This directly explains the reported error: 'Value error, --mamba-block-size can only be set with --enable-prefix-caching'."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3674,
+    "output_tokens": 130,
+    "malformed_calls": 0,
+    "gen_ms": 10426
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c488",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:65055",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 65059,
+  "confidence": "high",
+  "reason": "The commit 187f1a27d (PR #65059) fixes the issue by conditionally setting the PDL launch attribute only for SM90+ and removing it for pre-SM90 GPUs (like A100 with sm80). This matches the bug report's description of PDL launch attribute causing unnecessary programmatic dependencies in CUDA graphs on pre-Hopper GPUs, which slows replay. The diff shows the exact change: removing the PDL attribute for pre-SM90 devices, resolving the performance regression."
+ },
+ "failed": null,
+ "seconds": 146.63,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c570",
+     "name": "search_commits",
+     "args": {
+      "query": "MoE top-k gating PDL launch CUDA graph replay pre-Hopper",
+      "path": "csrc/moe/topk_softmax_kernels.cu"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2204,
+    "output_tokens": 58,
+    "malformed_calls": 0,
+    "gen_ms": 17637
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c570",
+     "name": "search_commits",
+     "content": "187f1a27d  2026-11-02  [Bugfix][Kernel] Only set PDL launch attr for MoE top-k gating on SM90+ (#65059)\n3c9beb82d  2026-10-19  [Perf] Enable PDL for fused MoE top-k gating (#59737)\n8b60d5994  2026-11-06  [Bugfix][MoE] Respect padded row strides in top-k routing (#57823)\ndde9aca41  2026-10-19  Add Step-5 Preview support (#61727)\nd79b52b18  2026-10-12  [Misc] Consolidate csrc shared headers and prune dead code (#60721)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c571",
+     "name": "show_commit",
+     "args": {
+      "ref": "65059",
+      "diff_path": "csrc/moe/topk_softmax_kernels.cu"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2476,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 52665
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c571",
+     "name": "show_commit",
+     "content": "commit 187f1a27d\nmerged 2026-11-02T13:52:48Z\nauthor srkim-business\nsubject [Bugfix][Kernel] Only set PDL launch attr for MoE top-k gating on SM90+ (#65059)\n\nSigned-off-by: Seungryong Kim <137975233+srkim-business@users.noreply.github.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (1):\n  csrc/moe/topk_softmax_kernels.cu\n\ndiff of csrc/moe/topk_softmax_kernels.cu:\ndiff --git a/csrc/moe/topk_softmax_kernels.cu b/csrc/moe/topk_softmax_kernels.cu\nindex abacf6502..b687e95f7 100644\n--- a/csrc/moe/topk_softmax_kernels.cu\n+++ b/csrc/moe/topk_softmax_kernels.cu\n@@ -627,6 +627,8 @@ void topkGatingLauncherHelper(const InputType* input, const bool* finished, floa\n \n     dim3 block_dim(WARP_SIZE_PARAM, WARPS_PER_TB);\n #ifndef USE_ROCM\n+    // Pre-SM90 cannot use PDL, but the attribute still adds a programmatic edge to captured CUDA graphs.\n+    static const bool use_pdl = get_device_prop()->major >= 9;\n     cudaLaunchConfig_t config{};\n     config.gridDim = dim3(num_blocks);\n     config.blockDim = block_dim;\n@@ -635,7 +637,7 @@ void topkGatingLauncherHelper(const InputType* input, const bool* finished, floa\n     attr.id = cudaLaunchAttributeProgrammaticStreamSerialization;\n     attr.val.programmaticStreamSerializationAllowed = 1;\n     config.attrs = &attr;\n-    config.numAttrs = 1;\n+    config.numAttrs = use_pdl ? 1 : 0;\n     auto err = cudaLaunchKernelEx(\n         &config,\n         topkGating<VPT, EXPERTS, WARPS_PER_TB, BYTES_PER_LDG, WARP_SIZE_PARAM, IndType, InputType, SF>,\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c572",
+     "name": "submit",
+     "args": {
+      "pr_number": 65059,
+      "confidence": "high",
+      "reason": "The commit 187f1a27d (PR #65059) fixes the issue by conditionally setting the PDL launch attribute only for SM90+ and removing it for pre-SM90 GPUs (like A100 with sm80). This matches the bug report's description of PDL launch attribute causing unnecessary programmatic dependencies in CUDA graphs on pre-Hopper GPUs, which slows replay. The diff shows the exact change: removing the PDL attribute for pre-SM90 devices, resolving the performance regression."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3040,
+    "output_tokens": 149,
+    "malformed_calls": 0,
+    "gen_ms": 76239
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c572",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

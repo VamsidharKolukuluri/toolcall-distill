@@ -1,0 +1,187 @@
+{
+ "task_id": "issue:60409",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 60877,
+  "confidence": "high",
+  "reason": "The commit (PR #60877) introduces a mechanism to read and use the chat template declared by Sentence Transformers checkpoints (e.g., in chat_template.jinja) for scoring. This directly fixes the reported issue where models' own templates were being ignored, and the scoring was incorrect due to missing `add_generation_prompt`. The change is implemented in `vllm/transformers_utils/config.py` and enables the model to use its own template without requiring `--chat-template`."
+ },
+ "failed": null,
+ "seconds": 58.65,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c175",
+     "name": "find_files",
+     "args": {
+      "pattern": "chat_template.jinja"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2006,
+    "output_tokens": 30,
+    "malformed_calls": 0,
+    "gen_ms": 4842
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c175",
+     "name": "find_files",
+     "content": "No files match 'chat_template.jinja'."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c176",
+     "name": "search_commits",
+     "args": {
+      "query": "score template chat_template",
+      "path": "entrypoints/pooling/scoring"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2050,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 5003
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c176",
+     "name": "search_commits",
+     "content": "4ab99ff13  2026-10-16  [Bugfix][Frontend] Honor the constructor chat template in offline scoring (#61990)\n912dfb375  2026-09-11  [Bugfix][Scoring] Warn when serving original Qwen3 reranker without chat template (#56017)\n3c1365373  2026-10-18  [Frontend] Score with the chat template declared by Sentence Transformers CrossEncoders (#60877)\n2fcc52478  2026-09-15  [Bugfix] Avoid nested score cancellation handlers for /v1/score alias (#57024)\n5fa7b7b01  2026-10-22  [Bugfix][Pooling] Keep the JinaVL score token when truncating score prompts (#62783)\n20ca5e895  2026-11-03  [Bugfix][Pooling] Fix scoring token limits with MistralTokenizer (#65093)\n252279314  2026-09-28  Revert \"[CI] Shard (H200 MIG 35GB / MI355 DPX) Entrypoints Integration (Pooling) into named jobs (#58652)\" (#59011)\na2bc2ffb2  2026-09-11  [Bugfix][Pooling] Restore token limits for offline Jina scoring (#56415)\n413ae4b16  2026-09-28  [CI] Shard (H200 MIG 35GB / MI355 DPX) Entrypoints Integration (Pooling) into named jobs (#58652)\nbb35e2587  2026-09-25  [Pooling] Preserve reranker tokenization with document limits (#57666)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c177",
+     "name": "show_commit",
+     "args": {
+      "ref": "61990",
+      "diff_path": "entrypoints/pooling/scoring/io_processor.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2574,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 6317
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c177",
+     "name": "show_commit",
+     "content": "commit 4ab99ff13\nmerged 2026-10-16T10:20:46Z\nauthor alp\nsubject [Bugfix][Frontend] Honor the constructor chat template in offline scoring (#61990)\n\nSigned-off-by: mottopanikeiku <176798723+mottopanikeiku@users.noreply.github.com>\nCo-authored-by: mottopanikeiku <176798723+mottopanikeiku@users.noreply.github.com>\n\nfiles changed (4):\n  docs/models/pooling_models/scoring.md\n  tests/entrypoints/pooling/scoring/test_io_processor_unit.py\n  vllm/entrypoints/pooling/offline.py\n  vllm/entrypoints/pooling/scoring/io_processor.py\n\ndiff of entrypoints/pooling/scoring/io_processor.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c178",
+     "name": "show_commit",
+     "args": {
+      "ref": "60877",
+      "diff_path": "entrypoints/pooling/scoring/io_processor.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2838,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 6883
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c178",
+     "name": "show_commit",
+     "content": "commit 3c1365373\nmerged 2026-10-18T11:30:12Z\nauthor R\u00e9mi Delhaye\nsubject [Frontend] Score with the chat template declared by Sentence Transformers CrossEncoders (#60877)\n\nSigned-off-by: rdlhio <contact@rdlh.io>\n\nfiles changed (7):\n  docs/models/pooling_models/scoring.md\n  docs/models/pooling_models/specific_models.md\n  tests/entrypoints/pooling/scoring/test_io_processor_unit.py\n  tests/models/language/pooling_mteb_test/test_nemotron.py\n  tests/models/multimodal/pooling/test_llama_nemotron_vl.py\n  vllm/entrypoints/pooling/scoring/io_processor.py\n  vllm/transformers_utils/config.py\n\ndiff of entrypoints/pooling/scoring/io_processor.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c179",
+     "name": "show_commit",
+     "args": {
+      "ref": "60877",
+      "diff_path": "vllm/transformers_utils/config.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3101,
+    "output_tokens": 38,
+    "malformed_calls": 0,
+    "gen_ms": 7481
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c179",
+     "name": "show_commit",
+     "content": "commit 3c1365373\nmerged 2026-10-18T11:30:12Z\nauthor R\u00e9mi Delhaye\nsubject [Frontend] Score with the chat template declared by Sentence Transformers CrossEncoders (#60877)\n\nSigned-off-by: rdlhio <contact@rdlh.io>\n\nfiles changed (7):\n  docs/models/pooling_models/scoring.md\n  docs/models/pooling_models/specific_models.md\n  tests/entrypoints/pooling/scoring/test_io_processor_unit.py\n  tests/models/language/pooling_mteb_test/test_nemotron.py\n  tests/models/multimodal/pooling/test_llama_nemotron_vl.py\n  vllm/entrypoints/pooling/scoring/io_processor.py\n  vllm/transformers_utils/config.py\n\ndiff of vllm/transformers_utils/config.py:\ndiff --git a/vllm/transformers_utils/config.py b/vllm/transformers_utils/config.py\nindex c67d468a1..8587c02b6 100644\n--- a/vllm/transformers_utils/config.py\n+++ b/vllm/transformers_utils/config.py\n@@ -89,6 +89,10 @@ CONFIG_FIELD_ALIASES: dict[str, tuple[str, ...]] = {\n `ModelArchConfigConvertorBase` reads a scalar from these; a caller that needs the\n raw value (a per-layer `list`, say) passes the aliases to `getattr_iter` itself.\"\"\"\n \n+_ST_TRANSFORMER_MODULE_TYPES = {\n+    \"sentence_transformers.models.Transformer\",\n+    \"sentence_transformers.base.modules.transformer.Transformer\",\n+}\n _ST_POOLING_MODULE_TYPES = {\n     \"sentence_transformers.models.Pooling\",\n     \"sentence_transformers.sentence_transformer.modules.pooling.Pooling\",\n@@ -1354,6 +1358,88 @@ def try_get_dense_modules(\n         return None\n \n \n+@cache\n+def get_sentence_transformers_chat_template_kwargs(\n+    model: str | Path,\n+    revision: str | None = None,\n+) -> dict[str, Any] | None:\n+    \"\"\"Get the saved chat template settings of a Sentence Transformers\n+    CrossEncoder whose single Transformer module declares the `message`\n+    modality.\n+\n+    Sentence Transformers formats the pairs of such checkpoints as\n+    `query`/`document` messages with the saved chat template.\n+\n+    Args:\n+        model: Local checkpoint path or Hugging Face model ID.\n+        revision: Model revision \n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `3c1365373` (PR #60877) is the most relevant fix. It introduces support for reading the chat template from Sentence Transformers checkpoints by adding a new function `get_sentence_transformers_chat_template_kwargs` in `vllm/transformers_utils/config.py`. This directly addresses the bug report's core issue: allowing a reranker checkpoint to declare its own score template (via `chat_template.jinja`) so that `vllm serve <model>` can use it without requiring `--chat-template`.\n\nThe eviden",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3728,
+    "output_tokens": 301,
+    "malformed_calls": 0,
+    "gen_ms": 15523
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c180",
+     "name": "submit",
+     "args": {
+      "pr_number": 60877,
+      "confidence": "high",
+      "reason": "The commit (PR #60877) introduces a mechanism to read and use the chat template declared by Sentence Transformers checkpoints (e.g., in chat_template.jinja) for scoring. This directly fixes the reported issue where models' own templates were being ignored, and the scoring was incorrect due to missing `add_generation_prompt`. The change is implemented in `vllm/transformers_utils/config.py` and enables the model to use its own template without requiring `--chat-template`."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3869,
+    "output_tokens": 134,
+    "malformed_calls": 0,
+    "gen_ms": 11770
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c180",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

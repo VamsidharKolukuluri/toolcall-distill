@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:59887",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 59900,
+  "confidence": "high",
+  "reason": "The commit drops the unused `enable_in_kernel_fc2_reduce` kwarg from the FlashInfer CuteDSL MegaMoE config, directly addressing the TypeError in pinned FlashInfer 0.7.0.post1. The change aligns with FlashInfer's field renaming in 0.7.1rc1 and preserves default behavior, fixing the reported bug in the `FlashInferMoeEp.__init__` method."
+ },
+ "failed": null,
+ "seconds": 19.18,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c50",
+     "name": "search_commits",
+     "args": {
+      "query": "flashinfer_moe_ep_cutedsl enable_in_kernel_fc2_reduce",
+      "path": "vllm/model_executor/layers/fused_moe/flashinfer_moe_ep.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1961,
+    "output_tokens": 65,
+    "malformed_calls": 0,
+    "gen_ms": 5501
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c50",
+     "name": "search_commits",
+     "content": "716961cf1  2026-10-12  [Bugfix] Drop enable_in_kernel_fc2_reduce from FlashInfer CuteDSL MegaMoE config (#59900)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c51",
+     "name": "show_commit",
+     "args": {
+      "ref": "59900",
+      "diff_path": "vllm/model_executor/layers/fused_moe/flashinfer_moe_ep.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2079,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 5313
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c51",
+     "name": "show_commit",
+     "content": "commit 716961cf1\nmerged 2026-10-12T09:05:09-05:00\nauthor Shang Wang\nsubject [Bugfix] Drop enable_in_kernel_fc2_reduce from FlashInfer CuteDSL MegaMoE config (#59900)\n\nSigned-off-by: Shang Wang <samshang.wang@mail.utoronto.ca>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (2):\n  tests/kernels/moe/test_flashinfer_moe_ep.py\n  vllm/model_executor/layers/fused_moe/flashinfer_moe_ep.py\n\ndiff of vllm/model_executor/layers/fused_moe/flashinfer_moe_ep.py:\ndiff --git a/vllm/model_executor/layers/fused_moe/flashinfer_moe_ep.py b/vllm/model_executor/layers/fused_moe/flashinfer_moe_ep.py\nindex bac534525..63345a417 100644\n--- a/vllm/model_executor/layers/fused_moe/flashinfer_moe_ep.py\n+++ b/vllm/model_executor/layers/fused_moe/flashinfer_moe_ep.py\n@@ -315,13 +315,14 @@ class FlashInferMoeEp:\n             w2_scale=weights.w2_scale,\n         )\n         if spec.kernel == \"cutedsl\":\n+            # In-kernel fc2 reduce keeps its default (off); FlashInfer 0.7.1rc1\n+            # renamed in_kernel_fc2_reduce to enable_in_kernel_fc2_reduce.\n             megakernel = api.Nvfp4CutedslMegaMoeConfig(\n                 intermediate_size=moe.intermediate_size,\n                 top_k=moe.experts_per_token,\n                 gate_up_clamp=moe.swiglu_limit,\n                 fast_math=True,\n                 apply_topk_in_fc1=apply_topk_in_fc1,\n-                enable_in_kernel_fc2_reduce=False,\n                 combine_dtype=\"bf16\",\n                 input_norm_const=epilogue.input_norm_const,\n                 fc1_alpha=None,\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c52",
+     "name": "submit",
+     "args": {
+      "pr_number": 59900,
+      "confidence": "high",
+      "reason": "The commit drops the unused `enable_in_kernel_fc2_reduce` kwarg from the FlashInfer CuteDSL MegaMoE config, directly addressing the TypeError in pinned FlashInfer 0.7.0.post1. The change aligns with FlashInfer's field renaming in 0.7.1rc1 and preserves default behavior, fixing the reported bug in the `FlashInferMoeEp.__init__` method."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2615,
+    "output_tokens": 123,
+    "malformed_calls": 0,
+    "gen_ms": 8303
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c52",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

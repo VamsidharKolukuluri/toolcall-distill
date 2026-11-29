@@ -1,0 +1,186 @@
+{
+ "task_id": "issue:64517",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 64518,
+  "confidence": "high",
+  "reason": "The commit (1fc9d008e) introduces a fix for preserving raw text in string parameters by adding support for `ParameterTypesCache` and `convert_value` in the Muse, MiniCPM5, and Poolside V1 tool parsers. It directly addresses the bug where `Optional[str]` and similar schemas were incorrectly JSON-decoded. The change is verified in the diff for `muse_tool_parser.py` and matches the reported behavior in the minimal repro case."
+ },
+ "failed": null,
+ "seconds": 52.29,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c531",
+     "name": "find_files",
+     "args": {
+      "pattern": "muse_tool_parser"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2180,
+    "output_tokens": 22,
+    "malformed_calls": 0,
+    "gen_ms": 4887
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c531",
+     "name": "find_files",
+     "content": "vllm/tool_parsers/muse_tool_parser.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c532",
+     "name": "find_files",
+     "args": {
+      "pattern": "minicpm5xml_tool_parser"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2227,
+    "output_tokens": 25,
+    "malformed_calls": 0,
+    "gen_ms": 5008
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c532",
+     "name": "find_files",
+     "content": "tests/tool_parsers/test_minicpm5xml_tool_parser.py\nvllm/tool_parsers/minicpm5xml_tool_parser.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c533",
+     "name": "find_files",
+     "args": {
+      "pattern": "poolside_v1"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2294,
+    "output_tokens": 22,
+    "malformed_calls": 0,
+    "gen_ms": 5001
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c533",
+     "name": "find_files",
+     "content": "tests/tool_parsers/test_poolside_v1_tool_parser.py\nvllm/reasoning/poolside_v1_reasoning_parser.py\nvllm/tool_parsers/poolside_v1_tool_parser.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c534",
+     "name": "search_commits",
+     "args": {
+      "query": "tool parser JSON decode string parameter",
+      "path": "tool_parsers",
+      "limit": 5
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2373,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 5669
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c534",
+     "name": "search_commits",
+     "content": "1fc9d008e  2026-11-03  [Bugfix][Tool Parser] Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside) (#64518)\nfcf475046  2026-09-30  [Bugfix][Frontend] Constrain forced named tool choice with empty parameters to a JSON object (#45290)\neca54bd1d  2026-10-26  [Bugfix][Tool Parser] Keep Step3 parameter values that contain '<' (#60968)\nd3fb7166e  2026-11-04  [Bugfix] Step3 tool parser: coerce nullable and object/array parameters by schema (#65274)\n974927f80  2026-10-29  [Bugfix][Parser] Stream DeepSeek V4/V3.2 string tool arguments incrementally (#58780)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c535",
+     "name": "show_commit",
+     "args": {
+      "ref": "64518",
+      "diff_path": "vllm/tool_parsers/muse_tool_parser.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2669,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 6301
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c535",
+     "name": "show_commit",
+     "content": "commit 1fc9d008e\nmerged 2026-11-03T21:04:28Z\nauthor simon-veitner-redhat\nsubject [Bugfix][Tool Parser] Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside) (#64518)\n\nSigned-off-by: Simon Veitner <sveitner@redhat.com>\nCo-authored-by: Flora Feng <4florafeng@gmail.com>\n\nfiles changed (10):\n  rust/src/parser/src/schema.rs\n  rust/src/parser/src/unified/muse.rs\n  tests/tool_parsers/test_minicpm5xml_tool_parser.py\n  tests/tool_parsers/test_poolside_v1_tool_parser.py\n  tests/tool_parsers/test_schema_types.py\n  tests/tool_use/test_muse.py\n  vllm/tool_parsers/minicpm5xml_tool_parser.py\n  vllm/tool_parsers/muse_tool_parser.py\n  vllm/tool_parsers/poolside_v1_tool_parser.py\n  vllm/tool_parsers/schema_types.py\n\ndiff of vllm/tool_parsers/muse_tool_parser.py:\ndiff --git a/vllm/tool_parsers/muse_tool_parser.py b/vllm/tool_parsers/muse_tool_parser.py\nindex 8b684889f..7f46c954c 100644\n--- a/vllm/tool_parsers/muse_tool_parser.py\n+++ b/vllm/tool_parsers/muse_tool_parser.py\n@@ -62,6 +62,11 @@ from vllm.tool_parsers.abstract_tool_parser import (\n     Tool,\n     ToolParser,\n )\n+from vllm.tool_parsers.schema_types import (\n+    ParameterTypes,\n+    ParameterTypesCache,\n+    convert_value,\n+)\n \n logger = init_logger(__name__)\n \n@@ -198,6 +203,7 @@ class MuseToolParser(ToolParser):\n         tools: list[Tool] | None = None,\n     ) -> None:\n         super().__init__(tokenizer, tools)\n+        self._parameter_types_cache = ParameterTypesCache()\n         # Streaming cursors. vLLM constructs one ToolParser per request, so\n         # instance state is per-stream.\n         self._streamed_content_len: int = 0\n@@ -314,28 +320,12 @@ class MuseToolParser(ToolParser):\n                 names.add(name)\n         return names\n \n-    @classmethod\n-    def _string_parameters(\n-        cls, request: ChatCompletionRequest | ResponsesRequest | None\n-    ) -> dict[str, set[str]]:\n-        if not cls._preserve_string_parameters:\n-            return {}\n-        strings: dict[st\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `1fc9d008e` (PR #64518) directly addresses the bug by fixing the tool parsers to preserve raw text for string parameters, especially when the schema is `{\"type\": \"string\"}` or `{\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}]}`. It introduces a `ParameterTypesCache` and `convert_value` utility to handle schema-based type preservation, which matches the reported issue where `Optional[str]` and other string-like schemas were incorrectly being JSON-decoded.\n\nThis fix is confirmed by the ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3336,
+    "output_tokens": 273,
+    "malformed_calls": 0,
+    "gen_ms": 13814
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c536",
+     "name": "submit",
+     "args": {
+      "pr_number": 64518,
+      "confidence": "high",
+      "reason": "The commit (1fc9d008e) introduces a fix for preserving raw text in string parameters by adding support for `ParameterTypesCache` and `convert_value` in the Muse, MiniCPM5, and Poolside V1 tool parsers. It directly addresses the bug where `Optional[str]` and similar schemas were incorrectly JSON-decoded. The change is verified in the diff for `muse_tool_parser.py` and matches the reported behavior in the minimal repro case."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3482,
+    "output_tokens": 133,
+    "malformed_calls": 0,
+    "gen_ms": 10791
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c536",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

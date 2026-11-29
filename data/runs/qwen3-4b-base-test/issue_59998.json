@@ -1,0 +1,152 @@
+{
+ "task_id": "issue:59998",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 61.02,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c76",
+     "name": "search_commits",
+     "args": {
+      "query": "FlashInfer LHBNC assert",
+      "path": "vllm/v1/attention/backends/flashinfer.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1657,
+    "output_tokens": 53,
+    "malformed_calls": 0,
+    "gen_ms": 4555
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c76",
+     "name": "search_commits",
+     "content": "554340f3d  2026-10-07  [Attention] Support NVFP4 KV cache on SM8x and SM12x with FlashInfer (#46963)\n7b569ec89  2026-10-20  [Attention] Use trtllm-gen for the FlashInfer DCP prefill context pass (#62029)\n29e58d1bb  2026-11-04  [Bugfix][Attention] Keep FlashInfer TRTLLM prefill query offsets in a persistent buffer (#65598)\nfbf51c702  2026-09-10  [Bugfix] Fix FlashInfer KV sharing with omitted K/V (#55864)\n26f49e336  2026-09-24  [Perf][Attention] Bound FlashInfer prefill dequantization scratch (#57918)\n71e932063  2026-10-22  [Attention] Decode FlashInfer spec queries with fa2 on pre-SM90 GPUs (#60532)\n3a228c1fe  2026-11-03  [Bugfix] FlashInfer: declare only KV layouts it can address (#59999)\n0376f8153  2026-09-27  [Perf][Pooling] Avoid blocking seq_lens GPU-to-CPU copy for pooling in FlashInfer metadata builder (#57214)\n35d6fb318  2026-09-29  [Perf][Spec Decode] Enable fused multi-step draft decode for FlashInfer trtllm-gen (#58371)\nfff10d207  2026-10-08  [Attention] Allow an NVFP4 KV cache on SM90 with fa2 (#60620)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c77",
+     "name": "show_commit",
+     "args": {
+      "ref": "3a228c1fe"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2187,
+    "output_tokens": 26,
+    "malformed_calls": 0,
+    "gen_ms": 5056
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c77",
+     "name": "show_commit",
+     "content": "commit 3a228c1fe\nmerged 2026-11-03T00:14:18+02:00\nauthor Hyunmok Choi\nsubject [Bugfix] FlashInfer: declare only KV layouts it can address (#59999)\n\nSigned-off-by: hyunnnchoi <hyunmok.choi@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/v1/attention/test_attention_backends.py\n  vllm/v1/attention/backends/flashinfer.py\n  vllm/v1/attention/backends/utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c78",
+     "name": "show_commit",
+     "args": {
+      "ref": "3a228c1fe",
+      "diff_path": "vllm/v1/attention/backends/flashinfer.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2395,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "gen_ms": 5978
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c78",
+     "name": "show_commit",
+     "content": "commit 3a228c1fe\nmerged 2026-11-03T00:14:18+02:00\nauthor Hyunmok Choi\nsubject [Bugfix] FlashInfer: declare only KV layouts it can address (#59999)\n\nSigned-off-by: hyunnnchoi <hyunmok.choi@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/v1/attention/test_attention_backends.py\n  vllm/v1/attention/backends/flashinfer.py\n  vllm/v1/attention/backends/utils.py\n\ndiff of vllm/v1/attention/backends/flashinfer.py:\ndiff --git a/vllm/v1/attention/backends/flashinfer.py b/vllm/v1/attention/backends/flashinfer.py\nindex 52372ade5..d9436384a 100755\n--- a/vllm/v1/attention/backends/flashinfer.py\n+++ b/vllm/v1/attention/backends/flashinfer.py\n@@ -77,6 +77,7 @@ from vllm.v1.attention.backend import (\n )\n from vllm.v1.attention.backends.utils import (\n     get_dcp_local_seq_lens,\n+    get_flashinfer_kv_cache_layouts,\n     get_flashinfer_layout_string,\n     get_kv_cache_dtype_from_layers,\n     get_num_attention_heads_from_layers,\n@@ -727,13 +728,15 @@ class FlashInferBackend(AttentionBackend):\n         ) and supports_trtllm_attention(is_prefill=True)\n \n     @classmethod\n-    def supported_kv_cache_layouts(cls) -> tuple[KVCacheLayout, ...] | None:\n+    def supported_kv_cache_layouts(cls) -> tuple[KVCacheLayout, ...]:\n         capability = current_platform.get_device_capability()\n         if capability is not None and capability.major == 10:\n             # The trtllm-gen kernels consume head-major block interiors; the L/B\n             # nesting outside the block is immaterial to them.\n             return (KVCacheLayout.LBHNC, KVCacheLayout.BLHNC)\n-        return super().supported_kv_cache_layouts()\n+        # FlashInfer addresses a layer's cache as NHD or HND pages, so it cannot\n+        # consume LHBNC, which puts the head dim outside the block dim.\n+        return get_flashinfer_kv_cache_layouts()\n \n     forward_includes_kv_cache_update: bool = False\n \n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c79",
+     "name": "show_commit",
+     "args": {
+      "ref": "3a228c1fe",
+      "diff_path": "vllm/v1/attention/backends/utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3039,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "gen_ms": 7441
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c79",
+     "name": "show_commit",
+     "content": "commit 3a228c1fe\nmerged 2026-11-03T00:14:18+02:00\nauthor Hyunmok Choi\nsubject [Bugfix] FlashInfer: declare only KV layouts it can address (#59999)\n\nSigned-off-by: hyunnnchoi <hyunmok.choi@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/v1/attention/test_attention_backends.py\n  vllm/v1/attention/backends/flashinfer.py\n  vllm/v1/attention/backends/utils.py\n\ndiff of vllm/v1/attention/backends/utils.py:\ndiff --git a/vllm/v1/attention/backends/utils.py b/vllm/v1/attention/backends/utils.py\nindex 5853b1009..abdb427a1 100644\n--- a/vllm/v1/attention/backends/utils.py\n+++ b/vllm/v1/attention/backends/utils.py\n@@ -237,6 +237,15 @@ _DEFAULT_LAYOUT_PREFERENCE = (\n )\n \n \n+def get_flashinfer_kv_cache_layouts() -> tuple[KVCacheLayout, ...]:\n+    \"\"\"The default preference, minus layouts FlashInfer has no name for.\"\"\"\n+    return tuple(\n+        layout\n+        for layout in _DEFAULT_LAYOUT_PREFERENCE\n+        if layout.name in _FLASHINFER_LAYOUT_NAMES\n+    )\n+\n+\n def _layout_names(layouts: Iterable[KVCacheLayout]) -> list[str]:\n     return [layout.name for layout in layouts]\n \n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `3a228c1fe` (PR #59999) directly addresses the bug by modifying `FlashInferBackend.supported_kv_cache_layouts()` to return only the layouts that FlashInfer can handle (NHD/HND), explicitly excluding LHBNC. It also introduces `get_flashinfer_kv_cache_layouts()` to safely resolve valid layouts, preventing the assertion error when LHBNC is requested on non-SM100 GPUs like A100.\n\nThis fix matches the bug report's description: it prevents the assertion error by ensuring FlashInfer only acc",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3487,
+    "output_tokens": 310,
+    "malformed_calls": 1,
+    "gen_ms": 15349
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 59999, \"confidence\": \"high\", \"reason\": \"The commit 3a228c1fe (PR #59999) modifies FlashInferBackend.supported_kv_cache_layouts() to return only valid layouts (NHD/HND) and introduces get_flashinfer_kv_cache_layouts() to exclude LHBNC, directly resolving the assertion error when LHBNC is requested on A100. This matches the bug report's issue and fix description.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3635,
+    "output_tokens": 109,
+    "malformed_calls": 0,
+    "gen_ms": 10916
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 59999, \"confidence\": \"high\", \"reason\": \"The commit 3a228c1fe (PR #59999) modifies FlashInferBackend.supported_kv_cache_layouts() to return only valid layouts (NHD/HND) and introduces get_flashinfer_kv_cache_layouts() to exclude LHBNC, directly resolving the assertion error when LHBNC is requested on A100. This matches the bug report's issue and fix description.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3767,
+    "output_tokens": 109,
+    "malformed_calls": 0,
+    "gen_ms": 10832
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

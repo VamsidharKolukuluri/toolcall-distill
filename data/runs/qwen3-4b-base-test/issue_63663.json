@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:63663",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 1092.33,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c468",
+     "name": "find_files",
+     "args": {
+      "pattern": "responses/protocol.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1650,
+    "output_tokens": 30,
+    "malformed_calls": 0,
+    "gen_ms": 9895
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c468",
+     "name": "find_files",
+     "content": "vllm/entrypoints/openai/responses/protocol.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c469",
+     "name": "search_commits",
+     "args": {
+      "query": "thinking_token_budget responses",
+      "path": "vllm/entrypoints/openai/responses/protocol.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1699,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 20222
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c469",
+     "name": "search_commits",
+     "content": "5c1939140  2026-10-29  [Frontend] Support thinking_token_budget in the Responses API (#63896)\n945d0a268  2026-11-02  [Responses] Normalize OpenResponses input items to match openai-python SDK requirements (#35508)\n2a52715ef  2026-10-01  [Bugfix][Responses] Use standard reasoning content-part events (#59652)\n47c091b10  2026-10-22  [Bugfix][Frontend] Accept and echo prompt-cache and safety_identifier fields in the Responses API (#62856)\n80dd705c1  2026-10-15  [Frontend] Make finish_reason and Responses item status truthful (#59324)\n56e6da2c4  2026-10-08  [Bugfix][Frontend] Honor stop_token_ids on the Responses API (#56592)\n2ddde19e8  2026-10-08  [Frontend] Support min_p in the Responses API (#48084)\n2de0531d8  2026-10-22  [Bugfix][Frontend][Kimi K3] Fix Kimi K3 XTML marker leakage in responses API (#62507)\n83773ecdf  2026-10-12  [Frontend] Support CustomToolCall in the non-Harmony Responses API (#57322)\ned825aafc  2026-10-08  [Bugfix][Frontend] Fix Responses namespace aliases in named tool calling (#59723)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c470",
+     "name": "show_commit",
+     "args": {
+      "ref": "5c1939140",
+      "diff_path": "vllm/entrypoints/openai/responses/protocol.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2184,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 941713
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c470",
+     "name": "show_commit",
+     "content": "commit 5c1939140\nmerged 2026-10-29T12:48:29Z\nauthor Vegetog\nsubject [Frontend] Support thinking_token_budget in the Responses API (#63896)\n\nSigned-off-by: Vegetog <110553275+Vegetog@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: Chauncey <chaunceyjiang@gmail.com>\n\nfiles changed (4):\n  docs/features/reasoning_outputs.md\n  tests/entrypoints/openai/chat_completion/test_thinking_token_budget.py\n  tests/entrypoints/openai/responses/test_sampling_params.py\n  vllm/entrypoints/openai/responses/protocol.py\n\ndiff of vllm/entrypoints/openai/responses/protocol.py:\ndiff --git a/vllm/entrypoints/openai/responses/protocol.py b/vllm/entrypoints/openai/responses/protocol.py\nindex 80f9bc28d..fa9536fe9 100644\n--- a/vllm/entrypoints/openai/responses/protocol.py\n+++ b/vllm/entrypoints/openai/responses/protocol.py\n@@ -86,6 +86,7 @@ from vllm.sampling_params import (\n     RequestOutputKind,\n     SamplingParams,\n     StructuredOutputsParams,\n+    ThinkingTokenBudget,\n )\n from vllm.utils import random_uuid\n \n@@ -448,6 +449,7 @@ class ResponsesRequest(OpenAIBaseModel):\n     stop: StopParam = []\n     stop_token_ids: list[int] | None = []\n     ignore_eos: bool = False\n+    thinking_token_budget: ThinkingTokenBudget = None\n     vllm_xargs: dict[str, str | int | float | list[str | int | float]] | None = Field(\n         default=None,\n         description=(\n@@ -645,6 +647,7 @@ class ResponsesRequest(OpenAIBaseModel):\n             ),\n             structured_outputs=self.extract_structured_outputs(),\n             logit_bias=self.logit_bias,\n+            thinking_token_budget=self.thinking_token_budget,\n             extra_args=extra_args,\n             skip_clone=True,  # Created fresh per request, safe to skip clone\n             skip_special_tokens=skip_special_tokens,\n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `5c1939140` adds `thinking_token_budget` to `ResponsesRequest` and passes it to `SamplingParams`, directly addressing the bug report. The diff shows the field is added to both the request model and the sampling params, matching the behavior of `ChatCompletionRequest`.\n\nI am confident this is the fix.\n\n{\"pr_number\": 63896, \"confidence\": \"high\", \"reason\": \"The commit adds `thinking_token_budget` to `ResponsesRequest` and passes it to `SamplingParams`, exactly as proposed in the bug repo",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2768,
+    "output_tokens": 140,
+    "malformed_calls": 0,
+    "gen_ms": 42469
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 63896, \"confidence\": \"high\", \"reason\": \"The commit adds `thinking_token_budget` to `ResponsesRequest` and passes it to `SamplingParams`, directly addressing the bug report. The change is in the correct file and matches the proposed behavior.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2912,
+    "output_tokens": 62,
+    "malformed_calls": 0,
+    "gen_ms": 42998
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 63896, \"confidence\": \"high\", \"reason\": \"The commit adds `thinking_token_budget` to `ResponsesRequest` and passes it to `SamplingParams`, directly addressing the bug report. The change is in the correct file and matches the proposed behavior.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2997,
+    "output_tokens": 62,
+    "malformed_calls": 0,
+    "gen_ms": 34145
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

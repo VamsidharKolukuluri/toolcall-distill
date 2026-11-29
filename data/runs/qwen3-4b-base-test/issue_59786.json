@@ -1,0 +1,266 @@
+{
+ "task_id": "issue:59786",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 60221,
+  "confidence": "high",
+  "reason": "The commit fixes the biased Gumbel sampling by replacing the fixed 2^20 noise table with per-token, per-seed SplitMix64 noise generation, directly addressing the reported bias in unreachable tokens and incorrect sampling distribution."
+ },
+ "failed": null,
+ "seconds": 76.79,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c28",
+     "name": "find_files",
+     "args": {
+      "pattern": "fused_gumbel_argmax"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2313,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 5783
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c28",
+     "name": "find_files",
+     "content": "No files match 'fused_gumbel_argmax'."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c29",
+     "name": "find_files",
+     "args": {
+      "pattern": "gumbel"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2363,
+    "output_tokens": 21,
+    "malformed_calls": 0,
+    "gen_ms": 5797
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c29",
+     "name": "find_files",
+     "content": "tests/v1/worker/cpu/test_cpu_gumbel_sample.py\ntests/v1/worker/test_gpu_gumbel_sample.py\ntests/watermarking/test_gumbel.py\ntools/gumbel_precision/prove_exponential_race_precision.py\nvllm/v1/watermarking/gumbel.py\nvllm/v1/worker/cpu/gumbel.py\nvllm/v1/worker/gpu/sample/gumbel.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c30",
+     "name": "search_commits",
+     "args": {
+      "query": "fused_gumbel_argmax",
+      "path": "v1/worker/cpu"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2490,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 5985
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c30",
+     "name": "search_commits",
+     "content": "No commits match (searched 23 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c31",
+     "name": "search_commits",
+     "args": {
+      "query": "fused_gumbel_argmax",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2553,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 6309
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c31",
+     "name": "search_commits",
+     "content": "No commits match (searched 4297 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c32",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/cpu/sampling_kernels.cpp",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2623,
+    "output_tokens": 38,
+    "malformed_calls": 0,
+    "gen_ms": 6350
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c32",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/worker/cpu/sampling_kernels.cpp'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c33",
+     "name": "find_files",
+     "args": {
+      "pattern": "sampling_kernels.cpp"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2702,
+    "output_tokens": 22,
+    "malformed_calls": 0,
+    "gen_ms": 6176
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c33",
+     "name": "find_files",
+     "content": "csrc/cpu/sampling_kernels.cpp"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c34",
+     "name": "file_history",
+     "args": {
+      "path": "csrc/cpu/sampling_kernels.cpp",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2746,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 6503
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c34",
+     "name": "file_history",
+     "content": "040abb262  2026-10-30  [CPU][MRv2] Enable MRv2 for non-triton CPU backends (#61995)\nfd0216d3b  2026-10-08  [Bugfix][CPU] Fix fused Gumbel-max wrapping-window bias (#60221)\n583637f12  2026-09-30  [CPU][Perf] Add vectorized Sampler Kernel (#53913)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c35",
+     "name": "show_commit",
+     "args": {
+      "ref": "60221",
+      "diff_path": "csrc/cpu/sampling_kernels.cpp"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2920,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 7048
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c35",
+     "name": "show_commit",
+     "content": "commit fd0216d3b\nmerged 2026-10-08T15:15:53+08:00\nauthor Rehan Khan\nsubject [Bugfix][CPU] Fix fused Gumbel-max wrapping-window bias (#60221)\n\nSigned-off-by: Rehan Khan <Rehan.Khan7@ibm.com>\nCo-authored-by: Bob <bob@ibm.com>\n\nfiles changed (6):\n  .buildkite/hardware_tests/cpu.yaml\n  .buildkite/scripts/hardware_ci/run-cpu-test-arm.sh\n  .buildkite/test_areas/kernels.yaml\n  csrc/cpu/sampling_kernels.cpp\n  tests/kernels/test_cpu_fused_sampling.py\n  vllm/v1/sample/ops/topk_topp_sampler.py\n\ndiff of csrc/cpu/sampling_kernels.cpp:\ndiff --git a/csrc/cpu/sampling_kernels.cpp b/csrc/cpu/sampling_kernels.cpp\nindex 3e2f00a0b..1d30b92a8 100644\n--- a/csrc/cpu/sampling_kernels.cpp\n+++ b/csrc/cpu/sampling_kernels.cpp\n@@ -1,82 +1,73 @@\n #include \"cpu_types.hpp\"\n \n-#include <torch/library.h>\n+#include <torch/all.h>\n \n #include <cmath>\n #include <cstdint>\n #include <limits>\n-#include <mutex>\n-#include <random>\n \n namespace {\n \n-constexpr int GUMBEL_TABLE_SIZE = 1 << 20;\n-constexpr int GUMBEL_TABLE_MASK = GUMBEL_TABLE_SIZE - 1;\n+// Gumbel-max: argmax_i(logit_i + g_i) with g_i ~ Gumbel(0, 1) matches\n+// softmax. Noise is SplitMix64(seed, i), so tokens are independent and\n+// consecutive seeds are not a 1-token table shift (vllm#[this-report]).\n+constexpr uint64_t SPLITMIX_GAMMA = 0x9E3779B97F4A7C15ULL;\n+constexpr double GUMBEL_MAX = 37.5;  // 53-bit u in (0,1) => -log(-log u) < 37.5\n \n-static float g_gumbel_table[GUMBEL_TABLE_SIZE];\n-static std::once_flag g_gumbel_init_flag;\n-\n-static void init_gumbel_table() {\n-  std::mt19937 rng(42);\n-  std::uniform_real_distribution<float> uniform(1.0e-7f, 1.0f - 1.0e-7f);\n-  for (int i = 0; i < GUMBEL_TABLE_SIZE; ++i) {\n-    float u = uniform(rng);\n-    g_gumbel_table[i] = -std::log(-std::log(u));\n-  }\n+static inline uint64_t splitmix64(uint64_t z) {\n+  z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL;\n+  z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;\n+  return z ^ (z >> 31);\n }\n \n-static inline void ensure_gumbel_table() {\n-  std::call_once(g_gumbel_init_fl\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `fd0216d3b` (PR #60221) directly addresses the bug by replacing the fixed 2^20 Gumbel noise table with a per-token, per-seed noise generation using the SplitMix64 hash function. This fixes the bias where tokens were unreachable due to the fixed table and wrapping behavior. The change ensures that each token's noise is independently generated, eliminating the bias observed in the report.\n\nEvidence:\n- The commit modifies `csrc/cpu/sampling_kernels.cpp` to replace the static Gumbel table",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3743,
+    "output_tokens": 285,
+    "malformed_calls": 0,
+    "gen_ms": 15174
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c36",
+     "name": "submit",
+     "args": {
+      "pr_number": 60221,
+      "confidence": "high",
+      "reason": "The commit fixes the biased Gumbel sampling by replacing the fixed 2^20 noise table with per-token, per-seed SplitMix64 noise generation, directly addressing the reported bias in unreachable tokens and incorrect sampling distribution."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3885,
+    "output_tokens": 81,
+    "malformed_calls": 0,
+    "gen_ms": 10797
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c36",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:60303",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 42.99,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c145",
+     "name": "find_files",
+     "args": {
+      "pattern": "image.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2024,
+    "output_tokens": 28,
+    "malformed_calls": 0,
+    "gen_ms": 4873
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c145",
+     "name": "find_files",
+     "content": "tests/entrypoints/multimodal/openai/responses/test_image.py\ntests/models/multimodal/processing/test_transformers_image.py\ntests/multimodal/media/test_image.py\ntests/multimodal/test_image.py\ntests/renderers/chat_utils/test_image.py\nvllm/assets/image.py\nvllm/multimodal/image.py\nvllm/multimodal/media/image.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c146",
+     "name": "search_commits",
+     "args": {
+      "query": "fix image decompression bomb",
+      "path": "image.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2143,
+    "output_tokens": 31,
+    "malformed_calls": 0,
+    "gen_ms": 5135
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c146",
+     "name": "search_commits",
+     "content": "0bebae99a  2026-11-06  [Bugfix][Frontend] Return 400 for images rejected by Pillow's bomb check (#60308)\n2268d83bd  2026-10-16  [Bugfix][Multimodal] Honor RGB PNG transparency when loading images (#61986)\n49dbf7c44  2026-10-22  [Bugfix][Multimodal] Return 400 for structurally-corrupted PNG images (#62704)\nd81d6a93c  2026-10-27  [Bugfix][Multimodal] Return 400 for corrupt AVIF and BLP images (#63433)\n710ac56e6  2026-10-05  [Security] Restrict Pillow image formats on untrusted media paths (#60022)\n7173c64e2  2026-10-13  [Security] Bound decoded and downloaded media per request (#61226)\n0f0bc4dbb  2026-10-15  [Test] Split the chat_utils tests. (#61765)\n5d20979fc  2026-10-02  [Misc] Remove code paths for Transformers < 5.16.1 (#59762)\n751f6807d  2026-09-19  [Refactor] Use dynamic MM cache in processor (#57674)\n2c99ee933  2026-10-09  [Chore] Remove vendored code made redundant by Transformers 5.16.1 (#60623)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c147",
+     "name": "show_commit",
+     "args": {
+      "ref": "60308",
+      "diff_path": "vllm/multimodal/media/image.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2621,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 6238
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c147",
+     "name": "show_commit",
+     "content": "commit 0bebae99a\nmerged 2026-11-06T16:44:42-07:00\nauthor Sriraj\nsubject [Bugfix][Frontend] Return 400 for images rejected by Pillow's bomb check (#60308)\n\nSigned-off-by: sricursion <sricursion@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Cyrus Leung <tlleungac@connect.ust.hk>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/multimodal/media/test_image.py\n  vllm/multimodal/media/image.py\n\ndiff of vllm/multimodal/media/image.py:\ndiff --git a/vllm/multimodal/media/image.py b/vllm/multimodal/media/image.py\nindex 108d684af..3651db9b9 100644\n--- a/vllm/multimodal/media/image.py\n+++ b/vllm/multimodal/media/image.py\n@@ -103,6 +103,7 @@ class ImageMediaIO(MediaIO[Image.Image]):\n             Image.UnidentifiedImageError,\n             SyntaxError,\n             RuntimeError,\n+            Image.DecompressionBombError,\n         ) as e:\n             raise ValueError(f\"Failed to load image: {e}\") from e\n \n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `0bebae99a` (PR #60308) fixes the bug by adding `Image.DecompressionBombError` to the exception list in `ImageMediaIO.load_bytes`, ensuring it is caught and converted to a `ValueError`, which then maps to a `400 BadRequestError` instead of a `500 InternalServerError`. This matches the expected behavior described in the bug report.\n\nI am confident this is the fix.\n\n```json\n{\"pr_number\": 60308, \"confidence\": \"high\", \"reason\": \"The commit adds handling for Pillow's DecompressionBombError",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2995,
+    "output_tokens": 171,
+    "malformed_calls": 0,
+    "gen_ms": 9902
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 60308, \"confidence\": \"high\", \"reason\": \"The commit adds handling for Pillow's DecompressionBombError in ImageMediaIO.load_bytes, converting it to a ValueError which maps to HTTP 400 BadRequestError, as expected. This directly fixes the issue where oversized images caused a 500 InternalServerError instead of the correct 400 error.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3151,
+    "output_tokens": 85,
+    "malformed_calls": 0,
+    "gen_ms": 8252
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 60308, \"confidence\": \"high\", \"reason\": \"The commit adds handling for Pillow's DecompressionBombError in ImageMediaIO.load_bytes, converting it to a ValueError which maps to HTTP 400 BadRequestError, as expected. This directly fixes the issue where oversized images caused a 500 InternalServerError instead of the correct 400 error.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3259,
+    "output_tokens": 85,
+    "malformed_calls": 0,
+    "gen_ms": 8488
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

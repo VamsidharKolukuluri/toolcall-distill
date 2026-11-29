@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:61997",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 62046,
+  "confidence": "high",
+  "reason": "The commit fixes the split top-p mask kernel by correctly accumulating the tie count across blocks, addressing the issue where boundary ties were over-kept due to missing `num_preceding` updates. The fix is directly in the affected file and matches the reported behavior."
+ },
+ "failed": null,
+ "seconds": 39.1,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c331",
+     "name": "find_files",
+     "args": {
+      "pattern": "topk_topp_triton.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2250,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 5401
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c331",
+     "name": "find_files",
+     "content": "vllm/v1/sample/ops/topk_topp_triton.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c332",
+     "name": "search_commits",
+     "args": {
+      "query": "split top-p mask kernel restarts",
+      "path": "vllm/v1/sample/ops/topk_topp_triton.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2304,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 5771
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c332",
+     "name": "search_commits",
+     "content": "ce49c47cb  2026-10-17  [Bugfix][Sampler] Carry the boundary tie count across blocks in the split top-p mask kernel (#62046)\n852989f58  2026-10-19  [Bugfix][Sampler] Fix split top-p masking every token for huge logits (thinking_token_budget + spec decode emits token 0) (#58231)\n7b6310c10  2026-10-16  [Perf][Sampler] Speed up the small-batch split top-p pipeline (#61996)\n148426693  2026-10-12  [Perf] Improve `_topk_topp_kernel()` for masked logits (#61213)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c333",
+     "name": "show_commit",
+     "args": {
+      "ref": "62046",
+      "diff_path": "vllm/v1/sample/ops/topk_topp_triton.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2598,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 6433
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c333",
+     "name": "show_commit",
+     "content": "commit ce49c47cb\nmerged 2026-10-17T02:26:57Z\nauthor Akshat Anand\nsubject [Bugfix][Sampler] Carry the boundary tie count across blocks in the split top-p mask kernel (#62046)\n\nSigned-off-by: cipheraxat <cipheraxat@users.noreply.github.com>\nCo-authored-by: cipheraxat <cipheraxat@users.noreply.github.com>\nCo-authored-by: Bowen Wang <bowen@inferact.ai>\n\nfiles changed (2):\n  tests/v1/sample/test_topk_topp_sampler.py\n  vllm/v1/sample/ops/topk_topp_triton.py\n\ndiff of vllm/v1/sample/ops/topk_topp_triton.py:\ndiff --git a/vllm/v1/sample/ops/topk_topp_triton.py b/vllm/v1/sample/ops/topk_topp_triton.py\nindex 4aa837e9d..d5849a8d6 100755\n--- a/vllm/v1/sample/ops/topk_topp_triton.py\n+++ b/vllm/v1/sample/ops/topk_topp_triton.py\n@@ -1513,6 +1513,7 @@ def _topp_sb_mask_kernel(\n             cum = tl.cumsum(dmask.to(tl.int32)).to(tl.float32) + num_preceding\n             keep_dup = dmask & (cum <= numkeep)\n             keep = keep & (~dmask | keep_dup)\n+            num_preceding += tl.sum(dmask.to(tl.float32))\n         tl.store(ROW + i + offs, tl.where(keep, x, MASK_VALUE), mask=mask_n)\n \n \n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `ce49c47cb` (PR #62046) directly addresses the bug by fixing the split top-p mask kernel to carry the boundary tie count across blocks. It adds the line `num_preceding += tl.sum(dmask.to(tl.float32))` after the cumulative sum, ensuring that the tie count is properly accumulated across blocks, preventing the over-keeping of boundary tokens.\n\nThis matches the bug report's description exactly: the kernel was restarting its tie count every 8192 entries, leading to incorrect token counts. ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3049,
+    "output_tokens": 222,
+    "malformed_calls": 0,
+    "gen_ms": 11803
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c334",
+     "name": "submit",
+     "args": {
+      "pr_number": 62046,
+      "confidence": "high",
+      "reason": "The commit fixes the split top-p mask kernel by correctly accumulating the tie count across blocks, addressing the issue where boundary ties were over-kept due to missing `num_preceding` updates. The fix is directly in the affected file and matches the reported behavior."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3191,
+    "output_tokens": 87,
+    "malformed_calls": 0,
+    "gen_ms": 8926
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c334",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:59539",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 59565,
+  "confidence": "high",
+  "reason": "The commit fixes the issue by correctly calculating the image encoder cache size from the exact token ceiling (8000) instead of using a square probe that resulted in 7921 tokens. This matches the bug report's description of non-square images being rejected due to exceeding the pre-allocated encoder cache size."
+ },
+ "failed": null,
+ "seconds": 51.43,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c1",
+     "name": "find_files",
+     "args": {
+      "pattern": "glm5next"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2365,
+    "output_tokens": 29,
+    "malformed_calls": 0,
+    "gen_ms": 6840
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c1",
+     "name": "find_files",
+     "content": "tests/models/glm5next/__init__.py\ntests/models/glm5next/test_epd_metadata.py\ntests/models/glm5next/test_kda_conv_weight_refit.py\ntests/models/glm5next/test_kda_recurrent.py\ntests/models/glm5next/test_kda_state_dtype.py\ntests/models/glm5next/test_mega_moe.py\ntests/models/glm5next/test_sequence_parallel.py\ntests/models/glm5next/test_sparse_indexer_topk_dispatch.py\ntests/models/glm5next/test_specialized_decode_all_reduce_norm.py\ntests/models/glm5next/test_specialized_decode_ar_mhc.py\ntests/models/glm5next/test_specialized_decode_dense_mlp.py\ntests/models/glm5next/test_specialized_decode_dsa_attention.py\ntests/models/glm5next/test_specialized_decode_indexer.py\ntests/models/glm5next/test_specialized_decode_kda.py\ntests/models/glm5next/test_specialized_decode_kpool.py\ntests/models/glm5next/test_specialized_decode_logits_gather.py\ntests/models/glm5next/test_specialized_decode_mega_moe.py\ntests/models/glm5next/test_specialized_decode_shared_expert.py\ntests/models/glm5next/tp4.py\ntests/models/multimodal/processing/test_glm5next.py\ntests/v1/attention/test_glm5next_indexer_block_sizes.py\ntests/v1/attention/test_rocm_glm5next_sparse.py\nvllm/models/glm5next/__init__.py\nvllm/models/glm5next/amd/__init__.py\nvllm/models/glm5next/amd/ops/__init__.py\nvllm/models/glm5next/amd/ops/kpool_compress.py\nvllm/models/glm5next/amd/ops/third_party/__init__.py\nvllm/models/glm5next/amd/ops/third_party/kda/__init__.py\nvllm/models/glm5next/amd/ops/third_party/kda/fused_recurrent.py\nvllm/models/glm5next/amd/ops/third_party/kda/kernels.py\nvllm/models/glm5next/amd/sparse_indexer.py\nvllm/models/glm5next/common/__init__.py\nvllm/models/glm5next/common/attention.py\nvllm/models/glm5next/common/kda.py\nvllm/models/glm5next/common/model.py\nvllm/models/glm5next/common/mtp.py\nvllm/models/glm5next/common/multimodal.py\nvllm/models/glm5next/common/sparse_indexer.py\nvllm/models/glm5next/nvidia/__init__.py\nvllm/models/glm5next/nvidia/mega_moe.py\n... 37 more"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c2",
+     "name": "search_commits",
+     "args": {
+      "query": "glm5next multimodal",
+      "path": "multimodal.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3003,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 7122
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c2",
+     "name": "search_commits",
+     "content": "0a30bc3f9  2026-09-30  [Model] Extend device-side mm normalization to GLM4V/GLM5Next (#55389)\na17e79abd  2026-10-30  [EPD] Metadata-only image and video inputs for GLM-5.3-Flash (#64071)\n5688a4dd4  2026-10-02  [Bugfix][GLM-5.3] Size the image encoder cache from the exact token ceiling (#59565)\nc8d1cf077  2026-09-16  [ROCm] [Bugfix] Enable Load and Inference of GLM-5.3-Flash Quark MXFP4 Checkpoint (#56176)\n65ed0a264  2026-09-29  [Bugfix][GLM-5.3-Flash] Take video placeholder timestamps from the pixel path's frame sampler (#55647)\n097989299  2026-10-02  [Bugfix][Multimodal] Fix GLM-5.3-Flash vision tower crashes on image input (#59126)\ne3cae8d2a  2026-10-02  [Model] Use upstream GLM-5.3 and Qwen4-Exp configs and processor (#57387)\n4bfcd5d65  2026-11-06  [Bugfix][Multimodal] Fix FlashInfer ViT attention for GLM-4.1V, GLM-OCR and GLM-5.3-Flash (#65778)\n83bae4923  2026-10-30  [CI] Fix mypy multimodels tests folder (#64342)\n295a0b8d6  2026-09-29  [Bugfix][Multimodal] Fix flat/scoped mm_processor_kwargs merge and resolution (#56372)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c3",
+     "name": "show_commit",
+     "args": {
+      "ref": "59565",
+      "diff_path": "vllm/models/glm5next/common/multimodal.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3547,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "gen_ms": 8818
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c3",
+     "name": "show_commit",
+     "content": "commit 5688a4dd4\nmerged 2026-10-02T10:43:29Z\nauthor Yufeng He\nsubject [Bugfix][GLM-5.3] Size the image encoder cache from the exact token ceiling (#59565)\n\nSigned-off-by: Yufeng He <40085740+he-yufeng@users.noreply.github.com>\nCo-authored-by: Kimi Code <kimi-code@moonshot.cn>\nCo-authored-by: Isotr0py <Isotr0py@outlook.com>\n\nfiles changed (2):\n  tests/models/multimodal/processing/test_glm5next.py\n  vllm/models/glm5next/common/multimodal.py\n\ndiff of vllm/models/glm5next/common/multimodal.py:\ndiff --git a/vllm/models/glm5next/common/multimodal.py b/vllm/models/glm5next/common/multimodal.py\nindex 75921b697..7384c8c31 100644\n--- a/vllm/models/glm5next/common/multimodal.py\n+++ b/vllm/models/glm5next/common/multimodal.py\n@@ -2,6 +2,7 @@\n # SPDX-FileCopyrightText: Copyright contributors to the vLLM project\n \"\"\"GLM-5.3-Flash vision tower and multimodal processor.\"\"\"\n \n+import math\n from collections.abc import Mapping\n from functools import partial\n from typing import Any\n@@ -672,6 +673,29 @@ class Glm5NextProcessingInfo(Glm4vProcessingInfo):\n             return int(override)\n         return self._processor_pixel_budget(self.get_hf_processor().video_processor)[1]\n \n+    def get_image_size_with_most_features(self) -> ImageSize:\n+        # The inherited square probe strands budget whenever the token\n+        # ceiling is not a perfect square: with max_image_tokens=8000 the\n+        # square refits to 2492x2492 (89x89 = 7921 tokens) while a\n+        # 2240x2800 canvas reaches 80x100 = 8000, so the encoder cache came\n+        # up short of the processor's own maximum and refused valid images\n+        # (#[this-report]). Factor the ceiling exactly instead of probing a square.\n+        vision_config = self.get_hf_config().vision_config\n+        factor = (\n+            vision_config.patch_size\n+            * vision_config.spatial_merge_size\n+            * self.get_hf_processor().image_processor.patch_expand_factor\n+        )\n+        pixels_per_token = vision_config.temporal_patch_s\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `59565` directly addresses the bug by fixing the image encoder cache sizing in `vllm/models/glm5next/common/multimodal.py`. It replaces the previous heuristic of using a square probe with a more accurate method that factors the exact token ceiling, ensuring the encoder cache is sized to match the processor's declared `max_image_tokens` (8000 in this case). This explains why non-square images that previously exceeded the cache were now correctly accommodated.\n\nEvidence:\n- The commit ex",
+   "calls": [],
+   "usage": {
+    "input_tokens": 4228,
+    "output_tokens": 268,
+    "malformed_calls": 0,
+    "gen_ms": 16255
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c4",
+     "name": "submit",
+     "args": {
+      "pr_number": 59565,
+      "confidence": "high",
+      "reason": "The commit fixes the issue by correctly calculating the image encoder cache size from the exact token ceiling (8000) instead of using a square probe that resulted in 7921 tokens. This matches the bug report's description of non-square images being rejected due to exceeding the pre-allocated encoder cache size."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4359,
+    "output_tokens": 98,
+    "malformed_calls": 0,
+    "gen_ms": 12154
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c4",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

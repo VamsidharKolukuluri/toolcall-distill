@@ -1,0 +1,121 @@
+{
+ "task_id": "issue:61850",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 61884,
+  "confidence": "high",
+  "reason": "The commit 37891a98e (PR #61884) removes the bare assertion in Zamba2Model.__init__ that incorrectly rejected LoRA, and replaces it with a config-time rejection that provides a descriptive error message. This directly addresses the bug report's core issue: LoRA should be rejected at config validation time with a clear message, rather than failing silently with an assertion error during model initialization."
+ },
+ "failed": null,
+ "seconds": 25.38,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c323",
+     "name": "find_files",
+     "args": {
+      "pattern": "zamba2"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2081,
+    "output_tokens": 29,
+    "malformed_calls": 0,
+    "gen_ms": 4893
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c323",
+     "name": "find_files",
+     "content": "vllm/model_executor/models/zamba2.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c324",
+     "name": "search_commits",
+     "args": {
+      "query": "zamba2 lora assert",
+      "path": "zamba2"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2126,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 5109
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c324",
+     "name": "search_commits",
+     "content": "9a190f142  2026-09-29  [Mypy] Fix mypy typing for Zamba2 models (#58255)\n37891a98e  2026-10-18  [Bugfix] Reject LoRA at config time for models without SupportsLoRA (#61884)\nd0d6e5f3a  2026-10-05  [Bugfix] Fix Mamba page size AssertionError with spec decoding on GraniteMoeHybrid, FalconH1 and Zamba2 (#59975)\n2cc2e68d1  2026-10-13  [Core][Mamba] Remove leftovers of mamba_cache_mode=\"all\" (#60043)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c325",
+     "name": "show_commit",
+     "args": {
+      "ref": "61884",
+      "diff_path": "vllm/model_executor/models/zamba2.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2401,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 5813
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c325",
+     "name": "show_commit",
+     "content": "commit 37891a98e\nmerged 2026-10-18T19:52:41-07:00\nauthor YAASHU DAVE\nsubject [Bugfix] Reject LoRA at config time for models without SupportsLoRA (#61884)\n\nSigned-off-by: Yaashu Dave <daveyaashu2411@gmail.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (6):\n  tests/test_config.py\n  vllm/config/lora.py\n  vllm/config/model.py\n  vllm/model_executor/models/mamba2.py\n  vllm/model_executor/models/registry.py\n  vllm/model_executor/models/zamba2.py\n\ndiff of vllm/model_executor/models/zamba2.py:\ndiff --git a/vllm/model_executor/models/zamba2.py b/vllm/model_executor/models/zamba2.py\nindex 35e972818..1a173a326 100644\n--- a/vllm/model_executor/models/zamba2.py\n+++ b/vllm/model_executor/models/zamba2.py\n@@ -714,9 +714,6 @@ class Zamba2Model(nn.Module):\n         model_config = vllm_config.model_config\n         cache_config = vllm_config.cache_config\n         quant_config = vllm_config.quant_config\n-        lora_config = vllm_config.lora_config\n-        is_lora_enabled = bool(lora_config)\n-        assert not is_lora_enabled\n \n         self.config = config\n \n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c326",
+     "name": "submit",
+     "args": {
+      "pr_number": 61884,
+      "confidence": "high",
+      "reason": "The commit 37891a98e (PR #61884) removes the bare assertion in Zamba2Model.__init__ that incorrectly rejected LoRA, and replaces it with a config-time rejection that provides a descriptive error message. This directly addresses the bug report's core issue: LoRA should be rejected at config validation time with a clear message, rather than failing silently with an assertion error during model initialization."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2815,
+    "output_tokens": 124,
+    "malformed_calls": 0,
+    "gen_ms": 8787
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c326",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

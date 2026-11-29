@@ -1,0 +1,121 @@
+{
+ "task_id": "issue:62703",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 62704,
+  "confidence": "high",
+  "reason": "The commit explicitly adds SyntaxError to the exception handling in image.py, ensuring corrupted PNGs are caught and returned as a 400 error instead of 500."
+ },
+ "failed": null,
+ "seconds": 27.75,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c372",
+     "name": "find_files",
+     "args": {
+      "pattern": "image.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1928,
+    "output_tokens": 28,
+    "malformed_calls": 0,
+    "gen_ms": 4568
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c372",
+     "name": "find_files",
+     "content": "tests/entrypoints/multimodal/openai/responses/test_image.py\ntests/models/multimodal/processing/test_transformers_image.py\ntests/multimodal/media/test_image.py\ntests/multimodal/test_image.py\ntests/renderers/chat_utils/test_image.py\nvllm/assets/image.py\nvllm/multimodal/image.py\nvllm/multimodal/media/image.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c373",
+     "name": "search_commits",
+     "args": {
+      "query": "SyntaxError image load",
+      "path": "vllm/multimodal/media/image.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2047,
+    "output_tokens": 38,
+    "malformed_calls": 0,
+    "gen_ms": 4994
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c373",
+     "name": "search_commits",
+     "content": "2268d83bd  2026-10-16  [Bugfix][Multimodal] Honor RGB PNG transparency when loading images (#61986)\n49dbf7c44  2026-10-22  [Bugfix][Multimodal] Return 400 for structurally-corrupted PNG images (#62704)\nd81d6a93c  2026-10-27  [Bugfix][Multimodal] Return 400 for corrupt AVIF and BLP images (#63433)\n710ac56e6  2026-10-05  [Security] Restrict Pillow image formats on untrusted media paths (#60022)\n0bebae99a  2026-11-06  [Bugfix][Frontend] Return 400 for images rejected by Pillow's bomb check (#60308)\n7173c64e2  2026-10-13  [Security] Bound decoded and downloaded media per request (#61226)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c374",
+     "name": "show_commit",
+     "args": {
+      "ref": "62704",
+      "diff_path": "vllm/multimodal/media/image.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2366,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 5736
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c374",
+     "name": "show_commit",
+     "content": "commit 49dbf7c44\nmerged 2026-10-22T06:57:08Z\nauthor navyblueglove\nsubject [Bugfix][Multimodal] Return 400 for structurally-corrupted PNG images (#62704)\n\nSigned-off-by: Reda Maizate <reda.maizate@gmail.com>\nCo-authored-by: GLM-5.3 (OpenCode) <noreply@opencode.ai>\n\nfiles changed (2):\n  tests/multimodal/media/test_image.py\n  vllm/multimodal/media/image.py\n\ndiff of vllm/multimodal/media/image.py:\ndiff --git a/vllm/multimodal/media/image.py b/vllm/multimodal/media/image.py\nindex 5dbd6e938..1fcac244e 100644\n--- a/vllm/multimodal/media/image.py\n+++ b/vllm/multimodal/media/image.py\n@@ -94,7 +94,8 @@ class ImageMediaIO(MediaIO[Image.Image]):\n             image = normalize_image(image)\n             image.load()\n             converted = self._convert_image_mode(image)\n-        except (OSError, Image.UnidentifiedImageError) as e:\n+        # Pillow raises SyntaxError (not OSError) for broken PNG chunks.\n+        except (OSError, Image.UnidentifiedImageError, SyntaxError) as e:\n             raise ValueError(f\"Failed to load image: {e}\") from e\n \n         io_config = None\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c375",
+     "name": "submit",
+     "args": {
+      "pr_number": 62704,
+      "confidence": "high",
+      "reason": "The commit explicitly adds SyntaxError to the exception handling in image.py, ensuring corrupted PNGs are caught and returned as a 400 error instead of 500."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2761,
+    "output_tokens": 282,
+    "malformed_calls": 0,
+    "gen_ms": 12399
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c375",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:64874",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 65092,
+  "confidence": "high",
+  "reason": "The commit fixes the root cause by reserving decode logits in the workspace during profiling using current_workspace_manager(), preventing workspace locking under high decode concurrency as reported in the bug. The change is directly in the affected file and matches the error context exactly."
+ },
+ "failed": null,
+ "seconds": 39.21,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c553",
+     "name": "find_files",
+     "args": {
+      "pattern": "sparse_indexer.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2231,
+    "output_tokens": 30,
+    "malformed_calls": 0,
+    "gen_ms": 5288
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c553",
+     "name": "find_files",
+     "content": "tests/kernels/models/amd/test_dsv41_gfx942_sparse_indexer.py\nvllm/models/deepseek_v41/amd/ops/sparse_indexer.py\nvllm/models/glm5next/amd/sparse_indexer.py\nvllm/models/glm5next/common/sparse_indexer.py\nvllm/models/glm5next/nvidia/sparse_indexer.py\nvllm/models/glm5next/sparse_indexer.py\nvllm/models/step5/common/ops/sparse_indexer.py\nvllm/v1/attention/backends/mla/sparse_indexer.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c554",
+     "name": "search_commits",
+     "args": {
+      "query": "workspace locked AssertionError",
+      "path": "sparse_indexer.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2401,
+    "output_tokens": 31,
+    "malformed_calls": 0,
+    "gen_ms": 5580
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c554",
+     "name": "search_commits",
+     "content": "d76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\ndde9aca41  2026-10-19  Add Step-5 Preview support (#61727)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c555",
+     "name": "show_commit",
+     "args": {
+      "ref": "65092",
+      "diff_path": "vllm/models/glm5next/amd/sparse_indexer.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2521,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 6223
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c555",
+     "name": "show_commit",
+     "content": "commit d76fe936a\nmerged 2026-11-08T03:03:34Z\nauthor yhcheong (vllmellm)\nsubject [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n\nSigned-off-by: vllmellm <vllm.ellm@embeddedllm.com>\n\nfiles changed (2):\n  tests/models/glm5next/test_sparse_indexer_topk_dispatch.py\n  vllm/models/glm5next/amd/sparse_indexer.py\n\ndiff of vllm/models/glm5next/amd/sparse_indexer.py:\ndiff --git a/vllm/models/glm5next/amd/sparse_indexer.py b/vllm/models/glm5next/amd/sparse_indexer.py\nindex 9b9920852..9fa9cd12b 100644\n--- a/vllm/models/glm5next/amd/sparse_indexer.py\n+++ b/vllm/models/glm5next/amd/sparse_indexer.py\n@@ -25,6 +25,12 @@ from vllm.models.glm5next.common.sparse_indexer import (\n     kv_cache_as_quant_view,\n )\n from vllm.platforms import current_platform\n+from vllm.platforms.rocm import (\n+    _ON_GFX942,\n+    _ON_GFX950,\n+    _ON_GFX1151,\n+    _ON_RDNA,\n+)\n from vllm.utils.math_utils import cdiv\n from vllm.utils.torch_utils import (\n     LayerNameType,\n@@ -35,6 +41,9 @@ from vllm.v1.attention.backends.mla.indexer import (\n     DeepseekV32IndexerMetadata,\n )\n from vllm.v1.attention.ops.common import pack_seq_triton, unpack_seq_triton\n+from vllm.v1.attention.ops.rocm_aiter_mla_sparse import (\n+    _max_decode_logits_rows,\n+)\n from vllm.v1.worker.workspace import current_workspace_manager\n \n logger = init_logger(__name__)\n@@ -177,37 +186,35 @@ def sparse_attn_indexer_kpool(\n     # assert isinstance(attn_metadata, dict)\n     if not isinstance(attn_metadata, dict):\n         # Reserve workspace for indexer during profiling run\n+        workspace_manager = current_workspace_manager()\n         values_spec, scales_spec = _gather_workspace_shapes(\n             total_seq_lens, head_dim, fp8_dtype, use_fp4_cache\n         )\n-        current_workspace_manager().get_simultaneous(\n+        workspace_manager.get_simultaneous(\n             values_spec,\n             scales_spec,\n             ((RADIX_TOPK_WORKSPACE_SIZE,), torch.uint8),\n         )\n \n-        # R\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `d76fe936a` (PR #65092) directly addresses the bug by modifying the `sparse_attn_indexer_kpool` function in `vllm/models/glm5next/amd/sparse_indexer.py` to reserve the decode logits workspace using `current_workspace_manager()` during profiling, instead of using `torch.empty(...)`. This fixes the \"Workspace is locked\" AssertionError by ensuring workspace growth is allowed during profiling, which aligns with the reported issue of high decode concurrency failing due to workspace locking",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3207,
+    "output_tokens": 219,
+    "malformed_calls": 0,
+    "gen_ms": 12153
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c556",
+     "name": "submit",
+     "args": {
+      "pr_number": 65092,
+      "confidence": "high",
+      "reason": "The commit fixes the root cause by reserving decode logits in the workspace during profiling using current_workspace_manager(), preventing workspace locking under high decode concurrency as reported in the bug. The change is directly in the affected file and matches the error context exactly."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3343,
+    "output_tokens": 83,
+    "malformed_calls": 0,
+    "gen_ms": 9199
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c556",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

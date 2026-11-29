@@ -1,0 +1,153 @@
+{
+ "task_id": "issue:63759",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 73.67,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c475",
+     "name": "search_commits",
+     "args": {
+      "query": "int32 token-offset overflow Triton kernel Qwen3.5",
+      "path": "fused_qk_norm_rope.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2268,
+    "output_tokens": 55,
+    "malformed_calls": 0,
+    "gen_ms": 5629
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c475",
+     "name": "search_commits",
+     "content": "2f6f7861b  2026-10-30  [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n5225f1bac  2026-09-30  [MyPy][3/N] Fix MyPy errors in test groups (part 3) (#55939)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c476",
+     "name": "show_commit",
+     "args": {
+      "ref": "2f6f7861b",
+      "diff_path": "vllm/model_executor/layers/fused_qk_norm_rope.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2474,
+    "output_tokens": 48,
+    "malformed_calls": 0,
+    "gen_ms": 5921
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c476",
+     "name": "show_commit",
+     "content": "commit 2f6f7861b\nmerged 2026-10-30T13:27:50-07:00\nauthor simon-veitner-redhat\nsubject [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n\nSigned-off-by: Simon Veitner <sveitner@redhat.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\nCo-authored-by: Roberto L. Castro <38211239+LopezCastroRoberto@users.noreply.github.com>\n\nfiles changed (12):\n  .buildkite/test_areas/kernels.yaml\n  tests/kernels/fla/test_chunk_int64_offsets.py\n  tests/kernels/fla/test_fla_layernorm_guard.py\n  tests/kernels/fla/test_fused_gdn_post_conv.py\n  tests/kernels/mamba/test_checkpoint_exporter.py\n  tests/kernels/test_fused_qk_norm_rope_gate.py\n  vllm/model_executor/layers/fused_qk_norm_rope.py\n  vllm/model_executor/layers/mamba/checkpoint.py\n  vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py\n  vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py\n  vllm/third_party/flash_linear_attention/ops/layernorm_guard.py\n  vllm/third_party/flash_linear_attention/ops/solve_tril.py\n\ndiff of vllm/model_executor/layers/fused_qk_norm_rope.py:\ndiff --git a/vllm/model_executor/layers/fused_qk_norm_rope.py b/vllm/model_executor/layers/fused_qk_norm_rope.py\nindex a62174b33..504a3a4c5 100644\n--- a/vllm/model_executor/layers/fused_qk_norm_rope.py\n+++ b/vllm/model_executor/layers/fused_qk_norm_rope.py\n@@ -47,7 +47,8 @@ def _fused_qk_rmsnorm_rope_gate_kernel(\n     MROPE_SECTION_H: tl.constexpr,\n     MROPE_SECTION_W: tl.constexpr,\n ):\n-    token = tl.program_id(0)\n+    # int64 so that token * stride does not overflow int32 for large batches.\n+    token = tl.program_id(0).to(tl.int64)\n     head = tl.program_id(1)\n     is_k = head >= num_q_heads\n     local_head = tl.where(is_k, head - num_q_heads, head)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c477",
+     "name": "show_commit",
+     "args": {
+      "ref": "2f6f7861b",
+      "diff_path": "vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3160,
+    "output_tokens": 54,
+    "malformed_calls": 0,
+    "gen_ms": 7567
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c477",
+     "name": "show_commit",
+     "content": "commit 2f6f7861b\nmerged 2026-10-30T13:27:50-07:00\nauthor simon-veitner-redhat\nsubject [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n\nSigned-off-by: Simon Veitner <sveitner@redhat.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\nCo-authored-by: Roberto L. Castro <38211239+LopezCastroRoberto@users.noreply.github.com>\n\nfiles changed (12):\n  .buildkite/test_areas/kernels.yaml\n  tests/kernels/fla/test_chunk_int64_offsets.py\n  tests/kernels/fla/test_fla_layernorm_guard.py\n  tests/kernels/fla/test_fused_gdn_post_conv.py\n  tests/kernels/mamba/test_checkpoint_exporter.py\n  tests/kernels/test_fused_qk_norm_rope_gate.py\n  vllm/model_executor/layers/fused_qk_norm_rope.py\n  vllm/model_executor/layers/mamba/checkpoint.py\n  vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py\n  vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py\n  vllm/third_party/flash_linear_attention/ops/layernorm_guard.py\n  vllm/third_party/flash_linear_attention/ops/solve_tril.py\n\ndiff of vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py:\ndiff --git a/vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py b/vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py\nindex 4807c78e7..2975ea157 100644\n--- a/vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py\n+++ b/vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py\n@@ -63,8 +63,20 @@ def _fused_post_conv_kernel(\n \n     HK: tl.constexpr = H * K\n \n-    offs_t = i_tb * BLOCK_T + tl.arange(0, BLOCK_T)  # [BLOCK_T]\n-    mask_t = offs_t < L\n+    # Move every pointer to the block's first token in int64, so that\n+    # token * stride does not overflow int32 for large batches.\n+    t_start = i_tb.to(tl.int64) * BLOCK_T\n+    mixed_qkv_ptr += t_start * stride_x_tok\n+    a_ptr += t_start * stride_a_tok\n+    b_ptr += t_s\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c478",
+     "name": "show_commit",
+     "args": {
+      "ref": "2f6f7861b",
+      "diff_path": "vllm/model_executor/layers/mamba/checkpoint.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3910,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "gen_ms": 9130
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c478",
+     "name": "show_commit",
+     "content": "commit 2f6f7861b\nmerged 2026-10-30T13:27:50-07:00\nauthor simon-veitner-redhat\nsubject [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n\nSigned-off-by: Simon Veitner <sveitner@redhat.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\nCo-authored-by: Roberto L. Castro <38211239+LopezCastroRoberto@users.noreply.github.com>\n\nfiles changed (12):\n  .buildkite/test_areas/kernels.yaml\n  tests/kernels/fla/test_chunk_int64_offsets.py\n  tests/kernels/fla/test_fla_layernorm_guard.py\n  tests/kernels/fla/test_fused_gdn_post_conv.py\n  tests/kernels/mamba/test_checkpoint_exporter.py\n  tests/kernels/test_fused_qk_norm_rope_gate.py\n  vllm/model_executor/layers/fused_qk_norm_rope.py\n  vllm/model_executor/layers/mamba/checkpoint.py\n  vllm/third_party/flash_linear_attention/ops/chunk_delta_h.py\n  vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py\n  vllm/third_party/flash_linear_attention/ops/layernorm_guard.py\n  vllm/third_party/flash_linear_attention/ops/solve_tril.py\n\ndiff of vllm/model_executor/layers/mamba/checkpoint.py:\ndiff --git a/vllm/model_executor/layers/mamba/checkpoint.py b/vllm/model_executor/layers/mamba/checkpoint.py\nindex da74702a9..920bad6c8 100644\n--- a/vllm/model_executor/layers/mamba/checkpoint.py\n+++ b/vllm/model_executor/layers/mamba/checkpoint.py\n@@ -282,7 +282,7 @@ def store_cache_checkpoints_kernel(\n     if HAS_TOKEN_MAP:\n         token_idx = tl.load(token_indices_ptr + token_idx, mask=valid_conv, other=0)\n     values = tl.load(\n-        x_ptr + token_idx * x_stride_0 + width_idx * x_stride_1,\n+        x_ptr + token_idx.to(tl.int64) * x_stride_0 + width_idx * x_stride_1,\n         mask=valid_conv,\n     )\n     tl.store(\n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `2f6f7861b` (PR #63761) directly addresses the bug by changing token indices from `int32` to `int64` in the affected Triton kernels. This fix prevents overflow when computing `token * stride` in the following files:\n\n- `fused_qk_norm_rope.py`: Fixes the attention kernel overflow in Qwen3.5 prefill.\n- `fused_gdn_prefill_post_conv.py`: Fixes the GDN post-conv kernel overflow.\n- `checkpoint.py`: Fixes the checkpoint kernel overflow in prefix caching.\n\nAll three kernels mentioned in the b",
+   "calls": [],
+   "usage": {
+    "input_tokens": 4558,
+    "output_tokens": 247,
+    "malformed_calls": 0,
+    "gen_ms": 15827
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 63761, \"confidence\": \"high\", \"reason\": \"The commit 2f6f7861b fixes the int32 token offset overflow in all three affected Triton kernels (fused_qk_norm_rope, fused_gdn_prefill_post_conv, and checkpoint) by converting token indices to int64. This directly addresses the reported issue of overflow at large token counts, as evidenced by the changes in the kernel code and the bug's description of failure at token thresholds like 209,716 and 262,144.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 4714,
+    "output_tokens": 129,
+    "malformed_calls": 0,
+    "gen_ms": 13257
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 63761, \"confidence\": \"high\", \"reason\": \"The commit 2f6f7861b fixes the int32 token offset overflow in all three affected Triton kernels (fused_qk_norm_rope, fused_gdn_prefill_post_conv, and checkpoint) by converting token indices to int64. This directly addresses the reported issue of overflow at large token counts, as evidenced by the changes in the kernel code and the bug's description of failure at token thresholds like 209,716 and 262,144.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 4866,
+    "output_tokens": 129,
+    "malformed_calls": 0,
+    "gen_ms": 13573
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "task_id": "issue:60093",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 90.54,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c94",
+     "name": "find_files",
+     "args": {
+      "pattern": "FusedMoE3DWithLoRA"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2125,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 5784
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c94",
+     "name": "find_files",
+     "content": "No files match 'FusedMoE3DWithLoRA'."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c95",
+     "name": "find_files",
+     "args": {
+      "pattern": "FusedMoEWithLoRA"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2179,
+    "output_tokens": 25,
+    "malformed_calls": 0,
+    "gen_ms": 5167
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c95",
+     "name": "find_files",
+     "content": "No files match 'FusedMoEWithLoRA'."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c96",
+     "name": "search_commits",
+     "args": {
+      "query": "enable_moe_shared_loras",
+      "path": "lora"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2229,
+    "output_tokens": 32,
+    "malformed_calls": 0,
+    "gen_ms": 5377
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c96",
+     "name": "search_commits",
+     "content": "No commits match (searched 107 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c97",
+     "name": "search_commits",
+     "args": {
+      "query": "enable_moe_shared_loras",
+      "path": "model_runner"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2289,
+    "output_tokens": 32,
+    "malformed_calls": 0,
+    "gen_ms": 5523
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c97",
+     "name": "search_commits",
+     "content": "No commits match (searched 172 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c98",
+     "name": "search_commits",
+     "args": {
+      "query": "enable_moe_shared_loras",
+      "path": "lora/model_manager"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2349,
+    "output_tokens": 34,
+    "malformed_calls": 0,
+    "gen_ms": 5853
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c98",
+     "name": "search_commits",
+     "content": "No commits match (searched 17 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c99",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/lora/model_manager.py",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2410,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 5744
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c99",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\nc9e4cb2b7  2026-11-07  [Model] Migrate Aria to the Transformers modeling backend (#59767)\nbc09e63d7  2026-11-02  [Bugfix][LoRA] respect `attention_k_eq_v=True` QKK LoRA layers (#61267)\nf5aa164b5  2026-10-29  [Bugfix][LoRA] Refuse adapters with LoRA on modules vLLM does not wrap (#63489)\n14d593115  2026-10-26  [Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing (#61636)\ne8e43c6a0  2026-10-21  [LoRA] Support BERT token classification heads (#61391)\n83db1ab49  2026-10-19  [Bugfix][LoRA] Keep failed activations retryable (#61618)\n7dc170543  2026-10-19  [Bugfix][LoRA] Apply text-only LoRAs to the LM of multimodal wrappers (#62224)\n3709632ff  2026-10-10  [Refactor] Remove dead code multiple places (#60120)\n201e537d9  2026-10-09  [Bugfix][LoRA] Validate incompatible MoE adapter formats (#59924)\ne58f8dde7  2026-10-08  [Bugfix] Use FusedMoEWithLoRA for shared MoE LoRAs on 3D models (#60098)\ne3af5bf3c  2026-10-05  [LoRA] Code cleanup (#60017)\n953f90d25  2026-09-28  [LoRA] Support variable num_labels for sequence classification (#57766)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\nc81eb3e69  2026-09-16  [LoRA] Support modules_to_save for sequence classification (#53555)\na207d7ce1  2026-09-09  [Bugfix][LoRA] Log when an adapter applies no weights (#55310)\nb105d8284  2026-09-08  [LoRA] Clarify target module matching logic (#55865)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `e58f8dde7` (PR #60098) stands out as it directly addresses the issue of shared LoRA in 3D MoE models. Its subject line \"[Bugfix] Use FusedMoEWithLoRA for shared MoE LoRAs on 3D models\" matches the bug report's context of enabling `enable_moe_shared_loras` for 3D-weight MoE models. The commit modifies the LoRA handling to use `FusedMoEWithLoRA` instead of a flawed `FusedMoE3DWithLoRA` implementation, which would resolve the `AttributeError: 'MoERunner' object has no attribute 'lora_a_",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3185,
+    "output_tokens": 261,
+    "malformed_calls": 0,
+    "gen_ms": 13118
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c100",
+     "name": "show_commit",
+     "args": {
+      "ref": "60098",
+      "diff_path": "vllm/lora/model_manager.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3358,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 8094
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c100",
+     "name": "show_commit",
+     "content": "commit e58f8dde7\nmerged 2026-10-08T15:04:32+08:00\nauthor ARAVINDHAN T\nsubject [Bugfix] Use FusedMoEWithLoRA for shared MoE LoRAs on 3D models (#60098)\n\nSigned-off-by: ARAVINDHAN T <arvindhant01@gmail.com>\nCo-authored-by: linitra24 <renshuang.zhou@daocloud.io>\n\nfiles changed (2):\n  vllm/config/lora.py\n  vllm/lora/model_manager.py\n\ndiff of vllm/lora/model_manager.py:\ndiff --git a/vllm/lora/model_manager.py b/vllm/lora/model_manager.py\nindex 802e5b923..b97a0a412 100644\n--- a/vllm/lora/model_manager.py\n+++ b/vllm/lora/model_manager.py\n@@ -144,20 +144,18 @@ class LoRAModelManager:\n             else set()\n         )\n \n-        # When the engine is started with enable_mixed_moe_lora_format=True\n-        # we force the universal 2D wrapper (FusedMoEWithLoRA) regardless of\n-        # the model's 3D flag, so 2D and 3D adapters can coexist.\n+        # Mixed-format and shared-outer adapters both use FusedMoEWithLoRA.\n+        # FusedMoE3DWithLoRA only implements the fused gate/up PEFT pair.\n         self._enable_mixed_moe_lora_format = (\n             is_moe and lora_config.enable_mixed_moe_lora_format\n         )\n+        self._enable_moe_shared_loras = is_moe and lora_config.enable_moe_shared_loras\n         self._is_3d_moe_model = (\n             self._is_moe\n             and self.model.is_3d_moe_weight\n             and not self._enable_mixed_moe_lora_format\n+            and not self._enable_moe_shared_loras\n         )\n-        # Shared MoE adapters: w13 lora_A / w2 lora_B shared across experts,\n-        # stored as pre-stacked experts.w{1,2,3} tensors (startup opt-in).\n-        self._enable_moe_shared_loras = is_moe and lora_config.enable_moe_shared_loras\n         self.packed_modules_mapping = process_packed_modules_mapping(\n             self.model,\n             force_2d_moe=self._enable_mixed_moe_lora_format,\n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `e58f8dde7` (PR #60098) fixes the bug by correctly handling `enable_moe_shared_loras` for 3D-weight MoE models. It replaces the flawed `FusedMoE3DWithLoRA` with `FusedMoEWithLoRA` for shared-outer adapters, ensuring the `lora_a_stacked` attribute is properly managed. The change resolves the `AttributeError` by aligning the LoRA handling with the correct MoE wrapper.\n\n```json\n{\"pr_number\": 60098, \"confidence\": \"high\", \"reason\": \"The commit introduces correct handling of `enable_moe_sha",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3997,
+    "output_tokens": 202,
+    "malformed_calls": 0,
+    "gen_ms": 13826
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 60098, \"confidence\": \"high\", \"reason\": \"The commit introduces correct handling of `enable_moe_shared_loras` by using `FusedMoEWithLoRA` instead of the flawed `FusedMoE3DWithLoRA`, resolving the `AttributeError` when accessing `lora_a_stacked` in 3D-weight MoE models.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 4165,
+    "output_tokens": 86,
+    "malformed_calls": 0,
+    "gen_ms": 10992
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 60098, \"confidence\": \"high\", \"reason\": \"The commit introduces correct handling of `enable_moe_shared_loras` by using `FusedMoEWithLoRA` instead of the flawed `FusedMoE3DWithLoRA`, resolving the `AttributeError` when accessing `lora_a_stacked` in 3D-weight MoE models.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 4274,
+    "output_tokens": 86,
+    "malformed_calls": 0,
+    "gen_ms": 10932
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

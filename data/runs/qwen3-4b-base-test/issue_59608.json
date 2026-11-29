@@ -1,0 +1,205 @@
+{
+ "task_id": "issue:59608",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 76.41,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c1",
+     "name": "find_files",
+     "args": {
+      "pattern": "tool_call_parser"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2087,
+    "output_tokens": 21,
+    "malformed_calls": 0,
+    "gen_ms": 4997
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c1",
+     "name": "find_files",
+     "content": "No files match 'tool_call_parser'."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c2",
+     "name": "find_files",
+     "args": {
+      "pattern": "glm47"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2129,
+    "output_tokens": 21,
+    "malformed_calls": 0,
+    "gen_ms": 4940
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c2",
+     "name": "find_files",
+     "content": "rust/src/parser/src/tool/glm_xml/glm47_moe.rs\ntests/parser/engine/test_glm47_moe.py\ntests/tool_parsers/test_glm47_moe_tool_parser.py\nvllm/parser/glm47_moe.py\nvllm/reasoning/glm47_moe_reasoning_parser.py\nvllm/tool_parsers/glm47_moe_tool_parser.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c3",
+     "name": "search_commits",
+     "args": {
+      "query": "glm47 tool call parser",
+      "path": "tool_parsers"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2251,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 5486
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c3",
+     "name": "search_commits",
+     "content": "d1a974c14  2026-10-02  [Frontend] Constrain non-strict GLM-4.7 tool calls with a shallow structural tag (#56403)\n81f7c6957  2026-10-19  [Bugfix][Tool Calling] Tool parser non-streaming parse drops post-tool-call text that streaming returns (#56270)\n8eff67c67  2026-11-03  [Frontend] Add granite_toolcall_parser for Granite 4.2 tool calling (#65216)\na529c1a74  2026-09-15  [Bugfix] Handle bare and malformed tool call openers in Gemma4 parser (#53444)\n441d97820  2026-11-04  [Perf][ToolParser] Scan Kimi K3 streaming tool calls incrementally (#62203)\n2e06395fd  2026-10-05  [Bugfix][Frontend] Build tool-call grammars from the tools the prompt renders (#59879)\nd98c8c030  2026-09-08  [Bugfix] Parse DSML tool calls when the model omits the tool_calls wrapper (#55954)\ndfc8e0f3e  2026-09-29  [Frontend] Support strict MiMo-V2.6 tool calling (#58019)\nfdfc171a7  2026-10-08  [Bugfix][ToolParser] Stream every tool call when one delta completes several (#60354)\n938be2d83  2026-10-26  [Tool Calling] Migrate llama3_json parser to parser engine (#63569)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c4",
+     "name": "show_commit",
+     "args": {
+      "ref": "56403",
+      "diff_path": "vllm/tool_parsers/glm47_moe_tool_parser.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2753,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 6883
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c4",
+     "name": "show_commit",
+     "content": "commit d1a974c14\nmerged 2026-10-02T14:31:53-04:00\nauthor Shijin Zhang\nsubject [Frontend] Constrain non-strict GLM-4.7 tool calls with a shallow structural tag (#56403)\n\nSigned-off-by: Shijin Zhang <75300765+Dovis01@users.noreply.github.com>\nCo-authored-by: Flora Feng <4florafeng@gmail.com>\n\nfiles changed (5):\n  tests/tool_parsers/test_structural_tag_registry.py\n  vllm/parser/abstract_parser.py\n  vllm/tool_parsers/abstract_tool_parser.py\n  vllm/tool_parsers/glm47_moe_tool_parser.py\n  vllm/tool_parsers/structural_tag_registry.py\n\ndiff of vllm/tool_parsers/glm47_moe_tool_parser.py:\ndiff --git a/vllm/tool_parsers/glm47_moe_tool_parser.py b/vllm/tool_parsers/glm47_moe_tool_parser.py\nindex 70275a6ac..6beb9185f 100644\n--- a/vllm/tool_parsers/glm47_moe_tool_parser.py\n+++ b/vllm/tool_parsers/glm47_moe_tool_parser.py\n@@ -4,8 +4,11 @@\n from __future__ import annotations\n \n from vllm.parser.engine.registered_adapters import Glm47MoeParserToolAdapter\n+from vllm.tool_parsers.tool_strict_level import ToolStrictLevel\n \n \n class Glm47MoeModelToolParser(Glm47MoeParserToolAdapter):  # type: ignore[valid-type, misc]\n     supports_required_and_named = False\n     structural_tag_model = \"glm_4_7\"\n+    # Constrain auto tool calls with the shallow tag by default.\n+    default_tool_strict_level = ToolStrictLevel.FUNCTION\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c5",
+     "name": "show_commit",
+     "args": {
+      "ref": "56270",
+      "diff_path": "vllm/tool_parsers/glm47_moe_tool_parser.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3255,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 8087
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c5",
+     "name": "show_commit",
+     "content": "commit 81f7c6957\nmerged 2026-10-19T16:25:33+03:00\nauthor Lucky S Lodhi\nsubject [Bugfix][Tool Calling] Tool parser non-streaming parse drops post-tool-call text that streaming returns (#56270)\n\nSigned-off-by: Artem Perevedentsev <aperevedents@nvidia.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (2):\n  tests/tool_parsers/test_deepseekv3_tool_parser.py\n  vllm/tool_parsers/deepseekv3_tool_parser.py\n\ndiff of vllm/tool_parsers/glm47_moe_tool_parser.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c6",
+     "name": "show_commit",
+     "args": {
+      "ref": "60354",
+      "diff_path": "vllm/tool_parsers/glm47_moe_tool_parser.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3489,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 8638
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c6",
+     "name": "show_commit",
+     "content": "commit fdfc171a7\nmerged 2026-10-08T01:07:35Z\nauthor Junyi Yao\nsubject [Bugfix][ToolParser] Stream every tool call when one delta completes several (#60354)\n\nSigned-off-by: Junyi Yao <j.yao@wustl.edu>\nSigned-off-by: sfeng33 <4florafeng@gmail.com>\nCo-authored-by: sfeng33 <4florafeng@gmail.com>\n\nfiles changed (4):\n  tests/tool_use/test_tool_choice_required.py\n  vllm/parser/abstract_parser.py\n  vllm/renderers/online_derenderer.py\n  vllm/tool_parsers/streaming.py\n\ndiff of vllm/tool_parsers/glm47_moe_tool_parser.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `d1a974c14` (PR #56403) introduces a default `ToolStrictLevel.FUNCTION` for the GLM-4.7 tool parser, which directly addresses the issue of missing tool calls when the model skips the `<tool_call>` token. This change ensures that tool calls are properly constrained and parsed even when the model omits the explicit `<tool_call>` token, which matches the bug report's description of structured output skipping the implicit end of reasoning.\n\nConfidence: high  \nReason: The commit modifies t",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3735,
+    "output_tokens": 254,
+    "malformed_calls": 1,
+    "gen_ms": 14494
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 56403, \"confidence\": \"high\", \"reason\": \"The commit d1a974c14 (PR #56403) introduces a default ToolStrictLevel.FUNCTION for the GLM-4.7 tool parser, which ensures tool calls are properly parsed even when the model omits the explicit '<tool_call>' token. This directly fixes the issue where structured output skips the implicit end of reasoning, causing required/named tool calls to be lost.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3872,
+    "output_tokens": 106,
+    "malformed_calls": 1,
+    "gen_ms": 11076
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 56403, \"confidence\": \"high\", \"reason\": \"The commit d1a974c14 (PR #56403) introduces a default ToolStrictLevel.FUNCTION for the GLM-4.7 tool parser, which ensures tool calls are properly parsed even when the model omits the explicit '<tool_call>' token. This directly fixes the issue where structured output skips the implicit end of reasoning, causing required/named tool calls to be lost.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 4001,
+    "output_tokens": 106,
+    "malformed_calls": 1,
+    "gen_ms": 11468
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

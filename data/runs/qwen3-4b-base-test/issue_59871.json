@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:59871",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 59873,
+  "confidence": "high",
+  "reason": "The commit adds heartbeat-based refresh of _engine_last_active, preventing stale engine evictions during decode waits. This directly fixes the reported issue where heartbeats were not updating engine TTL, causing unnecessary re-handshakes and memory churn."
+ },
+ "failed": null,
+ "seconds": 35.83,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c46",
+     "name": "search_commits",
+     "args": {
+      "query": "heartbeats engine_ttl evict",
+      "path": "nixl/base_worker.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1969,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 5007
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c46",
+     "name": "search_commits",
+     "content": "c89b5b417  2026-09-25  [Bugfix][KV Connector] Reap expired NIXL leases behind a heartbeated head (#58292)\nb1401e0aa  2026-10-05  [Bugfix][NIXL] Count heartbeats as remote engine activity (#59873)\n56d727013  2026-09-11  [Bugfix][NIXL] Don't evict a remote engine a transfer is still reading from (#54689)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c47",
+     "name": "show_commit",
+     "args": {
+      "ref": "59873"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2162,
+    "output_tokens": 23,
+    "malformed_calls": 0,
+    "gen_ms": 4877
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c47",
+     "name": "show_commit",
+     "content": "commit b1401e0aa\nmerged 2026-10-05T09:36:13Z\nauthor Maroon Ayoub\nsubject [Bugfix][NIXL] Count heartbeats as remote engine activity (#59873)\n\nSigned-off-by: Maroon Ayoub <mayoub@redhat.com>\n\nfiles changed (2):\n  tests/v1/kv_connector/unit/test_nixl_connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c48",
+     "name": "show_commit",
+     "args": {
+      "ref": "59873",
+      "diff_path": "vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2318,
+    "output_tokens": 48,
+    "malformed_calls": 0,
+    "gen_ms": 5817
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c48",
+     "name": "show_commit",
+     "content": "commit b1401e0aa\nmerged 2026-10-05T09:36:13Z\nauthor Maroon Ayoub\nsubject [Bugfix][NIXL] Count heartbeats as remote engine activity (#59873)\n\nSigned-off-by: Maroon Ayoub <mayoub@redhat.com>\n\nfiles changed (2):\n  tests/v1/kv_connector/unit/test_nixl_connector.py\n  vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py\n\ndiff of vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py:\ndiff --git a/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py b/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py\nindex 0eaa1aadf..dffd70643 100644\n--- a/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py\n+++ b/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py\n@@ -3236,6 +3236,9 @@ class NixlBaseConnectorWorker:\n             ):\n                 continue  # handshake is still pending\n \n+            # Refresh the TTL: a heartbeat means the router still paired this P-D,\n+            # so requests are still waiting on this engine\n+            self._engine_last_active[engine_id] = time.perf_counter()\n             # Build the heartbeat message: \"HB:req1,req2,...\"\n             hb_msg = (\"HB:\" + \",\".join(hb_info.req_ids)).encode()\n             for agent_name in self._remote_agents[engine_id].values():\n@@ -3586,10 +3589,13 @@ class NixlBaseConnectorWorker:\n         prevents us from using background threads, though memory usage is not guaranteed\n         to be \"optimal\" until a new handshake is performed.\n \n-        Engines with active transfers or pending handshakes cannot be stale:\n+        Engines with active transfers, heartbeats or pending handshakes cannot\n+        be stale:\n         - Reads stamp _engine_last_active when they are issued, and engines a\n           transfer is still reading from are held back explicitly, since the\n           stamp is not refreshed while the read runs.\n+        - Heartbeats stamp it too, so an engine stays registered while this\n+          instance holds requests waiting on it.\n        \n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `b1401e0aa` (PR #59873) directly addresses the bug by ensuring that heartbeats refresh the `_engine_last_active` timestamp, preventing stale engine evictions during decode waits. This matches the reported issue where heartbeats were not updating `engine_ttl`, causing unnecessary evictions and re-handshakes.\n\nThe diff shows that the heartbeat logic now explicitly stamps `_engine_last_active` for the engine, ensuring it is considered \"active\" and not evicted when a decode instance is wa",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2932,
+    "output_tokens": 195,
+    "malformed_calls": 0,
+    "gen_ms": 10781
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c49",
+     "name": "submit",
+     "args": {
+      "pr_number": 59873,
+      "confidence": "high",
+      "reason": "The commit adds heartbeat-based refresh of _engine_last_active, preventing stale engine evictions during decode waits. This directly fixes the reported issue where heartbeats were not updating engine TTL, causing unnecessary re-handshakes and memory churn."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3066,
+    "output_tokens": 81,
+    "malformed_calls": 0,
+    "gen_ms": 8393
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c49",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

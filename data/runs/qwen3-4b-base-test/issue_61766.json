@@ -1,0 +1,172 @@
+{
+ "task_id": "issue:61766",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 61809,
+  "confidence": "high",
+  "reason": "The commit adds a validation check in the forward benchmark to reject verify cases that request draft tokens beyond the runner's capacity. This prevents CUDA illegal memory access by raising a ValueError before CUDA execution, directly addressing the reported bug."
+ },
+ "failed": null,
+ "seconds": 56.81,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c314",
+     "name": "find_files",
+     "args": {
+      "pattern": "bench"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1942,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "gen_ms": 4551
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c314",
+     "name": "find_files",
+     "content": ".agents/skills/kernel-microbenchmark/SKILL.md\n.agents/skills/kernel-microbenchmark/agents/openai.yaml\n.agents/skills/kernel-microbenchmark/benchmarks/cupti_microbenchmark.py\n.agents/skills/kernel-microbenchmark/benchmarks/graph_replay_benchmark.py\n.agents/skills/kernel-microbenchmark/benchmarks/multi_gpu_gemm_rs.py\n.agents/skills/model-microbenchmark/SKILL.md\n.buildkite/intel_jobs/benchmarks_intel.yaml\n.buildkite/performance-benchmarks/README.md\n.buildkite/performance-benchmarks/performance-benchmarks-descriptions.md\n.buildkite/performance-benchmarks/scripts/compare-json-results.py\n.buildkite/performance-benchmarks/scripts/convert-results-json-to-markdown.py\n.buildkite/performance-benchmarks/scripts/launch-server.sh\n.buildkite/performance-benchmarks/scripts/run-performance-benchmarks.sh\n.buildkite/performance-benchmarks/tests/genai-perf-tests.json\n.buildkite/performance-benchmarks/tests/latency-tests-arm64-cpu.json\n.buildkite/performance-benchmarks/tests/latency-tests-cpu.json\n.buildkite/performance-benchmarks/tests/latency-tests-hpu.json\n.buildkite/performance-benchmarks/tests/latency-tests.json\n.buildkite/performance-benchmarks/tests/nightly-tests.json\n.buildkite/performance-benchmarks/tests/serving-tests-arm64-cpu.json\n.buildkite/performance-benchmarks/tests/serving-tests-cpu-asr.json\n.buildkite/performance-benchmarks/tests/serving-tests-cpu-embed.json\n.buildkite/performance-benchmarks/tests/serving-tests-cpu-text.json\n.buildkite/performance-benchmarks/tests/serving-tests-cpu.json\n.buildkite/performance-benchmarks/tests/serving-tests-hpu.json\n.buildkite/performance-benchmarks/tests/serving-tests.json\n.buildkite/performance-benchmarks/tests/throughput-tests-arm64-cpu.json\n.buildkite/performance-benchmarks/tests/throughput-tests-cpu.json\n.buildkite/performance-benchmarks/tests/throughput-tests-hpu.json\n.buildkite/performance-benchmarks/tests/throughput-tests.json\n.buildkite/scripts/run-benchmarks.sh\n.buildkite/test_areas/benchmarks.yaml\n.claude/skills/kernel-microb\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c315",
+     "name": "search_commits",
+     "args": {
+      "query": "bench forward verify draft capacity",
+      "path": "bench"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2496,
+    "output_tokens": 30,
+    "malformed_calls": 0,
+    "gen_ms": 5831
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c315",
+     "name": "search_commits",
+     "content": "ad2688ab3  2026-10-17  [Bugfix] Validate draft-token capacity in forward benchmark (#61809)\n39e6a1aaf  2026-10-25  [Benchmark] Include speculative drafting in bench forward (#63622)\n871473fa2  2026-11-09  [Bench] Time target sampling in vllm bench forward (#66483)\n237d2ffd0  2026-10-25  [Benchmark] Add PCP support to vllm bench forward (#63613)\n2e8a5930f  2026-10-14  [Benchmark] Remove the temporary bench forward dummy loader (#61676)\n3788269c9  2026-10-19  [Benchmark][XPU] Support XPU in forward bench graph capture/profiling (#62375)\nc0b6f74be  2026-10-17  [Benchmark] Add per-case kernel profiles to vllm bench forward (#61692)\na7407ab44  2026-10-25  [Benchmark] Add steady-state PP support to bench forward (#63616)\n6282c4c5c  2026-10-27  [Bench] Default to Zipf routing for forward benchmarks with dummy weights (#64167)\ne3ba8d00d  2026-10-27  [Bugfix][Bench] Handle packed hybrid KV and speculative recurrent state (#63873)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c316",
+     "name": "show_commit",
+     "args": {
+      "ref": "61809",
+      "diff_path": "vllm/bench/forward.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2948,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 7091
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c316",
+     "name": "show_commit",
+     "content": "commit ad2688ab3\nmerged 2026-10-17T00:51:36-07:00\nauthor znzryb\nsubject [Bugfix] Validate draft-token capacity in forward benchmark (#61809)\n\nSigned-off-by: znzryb <znzryb34@gmail.com>\nCo-authored-by: Woosuk Kwon <woosuk@inferact.ai>\n\nfiles changed (3):\n  .agents/skills/model-microbenchmark/SKILL.md\n  tests/benchmarks/test_forward_cli.py\n  vllm/benchmarks/forward/main.py\n\ndiff of vllm/bench/forward.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "<tool_call>\n{\"name\": \"show_commit\", \"arguments={\"ref\": \"61809\", \"diff_path\": \"tests/benchmarks/test_forward_cli.py\"}}\n</tool_call>",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3157,
+    "output_tokens": 36,
+    "malformed_calls": 1,
+    "gen_ms": 7516
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c317",
+     "name": "show_commit",
+     "args": {
+      "ref": "61809",
+      "diff_path": "tests/benchmarks/test_forward_cli.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3216,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 7682
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c317",
+     "name": "show_commit",
+     "content": "commit ad2688ab3\nmerged 2026-10-17T00:51:36-07:00\nauthor znzryb\nsubject [Bugfix] Validate draft-token capacity in forward benchmark (#61809)\n\nSigned-off-by: znzryb <znzryb34@gmail.com>\nCo-authored-by: Woosuk Kwon <woosuk@inferact.ai>\n\nfiles changed (3):\n  .agents/skills/model-microbenchmark/SKILL.md\n  tests/benchmarks/test_forward_cli.py\n  vllm/benchmarks/forward/main.py\n\ndiff of tests/benchmarks/test_forward_cli.py:\ndiff --git a/tests/benchmarks/test_forward_cli.py b/tests/benchmarks/test_forward_cli.py\nindex 34f8e0c35..d44c6b946 100644\n--- a/tests/benchmarks/test_forward_cli.py\n+++ b/tests/benchmarks/test_forward_cli.py\n@@ -9,6 +9,7 @@ import numpy as np\n import pytest\n \n from vllm.benchmarks.forward.batch import build_batch\n+from vllm.benchmarks.forward.main import run_case\n from vllm.benchmarks.forward.shapes import jitter_kv_lens, parse_case\n from vllm.platforms import current_platform\n \n@@ -84,6 +85,18 @@ def test_jitter_kv_lens():\n         jitter_kv_lens(case, 0, 1000, 0)\n \n \n+@pytest.mark.parametrize(\"capacity\", [0, 2])\n+def test_bench_forward_rejects_oversized_verify(capacity):\n+    \"\"\"Reject drafts beyond the runner's buffer before launching CUDA kernels.\"\"\"\n+    runner = SimpleNamespace(num_speculative_steps=capacity)\n+    case = parse_case(\"verify=2*4@64:3\")\n+    with pytest.raises(\n+        ValueError,\n+        match=rf\"Case 'verify' needs 3 draft tokens.*supports {capacity}\",\n+    ):\n+        run_case(runner, case, SimpleNamespace())\n+\n+\n @pytest.mark.benchmark\n # TODO(woosuk): Support ROCm and re-enable this test there.\n @pytest.mark.skipif(\n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `ad2688ab3` (PR #61809) introduces a validation check in the `vllm bench forward` benchmark to reject cases that request draft tokens beyond the runner's capacity. This directly addresses the bug where a verify case exceeding draft capacity would trigger a CUDA illegal memory access. The test case `test_bench_forward_rejects_oversized_verify` confirms that the benchmark now raises a `ValueError` when the requested draft tokens exceed the runner's supported capacity, preventing CUDA ex",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3752,
+    "output_tokens": 196,
+    "malformed_calls": 0,
+    "gen_ms": 13016
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c318",
+     "name": "submit",
+     "args": {
+      "pr_number": 61809,
+      "confidence": "high",
+      "reason": "The commit adds a validation check in the forward benchmark to reject verify cases that request draft tokens beyond the runner's capacity. This prevents CUDA illegal memory access by raising a ValueError before CUDA execution, directly addressing the reported bug."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3884,
+    "output_tokens": 78,
+    "malformed_calls": 0,
+    "gen_ms": 10343
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c318",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

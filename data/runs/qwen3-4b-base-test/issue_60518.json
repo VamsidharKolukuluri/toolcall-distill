@@ -1,0 +1,179 @@
+{
+ "task_id": "issue:60518",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 69.56,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c181",
+     "name": "find_files",
+     "args": {
+      "pattern": "video"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2194,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "gen_ms": 5162
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c181",
+     "name": "find_files",
+     "content": "rust/src/chat/src/multimodal/video.rs\ntests/benchmarks/test_random_multimodal_dataset_video.py\ntests/entrypoints/multimodal/openai/chat_completion/test_audio_in_video.py\ntests/entrypoints/multimodal/openai/chat_completion/test_video.py\ntests/models/multimodal/generation/test_transformers_video.py\ntests/models/multimodal/processing/test_audio_in_video.py\ntests/models/multimodal/processing/test_llava_next_video.py\ntests/models/multimodal/processing/test_transformers_video.py\ntests/multimodal/media/test_video.py\ntests/multimodal/test_video.py\ntests/renderers/chat_utils/test_video.py\nvllm/assets/video.py\nvllm/model_executor/models/llava_next_video.py\nvllm/models/dots3_note/common/video.py\nvllm/multimodal/media/video.py\nvllm/multimodal/video.py\nvllm/multimodal/video_decoders/__init__.py\nvllm/multimodal/video_decoders/base.py\nvllm/multimodal/video_decoders/deepstream.py\nvllm/multimodal/video_decoders/opencv.py\nvllm/multimodal/video_decoders/pynvvideocodec.py\nvllm/multimodal/video_decoders/torchcodec.py\nvllm/multimodal/video_prune/__init__.py\nvllm/multimodal/video_prune/evs.py\nvllm/multimodal/video_prune/vidcom2.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c182",
+     "name": "search_commits",
+     "args": {
+      "query": "negative total_num_frames",
+      "path": "vllm/multimodal/video_decoders/opencv.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2558,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 6293
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c182",
+     "name": "search_commits",
+     "content": "No commits match (searched 2 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c183",
+     "name": "search_commits",
+     "args": {
+      "query": "negative total_num_frames",
+      "path": "vllm/multimodal/video.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2625,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 6644
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c183",
+     "name": "search_commits",
+     "content": "No commits match (searched 10 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c184",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/multimodal/video_decoders/opencv.py",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2689,
+    "output_tokens": 38,
+    "malformed_calls": 0,
+    "gen_ms": 7669
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c184",
+     "name": "file_history",
+     "content": "3f1b04e04  2026-10-18  [Bugfix] Fix Opencv video backend frames count missing for WebM video inputs (#61759)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c185",
+     "name": "show_commit",
+     "args": {
+      "ref": "61759",
+      "diff_path": "vllm/multimodal/video_decoders/opencv.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2828,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 6987
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c185",
+     "name": "show_commit",
+     "content": "commit 3f1b04e04\nmerged 2026-10-18T10:37:39Z\nauthor Isotr0py\nsubject [Bugfix] Fix Opencv video backend frames count missing for WebM video inputs (#61759)\n\nSigned-off-by: Isotr0py <Isotr0py@outlook.com>\n\nfiles changed (3):\n  tests/multimodal/test_video.py\n  tests/multimodal/utils.py\n  vllm/multimodal/video_decoders/opencv.py\n\ndiff of vllm/multimodal/video_decoders/opencv.py:\ndiff --git a/vllm/multimodal/video_decoders/opencv.py b/vllm/multimodal/video_decoders/opencv.py\nindex 3ca141c73..88d7fb837 100644\n--- a/vllm/multimodal/video_decoders/opencv.py\n+++ b/vllm/multimodal/video_decoders/opencv.py\n@@ -38,7 +38,9 @@ def decode_opencv(\n         int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)),\n         int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)),\n     )\n-    source = loader_cls._prepare_source(OpenCVVideoBackendMixin.get_video_metadata(cap))\n+    source = loader_cls._prepare_source(\n+        OpenCVVideoBackendMixin.get_video_metadata(data)\n+    )\n     frame_idx = loader_cls.compute_frames_index_to_sample(\n         source=source, target=target, **sampling_kwargs\n     )\n@@ -74,10 +76,34 @@ class OpenCVVideoBackendMixin:\n             raise ValueError(\"Could not open video stream\")\n         return cap\n \n+    @classmethod\n+    def demux_count_frames(cls, data: bytes) -> int:\n+        \"\"\"Count frames with OpenCV's demuxer-only mode.\"\"\"\n+        # NOTE: buf must stay referenced until after release().\n+        # OpenCV's Python stream binding does not safely own the stream object\n+        buf = BytesIO(data)\n+        demux_cap = cv2.VideoCapture(\n+            buf, cls.get_cv2_video_api(), [cv2.CAP_PROP_FORMAT, -1]\n+        )\n+        count = 0\n+        while demux_cap.grab():\n+            count += 1\n+        demux_cap.release()\n+        if count == 0:\n+            raise ValueError(\"Could not determine the number of video frames\")\n+        return count\n+\n     @staticmethod\n-    def get_video_metadata(cap: \"cv2.VideoCapture\") -> VideoSourceMetadata:\n+    def get_video_metadata(data: bytes) -> \n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `3f1b04e04` (PR #61759) fixes the issue by introducing a `demux_count_frames` method in the `OpenCVVideoBackendMixin` class that correctly counts frames for video inputs with no frame count or duration (like WebM/MKV written to a pipe or raw H.264). It avoids relying on `cap.get(cv2.CAP_PROP_FRAME_COUNT)` which returns negative values for such cases, instead using OpenCV's `grab()` to count frames properly. This ensures `total_num_frames` is positive and correctly reflects the actual ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3468,
+    "output_tokens": 320,
+    "malformed_calls": 1,
+    "gen_ms": 15347
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 61759, \"confidence\": \"high\", \"reason\": \"The commit introduces a new `demux_count_frames` method in `opencv.py` that correctly counts frames for malformed or piped video inputs (like WebM/MKV or raw H.264) by using OpenCV's `grab()` method. This fixes the negative `total_num_frames` issue reported in the bug, ensuring the frame count is positive and consistent with `ffprobe` results.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3618,
+    "output_tokens": 104,
+    "malformed_calls": 0,
+    "gen_ms": 10589
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 61759, \"confidence\": \"high\", \"reason\": \"The commit introduces a new `demux_count_frames` method in `opencv.py` that correctly counts frames for malformed or piped video inputs (like WebM/MKV or raw H.264) by using OpenCV's `grab()` method. This fixes the negative `total_num_frames` issue reported in the bug, ensuring the frame count is positive and consistent with `ffprobe` results.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3745,
+    "output_tokens": 104,
+    "malformed_calls": 0,
+    "gen_ms": 10711
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "task_id": "issue:60305",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 60310,
+  "confidence": "high",
+  "reason": "The commit db6e3cd8c (PR #60310) fixes the bug by correctly handling the case when max_log_len is unset. It removes the incorrect slicing with `[:-1]` and instead uses the full JSON body when max_log_len is None, ensuring the logged request body is valid JSON."
+ },
+ "failed": null,
+ "seconds": 20.02,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c152",
+     "name": "find_files",
+     "args": {
+      "pattern": "request_logger.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1672,
+    "output_tokens": 29,
+    "malformed_calls": 0,
+    "gen_ms": 3900
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c152",
+     "name": "find_files",
+     "content": "tests/entrypoints/serve/utils/test_request_logger.py\nvllm/entrypoints/serve/utils/request_logger.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c153",
+     "name": "search_commits",
+     "args": {
+      "query": "fix missing closing brace max-log-len unset",
+      "path": "vllm/entrypoints/serve/utils/request_logger.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1731,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 4287
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c153",
+     "name": "search_commits",
+     "content": "db6e3cd8c  2026-10-07  [Bugfix][Frontend] Log the full request body when max_log_len is unset (#60310)\n28282ffe3  2026-09-24  [Feature][Frontend] Request JSON body debug logging on `--enable-log-requests` flag (#58163)\n81e42c998  2026-10-15  [Feature][Frontend] Control the log level of request JSON body using env var (#60630)\n45d56c0ba  2026-09-25  [Core] Model console logging as CLI configuration (#57205)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c154",
+     "name": "show_commit",
+     "args": {
+      "ref": "60310",
+      "diff_path": "vllm/entrypoints/serve/utils/request_logger.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1963,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 4694
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c154",
+     "name": "show_commit",
+     "content": "commit db6e3cd8c\nmerged 2026-10-07T00:42:17Z\nauthor Sriraj\nsubject [Bugfix][Frontend] Log the full request body when max_log_len is unset (#60310)\n\nSigned-off-by: sricursion <sricursion@gmail.com>\nCo-authored-by: Flora Feng <4florafeng@gmail.com>\n\nfiles changed (2):\n  tests/entrypoints/serve/utils/test_request_logger.py\n  vllm/entrypoints/serve/utils/request_logger.py\n\ndiff of vllm/entrypoints/serve/utils/request_logger.py:\ndiff --git a/vllm/entrypoints/serve/utils/request_logger.py b/vllm/entrypoints/serve/utils/request_logger.py\nindex 09b27e067..6272054a1 100644\n--- a/vllm/entrypoints/serve/utils/request_logger.py\n+++ b/vllm/entrypoints/serve/utils/request_logger.py\n@@ -71,11 +71,10 @@ class RequestLogger:\n \n     def log_request_body(self, request: AnyRequest | AnyPoolingRequest) -> None:\n         if logger.isEnabledFor(logging.DEBUG):\n-            max_log_len = self.max_log_len if self.max_log_len is not None else -1\n             logger.debug(\n                 \"Request %s JSON body: %s\",\n                 getattr(request, \"request_id\", \"N/A\"),\n-                request.model_dump_json(exclude_unset=True)[:max_log_len],\n+                request.model_dump_json(exclude_unset=True)[: self.max_log_len],\n             )\n \n     def log_outputs(\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c155",
+     "name": "submit",
+     "args": {
+      "pr_number": 60310,
+      "confidence": "high",
+      "reason": "The commit db6e3cd8c (PR #60310) fixes the bug by correctly handling the case when max_log_len is unset. It removes the incorrect slicing with `[:-1]` and instead uses the full JSON body when max_log_len is None, ensuring the logged request body is valid JSON."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2380,
+    "output_tokens": 101,
+    "malformed_calls": 0,
+    "gen_ms": 7046
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c155",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

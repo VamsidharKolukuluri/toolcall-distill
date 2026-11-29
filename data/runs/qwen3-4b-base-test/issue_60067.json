@@ -1,0 +1,160 @@
+{
+ "task_id": "issue:60067",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 48039,
+  "confidence": "high",
+  "reason": "The commit e6fc81bc7 (PR #48039) fixes the scheduling issue for pooling requests by setting num_sampled_tokens_per_step to 0 for pooling runners, preventing the scheduler from reserving a token slot when prefilling. This directly addresses the bug where a pooling request with prompt length == max_model_len was never fully scheduled due to incorrect token reservation."
+ },
+ "failed": null,
+ "seconds": 49.96,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c89",
+     "name": "find_files",
+     "args": {
+      "pattern": "input_processor.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2071,
+    "output_tokens": 21,
+    "malformed_calls": 0,
+    "gen_ms": 4755
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c89",
+     "name": "find_files",
+     "content": "vllm/v1/engine/input_processor.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c90",
+     "name": "search_commits",
+     "args": {
+      "query": "pooling request max_model_len",
+      "path": "input_processor.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2115,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 5158
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c90",
+     "name": "search_commits",
+     "content": "e1e77a279  2026-10-27  [Bugfix] Bound prefix cache reuse by the first requested prompt score (#60960)\n986e21715  2026-09-21  [Feature] Add first-class KV hints request envelope for programmatic KV management (#53423)\n5abf85d27  2026-09-22  [Bugfix][Frontend] Validate mixed prompt embedding mask lengths (#57006)\n4800024b9  2026-09-22  [Security] Reject min_tokens that exceeds the filled max_tokens default (#57731)\n84e5f3eda  2026-09-15  [Bugfix] Validate routed-expert prompt offsets before engine submission (#56844)\ne319f86f1  2026-10-03  [Feature] Per-row candidate IDs for prefill token scoring (M2 of #56860) (#56984)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\nb721a4c70  2026-09-28  [Feature] Add fixed-token prefill scoring (#54335)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c91",
+     "name": "search_commits",
+     "args": {
+      "query": "max_model_len scheduling",
+      "path": "scheduler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2508,
+    "output_tokens": 30,
+    "malformed_calls": 0,
+    "gen_ms": 5937
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c91",
+     "name": "search_commits",
+     "content": "6697a7dd3  2026-09-23  [Scheduler] Tune --long-prefill-token-threshold adaptiveness (#58459)\n2840ca7a3  2026-09-28  [Bugfix][Scheduler] Preserve logprobs across streaming continuations (#57447)\nd28795f1a  2026-09-28  [Bugfix][Scheduler] Refresh max tokens for streaming continuations (#57676)\n947bd30e0  2026-11-04  [Bugfix][Scheduler] Respect disabled chunked prefill for multimodal requests (#65399)\n2f4a97590  2026-09-28  [Bugfix] Fix resumable request + async scheduling handoff race (#58259)\nf730a93d2  2026-09-17  [Scheduler] Add --max-num-active-seqs to cap RUNNING admission (#56758)\nc64b15cde  2026-09-21  [Scheduler] Soften Long Prefill Tokens Threshhold (#57951)\n0f2a15c92  2026-09-23  [Tests] Select V2 for diffusion scheduler unit tests (#58272)\n0b066293f  2026-09-09  [Core][KV Connector] Resolve connector block tables for every scheduled request (#54853)\ne6fc81bc7  2026-10-07  [Bugfix][Scheduler] Let pooling chunked prefill use full context (#48039)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c92",
+     "name": "show_commit",
+     "args": {
+      "ref": "e6fc81bc7",
+      "diff_path": "vllm/v1/core/sched/scheduler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2973,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 7300
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c92",
+     "name": "show_commit",
+     "content": "commit e6fc81bc7\nmerged 2026-10-07T07:32:00Z\nauthor Tommy\nsubject [Bugfix][Scheduler] Let pooling chunked prefill use full context (#48039)\n\nSigned-off-by: Tommy <tran.tommy@hotmail.com>\nSigned-off-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\nCo-authored-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\n\nfiles changed (3):\n  tests/v1/core/test_scheduler.py\n  tests/v1/core/utils.py\n  vllm/v1/core/sched/scheduler.py\n\ndiff of vllm/v1/core/sched/scheduler.py:\ndiff --git a/vllm/v1/core/sched/scheduler.py b/vllm/v1/core/sched/scheduler.py\nindex 8bdf91da8..f908a31a1 100644\n--- a/vllm/v1/core/sched/scheduler.py\n+++ b/vllm/v1/core/sched/scheduler.py\n@@ -147,9 +147,15 @@ class Scheduler(SchedulerInterface):\n             self.kv_events_config is not None\n             and self.kv_events_config.enable_kv_cache_events\n         )\n-        # Diffusion models may not sample any tokens for a denoising step.\n+        # Pooling and diffusion models do not append a sampled token after\n+        # prefill, so they should not reserve one context slot while scheduling.\n         self.num_sampled_tokens_per_step = (\n-            1 if not vllm_config.model_config.is_diffusion else 0\n+            0\n+            if (\n+                vllm_config.model_config.runner_type == \"pooling\"\n+                or vllm_config.model_config.is_diffusion\n+            )\n+            else 1\n         )\n \n         # Create KVConnector for the Scheduler. Note that each Worker\n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `e6fc81bc7` (PR #48039) directly addresses the bug by fixing the scheduling behavior for pooling requests. It modifies the `num_sampled_tokens_per_step` logic to set it to 0 for pooling requests, which prevents the scheduler from reserving a sampled token slot during prefill. This change ensures that when a pooling request has a prompt length equal to `max_model_len`, it is not clamped by the `num_sampled_tokens_per_step` reservation, allowing the request to fully schedule and complet",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3490,
+    "output_tokens": 254,
+    "malformed_calls": 0,
+    "gen_ms": 15112
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c93",
+     "name": "submit",
+     "args": {
+      "pr_number": 48039,
+      "confidence": "high",
+      "reason": "The commit e6fc81bc7 (PR #48039) fixes the scheduling issue for pooling requests by setting num_sampled_tokens_per_step to 0 for pooling runners, preventing the scheduler from reserving a token slot when prefilling. This directly addresses the bug where a pooling request with prompt length == max_model_len was never fully scheduled due to incorrect token reservation."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3627,
+    "output_tokens": 114,
+    "malformed_calls": 0,
+    "gen_ms": 11621
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c93",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "task_id": "issue:61709",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 70.14,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c308",
+     "name": "find_files",
+     "args": {
+      "pattern": "opt.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2125,
+    "output_tokens": 28,
+    "malformed_calls": 0,
+    "gen_ms": 5002
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c308",
+     "name": "find_files",
+     "content": "tests/models/quantization/test_modelopt.py\ntests/plugins/vllm_add_dummy_model/vllm_add_dummy_model/my_opt.py\ntests/quantization/test_modelopt.py\nvllm/model_executor/layers/quantization/modelopt.py\nvllm/model_executor/models/opt.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c309",
+     "name": "search_commits",
+     "args": {
+      "query": "fix prompt embeds opt",
+      "path": "vllm/model_executor/models/opt.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2218,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 5421
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c309",
+     "name": "search_commits",
+     "content": "2b8a5495a  2026-09-18  [Mypy] Fix mypy typing for N/O models (#54142)\ndf5668e5c  2026-09-30  [XPU] Dispatch nn.LayerNorm to fused SYCL kernel via CustomOp (#57172)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c310",
+     "name": "search_commits",
+     "args": {
+      "query": "fix prompt embeds opt hidden_size",
+      "path": "vllm/model_executor/models/opt.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2353,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 5733
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c310",
+     "name": "search_commits",
+     "content": "2b8a5495a  2026-09-18  [Mypy] Fix mypy typing for N/O models (#54142)\ndf5668e5c  2026-09-30  [XPU] Dispatch nn.LayerNorm to fused SYCL kernel via CustomOp (#57172)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c311",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/models/opt.py",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2490,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 5891
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c311",
+     "name": "file_history",
+     "content": "df5668e5c  2026-09-30  [XPU] Dispatch nn.LayerNorm to fused SYCL kernel via CustomOp (#57172)\n2b8a5495a  2026-09-18  [Mypy] Fix mypy typing for N/O models (#54142)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c312",
+     "name": "search_commits",
+     "args": {
+      "query": "prompt embeds hidden_size 512",
+      "path": "vllm/renderers/embed_utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2621,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 6365
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c312",
+     "name": "search_commits",
+     "content": "92dc3dd39  2026-10-16  [Bugfix] Honor OPT token embedding width for prompt embeddings (#61736)\n323a29d8f  2026-09-16  [Bugfix] Unreadable `prompt_embeds` payload should be a 400, not a 500 (#55451)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c313",
+     "name": "show_commit",
+     "args": {
+      "ref": "61736",
+      "diff_path": "vllm/renderers/embed_utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2770,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 6642
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c313",
+     "name": "show_commit",
+     "content": "commit 92dc3dd39\nmerged 2026-10-16T04:41:50Z\nauthor maithilijoshi20\nsubject [Bugfix] Honor OPT token embedding width for prompt embeddings (#61736)\n\nSigned-off-by: maithilijoshi20 <maithilij2003@gmail.com>\nCo-authored-by: Cyrus Leung <tlleungac@connect.ust.hk>\n\nfiles changed (9):\n  tests/entrypoints/openai/completion/test_prompt_validation.py\n  tests/models/language/generation/test_common.py\n  tests/models/registry.py\n  tests/renderers/chat_utils/test_prompt_embeds.py\n  tests/renderers/test_completions.py\n  tests/renderers/test_prompt_embeds_payload_validation.py\n  tests/tokenizers_/test_detokenize.py\n  vllm/config/model.py\n  vllm/renderers/embed_utils.py\n\ndiff of vllm/renderers/embed_utils.py:\ndiff --git a/vllm/renderers/embed_utils.py b/vllm/renderers/embed_utils.py\nindex 981aeee3f..69ff920fa 100644\n--- a/vllm/renderers/embed_utils.py\n+++ b/vllm/renderers/embed_utils.py\n@@ -91,11 +91,17 @@ def safe_load_prompt_embeds(\n             parameter=\"prompt_embeds\",\n         )\n \n-    # Pin each tensor to the model's hidden_size. Validating here\n+    # Pin each tensor to the model's text embedding width. Validating here\n     # also transitively guarantees cross-tensor consistency for requests that\n     # include multiple `prompt_embeds` parts, which is required by downstream\n     # concatenation in `_build_mixed_prompt_embeds`.\n-    expected_hidden_size = model_config.get_hidden_size()\n+    # OPT projects token embeddings to hidden_size inside its decoder. CLIP\n+    # and SigLIP still accept text embeddings at hidden_size, not projection_dim.\n+    expected_hidden_size = getattr(\n+        model_config.hf_text_config,\n+        \"word_embed_proj_dim\",\n+        model_config.get_hidden_size(),\n+    )\n     if tensor.shape[1] != expected_hidden_size:\n         raise VLLMValidationError(\n             f\"`prompt_embeds` hidden_size {tensor.shape[1]} does not match \"\n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `92dc3dd39` (PR #61736) fixes the bug by correctly handling the `prompt_embeds` size for OPT models. It changes the logic in `vllm/renderers/embed_utils.py` to use `word_embed_proj_dim` from the HF text config instead of `hidden_size` when validating prompt embeddings. This ensures that when `word_embed_proj_dim=512` (as in OPT-350m), the prompt embeddings are validated against 512, preventing the shape mismatch error during `project_in` operations.\n\nThis directly addresses the report",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3335,
+    "output_tokens": 320,
+    "malformed_calls": 1,
+    "gen_ms": 14903
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 61736, \"confidence\": \"high\", \"reason\": \"The commit fixes the bug by correctly using `word_embed_proj_dim` instead of `hidden_size` when validating prompt embeddings in OPT models. This resolves the shape mismatch error when `word_embed_proj_dim=512` but `hidden_size=1024`.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3486,
+    "output_tokens": 78,
+    "malformed_calls": 0,
+    "gen_ms": 9300
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 61736, \"confidence\": \"high\", \"reason\": \"The commit fixes the bug by correctly using `word_embed_proj_dim` instead of `hidden_size` when validating prompt embeddings in OPT models. This resolves the shape mismatch error when `word_embed_proj_dim=512` but `hidden_size=1024`.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3587,
+    "output_tokens": 78,
+    "malformed_calls": 0,
+    "gen_ms": 9651
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

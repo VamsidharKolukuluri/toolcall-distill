@@ -1,0 +1,205 @@
+{
+ "task_id": "issue:59605",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 92.62,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c9",
+     "name": "find_files",
+     "args": {
+      "pattern": "qwen4_exp"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2427,
+    "output_tokens": 30,
+    "malformed_calls": 0,
+    "gen_ms": 5623
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c9",
+     "name": "find_files",
+     "content": "csrc/qwen4_exp/hc_up_gate_mix.cu\ntests/evals/qwen4_exp/README.md\ntests/evals/qwen4_exp/__init__.py\ntests/evals/qwen4_exp/configs/Qwen3.8-Flash-Next-FP8-rocm.yaml\ntests/evals/qwen4_exp/configs/Qwen3.8-Flash-Next-FP8.yaml\ntests/evals/qwen4_exp/configs/models-b200.txt\ntests/evals/qwen4_exp/configs/models-h200.txt\ntests/evals/qwen4_exp/configs/models-rocm.txt\ntests/evals/qwen4_exp/conftest.py\ntests/evals/qwen4_exp/test_accuracy.py\ntests/models/qwen4_exp/__init__.py\ntests/models/qwen4_exp/test_config.py\ntests/models/qwen4_exp/test_hc_ops.py\ntests/models/qwen4_exp/test_hc_ops_amd.py\ntests/models/qwen4_exp/test_mega_moe.py\ntests/models/qwen4_exp/test_ple.py\ntests/models/qwen4_exp/test_qsa_amd.py\ntests/models/qwen4_exp/test_qsa_prepare.py\ntests/models/qwen4_exp/test_qsa_prepare_amd.py\ntests/models/qwen4_exp/test_qsa_reference.py\ntests/models/qwen4_exp/test_tpsp.py\nvllm/model_executor/warmup/qwen4_exp_qsa_warmup.py\nvllm/models/qwen4_exp/__init__.py\nvllm/models/qwen4_exp/amd/__init__.py\nvllm/models/qwen4_exp/amd/hyperconnection.py\nvllm/models/qwen4_exp/amd/low_latency_gemm.py\nvllm/models/qwen4_exp/amd/model.py\nvllm/models/qwen4_exp/amd/model_state.py\nvllm/models/qwen4_exp/amd/mtp.py\nvllm/models/qwen4_exp/amd/ops/__init__.py\nvllm/models/qwen4_exp/amd/ops/hc.py\nvllm/models/qwen4_exp/amd/ops/qsa.py\nvllm/models/qwen4_exp/amd/ops/qsa_prepare.py\nvllm/models/qwen4_exp/amd/ops/sequence_parallel.py\nvllm/models/qwen4_exp/amd/ple_layer.py\nvllm/models/qwen4_exp/amd/qsa.py\nvllm/models/qwen4_exp/amd/qsa_indexer.py\nvllm/models/qwen4_exp/common/__init__.py\nvllm/models/qwen4_exp/common/hyperconnection.py\nvllm/models/qwen4_exp/common/ngram_embedding.py\n... 26 more"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c10",
+     "name": "search_commits",
+     "args": {
+      "query": "SM12x qwen4_exp",
+      "path": "qwen4_exp"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3055,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 7242
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c10",
+     "name": "search_commits",
+     "content": "No commits match (searched 92 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c11",
+     "name": "search_commits",
+     "args": {
+      "query": "SM12x gemm qwen4_exp",
+      "path": "qwen4_exp"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3118,
+    "output_tokens": 38,
+    "malformed_calls": 0,
+    "gen_ms": 7348
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c11",
+     "name": "search_commits",
+     "content": "f590eb244  2026-10-02  [Perf][Qwen4Exp] Add SM121 TP=1 skinny-GEMM plans (#59753)\n4ed438b79  2026-10-01  [Perf][Qwen4Exp] Add SM100 low-latency decode GEMM plans (#59214)\n55b80221e  2026-10-05  [Perf][Qwen4Exp] Keep the HC up projection on the skinny GEMM path (#60027)\nc04c79e50  2026-10-05  [Performance] Add SM121 TP=2 skinny-GEMM plans (#59632)\n3765000a3  2026-10-29  [Perf][Qwen3.8] Add SM100 skinny GEMM plans for TP=1 (#64482)\n900b8b08e  2026-10-31  [Perf][Qwen3.8] Add SM103 skinny GEMM plans for TP=1 (#64650)\n82e89e994  2026-10-09  [Perf][Qwen4Exp] Retune H200 M=4 merged QSA LL-GEMM plan (#60776)\n042ab0305  2026-10-05  [Perf][Qwen4Exp] Merge QSA QKVG and indexer QK projections (#59533)\n96fc2da31  2026-10-13  [Perf][Qwen4Exp] Add SM121 TP=2 merged QSA projection plans (#61437)\n5ea76f99b  2026-11-09  [Model][Qwen4Exp] Run routed experts on DeepGEMM MegaMoE (MXFP8 or MXFP4) (#64315)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c12",
+     "name": "show_commit",
+     "args": {
+      "ref": "f590eb244",
+      "diff_path": "vllm/models/qwen4_exp/amd/low_latency_gemm.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3678,
+    "output_tokens": 48,
+    "malformed_calls": 0,
+    "gen_ms": 8962
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c12",
+     "name": "show_commit",
+     "content": "commit f590eb244\nmerged 2026-10-02T17:17:45Z\nauthor Stefano Castagnetta\nsubject [Perf][Qwen4Exp] Add SM121 TP=1 skinny-GEMM plans (#59753)\n\nSigned-off-by: Stefano Castagnetta <scastagnetta@nvidia.com>\nCo-authored-by: Benjamin Chislett <bchislett@nvidia.com>\n\nfiles changed (2):\n  tests/kernels/test_bf16_skinny_gemm.py\n  vllm/models/qwen4_exp/nvidia/low_latency_gemm.py\n\ndiff of vllm/models/qwen4_exp/amd/low_latency_gemm.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c13",
+     "name": "show_commit",
+     "args": {
+      "ref": "c04c79e50",
+      "diff_path": "vllm/models/qwen4_exp/amd/low_latency_gemm.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3912,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "gen_ms": 9710
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c13",
+     "name": "show_commit",
+     "content": "commit c04c79e50\nmerged 2026-10-05T18:27:51+08:00\nauthor sudhanshu shukla\nsubject [Performance] Add SM121 TP=2 skinny-GEMM plans (#59632)\n\nSigned-off-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: Thien Tran <gau.nernst@yahoo.com.sg>\n\nfiles changed (1):\n  vllm/models/qwen4_exp/nvidia/low_latency_gemm.py\n\ndiff of vllm/models/qwen4_exp/amd/low_latency_gemm.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c14",
+     "name": "show_commit",
+     "args": {
+      "ref": "59632"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4182,
+    "output_tokens": 23,
+    "malformed_calls": 0,
+    "gen_ms": 9922
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c14",
+     "name": "show_commit",
+     "content": "commit c04c79e50\nmerged 2026-10-05T18:27:51+08:00\nauthor sudhanshu shukla\nsubject [Performance] Add SM121 TP=2 skinny-GEMM plans (#59632)\n\nSigned-off-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: Thien Tran <gau.nernst@yahoo.com.sg>\n\nfiles changed (1):\n  vllm/models/qwen4_exp/nvidia/low_latency_gemm.py"
+    }
+   ]
+  },
+  {
+   "text": "The commit `c04c79e50` (PR #59632) adds SM121 TP=2 skinny-GEMM plans, directly addressing the issue where Qwen4Exp on SM121 (GB10) was falling back to cuBLAS SM80 kernels. The bug report specifically mentions that TP2 decode steps on SM121 were not using SM12x plans, and this commit introduces the necessary plans for TP=2 on SM121, which matches the reported performance improvement in the profile.\n\nConfidence: high  \nReason: The commit directly addresses the missing SM12x plans for TP2 in Qwen4E",
+   "calls": [],
+   "usage": {
+    "input_tokens": 4398,
+    "output_tokens": 281,
+    "malformed_calls": 0,
+    "gen_ms": 17283
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 59632, \"confidence\": \"high\", \"reason\": \"The commit c04c79e50 (PR #59632) adds SM121 TP=2 skinny-GEMM plans, directly fixing the issue where Qwen4Exp on SM121 (GB10) was falling back to cuBLAS SM80 kernels. This matches the bug report's description of missing SM12x plans for TP2 decode steps.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 4565,
+    "output_tokens": 107,
+    "malformed_calls": 0,
+    "gen_ms": 12875
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 59632, \"confidence\": \"high\", \"reason\": \"The commit c04c79e50 (PR #59632) adds SM121 TP=2 skinny-GEMM plans, directly fixing the issue where Qwen4Exp on SM121 (GB10) was falling back to cuBLAS SM80 kernels. This matches the bug report's description of missing SM12x plans for TP2 decode steps.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 4695,
+    "output_tokens": 107,
+    "malformed_calls": 0,
+    "gen_ms": 13509
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

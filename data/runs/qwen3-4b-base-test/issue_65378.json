@@ -1,0 +1,151 @@
+{
+ "task_id": "issue:65378",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 56.48,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c598",
+     "name": "find_files",
+     "args": {
+      "pattern": "extensible_kv_cache"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2199,
+    "output_tokens": 30,
+    "malformed_calls": 0,
+    "gen_ms": 4935
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c598",
+     "name": "find_files",
+     "content": "tests/v1/worker/test_extensible_kv_cache.py\nvllm/v1/worker/extensible_kv_cache.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c599",
+     "name": "search_commits",
+     "args": {
+      "query": "extensible kv cache integrated gpu free memory",
+      "path": "extensible_kv_cache"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2259,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 5191
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c599",
+     "name": "search_commits",
+     "content": "fd0c471b3  2026-11-08  [Bugfix][ROCm] Size the extensible KV cache from exact VRAM use, not 2 MB-rounded free memory (#63401)\n260b0c6d7  2026-11-03  [Bugfix] Size the extensible KV cache from UMA-corrected free memory (#65413)\na8e96e18b  2026-11-06  [Bugfix] Fix startup illegal memory access from unaligned extensible KV cache segments (#65554)\nd7aa780f1  2026-11-04  [Bugfix][CUDA] Use CUDA memory accounting for integrated GPUs on WSL (#64782)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\nbb86df34d  2026-11-03  [Bugfix][ROCm] Raise the extensible KV cache margin floor to 3 GiB (#65418)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c600",
+     "name": "show_commit",
+     "args": {
+      "ref": "65413"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2706,
+    "output_tokens": 23,
+    "malformed_calls": 0,
+    "gen_ms": 5865
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c600",
+     "name": "show_commit",
+     "content": "commit 260b0c6d7\nmerged 2026-11-03T23:57:42Z\nauthor Alberto Massidda\nsubject [Bugfix] Size the extensible KV cache from UMA-corrected free memory (#65413)\n\nSigned-off-by: Alberto Massidda <amassidda@nvidia.com>\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Alberto Massidda <amassidda@nvidia.com>\nCo-authored-by: Claude Fable 5.1 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (6):\n  tests/utils_/test_mem_utils.py\n  tests/v1/worker/test_extensible_kv_cache.py\n  vllm/platforms/cuda.py\n  vllm/platforms/interface.py\n  vllm/utils/mem_utils.py\n  vllm/v1/worker/extensible_kv_cache.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c601",
+     "name": "show_commit",
+     "args": {
+      "ref": "65413",
+      "diff_path": "vllm/v1/worker/extensible_kv_cache.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2965,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 6825
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c601",
+     "name": "show_commit",
+     "content": "commit 260b0c6d7\nmerged 2026-11-03T23:57:42Z\nauthor Alberto Massidda\nsubject [Bugfix] Size the extensible KV cache from UMA-corrected free memory (#65413)\n\nSigned-off-by: Alberto Massidda <amassidda@nvidia.com>\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: Alberto Massidda <amassidda@nvidia.com>\nCo-authored-by: Claude Fable 5.1 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (6):\n  tests/utils_/test_mem_utils.py\n  tests/v1/worker/test_extensible_kv_cache.py\n  vllm/platforms/cuda.py\n  vllm/platforms/interface.py\n  vllm/utils/mem_utils.py\n  vllm/v1/worker/extensible_kv_cache.py\n\ndiff of vllm/v1/worker/extensible_kv_cache.py:\ndiff --git a/vllm/v1/worker/extensible_kv_cache.py b/vllm/v1/worker/extensible_kv_cache.py\nindex fdeadee49..e559c003d 100644\n--- a/vllm/v1/worker/extensible_kv_cache.py\n+++ b/vllm/v1/worker/extensible_kv_cache.py\n@@ -24,7 +24,7 @@ from vllm.multimodal.gpu_ipc_memory import reserve_mm_ipc_gpu_memory\n from vllm.platforms import current_platform\n from vllm.utils.extensible_tensor import ExtensibleTensor\n from vllm.utils.math_utils import round_up\n-from vllm.utils.mem_utils import format_gib\n+from vllm.utils.mem_utils import device_memory_info, format_gib\n from vllm.v1.hisparse.binding import rebind_hisparse_device_caches\n from vllm.v1.kv_cache_interface import (\n     KVCacheConfig,\n@@ -255,7 +255,7 @@ class ExtensibleKVCache:\n         a share of the headroom, never below what is already committed nor\n         above the capacity.\n         \"\"\"\n-        free_memory, _ = torch.accelerator.get_memory_info(self.buffer.device)\n+        free_memory, _ = device_memory_info(self.buffer.device)\n         headroom = free_memory + self.physical_bytes\n         reserve = max(\n             self.reserved_headroom_bytes,\n@@ -570,7 +570,7 @@ def measure_kv_cache_blocks(\n     torch.accelerator.synchronize()\n     gc.collect()\n     torch.accelerator.empty_cache()\n-    free_memory, _ = torch.accelerator.get_memory_info\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `260b0c6d7` (PR #65413) directly addresses the bug by replacing `torch.accelerator.get_memory_info` with `device_memory_info`, which uses the corrected free memory accounting for integrated GPUs (UMA). This ensures that reclaimable page cache is properly accounted for, fixing the undersizing of the KV cache on UMA GPUs.\n\nThe change in `extensible_kv_cache.py` ensures that the free memory used for KV cache sizing is derived from `device_memory_info`, which is consistent with the `psuti",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3627,
+    "output_tokens": 253,
+    "malformed_calls": 0,
+    "gen_ms": 13205
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 65413, \"confidence\": \"high\", \"reason\": \"The commit fixes the root cause by replacing raw CUDA memory queries with `device_memory_info` in the extensible KV cache sizing logic, ensuring UMA page cache is properly accounted for. This matches the bug report's description of undersizing due to ignoring reclaimable page cache in `cudaMemGetInfo`.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3767,
+    "output_tokens": 84,
+    "malformed_calls": 0,
+    "gen_ms": 9677
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 65413, \"confidence\": \"high\", \"reason\": \"The commit fixes the root cause by replacing raw CUDA memory queries with `device_memory_info` in the extensible KV cache sizing logic, ensuring UMA page cache is properly accounted for. This matches the bug report's description of undersizing due to ignoring reclaimable page cache in `cudaMemGetInfo`.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3874,
+    "output_tokens": 84,
+    "malformed_calls": 0,
+    "gen_ms": 9987
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

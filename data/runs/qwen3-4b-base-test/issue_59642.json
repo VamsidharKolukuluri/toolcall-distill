@@ -1,0 +1,152 @@
+{
+ "task_id": "issue:59642",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 58.84,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c7",
+     "name": "find_files",
+     "args": {
+      "pattern": "rejection_sampler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2071,
+    "output_tokens": 30,
+    "malformed_calls": 0,
+    "gen_ms": 4996
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c7",
+     "name": "find_files",
+     "content": "vllm/v1/worker/gpu/spec_decode/rejection_sampler.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c8",
+     "name": "search_commits",
+     "args": {
+      "query": "MTP acceptance rate 0.000",
+      "path": "rejection_sampler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2122,
+    "output_tokens": 38,
+    "malformed_calls": 0,
+    "gen_ms": 5359
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c8",
+     "name": "search_commits",
+     "content": "70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)\n26cbb47d4  2026-10-26  [Spec Decode][Sampling] Batch-sharded draft logits (#63554)\naed894c19  2026-09-12  [6/N][warmup][DSv4] Migrate sampling, and DFlash JIT kernels (#56323)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c9",
+     "name": "show_commit",
+     "args": {
+      "ref": "59359",
+      "diff_path": "vllm/v1/worker/gpu/spec_decode/rejection_sampler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2302,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 6003
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c9",
+     "name": "show_commit",
+     "content": "commit 70be6aae1\nmerged 2026-10-01T13:51:39+08:00\nauthor vx120\nsubject [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)\n\nSigned-off-by: Cuiping Cheng <chengcuipingswu@163.com>\nSigned-off-by: aoshen02 <aoshen@inferact.ai>\nCo-authored-by: Cuiping Cheng <chengcuipingswu@163.com>\nCo-authored-by: aoshen02 <aoshen@inferact.ai>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (13):\n  docs/training/sampling_mask.md\n  tests/test_config.py\n  tests/v1/core/test_scheduler.py\n  tests/v1/engine/test_output_processor.py\n  tests/v1/test_outputs.py\n  tests/v1/worker/test_gpu_rejection_sampler_chunking.py\n  vllm/config/vllm.py\n  vllm/v1/engine/output_processor.py\n  vllm/v1/outputs.py\n  vllm/v1/worker/gpu/async_utils.py\n  vllm/v1/worker/gpu/sample/output.py\n  vllm/v1/worker/gpu/sample/sampler.py\n  vllm/v1/worker/gpu/spec_decode/rejection_sampler.py\n\ndiff of vllm/v1/worker/gpu/spec_decode/rejection_sampler.py:\ndiff --git a/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py b/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py\nindex 1983126b7..b96007b6c 100644\n--- a/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py\n+++ b/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py\n@@ -18,7 +18,7 @@ from vllm.v1.worker.gpu.input_batch import (\n )\n from vllm.v1.worker.gpu.metrics.logits import get_num_nans\n from vllm.v1.worker.gpu.sample.logprob import compute_topk_scores\n-from vllm.v1.worker.gpu.sample.output import SamplerOutput\n+from vllm.v1.worker.gpu.sample.output import SamplerOutput, SamplingMaskTensors\n from vllm.v1.worker.gpu.sample.sampler import Sampler\n from vllm.v1.worker.gpu.sample.states import NO_LOGPROBS\n from vllm.v1.worker.gpu.spec_decode.rejection_sampler_utils import (\n@@ -296,7 +296,12 @@ class RejectionSampler:\n         max_chunk_logits: int,\n         max_num_logprobs: int,\n         verify_draft_sampled: torch.Tensor | None = None,\n-    ) -> tuple[torch.Tensor, torch.Tensor, LogprobsTensors | None]:\n+    ) -> tuple[\n+        \n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c10",
+     "name": "search_commits",
+     "args": {
+      "query": "MTP acceptance rate 0.000",
+      "path": "vllm/v1/worker/gpu/spec_decode/rejection_sampler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3015,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "gen_ms": 7649
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c10",
+     "name": "search_commits",
+     "content": "70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)\n26cbb47d4  2026-10-26  [Spec Decode][Sampling] Batch-sharded draft logits (#63554)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `70be6aae1` introduces support for sampling mask replay in MRV2 MTP, which directly addresses the MTP acceptance rate issue. The bug report describes a scenario where the per-position acceptance rate is exactly `0.000` for most of the run, indicating a failure in the acceptance logic. This commit modifies the `rejection_sampler.py` file to support sampling mask replay, which is critical for proper MTP (Multi-Turn Prediction) acceptance computation.\n\nThe fact that the symptom (exactly ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3159,
+    "output_tokens": 279,
+    "malformed_calls": 0,
+    "gen_ms": 13583
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 59359, \"confidence\": \"high\", \"reason\": \"The commit 70be6aae1 (PR #59359) introduces sampling mask replay for MRV2 MTP in the rejection sampler, directly addressing the root cause of zero acceptance rates. The bug report specifically mentions MTP acceptance rate being exactly 0.000, which aligns with the failure mode of missing sampling mask handling. This change enables proper acceptance computation by replaying sampling masks, fixing the categorical zero acceptance issue.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3293,
+    "output_tokens": 116,
+    "malformed_calls": 0,
+    "gen_ms": 9932
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 59359, \"confidence\": \"high\", \"reason\": \"The commit 70be6aae1 (PR #59359) introduces sampling mask replay for MRV2 MTP in the rejection sampler, directly addressing the root cause of zero acceptance rates. The bug report specifically mentions MTP acceptance rate being exactly 0.000, which aligns with the failure mode of missing sampling mask handling. This change enables proper acceptance computation by replaying sampling masks, fixing the categorical zero acceptance issue.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3432,
+    "output_tokens": 116,
+    "malformed_calls": 0,
+    "gen_ms": 10318
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

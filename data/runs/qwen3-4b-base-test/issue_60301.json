@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:60301",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 60306,
+  "confidence": "high",
+  "reason": "The commit fixes the bug by modifying the scheduler to include all running requests (including those skipped due to pipeline parallelism) when counting LoRA adapters, ensuring the assertion `len(scheduled_loras) <= max_loras` is never violated."
+ },
+ "failed": null,
+ "seconds": 37.28,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c131",
+     "name": "find_files",
+     "args": {
+      "pattern": "scheduler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1999,
+    "output_tokens": 28,
+    "malformed_calls": 0,
+    "gen_ms": 4632
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c131",
+     "name": "find_files",
+     "content": "tests/distributed/test_eplb_migration_scheduler.py\ntests/v1/core/test_async_scheduler.py\ntests/v1/core/test_scheduler.py\ntests/v1/ec_connector/unit/cpu/scheduler/test_scheduler.py\ntests/v1/kv_connector/unit/moriio/test_moriio_hma_scheduler.py\ntests/v1/kv_connector/unit/offloading_connector/test_scheduler.py\ntests/v1/kv_connector/unit/test_mooncake_store_scheduler.py\ntests/v1/simple_kv_offload/test_scheduler.py\nvllm/config/scheduler.py\nvllm/distributed/ec_transfer/ec_connector/mooncake/scheduler.py\nvllm/distributed/eplb/migration_scheduler.py\nvllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/scheduler.py\nvllm/distributed/kv_transfer/kv_connector/v1/nixl/base_scheduler.py\nvllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py\nvllm/distributed/kv_transfer/kv_connector/v1/nixl/push_scheduler.py\nvllm/distributed/kv_transfer/kv_connector/v1/nixl/scheduler.py\nvllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py\nvllm/distributed/kv_transfer/kv_connector/v1/umbp/scheduler.py\nvllm/v1/core/sched/async_scheduler.py\nvllm/v1/core/sched/diffusion_scheduler.py\nvllm/v1/core/sched/scheduler.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c132",
+     "name": "search_commits",
+     "args": {
+      "query": "assert len(scheduled_loras) <= max_loras",
+      "path": "vllm/v1/core/sched/scheduler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2349,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 5792
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c132",
+     "name": "search_commits",
+     "content": "3e58641d1  2026-10-22  [Bugfix][Core] Count unscheduled running requests toward max_loras (#60306)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c133",
+     "name": "show_commit",
+     "args": {
+      "ref": "60306",
+      "diff_path": "vllm/v1/core/sched/scheduler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2452,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 5879
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c133",
+     "name": "show_commit",
+     "content": "commit 3e58641d1\nmerged 2026-10-22T10:58:40+08:00\nauthor Sriraj\nsubject [Bugfix][Core] Count unscheduled running requests toward max_loras (#60306)\n\nSigned-off-by: sricursion <sricursion@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: linitra24 <renshuang.zhou@daocloud.io>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/v1/core/test_scheduler.py\n  tests/v1/core/utils.py\n  vllm/v1/core/sched/scheduler.py\n\ndiff of vllm/v1/core/sched/scheduler.py:\ndiff --git a/vllm/v1/core/sched/scheduler.py b/vllm/v1/core/sched/scheduler.py\nindex 3e475a85a..2dc738587 100644\n--- a/vllm/v1/core/sched/scheduler.py\n+++ b/vllm/v1/core/sched/scheduler.py\n@@ -941,12 +941,13 @@ class Scheduler(SchedulerInterface):\n                     duplicate_encoder_inputs,\n                 )\n \n-        # Record the LoRAs in scheduled_running_reqs\n+        # Record the LoRAs of all running requests, including those not\n+        # scheduled in this step, which can join a later batch.\n         scheduled_loras: set[int] = set()\n         if self.lora_config:\n             scheduled_loras = set(\n                 req.lora_request.lora_int_id\n-                for req in scheduled_running_reqs\n+                for req in self.running\n                 if req.lora_request and req.lora_request.lora_int_id > 0\n             )\n             assert len(scheduled_loras) <= self.lora_config.max_loras\n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `3e58641d1` (PR #60306) directly addresses the bug by modifying the logic in `vllm/v1/core/sched/scheduler.py` to include all running requests\u2014regardless of whether they are scheduled in the current step\u2014when counting LoRA adapters. This ensures that the assertion `len(scheduled_loras) <= max_loras` is no longer violated when pipeline parallelism causes a request's output to return and be scheduled together with a waiting request.\n\nThe fix changes the code from only considering `sched",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2937,
+    "output_tokens": 237,
+    "malformed_calls": 0,
+    "gen_ms": 11598
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c134",
+     "name": "submit",
+     "args": {
+      "pr_number": 60306,
+      "confidence": "high",
+      "reason": "The commit fixes the bug by modifying the scheduler to include all running requests (including those skipped due to pipeline parallelism) when counting LoRA adapters, ensuring the assertion `len(scheduled_loras) <= max_loras` is never violated."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3079,
+    "output_tokens": 83,
+    "malformed_calls": 0,
+    "gen_ms": 9291
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c134",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

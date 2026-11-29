@@ -1,0 +1,186 @@
+{
+ "task_id": "issue:64845",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 64885,
+  "confidence": "high",
+  "reason": "The commit adds `matryoshka_dimensions` to `EmbeddingGemma2ModelConfig` when not already set, enabling support for dimensions 128, 256, 512, and 768 without requiring `--hf-overrides`. This directly fixes the bug where the model rejected valid Matryoshka dimensions by default."
+ },
+ "failed": null,
+ "seconds": 47.99,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c547",
+     "name": "find_files",
+     "args": {
+      "pattern": "EmbeddingGemma2ModelConfig"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1999,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 4982
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c547",
+     "name": "find_files",
+     "content": "No files match 'EmbeddingGemma2ModelConfig'."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c548",
+     "name": "find_files",
+     "args": {
+      "pattern": "embeddinggemma"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2049,
+    "output_tokens": 21,
+    "malformed_calls": 0,
+    "gen_ms": 4681
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c548",
+     "name": "find_files",
+     "content": "No files match 'embeddinggemma'."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c549",
+     "name": "search_commits",
+     "args": {
+      "query": "EmbeddingGemma matryoshka dimensions",
+      "path": "vllm/model_executor/models"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2091,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 5273
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c549",
+     "name": "search_commits",
+     "content": "fce61a05a  2026-11-06  [Bugfix][Pooling] Enable Matryoshka dimensions for EmbeddingGemma 2 (#64885)\nb803edbc9  2026-10-07  [Model] Streamline EmbeddingGemma 2 config resolution and harmonize Triton prefill attention (#60289)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c550",
+     "name": "show_commit",
+     "args": {
+      "ref": "64885",
+      "diff_path": "vllm/model_executor/models/embedding_gemma2.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2237,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 5607
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c550",
+     "name": "show_commit",
+     "content": "commit fce61a05a\nmerged 2026-11-06T03:16:04Z\nauthor YAASHU DAVE\nsubject [Bugfix][Pooling] Enable Matryoshka dimensions for EmbeddingGemma 2 (#64885)\n\nSigned-off-by: Yaashu Dave <daveyaashu2411@gmail.com>\n\nfiles changed (2):\n  tests/models/multimodal/pooling/test_embedding_gemma2.py\n  vllm/model_executor/models/config.py\n\ndiff of vllm/model_executor/models/embedding_gemma2.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c551",
+     "name": "show_commit",
+     "args": {
+      "ref": "64885",
+      "diff_path": "vllm/model_executor/models/config.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2435,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 6016
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c551",
+     "name": "show_commit",
+     "content": "commit fce61a05a\nmerged 2026-11-06T03:16:04Z\nauthor YAASHU DAVE\nsubject [Bugfix][Pooling] Enable Matryoshka dimensions for EmbeddingGemma 2 (#64885)\n\nSigned-off-by: Yaashu Dave <daveyaashu2411@gmail.com>\n\nfiles changed (2):\n  tests/models/multimodal/pooling/test_embedding_gemma2.py\n  vllm/model_executor/models/config.py\n\ndiff of vllm/model_executor/models/config.py:\ndiff --git a/vllm/model_executor/models/config.py b/vllm/model_executor/models/config.py\nindex dc7b5fabc..e435e1b58 100644\n--- a/vllm/model_executor/models/config.py\n+++ b/vllm/model_executor/models/config.py\n@@ -529,6 +529,17 @@ class Gemma4Config(VerifyAndUpdateConfig):\n \n \n class EmbeddingGemma2ModelConfig(Gemma4Config):\n+    @staticmethod\n+    def verify_and_update_model_config(model_config: \"ModelConfig\") -> None:\n+        # Trained with Matryoshka Representation Learning (see the model card),\n+        # but the published configs don't declare the supported dimensions.\n+        # Only fill in the default; keep explicit settings such as overrides.\n+        hf_config = model_config.hf_config\n+        if not hasattr(hf_config, \"matryoshka_dimensions\") and not hasattr(\n+            hf_config, \"is_matryoshka\"\n+        ):\n+            hf_config.matryoshka_dimensions = [128, 256, 512, 768]\n+\n     @staticmethod\n     def verify_and_update_config(vllm_config: \"VllmConfig\") -> None:\n         Gemma4Config.verify_and_update_config(vllm_config)\n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `fce61a05a` (PR #64885) fixes the bug by modifying `EmbeddingGemma2ModelConfig.verify_and_update_config` to set `hf_config.matryoshka_dimensions = [128, 256, 512, 768]` when the config does not already declare it. This ensures that the model supports the documented Matryoshka dimensions without requiring the `--hf-overrides` flag.\n\nEvidence: The diff shows the addition of `matryoshka_dimensions` in `EmbeddingGemma2ModelConfig.verify_and_update_config`, directly addressing the issue de",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2910,
+    "output_tokens": 246,
+    "malformed_calls": 0,
+    "gen_ms": 12279
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c552",
+     "name": "submit",
+     "args": {
+      "pr_number": 64885,
+      "confidence": "high",
+      "reason": "The commit adds `matryoshka_dimensions` to `EmbeddingGemma2ModelConfig` when not already set, enabling support for dimensions 128, 256, 512, and 768 without requiring `--hf-overrides`. This directly fixes the bug where the model rejected valid Matryoshka dimensions by default."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3070,
+    "output_tokens": 109,
+    "malformed_calls": 0,
+    "gen_ms": 9039
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c552",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

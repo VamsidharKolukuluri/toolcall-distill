@@ -1,0 +1,205 @@
+{
+ "task_id": "issue:59681",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 75.4,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c11",
+     "name": "find_files",
+     "args": {
+      "pattern": "FlashInferMLASparseTRTLLMMetadataBuilder"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2067,
+    "output_tokens": 38,
+    "malformed_calls": 0,
+    "gen_ms": 5186
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c11",
+     "name": "find_files",
+     "content": "No files match 'FlashInferMLASparseTRTLLMMetadataBuilder'."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c12",
+     "name": "find_files",
+     "args": {
+      "pattern": "FlashInferMLA"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2127,
+    "output_tokens": 23,
+    "malformed_calls": 0,
+    "gen_ms": 5016
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c12",
+     "name": "find_files",
+     "content": "No files match 'FlashInferMLA'."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c13",
+     "name": "search_commits",
+     "args": {
+      "query": "cudagraph_mode=FULL FlashInfer sparse MLA SM100",
+      "path": "tool_parsers"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2173,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 5515
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c13",
+     "name": "search_commits",
+     "content": "fc2c801ad  2026-09-30  Disable mypy `arg-type` and `assignment` checks in tests (#59428)\n1e330b101  2026-10-20  [MyPy][5/N] Fix mypy errors in hard tests/ dirs and enforce follow-imports=silent (#62142)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\n25e7c5728  2026-11-04  [CI] Use test models from the vllm-project Hub org (#64762)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c14",
+     "name": "search_commits",
+     "args": {
+      "query": "cudagraph_mode FULL sparse MLA SM100",
+      "limit": 5
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2523,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "gen_ms": 6103
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c14",
+     "name": "search_commits",
+     "content": "54d93af9f  2026-10-05  [Bugfix][HiSparse] Reject cudagraph_mode=FULL at startup (#59688)\n2691c6cc5  2026-09-02  [Bugfix][CI] Set cudagraph_mode=FULL for the Ernie4.5-VL ViT cudagraph test (#54957)\n30ab42823  2026-10-06  [Bugfix][Attention] Restrict FlashInfer sparse MLA FULL graphs to decode (#59751)\n66b431888  2026-10-19  [PCP] Allow decode-only full CUDA graphs for DSv3.2/GLM-5.2/5.3 sparse MLA with DCP=1 (#62377)\n8977b13a1  2026-10-27  [Bugfix][Attention] Keep DSV4.1 sparse prefill out of FULL cudagraphs (#59986)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c15",
+     "name": "show_commit",
+     "args": {
+      "ref": "59751",
+      "diff_path": "vllm/attention/flash_infer/flash_infer_attention.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2826,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 7054
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c15",
+     "name": "show_commit",
+     "content": "commit 30ab42823\nmerged 2026-10-06T04:13:23Z\nauthor Tianyu Guo\nsubject [Bugfix][Attention] Restrict FlashInfer sparse MLA FULL graphs to decode (#59751)\n\nSigned-off-by: Tianyu Guo <guoty@inferact.ai>\n\nfiles changed (3):\n  tests/v1/attention/test_dspark_noncausal_sparse_mla.py\n  tests/v1/worker/test_attn_utils.py\n  vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py\n\ndiff of vllm/attention/flash_infer/flash_infer_attention.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c16",
+     "name": "show_commit",
+     "args": {
+      "ref": "59751",
+      "diff_path": "vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3046,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 7670
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c16",
+     "name": "show_commit",
+     "content": "commit 30ab42823\nmerged 2026-10-06T04:13:23Z\nauthor Tianyu Guo\nsubject [Bugfix][Attention] Restrict FlashInfer sparse MLA FULL graphs to decode (#59751)\n\nSigned-off-by: Tianyu Guo <guoty@inferact.ai>\n\nfiles changed (3):\n  tests/v1/attention/test_dspark_noncausal_sparse_mla.py\n  tests/v1/worker/test_attn_utils.py\n  vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py\n\ndiff of vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py:\ndiff --git a/vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py b/vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py\nindex 05af2de79..4ebda5017 100644\n--- a/vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py\n+++ b/vllm/v1/attention/backends/mla/flashinfer_mla_sparse.py\n@@ -26,6 +26,7 @@ from vllm.v1.attention.backend import (\n     AttentionType,\n     MLAAttentionImpl,\n     MultipleOf,\n+    max_decode_query_len,\n )\n from vllm.v1.attention.backends.mla.index_group import HiSparseMLAIndexGroup\n from vllm.v1.attention.backends.mla.sparse_utils import (\n@@ -34,7 +35,7 @@ from vllm.v1.attention.backends.mla.sparse_utils import (\n     triton_convert_req_index_to_global_index,\n     triton_filter_and_convert_dcp_index,\n )\n-from vllm.v1.kv_cache_interface import AttentionSpec\n+from vllm.v1.kv_cache_interface import AttentionSpec, KVCacheSpec\n \n if TYPE_CHECKING:\n     from vllm.model_executor.models.deepseek_v2 import Indexer\n@@ -272,7 +273,16 @@ class FlashInferMLASparseMetadataBuilder(\n class FlashInferMLASparseTRTLLMMetadataBuilder(FlashInferMLASparseMetadataBuilder):\n     \"\"\"Metadata builder for the SM100 TRT-LLM sparse MLA kernel.\"\"\"\n \n-    _cudagraph_support: ClassVar[AttentionCGSupport] = AttentionCGSupport.ALWAYS\n+    _cudagraph_support: ClassVar[AttentionCGSupport] = AttentionCGSupport.UNIFORM_BATCH\n+\n+    @classmethod\n+    def get_varlen_cudagraph_max_query_len(\n+        cls,\n+        vllm_config: VllmConfig,\n+        kv_cache_spec: KVCacheSpec,\n+    ) -> int | None:\n+        # Decode uses device request boundaries; prefil\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `30ab42823` (PR #59751) directly addresses the bug by restricting FlashInfer sparse MLA FULL graphs to decode only, rather than allowing them during prefill. This matches the reported issue where `cudagraph_mode=FULL` crashes during prefill with FlashInfer sparse MLA on SM100. The change modifies `FlashInferMLASparseTRTLLMMetadataBuilder` to set `_cudagraph_support` to `AttentionCGSupport.UNIFORM_BATCH` instead of `ALWAYS`, preventing the capture of prefill graphs.\n\nThis fix is specif",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3737,
+    "output_tokens": 320,
+    "malformed_calls": 1,
+    "gen_ms": 16127
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 59751, \"confidence\": \"high\", \"reason\": \"The commit fixes the bug by restricting FlashInfer sparse MLA FULL graphs to decode only, preventing crashes during prefill. It directly addresses the issue where `cudagraph_mode=FULL` with FlashInfer sparse MLA on SM100 fails during prefill, as evidenced by the change in `_cudagraph_support` from `ALWAYS` to `UNIFORM_BATCH` in the metadata builder.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3889,
+    "output_tokens": 104,
+    "malformed_calls": 0,
+    "gen_ms": 11119
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 59751, \"confidence\": \"high\", \"reason\": \"The commit fixes the bug by restricting FlashInfer sparse MLA FULL graphs to decode only, preventing crashes during prefill. It directly addresses the issue where `cudagraph_mode=FULL` with FlashInfer sparse MLA on SM100 fails during prefill, as evidenced by the change in `_cudagraph_support` from `ALWAYS` to `UNIFORM_BATCH` in the metadata builder.\"}",
+   "calls": [],
+   "usage": {
+    "input_tokens": 4016,
+    "output_tokens": 104,
+    "malformed_calls": 0,
+    "gen_ms": 11450
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

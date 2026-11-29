@@ -1,0 +1,186 @@
+{
+ "task_id": "issue:62855",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 62856,
+  "confidence": "high",
+  "reason": "The commit adds `prompt_cache_key`, `safety_identifier`, and `prompt_cache_retention` to `ResponsesRequest` and ensures they are echoed in `ResponsesResponse`, directly fixing the bug where these fields were ignored. The changes are in `vllm/entrypoints/openai/responses/protocol.py` and match the expected behavior described in the bug report."
+ },
+ "failed": null,
+ "seconds": 50.96,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c383",
+     "name": "find_files",
+     "args": {
+      "pattern": "ResponsesRequest"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1791,
+    "output_tokens": 28,
+    "malformed_calls": 0,
+    "gen_ms": 4232
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c383",
+     "name": "find_files",
+     "content": "No files match 'ResponsesRequest'."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c384",
+     "name": "find_files",
+     "args": {
+      "pattern": "responses"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1831,
+    "output_tokens": 19,
+    "malformed_calls": 0,
+    "gen_ms": 4157
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c384",
+     "name": "find_files",
+     "content": "examples/reasoning/openai_responses_client.py\nexamples/tool_calling/openai_responses_client_with_mcp_tools.py\nexamples/tool_calling/openai_responses_client_with_tools.py\nrust/src/bench/src/backends/openai_responses.rs\nrust/src/server/src/routes/openai/responses.rs\nrust/src/server/src/routes/openai/responses/convert.rs\nrust/src/server/src/routes/openai/responses/streaming.rs\nrust/src/server/src/routes/openai/responses/tools.rs\nrust/src/server/src/routes/openai/responses/types.rs\nrust/src/server/src/routes/openai/responses/validate.rs\nrust/src/server/src/routes/tests/responses.rs\ntests/benchmarks/test_responses_request_func.py\ntests/entrypoints/multimodal/openai/responses/__init__.py\ntests/entrypoints/multimodal/openai/responses/test_image.py\ntests/entrypoints/openai/responses/__init__.py\ntests/entrypoints/openai/responses/conftest.py\ntests/entrypoints/openai/responses/test_basic.py\ntests/entrypoints/openai/responses/test_errors.py\ntests/entrypoints/openai/responses/test_function_call.py\ntests/entrypoints/openai/responses/test_function_call_parsing.py\ntests/entrypoints/openai/responses/test_harmony.py\ntests/entrypoints/openai/responses/test_harmony_utils.py\ntests/entrypoints/openai/responses/test_mcp_tools.py\ntests/entrypoints/openai/responses/test_namespace_tool_separator.py\ntests/entrypoints/openai/responses/test_parsable_context.py\ntests/entrypoints/openai/responses/test_parsable_context_unit.py\ntests/entrypoints/openai/responses/test_protocol.py\ntests/entrypoints/openai/responses/test_response_input_to_harmony.py\ntests/entrypoints/openai/responses/test_responses_utils.py\ntests/entrypoints/openai/responses/test_sampling_params.py\ntests/entrypoints/openai/responses/test_serving_responses.py\ntests/entrypoints/openai/responses/test_simple.py\ntests/entrypoints/openai/responses/test_stateful.py\ntests/entrypoints/openai/responses/test_streaming_events.py\ntests/entrypoints/openai/responses/test_structured_output.py\ntests/tool_use/test_gemma4_responses_adjust_request.py\nte\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c385",
+     "name": "search_commits",
+     "args": {
+      "query": "prompt_cache_key safety_identifier prompt_cache_retention",
+      "path": "responses"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2343,
+    "output_tokens": 34,
+    "malformed_calls": 0,
+    "gen_ms": 5609
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c385",
+     "name": "search_commits",
+     "content": "47c091b10  2026-10-22  [Bugfix][Frontend] Accept and echo prompt-cache and safety_identifier fields in the Responses API (#62856)\nad451c228  2026-11-05  [Rust Frontend] Echo prompt-cache and safety_identifier fields in Responses (#65863)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c386",
+     "name": "show_commit",
+     "args": {
+      "ref": "62856",
+      "diff_path": "rust/src/server/src/routes/openai/responses/types.rs"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2482,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 6081
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c386",
+     "name": "show_commit",
+     "content": "commit 47c091b10\nmerged 2026-10-22T20:42:36Z\nauthor alberto\nsubject [Bugfix][Frontend] Accept and echo prompt-cache and safety_identifier fields in the Responses API (#62856)\n\nSigned-off-by: Alberto Perdomo <aperdomo@redhat.com>\nCo-authored-by: Flora Feng <4florafeng@gmail.com>\n\nfiles changed (2):\n  tests/entrypoints/openai/responses/test_serving_responses.py\n  vllm/entrypoints/openai/responses/protocol.py\n\ndiff of rust/src/server/src/routes/openai/responses/types.rs:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c387",
+     "name": "show_commit",
+     "args": {
+      "ref": "62856",
+      "diff_path": "vllm/entrypoints/openai/responses/protocol.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2694,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 6622
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c387",
+     "name": "show_commit",
+     "content": "commit 47c091b10\nmerged 2026-10-22T20:42:36Z\nauthor alberto\nsubject [Bugfix][Frontend] Accept and echo prompt-cache and safety_identifier fields in the Responses API (#62856)\n\nSigned-off-by: Alberto Perdomo <aperdomo@redhat.com>\nCo-authored-by: Flora Feng <4florafeng@gmail.com>\n\nfiles changed (2):\n  tests/entrypoints/openai/responses/test_serving_responses.py\n  vllm/entrypoints/openai/responses/protocol.py\n\ndiff of vllm/entrypoints/openai/responses/protocol.py:\ndiff --git a/vllm/entrypoints/openai/responses/protocol.py b/vllm/entrypoints/openai/responses/protocol.py\nindex a21121476..00fe1ccda 100644\n--- a/vllm/entrypoints/openai/responses/protocol.py\n+++ b/vllm/entrypoints/openai/responses/protocol.py\n@@ -56,6 +56,7 @@ from pydantic import (\n     PrivateAttr,\n     ValidationError,\n     field_serializer,\n+    field_validator,\n     model_validator,\n )\n \n@@ -212,6 +213,31 @@ def _resolve_named_tool_choice(tool_name: str, tools: list[Any]) -> str:\n     )\n \n \n+# OpenAI's response allows only in_memory / 24h; older request SDKs sent \"in-memory\"\n+PromptCacheRetention = Literal[\"in_memory\", \"24h\"]\n+\n+\n+class PromptCacheOptions(OpenAIBaseModel):\n+    \"\"\"OpenAI prompt_cache_options; defined here because openai>=2.25 lacks it\"\"\"\n+\n+    mode: Literal[\"implicit\", \"explicit\"] = \"implicit\"\n+    ttl: Literal[\"30m\"] = \"30m\"\n+    comparison_response_id: str | None = None\n+\n+\n+class PromptCacheOptionsParam(PromptCacheOptions):\n+    \"\"\"Request-side variant; prewarm is request-only in OpenAI's schema.\"\"\"\n+\n+    prewarm: bool | None = None\n+\n+    def to_response(self) -> PromptCacheOptions:\n+        return PromptCacheOptions(\n+            mode=self.mode,\n+            ttl=self.ttl,\n+            comparison_response_id=self.comparison_response_id,\n+        )\n+\n+\n class ResponsesRequest(OpenAIBaseModel):\n     # Ordered by official OpenAI API documentation\n     # https://platform.openai.com/docs/api-reference/responses/create\n@@ -299,6 +325,27 @@ class ResponsesRequest(OpenAIBaseModel):\n     \n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `47c091b10` (PR #62856) adds the missing fields `prompt_cache_key`, `safety_identifier`, and `prompt_cache_retention` to the `ResponsesRequest` model and ensures they are echoed in the `ResponsesResponse`. It also introduces `PromptCacheOptions` and related types, aligning with OpenAI's schema. The changes directly fix the bug described in the report.\n\n- It adds `prompt_cache_key`, `safety_identifier`, and `prompt_cache_retention` to `ResponsesRequest`.\n- It ensures these fields are e",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3344,
+    "output_tokens": 243,
+    "malformed_calls": 0,
+    "gen_ms": 13036
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c388",
+     "name": "submit",
+     "args": {
+      "pr_number": 62856,
+      "confidence": "high",
+      "reason": "The commit adds `prompt_cache_key`, `safety_identifier`, and `prompt_cache_retention` to `ResponsesRequest` and ensures they are echoed in `ResponsesResponse`, directly fixing the bug where these fields were ignored. The changes are in `vllm/entrypoints/openai/responses/protocol.py` and match the expected behavior described in the bug report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3491,
+    "output_tokens": 109,
+    "malformed_calls": 0,
+    "gen_ms": 10195
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c388",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

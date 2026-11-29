@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:60580",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 60749,
+  "confidence": "high",
+  "reason": "The commit fixes the core issue by masking special added tokens (like <|eom|>, <|start|>) in xgrammar, preventing them from being treated as ordinary strings within JSON. This stops the muse_glimmer parser from truncating responses mid-string, directly addressing the reported bug where control tokens were silently accepted and parsed as part of JSON content."
+ },
+ "failed": null,
+ "seconds": 40.32,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c192",
+     "name": "find_files",
+     "args": {
+      "pattern": "xgrammar"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2025,
+    "output_tokens": 28,
+    "malformed_calls": 0,
+    "gen_ms": 4826
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c192",
+     "name": "find_files",
+     "content": "rust/src/engine-core-client/src/protocol/structured_outputs/xgrammar.rs\ntests/v1/structured_output/test_backend_xgrammar.py\ntests/v1/structured_output/test_backend_xgrammar_lark.py\ntests/v1/structured_output/test_backend_xgrammar_plamo3.py\ntests/v1/structured_output/test_backend_xgrammar_stop_tokens.py\nvllm/v1/structured_output/backend_xgrammar.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c193",
+     "name": "search_commits",
+     "args": {
+      "query": "xgrammar muse_glimmer",
+      "path": "xgrammar"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2141,
+    "output_tokens": 32,
+    "malformed_calls": 0,
+    "gen_ms": 5130
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c193",
+     "name": "search_commits",
+     "content": "f43e4c39e  2026-10-09  [Structured Output] Allow propertyNames with additionalProperties on xgrammar (#57594)\n73c742b09  2026-10-08  [Bugfix] Make disable_any_whitespace actually disable whitespace on xgrammar (#58067)\n049507aa7  2026-10-06  [Bugfix][Structured Output] Flag multi-branch allOf as unsupported for xgrammar (#59061)\n818f70c29  2026-10-13  [Bugfix] Mask special added tokens in xgrammar JSON, regex and EBNF grammars (#60749)\n1f0bc49ee  2026-09-25  [Structured Outputs] Parse Lark grammars natively in the xgrammar backend (#58321)\ncd10ed6f9  2026-09-15  [feature] [xgrammar] support `patternProperties`/`propertyNames`/`unevaluatedProperties` kw for object types (#42904)\n3c84ad13e  2026-09-21  [Bugfix] Fix xgrammar feature gate bypass when JSON Schema type is a list (#48416)\ne0adacc9a  2026-10-19  [Bugfix][Rust Frontend] Use xgrammar for gRPC structured outputs (#61892)\n17cc3cd80  2026-09-29  [Model] Engine based plamo3 parser (#56575)\n54db759ee  2026-10-13  [Bugfix][Structured Output] Reject structural_tag and unhandled specs in backend validation (#58862)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c194",
+     "name": "show_commit",
+     "args": {
+      "ref": "818f70c29",
+      "diff_path": "vllm/v1/structured_output/backend_xgrammar.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2632,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "gen_ms": 6578
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c194",
+     "name": "show_commit",
+     "content": "commit 818f70c29\nmerged 2026-10-13T14:38:23+03:00\nauthor Vadim Gimpelson\nsubject [Bugfix] Mask special added tokens in xgrammar JSON, regex and EBNF grammars (#60749)\n\nSigned-off-by: Vadim Gimpelson <vadim.gimpelson@gmail.com>\nSigned-off-by: Artem Perevedentsev <aperevedents@nvidia.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>\n\nfiles changed (2):\n  tests/v1/structured_output/test_backend_xgrammar_stop_tokens.py\n  vllm/v1/structured_output/backend_xgrammar.py\n\ndiff of vllm/v1/structured_output/backend_xgrammar.py:\ndiff --git a/vllm/v1/structured_output/backend_xgrammar.py b/vllm/v1/structured_output/backend_xgrammar.py\nindex 9631766d9..94ccc55b8 100644\n--- a/vllm/v1/structured_output/backend_xgrammar.py\n+++ b/vllm/v1/structured_output/backend_xgrammar.py\n@@ -26,6 +26,8 @@ from vllm.v1.structured_output.utils import (\n \n if TYPE_CHECKING:\n     import xgrammar as xgr\n+\n+    from vllm.tokenizers import TokenizerLike\n else:\n     xgr = LazyLoader(\"xgr\", globals(), \"xgrammar\")\n \n@@ -43,6 +45,7 @@ class XgrammarBackend(StructuredOutputBackend):\n             model_config is not None and model_config.hf_config.model_type == \"plamo3\"\n         )\n \n+        full_vocab_tokenizer_info = None\n         if is_mistral_tokenizer(self.tokenizer):\n             # NOTE: ideally, xgrammar should handle this accordingly.\n             # refer to https://github.com/mlc-ai/xgrammar/blob/d77c0a0173ef14779c918e3be7966ba852f7910f/python/xgrammar/tokenizer_info.py#L98\n@@ -66,15 +69,46 @@ class XgrammarBackend(StructuredOutputBackend):\n         ):\n             tokenizer_info, _ = init_xgrammar()\n         else:\n-            tokenizer_info = xgr.TokenizerInfo.from_huggingface(\n+            # tokenizer for structural tags\n+            # accepts some of the special tokens\n+            full_vocab_tokenizer_info = xgr.TokenizerInfo.from_huggingface(\n                 self.tokenizer,\n                 vocab_size=self.vocab_size,\n            \n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `818f70c29` (PR #60749) directly addresses the bug by introducing a mechanism to mask special added tokens (like `<|eom|>`, `<|start|>`, `<|message|>`) in the xgrammar backend. This ensures that control tokens are not treated as ordinary strings within JSON content, preventing the muse_glimmer parser from silently truncating responses mid-string.\n\nThe fix modifies `vllm/v1/structured_output/backend_xgrammar.py` to properly handle special tokens by masking them during parsing, which al",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3294,
+    "output_tokens": 244,
+    "malformed_calls": 0,
+    "gen_ms": 12925
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c195",
+     "name": "submit",
+     "args": {
+      "pr_number": 60749,
+      "confidence": "high",
+      "reason": "The commit fixes the core issue by masking special added tokens (like <|eom|>, <|start|>) in xgrammar, preventing them from being treated as ordinary strings within JSON. This stops the muse_glimmer parser from truncating responses mid-string, directly addressing the reported bug where control tokens were silently accepted and parsed as part of JSON content."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3439,
+    "output_tokens": 105,
+    "malformed_calls": 0,
+    "gen_ms": 10099
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c195",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

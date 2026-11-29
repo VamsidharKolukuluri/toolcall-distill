@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:61775",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 61780,
+  "confidence": "high",
+  "reason": "The commit (PR #61780) modifies `TieringOffloadingManager` to report all store completions\u2014including failures\u2014to the backpressure detector. This fixes the core issue where failed secondary-tier stores (e.g., due to full filesystem) were not reported, preventing backpressure from being triggered. The change is directly in the affected file and matches the bug report's description of missing backpressure when a tier is unwritable."
+ },
+ "failed": null,
+ "seconds": 48.81,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c319",
+     "name": "find_files",
+     "args": {
+      "pattern": "tiering"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1982,
+    "output_tokens": 28,
+    "malformed_calls": 0,
+    "gen_ms": 4631
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c319",
+     "name": "find_files",
+     "content": "tests/v1/kv_offload/tiering/__init__.py\ntests/v1/kv_offload/tiering/p2p/__init__.py\ntests/v1/kv_offload/tiering/p2p/conftest.py\ntests/v1/kv_offload/tiering/p2p/p2p_connector_proxy.py\ntests/v1/kv_offload/tiering/p2p/run_accuracy_test.sh\ntests/v1/kv_offload/tiering/p2p/test_data_transport.py\ntests/v1/kv_offload/tiering/p2p/test_manager.py\ntests/v1/kv_offload/tiering/p2p/test_sessions.py\ntests/v1/kv_offload/tiering/p2p/test_zmq_transport.py\ntests/v1/kv_offload/tiering/test_async_lookup.py\ntests/v1/kv_offload/tiering/test_backpressure.py\ntests/v1/kv_offload/tiering/test_factory.py\ntests/v1/kv_offload/tiering/test_fs_tier.py\ntests/v1/kv_offload/tiering/test_kvcr_tier.py\ntests/v1/kv_offload/tiering/test_metrics.py\ntests/v1/kv_offload/tiering/test_obj_tier.py\ntests/v1/kv_offload/tiering/test_p2p_lifecycle_e2e.py\ntests/v1/kv_offload/tiering/test_tier_poll_thread.py\ntests/v1/kv_offload/tiering/test_tiering_offloading.py\nvllm/v1/kv_offload/tiering/__init__.py\nvllm/v1/kv_offload/tiering/async_lookup.py\nvllm/v1/kv_offload/tiering/backpressure.py\nvllm/v1/kv_offload/tiering/base.py\nvllm/v1/kv_offload/tiering/example/__init__.py\nvllm/v1/kv_offload/tiering/example/manager.py\nvllm/v1/kv_offload/tiering/factory.py\nvllm/v1/kv_offload/tiering/fs/__init__.py\nvllm/v1/kv_offload/tiering/fs/io.py\nvllm/v1/kv_offload/tiering/fs/manager.py\nvllm/v1/kv_offload/tiering/fs/thread_pool.py\nvllm/v1/kv_offload/tiering/kvcr/__init__.py\nvllm/v1/kv_offload/tiering/kvcr/manager.py\nvllm/v1/kv_offload/tiering/manager.py\nvllm/v1/kv_offload/tiering/metrics.py\nvllm/v1/kv_offload/tiering/obj/__init__.py\nvllm/v1/kv_offload/tiering/obj/config.py\nvllm/v1/kv_offload/tiering/obj/manager.py\nvllm/v1/kv_offload/tiering/p2p/__init__.py\nvllm/v1/kv_offload/tiering/p2p/control/__init__.py\nvllm/v1/kv_offload/tiering/p2p/control/base.py\n... 11 more"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c320",
+     "name": "search_commits",
+     "args": {
+      "query": "backpressure tiering fs",
+      "path": "tiering"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2713,
+    "output_tokens": 31,
+    "malformed_calls": 0,
+    "gen_ms": 6354
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c320",
+     "name": "search_commits",
+     "content": "23e26e058  2026-09-18  [KV Offloading] Back-pressure detection and remediation (#50045)\n2b1f75c80  2026-10-25  [Bugfix][KV Offload] Treat failed secondary-tier stores as back-pressure (#61780)\n02653fa22  2026-10-14  [Bugfix][KV Offload] Fix inaccurate proportional store dropping (#59140)\n1757f6720  2026-10-25  [Bugfix][KV Offload] Treat an already-published fs block as stored (#61390)\n5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\n17e675965  2026-11-01  [KV Offload] Carry request context on raw stored events (#63695)\nfc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n0beab6c25  2026-10-28  [KV Offload][Tiering] Let a tier fail a promotion and defer releasing its chunks (#63779)\ne10c10a64  2026-10-15  [Core] Add PROMOTION_LATENCY histogram metric for tiering offload (#53910)\n4a81a5097  2026-10-25  [Bugfix][KV Offload] Enable NIXL telemetry for the OBJ tier (#55576)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c321",
+     "name": "show_commit",
+     "args": {
+      "ref": "61780",
+      "diff_path": "vllm/v1/kv_offload/tiering/manager.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3198,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 7786
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c321",
+     "name": "show_commit",
+     "content": "commit 2b1f75c80\nmerged 2026-10-25T10:54:10+02:00\nauthor Marcel Yeonghyeon Ko\nsubject [Bugfix][KV Offload] Treat failed secondary-tier stores as back-pressure (#61780)\n\nSigned-off-by: YeonghyeonKO <dk02315@gmail.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  tests/v1/kv_offload/tiering/test_backpressure.py\n  vllm/v1/kv_offload/tiering/backpressure.py\n  vllm/v1/kv_offload/tiering/manager.py\n\ndiff of vllm/v1/kv_offload/tiering/manager.py:\ndiff --git a/vllm/v1/kv_offload/tiering/manager.py b/vllm/v1/kv_offload/tiering/manager.py\nindex 89a126d8b..023141916 100644\n--- a/vllm/v1/kv_offload/tiering/manager.py\n+++ b/vllm/v1/kv_offload/tiering/manager.py\n@@ -542,8 +542,7 @@ class TieringOffloadingManager(OffloadingManager):\n                     self.primary_tier.complete_read(\n                         transfer_job.keys, transfer_job.req_context\n                     )\n-                    if completed_job.success:\n-                        self._update_backpressure(tier, job_metadata, completed_job)\n+                    self._update_backpressure(tier, job_metadata, completed_job)\n \n     def _should_store_to_tier(\n         self, tier: SecondaryTierManager, num_blocks: int\n@@ -563,13 +562,16 @@ class TieringOffloadingManager(OffloadingManager):\n         if detector is None:\n             return\n         was_under_pressure = detector.is_under_pressure()\n-        tj = job_metadata.transfer_job\n-        num_bytes = (\n-            completed_job.transfer_bytes\n-            if completed_job.transfer_bytes is not None\n-            else len(tj.keys) * tier.block_size_bytes\n-        )\n-        detector.update(tj.submit_time, num_bytes)\n+        if completed_job.success:\n+            tj = job_metadata.transfer_job\n+            num_bytes = (\n+                completed_job.transfer_bytes\n+                if completed_job.transfer_byte\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `2b1f75c80` (PR #61780) directly addresses the bug by modifying the `TieringOffloadingManager` to report **all** store completions\u2014both successful and failed\u2014to the backpressure detector. Previously, only successful stores were reported, which meant that failed stores (e.g., due to full filesystem or quota limits) were silently ignored. This change ensures that when a tier fails to store data (e.g., due to `ENOSPC` or `EDQUOT`), the backpressure detector receives the failure signal an",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3846,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 16320
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c322",
+     "name": "submit",
+     "args": {
+      "pr_number": 61780,
+      "confidence": "high",
+      "reason": "The commit (PR #61780) modifies `TieringOffloadingManager` to report all store completions\u2014including failures\u2014to the backpressure detector. This fixes the core issue where failed secondary-tier stores (e.g., due to full filesystem) were not reported, preventing backpressure from being triggered. The change is directly in the affected file and matches the bug report's description of missing backpressure when a tier is unwritable."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3991,
+    "output_tokens": 123,
+    "malformed_calls": 0,
+    "gen_ms": 11735
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c322",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

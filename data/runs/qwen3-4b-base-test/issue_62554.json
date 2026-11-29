@@ -1,0 +1,121 @@
+{
+ "task_id": "issue:62554",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 62555,
+  "confidence": "high",
+  "reason": "The commit fixes the root cause of the bug by introducing event chaining to ensure callbacks are ordered after receives, preventing buffer reuse during replay. It directly addresses the issue of cross-stream buffer reuse in packed NCCL weight sync, as described in the bug report."
+ },
+ "failed": null,
+ "seconds": 24.02,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c356",
+     "name": "find_files",
+     "args": {
+      "pattern": "packed_tensor.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1939,
+    "output_tokens": 29,
+    "malformed_calls": 0,
+    "gen_ms": 4588
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c356",
+     "name": "find_files",
+     "content": "tests/distributed/test_packed_tensor.py\nvllm/distributed/weight_transfer/packed_tensor.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c357",
+     "name": "search_commits",
+     "args": {
+      "query": "fix packed nccl weight sync moe",
+      "path": "vllm/distributed/weight_transfer/packed_tensor.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1995,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 5066
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c357",
+     "name": "search_commits",
+     "content": "c723f6d3e  2026-10-22  [Bugfix][RL] Fix cross-stream reuse of packed NCCL receive buffers (#62555)\n1e10a92d1  2026-10-27  [Bugfix][ROCm] Wait on per-slot events in packed NCCL consumer (#63833)\n57ab2f35a  2026-10-25  [Hardware] Use accelerator APIs in weight transfer (#63457)\n3c062d391  2026-10-11  [Bugfix] Support 0-dim tensors in packed weight transfer (#52235)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c358",
+     "name": "show_commit",
+     "args": {
+      "ref": "62555",
+      "diff_path": "vllm/distributed/weight_transfer/packed_tensor.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2270,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 5590
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c358",
+     "name": "show_commit",
+     "content": "commit c723f6d3e\nmerged 2026-10-22T16:06:20Z\nauthor dharak-cohere\nsubject [Bugfix][RL] Fix cross-stream reuse of packed NCCL receive buffers (#62555)\n\nSigned-off-by: Dharak Kharod <dharak.kharod@cohere.com>\nCo-authored-by: Mohit Kulkarni <mohit.kulkarni@cohere.com>\nCo-authored-by: Cursor <cursoragent@cursor.com>\nCo-authored-by: aoshen02 <aoshen@inferact.ai>\n\nfiles changed (2):\n  tests/distributed/test_packed_tensor.py\n  vllm/distributed/weight_transfer/packed_tensor.py\n\ndiff of vllm/distributed/weight_transfer/packed_tensor.py:\ndiff --git a/vllm/distributed/weight_transfer/packed_tensor.py b/vllm/distributed/weight_transfer/packed_tensor.py\nindex 2e7153838..8c0813b00 100644\n--- a/vllm/distributed/weight_transfer/packed_tensor.py\n+++ b/vllm/distributed/weight_transfer/packed_tensor.py\n@@ -227,9 +227,34 @@ def packed_nccl_broadcast_consumer(\n         [] for _ in range(num_buffers)\n     ]\n     packing_tensor_sizes: list[int] = [0 for _ in range(num_buffers)]\n-    packed_tensors: list[torch.Tensor] = [\n-        torch.empty(0, dtype=torch.uint8, device=device) for _ in range(num_buffers)\n-    ]\n+    caller_stream = torch.cuda.current_stream()\n+    prev_received: torch.Event | None = None\n+\n+    def receive_and_load(buffer_idx: int) -> None:\n+        nonlocal prev_received\n+        packed = torch.empty(\n+            packing_tensor_sizes[buffer_idx], dtype=torch.uint8, device=device\n+        )\n+        group.broadcast(packed, src=src)\n+\n+        # post_unpack_func may keep the unpacked views and read them from a later\n+        # pack's callback, on another slot stream. Chaining the ready events\n+        # orders every callback after all earlier receives, and record_stream\n+        # keeps the allocator from reissuing this buffer once it is freed while\n+        # the broadcast or such a read is still pending.\n+        if prev_received is not None:\n+            streams[buffer_idx].wait_event(prev_received)\n+        prev_received = torch.Event()\n+        prev_received.record(\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c359",
+     "name": "submit",
+     "args": {
+      "pr_number": 62555,
+      "confidence": "high",
+      "reason": "The commit fixes the root cause of the bug by introducing event chaining to ensure callbacks are ordered after receives, preventing buffer reuse during replay. It directly addresses the issue of cross-stream buffer reuse in packed NCCL weight sync, as described in the bug report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2891,
+    "output_tokens": 85,
+    "malformed_calls": 0,
+    "gen_ms": 8083
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c359",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

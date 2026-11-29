@@ -1,0 +1,147 @@
+{
+ "task_id": "issue:65071",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 65083,
+  "confidence": "high",
+  "reason": "The commit directly fixes the bug by preserving string prompts (e.g., '00123') in CustomDataset by setting `dtype={'prompt': str}` during JSONL loading, preventing unintended integer conversion."
+ },
+ "failed": null,
+ "seconds": 72.4,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c573",
+     "name": "find_files",
+     "args": {
+      "pattern": "CustomDataset"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2000,
+    "output_tokens": 28,
+    "malformed_calls": 0,
+    "gen_ms": 39156
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c573",
+     "name": "find_files",
+     "content": "No files match 'CustomDataset'."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c574",
+     "name": "find_files",
+     "args": {
+      "pattern": "datasets.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2040,
+    "output_tokens": 20,
+    "malformed_calls": 0,
+    "gen_ms": 11410
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c574",
+     "name": "find_files",
+     "content": "vllm/benchmarks/datasets/datasets.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c575",
+     "name": "search_commits",
+     "args": {
+      "query": "CustomDataset",
+      "path": "datasets.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2085,
+    "output_tokens": 28,
+    "malformed_calls": 0,
+    "gen_ms": 4678
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c575",
+     "name": "search_commits",
+     "content": "f48cc6262  2026-11-02  [Bugfix][Benchmark] Keep numeric-string prompts as strings in CustomDataset (#65083)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c576",
+     "name": "show_commit",
+     "args": {
+      "ref": "65083",
+      "diff_path": "vllm/benchmarks/datasets/datasets.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2169,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 5075
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c576",
+     "name": "show_commit",
+     "content": "commit f48cc6262\nmerged 2026-11-02T16:11:11Z\nauthor Vegetog\nsubject [Bugfix][Benchmark] Keep numeric-string prompts as strings in CustomDataset (#65083)\n\nSigned-off-by: Vegetog <110553275+Vegetog@users.noreply.github.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (2):\n  tests/benchmarks/test_custom_dataset_seed.py\n  vllm/benchmarks/datasets/datasets.py\n\ndiff of vllm/benchmarks/datasets/datasets.py:\ndiff --git a/vllm/benchmarks/datasets/datasets.py b/vllm/benchmarks/datasets/datasets.py\nindex 3746ac727..322e409aa 100644\n--- a/vllm/benchmarks/datasets/datasets.py\n+++ b/vllm/benchmarks/datasets/datasets.py\n@@ -2451,7 +2451,10 @@ class CustomDataset(BenchmarkDataset):\n \n         # Load the JSONL file\n         if self.dataset_path.endswith(\".jsonl\"):\n-            jsonl_data = pd.read_json(path_or_buf=self.dataset_path, lines=True)\n+            # Keep prompts like \"00123\" as strings instead of inferring numbers.\n+            jsonl_data = pd.read_json(\n+                path_or_buf=self.dataset_path, lines=True, dtype={\"prompt\": str}\n+            )\n \n             # check if the JSONL file has a 'prompt' column\n             if \"prompt\" not in jsonl_data.columns:\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c577",
+     "name": "submit",
+     "args": {
+      "pr_number": 65083,
+      "confidence": "high",
+      "reason": "The commit directly fixes the bug by preserving string prompts (e.g., '00123') in CustomDataset by setting `dtype={'prompt': str}` during JSONL loading, preventing unintended integer conversion."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2597,
+    "output_tokens": 274,
+    "malformed_calls": 0,
+    "gen_ms": 11162
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c577",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

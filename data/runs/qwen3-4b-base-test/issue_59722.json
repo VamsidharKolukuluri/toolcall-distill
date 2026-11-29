@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:59722",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 59736,
+  "confidence": "high",
+  "reason": "The commit fixes the bug by ensuring token-less streams are marked as failed instead of successful, matching the proposed fix in the report. It modifies the success condition to require a first token, preventing false success counts and incorrect TTFT measurements."
+ },
+ "failed": null,
+ "seconds": 34.4,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c17",
+     "name": "find_files",
+     "args": {
+      "pattern": "openai_chat"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1662,
+    "output_tokens": 29,
+    "malformed_calls": 0,
+    "gen_ms": 4055
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c17",
+     "name": "find_files",
+     "content": "examples/applications/chatbot/gradio_openai_chatbot_webserver.py\nexamples/applications/chatbot/streamlit_openai_chatbot_webserver.py\nexamples/basic/online_serving/openai_chat_completion_client.py\nexamples/generate/multimodal/openai_chat_completion_client_for_multimodal.py\nexamples/reasoning/openai_chat_completion_tool_calls_with_reasoning.py\nexamples/reasoning/openai_chat_completion_with_reasoning.py\nexamples/reasoning/openai_chat_completion_with_reasoning_streaming.py\nexamples/tool_calling/openai_chat_completion_client_with_tools.py\nexamples/tool_calling/openai_chat_completion_client_with_tools_required.py\nexamples/tool_calling/openai_chat_completion_client_with_tools_xlam.py\nexamples/tool_calling/openai_chat_completion_client_with_tools_xlam_streaming.py\nrust/src/bench/src/backends/openai_chat.rs"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c18",
+     "name": "search_commits",
+     "args": {
+      "query": "token-less stream success openai-chat",
+      "path": "rust/src/bench/src/backends/"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1871,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 4769
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c18",
+     "name": "search_commits",
+     "content": "af261bab7  2026-11-04  [Bugfix][Rust Frontend] Fail token-less streams in vllm-bench openai-chat (#59736)\n31ec1c3aa  2026-10-01  [Bugfix][Rust Frontend] Stop vllm-bench chat latency at the last token (#59251)\ne11a5ada5  2026-11-03  [Bugfix][Rust Frontend] Don't count content-free chunks as streamed outputs in vllm-bench chat (#64626)\na801d9ea3  2026-11-03  [Bugfix][Benchmark] Preserve Rust SSE payloads across chunks and comments (#60177)\n32a73034d  2026-10-30  [Bugfix][Rust Frontend] Count tool call deltas as generated tokens in vllm-bench openai-responses (#64557)\n6376fda7a  2026-10-28  [Bugfix][Rust Frontend] Use server-reported prompt_tokens in vllm-bench (#59694)\nae43d045c  2026-10-22  [Bench] Save server queue time and TTFT in detailed results (#55809)\n473cc8ec7  2026-10-20  [Rust][Benchmark] Add openai-responses backend to vllm-bench (#59489)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c19",
+     "name": "show_commit",
+     "args": {
+      "ref": "59736",
+      "diff_path": "rust/src/bench/src/backends/openai_chat.rs"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2303,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 5726
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c19",
+     "name": "show_commit",
+     "content": "commit af261bab7\nmerged 2026-11-04T10:02:54+08:00\nauthor ZhenchengLin\nsubject [Bugfix][Rust Frontend] Fail token-less streams in vllm-bench openai-chat (#59736)\n\nSigned-off-by: zhenchenglin <zhl132@ucsd.edu>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (3):\n  rust/src/bench/src/backends/mod.rs\n  rust/src/bench/src/backends/openai_chat.rs\n  rust/src/bench/src/backends/openai_completions.rs\n\ndiff of rust/src/bench/src/backends/openai_chat.rs:\ndiff --git a/rust/src/bench/src/backends/openai_chat.rs b/rust/src/bench/src/backends/openai_chat.rs\nindex 43348cdda..3df7d8568 100644\n--- a/rust/src/bench/src/backends/openai_chat.rs\n+++ b/rust/src/bench/src/backends/openai_chat.rs\n@@ -6,7 +6,10 @@ use std::time::Instant;\n use futures::StreamExt;\n \n use super::streaming::StreamedResponseHandler;\n-use super::{ChatChunk, RequestFuncInput, RequestFuncOutput, build_headers, update_server_metrics};\n+use super::{\n+    ChatChunk, NO_VALID_CHUNK_ERROR, RequestFuncInput, RequestFuncOutput, build_headers,\n+    update_server_metrics,\n+};\n use crate::error::Result;\n \n /// Backend for OpenAI Chat Completions API (/v1/chat/completions).\n@@ -125,8 +128,13 @@ impl OpenAIChatBackend {\n                         }\n                     }\n \n+                    if first_token_received {\n+                        output.success = true;\n+                    } else {\n+                        output.success = false;\n+                        output.error = NO_VALID_CHUNK_ERROR.to_string();\n+                    }\n                     output.generated_text = generated_text;\n-                    output.success = true;\n                     output.latency = most_recent_timestamp.duration_since(st).as_secs_f64();\n                 } else {\n                     let status = response.status();\n@@ -611,6 +619,33 @@ mod tests {\n         );\n     }\n \n+    /// A clean 200 stream that never carries a token must fail, as in the\n+    /// completions ba\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `af261bab7` (PR #59736) directly addresses the bug by modifying the `openai_chat.rs` file to only mark a request as successful if a first token is received. Otherwise, it sets `success = false` and sets an error message, which matches the proposed fix in the bug report. This ensures that token-less streams are properly failed, preventing false success counts and incorrect TTFT measurements.\n\nConfidence: high  \nReason: The commit modifies the `openai_chat.rs` file to fail token-less st",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2910,
+    "output_tokens": 210,
+    "malformed_calls": 0,
+    "gen_ms": 11198
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c20",
+     "name": "submit",
+     "args": {
+      "pr_number": 59736,
+      "confidence": "high",
+      "reason": "The commit fixes the bug by ensuring token-less streams are marked as failed instead of successful, matching the proposed fix in the report. It modifies the success condition to require a first token, preventing false success counts and incorrect TTFT measurements."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3048,
+    "output_tokens": 81,
+    "malformed_calls": 0,
+    "gen_ms": 8541
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c20",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

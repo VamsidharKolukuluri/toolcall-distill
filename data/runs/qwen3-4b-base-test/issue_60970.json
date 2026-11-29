@@ -1,0 +1,121 @@
+{
+ "task_id": "issue:60970",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 60979,
+  "confidence": "high",
+  "reason": "The commit fixes the Rust frontend's audio batching issue by handling ragged audio batches with a list of [n_mels, padded_seq_len] tensors, directly addressing the ValueError from rank 3 to rank 2. It specifically modifies the Qwen3-ASR model's audio feature handling to match the Rust frontend's per-clip emission, preventing the EngineCore crash when batching unequal-length audio."
+ },
+ "failed": null,
+ "seconds": 23.13,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c235",
+     "name": "find_files",
+     "args": {
+      "pattern": "qwen3_asr"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1974,
+    "output_tokens": 31,
+    "malformed_calls": 0,
+    "gen_ms": 4465
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c235",
+     "name": "find_files",
+     "content": "tests/entrypoints/speech_to_text/transcription/test_qwen3_asr_sanitize_prompt.py\ntests/model_executor/test_qwen3_asr_mrope.py\ntests/models/multimodal/pooling/test_qwen3_asr_forced_aligner.py\ntests/models/multimodal/processing/test_qwen3_asr.py\nvllm/model_executor/models/qwen3_asr.py\nvllm/model_executor/models/qwen3_asr_forced_aligner.py\nvllm/model_executor/models/qwen3_asr_realtime.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c236",
+     "name": "search_commits",
+     "args": {
+      "query": "Rust frontend",
+      "path": "qwen3_asr"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2127,
+    "output_tokens": 32,
+    "malformed_calls": 0,
+    "gen_ms": 4819
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c236",
+     "name": "search_commits",
+     "content": "426f3bd36  2026-10-13  [Bugfix][Model][Rust Frontend] Qwen3_ASR: Handle ragged Qwen audio batches from Rust frontend (#60979)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c237",
+     "name": "show_commit",
+     "args": {
+      "ref": "60979",
+      "diff_path": "vllm/model_executor/models/qwen3_asr.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2227,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 5225
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c237",
+     "name": "show_commit",
+     "content": "commit 426f3bd36\nmerged 2026-10-13T10:49:39Z\nauthor noone-zhhh\nsubject [Bugfix][Model][Rust Frontend] Qwen3_ASR: Handle ragged Qwen audio batches from Rust frontend (#60979)\n\nSigned-off-by: zh98 <workallday.zhh@gmail.com>\nCo-authored-by: Isotr0py <Isotr0py@outlook.com>\n\nfiles changed (2):\n  vllm/model_executor/models/qwen2_5_omni_thinker.py\n  vllm/model_executor/models/qwen3_asr.py\n\ndiff of vllm/model_executor/models/qwen3_asr.py:\ndiff --git a/vllm/model_executor/models/qwen3_asr.py b/vllm/model_executor/models/qwen3_asr.py\nindex 161d1efac..0283fd814 100644\n--- a/vllm/model_executor/models/qwen3_asr.py\n+++ b/vllm/model_executor/models/qwen3_asr.py\n@@ -478,8 +478,10 @@ class Qwen3ASRForConditionalGeneration(\n \n         # inputs features from rust frontend is batched and padded\n         # with shape [batch_size, n_mels, padded_seq_len], different\n-        # from python's shape [n_mels, batch_size * seq_len]\n-        if (\n+        # from python's shape [n_mels, batch_size * seq_len].\n+        # Requests with different padded lengths are batched as a\n+        # list of [n_mels, padded_seq_len] tensors.\n+        if isinstance(input_audio_features, (list, tuple)) or (\n             isinstance(input_audio_features, torch.Tensor)\n             and input_audio_features.dim() == 3\n         ):\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c238",
+     "name": "submit",
+     "args": {
+      "pr_number": 60979,
+      "confidence": "high",
+      "reason": "The commit fixes the Rust frontend's audio batching issue by handling ragged audio batches with a list of [n_mels, padded_seq_len] tensors, directly addressing the ValueError from rank 3 to rank 2. It specifically modifies the Qwen3-ASR model's audio feature handling to match the Rust frontend's per-clip emission, preventing the EngineCore crash when batching unequal-length audio."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2694,
+    "output_tokens": 115,
+    "malformed_calls": 0,
+    "gen_ms": 7878
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c238",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

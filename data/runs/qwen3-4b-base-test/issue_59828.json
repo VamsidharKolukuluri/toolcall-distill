@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:59828",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 59829,
+  "confidence": "high",
+  "reason": "The commit 4611c2c3d fixes the CPU async output snapshot aliasing issue by adding a copy=True parameter to async_copy_to_np, ensuring snapshots are copied instead of sharing memory with reused buffers. This directly addresses the bug where snapshots were being overwritten when buffers were reused, as evidenced by the reproduction script and the DiffusionGemma impact description."
+ },
+ "failed": null,
+ "seconds": 23.84,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c37",
+     "name": "search_commits",
+     "args": {
+      "query": "CPU async output snapshots alias reused sampler buffers",
+      "path": "vllm/v1/worker/gpu/async_utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2229,
+    "output_tokens": 54,
+    "malformed_calls": 0,
+    "gen_ms": 5843
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c37",
+     "name": "search_commits",
+     "content": "4611c2c3d  2026-10-08  [BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers (#59829)\n560ef78bf  2026-09-03  [Perf][Model Runner V2] Compact sampling masks on GPU instead of unpacking the full-vocab bitmask on CPU (#54901)\n70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)\ncb628eee9  2026-11-09  [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\n0b7f11a1e  2026-09-21  [AuxOutput] Add block-keyed storage for routed-expert outputs (#45635)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\nb721a4c70  2026-09-28  [Feature] Add fixed-token prefill scoring (#54335)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c38",
+     "name": "show_commit",
+     "args": {
+      "ref": "4611c2c3d",
+      "diff_path": "vllm/v1/worker/gpu/async_utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2597,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 6746
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c38",
+     "name": "show_commit",
+     "content": "commit 4611c2c3d\nmerged 2026-10-08T19:16:51-07:00\nauthor Mia Ojeda\nsubject [BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers (#59829)\n\nSigned-off-by: ojeda-e <eojeda@league.com>\nCo-authored-by: Lucas Wilkinson <LucasWilkinson@users.noreply.github.com>\n\nfiles changed (3):\n  tests/distributed/aux_output_connector/test_store.py\n  tests/v1/worker/test_gpu_model_runner_v2.py\n  vllm/v1/worker/gpu/async_utils.py\n\ndiff of vllm/v1/worker/gpu/async_utils.py:\ndiff --git a/vllm/v1/worker/gpu/async_utils.py b/vllm/v1/worker/gpu/async_utils.py\nindex 647b0c297..0d6481585 100644\n--- a/vllm/v1/worker/gpu/async_utils.py\n+++ b/vllm/v1/worker/gpu/async_utils.py\n@@ -262,7 +262,7 @@ class AsyncPoolingOutput(AsyncModelRunnerOutput):\n \n \n def async_copy_to_np(x: torch.Tensor) -> np.ndarray:\n-    return x.to(\"cpu\", non_blocking=True).numpy()\n+    return x.to(\"cpu\", non_blocking=True, copy=True).numpy()\n \n \n @contextlib.contextmanager\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c39",
+     "name": "submit",
+     "args": {
+      "pr_number": 59829,
+      "confidence": "high",
+      "reason": "The commit 4611c2c3d fixes the CPU async output snapshot aliasing issue by adding a copy=True parameter to async_copy_to_np, ensuring snapshots are copied instead of sharing memory with reused buffers. This directly addresses the bug where snapshots were being overwritten when buffers were reused, as evidenced by the reproduction script and the DiffusionGemma impact description."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2998,
+    "output_tokens": 109,
+    "malformed_calls": 0,
+    "gen_ms": 10544
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c39",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

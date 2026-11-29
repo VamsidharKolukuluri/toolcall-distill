@@ -21,6 +21,7 @@ Regenerate with `toolcall-distill report`; every number comes from the committed
 |---|---:|---:|---:|
 | Qwen2.5-1.5B 4-bit, not fine-tuned | 0.0% | 2.4% | 13.2 |
 | **Qwen2.5-1.5B 4-bit + LoRA (this repo)** | **39.2%** [30.8, 48.3] | **93.9%** | 7.9 |
+| Qwen3-4B 4-bit, not fine-tuned (2.7x larger) | 45.8% [36.7, 55.0] | 76.4% | 106.5 |
 | BM25 top-1 (keyword search, no model) | 45.8% | – | – |
 | Teacher: Claude Opus 5.5 agent | 95.8% [91.7, 99.2] | 100% | 6.7 |
 
@@ -29,6 +30,8 @@ Regenerate with `toolcall-distill report`; every number comes from the committed
 | fine-tuned − not fine-tuned | +39.2 pts | [+30.8, +48.3] | distillation **works** |
 | fine-tuned − BM25 | −6.7 pts | [−18.3, +5.0] | student is **not useful** yet |
 | fine-tuned − teacher | −56.7 pts | [−65.0, −47.5] | large gap |
+| fine-tuned 1.5B − untuned 4B | −6.7 pts | [−17.5, +5.0] | not separable; 20 / 28 reports only one got right |
+| untuned 4B − BM25 | 0.0 pts | [−10.8, +10.8] | a bigger model alone is **not useful** either |
 
 ### Where the student fails
 
@@ -53,6 +56,28 @@ Regenerate with `toolcall-distill report`; every number comes from the committed
   parameters (0.34%), 400 iterations, 43 minutes on the laptop GPU. Validation loss 1.36 → 0.83.
 - The adapter is 20 MB and is committed (`data/adapters/qwen1.5b-lora/`).
 
+### Fine-tuned 1.5B against an untuned 4B
+
+The obvious alternative to fine-tuning is a bigger model off the shelf. Qwen3-4B does use the
+tools without any training, and it works differently from the student:
+
+| on 120 test reports | fine-tuned 1.5B | untuned 4B |
+|---|---:|---:|
+| accuracy | 39.2% | 45.8% |
+| gave an answer | 113 | 73 |
+| right when it answered | 41.6% | 75.3% |
+| tool calls per report | 1.8 | 4.8 |
+| `show_commit` uses | 0 | 214 |
+| seconds per report | 7.9 | 106.5 |
+
+- **The 4B model investigates, the student guesses.** The 4B opens commits before answering and
+  is right three times out of four when it answers. But it gives no answer on 47 reports (it
+  runs out of turns or stops calling tools), so its overall accuracy is the same as keyword search.
+- **The student is 13 times faster** and answers almost every report, at about half the
+  precision. The two are not separable on accuracy with 120 reports.
+- Neither clears the bar. What the 4B has (checking a commit before submitting) is exactly what
+  the student lacks, which makes the 4B the natural next student.
+
 ## How it works
 
 1. **Traces to examples** ([`data.py`](src/toolcall_distill/data.py)). Each assistant turn in a
@@ -70,7 +95,8 @@ Regenerate with `toolcall-distill report`; every number comes from the committed
 
 - Train on more and longer traces: the teacher solves most reports in two turns, so the data
   under-represents recovery after a failed search (only 430 examples).
-- A larger student. Qwen3-4B without fine-tuning was planned as a comparison and was not run.
+- Fine-tune Qwen3-4B. Untuned it already checks commits before answering (75% right when it
+  answers) but fails to finish on 47 of 120 reports; the traces here target exactly that.
 - Constrained decoding for the tool-call JSON (21 malformed calls remain).
 
 ## Known limits

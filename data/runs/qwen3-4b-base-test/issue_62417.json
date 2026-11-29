@@ -1,0 +1,205 @@
+{
+ "task_id": "issue:62417",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 98.88,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c350",
+     "name": "find_files",
+     "args": {
+      "pattern": "tool_call_parser"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2153,
+    "output_tokens": 29,
+    "malformed_calls": 0,
+    "gen_ms": 5085
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c350",
+     "name": "find_files",
+     "content": "No files match 'tool_call_parser'."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c351",
+     "name": "find_files",
+     "args": {
+      "pattern": "dspark"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2195,
+    "output_tokens": 20,
+    "malformed_calls": 0,
+    "gen_ms": 4957
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c351",
+     "name": "find_files",
+     "content": "tests/evals/gsm8k/configs/DeepSeek-V4-Flash-DSpark-AITER-TEP4.yaml\ntests/evals/gsm8k/configs/DeepSeek-V4-Flash-DSpark-FP8-TP4-ROCm.yaml\ntests/evals/gsm8k/configs/DeepSeek-V4-Flash-DSpark-confidence-TEP4.yaml\ntests/evals/gsm8k/configs/DeepSeek-V4.1-Flash-NVFP4-DSpark-TP4.yaml\ntests/evals/gsm8k/configs/Kimi-K3-pruned75-DSpark-AITER-TP4.yaml\ntests/evals/gsm8k/configs/Kimi-K3-pruned75-DSpark-TP4.yaml\ntests/evals/gsm8k/configs/Qwen3-4B-FP8-DSpark-watermark-TP2.yaml\ntests/evals/gsm8k/configs/models-watermark-dspark-tp2.txt\ntests/kernels/test_minimax_m3_dspark_draft.py\ntests/models/minimax_m3/test_dspark_draft_compile.py\ntests/models/minimax_m3/test_dspark_drafter.py\ntests/models/test_deepseek_v4_dspark_rocm.py\ntests/models/test_dspark_mla.py\ntests/transformers_utils/test_dspark_mla_config.py\ntests/transformers_utils/test_speculators_dspark_config.py\ntests/v1/attention/test_dspark_noncausal_sparse_mla.py\ntests/v1/e2e/spec_decode/acceptance_rates/dspark/__init__.py\ntests/v1/e2e/spec_decode/acceptance_rates/dspark/test_dspark.py\ntests/v1/spec_decode/test_dspark_topk.py\ntests/v1/worker/test_dspark_utils.py\nvllm/model_executor/models/gemma4_dspark.py\nvllm/model_executor/models/qwen3_dspark.py\nvllm/models/deepseek_v4/amd/dspark.py\nvllm/models/deepseek_v4/cpu/dspark.py\nvllm/models/deepseek_v4/nvidia/dspark.py\nvllm/models/deepseek_v4/xpu/dspark.py\nvllm/models/deepseek_v41/amd/dspark.py\nvllm/models/deepseek_v41/nvidia/dspark.py\nvllm/models/kimi_k3/nvidia/dspark_mla.py\nvllm/models/minimax_m3/common/dspark.py\nvllm/models/minimax_m3/common/ops/dspark_context_kv.py\nvllm/models/muse_spark/common/dspark.py\nvllm/transformers_utils/configs/k3_dspark.py\nvllm/v1/worker/gpu/spec_decode/dspark/__init__.py\nvllm/v1/worker/gpu/spec_decode/dspark/config.py\nvllm/v1/worker/gpu/spec_decode/dspark/speculator.py\nvllm/v1/worker/gpu/spec_decode/dspark/utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c352",
+     "name": "search_commits",
+     "args": {
+      "query": "dspark",
+      "path": "vllm/v1/worker/gpu/spec_decode/dspark"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2871,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 6906
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c352",
+     "name": "search_commits",
+     "content": "5423fb8b9  2026-10-30  [Spec Decode][DSpark] Batch-sharded sequential block (#63886)\n7b77ed581  2026-10-31  [Spec Decode][ROCm] draft_lm_head_quantization for DSpark drafters (#64368)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\n339017c3e  2026-11-07  [Spec Decode][DSpark] Fuse the Markov bias and block combine into Gumbel sampling (#64476)\nc8dbb1cb2  2026-10-30  [Perf][Spec Decode] Split-vocabulary Triton argmax for the DSpark greedy draft (#57770)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\ne3dc02e56  2026-11-10  [Spec Decode][MRV2] Add prefill_context_kv_only for P/D prefill instances (#65217)\n26cbb47d4  2026-10-26  [Spec Decode][Sampling] Batch-sharded draft logits (#63554)\n66875d312  2026-10-29  [Spec Decode] Batch-sharded draft logits refactor (#64356)\n0f8b39815  2026-09-30  [watermarking] add context deduplication support to speculative decoding (#56807)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c353",
+     "name": "show_commit",
+     "args": {
+      "ref": "63886",
+      "diff_path": "vllm/v1/worker/gpu/spec_decode/dspark/speculator.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3363,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "gen_ms": 8281
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c353",
+     "name": "show_commit",
+     "content": "commit 5423fb8b9\nmerged 2026-10-30T10:23:15-07:00\nauthor Giancarlo Delfin\nsubject [Spec Decode][DSpark] Batch-sharded sequential block (#63886)\n\nSigned-off-by: Giancarlo Delfin <gdelfin@inferact.ai>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (11):\n  tests/distributed/test_pynccl.py\n  tests/v1/e2e/spec_decode/test_sharded_sampling.py\n  tests/v1/worker/test_gpu_batch_shard.py\n  vllm/distributed/device_communicators/pynccl.py\n  vllm/model_executor/models/qwen3.py\n  vllm/model_executor/models/qwen3_dspark.py\n  vllm/models/deepseek_v4/nvidia/dspark.py\n  vllm/models/deepseek_v41/nvidia/dspark.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/sample/batch_shard.py\n  vllm/v1/worker/gpu/spec_decode/dspark/speculator.py\n\ndiff of vllm/v1/worker/gpu/spec_decode/dspark/speculator.py:\ndiff --git a/vllm/v1/worker/gpu/spec_decode/dspark/speculator.py b/vllm/v1/worker/gpu/spec_decode/dspark/speculator.py\nindex a40aa9fab..00cbaf26a 100644\n--- a/vllm/v1/worker/gpu/spec_decode/dspark/speculator.py\n+++ b/vllm/v1/worker/gpu/spec_decode/dspark/speculator.py\n@@ -21,6 +21,10 @@ Differences from DFlash:\n \n CUDA graphs (FULL, mirroring DFlash) cover the whole draft step: the parallel\n backbone forward AND the sequential Markov sampling.\n+\n+Under batch-sharded sampling, draft steps also shard the sequential sampling\n+across TP ranks: each rank runs the Markov loop only for the requests it owns\n+(the same owners as verification), see ``_sample_sequential_sharded``.\n \"\"\"\n \n from typing import Any\n@@ -29,7 +33,15 @@ import torch\n \n from vllm.config import VllmConfig\n from vllm.config.compilation import CUDAGraphMode\n+from vllm.distributed.device_communicators.pynccl import PyNcclCommunicator\n+from vllm.distributed.parallel_state import get_tp_group\n from vllm.logger import init_logger\n+from vllm.utils.math_utils import cdiv\n+from vllm.v1.worker.gpu.sample.batch_shard import (\n+    all_to_all_vocab_shards,\n+    ba\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c354",
+     "name": "show_commit",
+     "args": {
+      "ref": "57549",
+      "diff_path": "vllm/models/deepseek_v41/nvidia/dspark.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4065,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 9959
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c354",
+     "name": "show_commit",
+     "content": "commit a281ad32f\nmerged 2026-10-12T10:03:09-04:00\nauthor Ilya Markov\nsubject [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\n\nSigned-off-by: Markov Ilya <markovilya197@gmail.com>\n\nfiles changed (12):\n  tests/distributed/test_eplb_spec_decode.py\n  tests/models/test_deepseek_v4_mega_moe.py\n  tests/models/test_dspark_mla.py\n  tests/v1/worker/test_dspark_utils.py\n  tests/v1/worker/test_gpu_model_runner_v2_eplb.py\n  vllm/distributed/eplb/eplb_state.py\n  vllm/models/deepseek_v4/common/eplb_util.py\n  vllm/models/deepseek_v4/nvidia/dspark.py\n  vllm/models/deepseek_v4/nvidia/model.py\n  vllm/v1/worker/gpu/eplb_utils.py\n  vllm/v1/worker/gpu/spec_decode/dspark/utils.py\n  vllm/v1/worker/gpu_model_runner.py\n\ndiff of vllm/models/deepseek_v41/nvidia/dspark.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c355",
+     "name": "show_commit",
+     "args": {
+      "ref": "63886",
+      "diff_path": "vllm/v1/worker/gpu/spec_decode/dspark/speculator.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4418,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "gen_ms": 10924
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c355",
+     "name": "show_commit",
+     "content": "commit 5423fb8b9\nmerged 2026-10-30T10:23:15-07:00\nauthor Giancarlo Delfin\nsubject [Spec Decode][DSpark] Batch-sharded sequential block (#63886)\n\nSigned-off-by: Giancarlo Delfin <gdelfin@inferact.ai>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (11):\n  tests/distributed/test_pynccl.py\n  tests/v1/e2e/spec_decode/test_sharded_sampling.py\n  tests/v1/worker/test_gpu_batch_shard.py\n  vllm/distributed/device_communicators/pynccl.py\n  vllm/model_executor/models/qwen3.py\n  vllm/model_executor/models/qwen3_dspark.py\n  vllm/models/deepseek_v4/nvidia/dspark.py\n  vllm/models/deepseek_v41/nvidia/dspark.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/sample/batch_shard.py\n  vllm/v1/worker/gpu/spec_decode/dspark/speculator.py\n\ndiff of vllm/v1/worker/gpu/spec_decode/dspark/speculator.py:\ndiff --git a/vllm/v1/worker/gpu/spec_decode/dspark/speculator.py b/vllm/v1/worker/gpu/spec_decode/dspark/speculator.py\nindex a40aa9fab..00cbaf26a 100644\n--- a/vllm/v1/worker/gpu/spec_decode/dspark/speculator.py\n+++ b/vllm/v1/worker/gpu/spec_decode/dspark/speculator.py\n@@ -21,6 +21,10 @@ Differences from DFlash:\n \n CUDA graphs (FULL, mirroring DFlash) cover the whole draft step: the parallel\n backbone forward AND the sequential Markov sampling.\n+\n+Under batch-sharded sampling, draft steps also shard the sequential sampling\n+across TP ranks: each rank runs the Markov loop only for the requests it owns\n+(the same owners as verification), see ``_sample_sequential_sharded``.\n \"\"\"\n \n from typing import Any\n@@ -29,7 +33,15 @@ import torch\n \n from vllm.config import VllmConfig\n from vllm.config.compilation import CUDAGraphMode\n+from vllm.distributed.device_communicators.pynccl import PyNcclCommunicator\n+from vllm.distributed.parallel_state import get_tp_group\n from vllm.logger import init_logger\n+from vllm.utils.math_utils import cdiv\n+from vllm.v1.worker.gpu.sample.batch_shard import (\n+    all_to_all_vocab_shards,\n+    ba\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The bug report describes a corruption in thinking/chat outputs when DSpark speculation is enabled for DeepSeek-V4.1-Flash-1017, specifically manifesting as degenerate loops and missing structured tool calls. The issue is isolated to the chat/thinking format and is tied to DSpark's speculative decoding behavior.\n\nThe commit `5423fb8b9` (PR #63886) introduces batch-sharded sequential sampling in the DSpark speculator, where sequential Markov sampling is sharded across TP ranks. This change could i",
+   "calls": [],
+   "usage": {
+    "input_tokens": 5120,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 19921
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 63886, \"confidence\": \"high\", \"reason\": \"The bug occurs specifically with DSpark speculation in chat/thinking mode, and the commit 5423fb8b9 (PR #63886) introduces batch-sharded sequential sampling in the DSpark speculator, which directly addresses the sharding and sampling behavior in multi-Tensor Parallel (TP) environments. This change aligns with the reported issue of degenerate loops and corrupted outputs in streaming chat outputs, as it modifies how sequential sampling is distr",
+   "calls": [],
+   "usage": {
+    "input_tokens": 5258,
+    "output_tokens": 149,
+    "malformed_calls": 0,
+    "gen_ms": 15870
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 63886, \"confidence\": \"high\", \"reason\": \"The bug occurs specifically with DSpark speculation in chat/thinking mode, and the commit 5423fb8b9 (PR #63886) introduces batch-sharded sequential sampling in the DSpark speculator, which directly addresses the sharding and sampling behavior in multi-Tensor Parallel (TP) environments. This change aligns with the reported issue of degenerate loops and corrupted outputs in streaming chat outputs, as it modifies how sequential sampling is distr",
+   "calls": [],
+   "usage": {
+    "input_tokens": 5397,
+    "output_tokens": 145,
+    "malformed_calls": 0,
+    "gen_ms": 16159
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

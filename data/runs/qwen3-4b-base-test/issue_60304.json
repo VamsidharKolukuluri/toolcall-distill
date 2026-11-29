@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:60304",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 60309,
+  "confidence": "high",
+  "reason": "The commit fixes the bug by replacing HTTP 500 with HTTP 400 for invalid request parameters in /cohere/v2/chat. It uses create_error_response to properly map validation errors (like seed out of int64 range) to a 400 response, matching the behavior of /v1/chat/completions. The change is directly in the relevant file (api_router.py) and addresses the exact reproduction case with seed validation errors."
+ },
+ "failed": null,
+ "seconds": 42.42,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c148",
+     "name": "find_files",
+     "args": {
+      "pattern": "cohere"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2038,
+    "output_tokens": 28,
+    "malformed_calls": 0,
+    "gen_ms": 4551
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c148",
+     "name": "find_files",
+     "content": "examples/pooling/score/cohere_rerank_client.py\nrust/src/parser/src/reasoning/cohere_cmd.rs\ntests/entrypoints/cohere/__init__.py\ntests/entrypoints/cohere/test_api_router.py\ntests/entrypoints/cohere/test_chat_v2.py\ntests/entrypoints/cohere/test_cohere_chat_message.py\ntests/entrypoints/cohere/test_protocol.py\ntests/entrypoints/cohere/test_registry_and_args.py\ntests/entrypoints/cohere/test_serving_conversion.py\ntests/entrypoints/cohere/test_serving_streaming.py\ntests/entrypoints/pooling/embed/test_cohere_online.py\ntests/entrypoints/pooling/embed/test_cohere_online_vision.py\ntests/entrypoints/pooling/embed/test_cohere_openai_parity.py\ntests/models/multimodal/test_cohere_asr.py\ntests/models/test_cohere2_moe_parallel_block.py\ntests/parser/cohere/__init__.py\ntests/parser/cohere/conftest.py\ntests/parser/cohere/test_citations.py\ntests/parser/cohere/test_reasoning.py\ntests/parser/cohere/test_structural_tags.py\ntests/parser/cohere/test_tool_calls.py\ntests/parser/cohere/utils.py\ntests/renderers/test_cohere.py\nvllm/entrypoints/cohere/__init__.py\nvllm/entrypoints/cohere/api_router.py\nvllm/entrypoints/cohere/cohere_chat_message.py\nvllm/entrypoints/cohere/protocol.py\nvllm/entrypoints/cohere/serving.py\nvllm/model_executor/models/cohere2_moe.py\nvllm/model_executor/models/cohere2_vision.py\nvllm/model_executor/models/cohere_asr.py\nvllm/model_executor/models/cohere_compass.py\nvllm/model_executor/models/cohere_eagle.py\nvllm/parser/cohere_command.py\nvllm/reasoning/cohere_command_reasoning_parser.py\nvllm/renderers/cohere.py\nvllm/tool_parsers/cohere_command_tool_parser.py\nvllm/transformers_utils/processors/cohere_asr.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c149",
+     "name": "search_commits",
+     "args": {
+      "query": "cohere v2 chat 400",
+      "path": "api_router"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2525,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 5758
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c149",
+     "name": "search_commits",
+     "content": "43b4aaea3  2026-10-07  [Bugfix][Frontend] Return 4xx for client errors in /cohere/v2/chat (#60309)\nd9a543c50  2026-10-13  [Bugfix][Frontend] Forward --enable-log-outputs to the Cohere Chat v2 (#61089)\na9e90b9d1  2026-10-15  [Bugfix][Frontend] Reject Cohere REQUIRED tool choice without tools (#61825)\ncd94b2126  2026-09-29  [Bugfix][Frontend] Return 400 for malformed RL dev route bodies (#59236)\n18c8a65ed  2026-10-05  [BugFix][Frontend] Pass reasoning_ended through render \u2192 generate (#60059) (#60062)\n934b1fcbc  2026-09-14  [Frontend] Replace `VLLM_ENABLE_SCALE_OUT_ENDPOINTS` with `--enable-scale-out` (#55176)\ndee37d891  2026-09-18  [Frontend] Add `--tool-strict-level` for server-side control for structural tag activation (#56268)\nc1692c85f  2026-10-10  [Misc] mv chat_utils.py to renderers. (#60522)\n817fa3518  2026-10-21  [Frontend] Add derender output mode to generate (#60082)\n08582942d  2026-10-12  [Bugfix][Frontend] Honor request_id and X-Request-Id in chat and completions render (#61236)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c150",
+     "name": "show_commit",
+     "args": {
+      "ref": "60309",
+      "diff_path": "vllm/entrypoints/cohere/api_router.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3036,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 6981
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c150",
+     "name": "show_commit",
+     "content": "commit 43b4aaea3\nmerged 2026-10-07T04:55:34Z\nauthor Sriraj\nsubject [Bugfix][Frontend] Return 4xx for client errors in /cohere/v2/chat (#60309)\n\nSigned-off-by: sricursion <sricursion@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\n\nfiles changed (2):\n  tests/entrypoints/cohere/test_api_router.py\n  vllm/entrypoints/cohere/api_router.py\n\ndiff of vllm/entrypoints/cohere/api_router.py:\ndiff --git a/vllm/entrypoints/cohere/api_router.py b/vllm/entrypoints/cohere/api_router.py\nindex db6366df7..5362b1d9e 100644\n--- a/vllm/entrypoints/cohere/api_router.py\n+++ b/vllm/entrypoints/cohere/api_router.py\n@@ -40,6 +40,9 @@ from starlette.middleware.base import BaseHTTPMiddleware\n \n import vllm.envs as envs\n from vllm.entrypoints.serve.engine.protocol import ErrorResponse\n+from vllm.entrypoints.serve.exception_handling.error_response import (\n+    create_error_response,\n+)\n from vllm.entrypoints.serve.exception_handling.utils import sanitize_message\n from vllm.entrypoints.serve.utils.api_utils import (\n     load_aware_call,\n@@ -138,15 +141,9 @@ if _SDK_AVAILABLE:\n \n         try:\n             result = await handler.create_chat_v2(request, raw_request)\n-        except Exception as e:  # noqa: BLE001 - report as 500 for parity\n+        except Exception as e:\n             logger.exception(\"Error in /cohere/v2/chat: %s\", e)\n-            return JSONResponse(\n-                status_code=HTTPStatus.INTERNAL_SERVER_ERROR.value,\n-                content=CohereError(\n-                    message=sanitize_message(str(e)),\n-                    id=_request_id(raw_request),\n-                ).model_dump(exclude_none=True),\n-            )\n+            return _error_response(create_error_response(e), raw_request)\n \n         match result:\n             case ErrorResponse():\n@@ -194,15 +191,9 @@ if _SDK_AVAILABLE:\n         try:\n             chat_request = handler.to_chat_completion_request(request)\n             result = await render_handler.render_chat_request(chat_request)\n-        except E\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `43b4aaea3` (PR #60309) fixes the bug by replacing the generic `HTTP 500` response for invalid request parameters with a proper `HTTP 400` error using `create_error_response`. This matches the expected behavior of `/v1/chat/completions`, which returns 400 for malformed inputs. The change specifically addresses the issue in `vllm/entrypoints/cohere/api_router.py` where exceptions were being caught and returned as 500, instead of being mapped to 400 errors with appropriate error details",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3635,
+    "output_tokens": 261,
+    "malformed_calls": 0,
+    "gen_ms": 13608
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c151",
+     "name": "submit",
+     "args": {
+      "pr_number": 60309,
+      "confidence": "high",
+      "reason": "The commit fixes the bug by replacing HTTP 500 with HTTP 400 for invalid request parameters in /cohere/v2/chat. It uses create_error_response to properly map validation errors (like seed out of int64 range) to a 400 response, matching the behavior of /v1/chat/completions. The change is directly in the relevant file (api_router.py) and addresses the exact reproduction case with seed validation errors."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3785,
+    "output_tokens": 128,
+    "malformed_calls": 0,
+    "gen_ms": 10767
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c151",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "task_id": "issue:60048",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 60053,
+  "confidence": "high",
+  "reason": "The commit fixes the documentation to correctly state that VLLM_CPU_KVCACHE_SPACE defaults to 0 and uses GiB units, matching the code in vllm/envs.py. It also marks the setting as legacy and directs users to --kv-cache-memory-bytes, exactly as suggested in the bug report."
+ },
+ "failed": null,
+ "seconds": 47.01,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c80",
+     "name": "search_commits",
+     "args": {
+      "query": "VLLM_CPU_KVCACHE_SPACE",
+      "path": "vllm/envs.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1501,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 4102
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c80",
+     "name": "search_commits",
+     "content": "No commits match (searched 78 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c81",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/envs.py",
+      "limit": 20
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1566,
+    "output_tokens": 31,
+    "malformed_calls": 0,
+    "gen_ms": 3829
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c81",
+     "name": "file_history",
+     "content": "3996083d3  2026-11-10  [CI/Build] Move the default CUDA build from 13.0 to 13.2 (#55387)\nce896d69c  2026-11-09  [Perf][PP] Copy-engine PP transport, on by default where supported (NVLink only) (#65896)\na14b387d7  2026-11-09  [Perf][MoE] Skip DP padding rows in TRT-LLM monolithic MoE with vLLM's top-k (#65972)\ncb628eee9  2026-11-09  [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\nded03c9db  2026-11-09  [Frontend] Default --enable-scale-out to VLLM_SERVER_DEV_MODE (#66478)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nb67e3a183  2026-11-06  [Frontend] Remove dead helpers and sync type annotations in entrypoints and config (#63304)\n1e89fd112  2026-11-06  [Perf][ROCm][MiniMax-M3.1] Add opt-in parallel decode top-k (#65267)\n33d64b68f  2026-11-05  [Bugfix] Require fastokens >= 0.3.5 for VLLM_USE_FASTOKENS (#65679)\n305a8396f  2026-11-05  [CPU][Zen] Enable Laguna MoE on Zen CPU via grouped W8A16 (DA8W8) (#63711)\nff9b7d3ae  2026-11-04  [Kernel] Marlin: remove 8-bit (INT8/FP8) activation support, rely on Humming (#65542)\nab4e04d2d  2026-11-03  [Kernel][DSA] Restore FP32 indexer MQA logits for non-DeepSeek models and add `indexer_logits_dtype` (#64580)\nf1fd044b7  2026-11-02  [Mooncake] Support selective leases for prefix lookups (#63420)\n628c455e9  2026-11-02  [Bugfix][Attention] Bound SM100 decode indexer logits with query-row chunks (#64806)\na9cf9df75  2026-11-02  [Bugfix][EC Connector] Allocate producer control ports at startup (#61764)\n2a4792ddc  2026-11-01  [Perf][MoE] Fuse padding skipping in grouped and Muse prepared routing (#64955)\nd5301a4f5  2026-10-31  [MORI] Add MORI EP V2 support (#61361)\n25fc60723  2026-10-31  [Perf][Kernel] Single-launch fused scoring+top-k kernel for sparse-indexer prefill, without materializing logits (#60618)\nb5755c3ba  2026-10-31  [RL][Model Loader] Direct weight reload: write checkpoint tensors into the live model (#64336)\na20280f30  2026-10-30  [Compile] Make the compile cache device-neutral\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c82",
+     "name": "search_commits",
+     "args": {
+      "query": "update documentation VLLM_CPU_KVCACHE_SPACE",
+      "path": "vllm"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2534,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 6093
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c82",
+     "name": "search_commits",
+     "content": "1c47ebfc5  2026-10-09  [Docs] Fix VLLM_CPU_KVCACHE_SPACE default and units (#60053)\nde2d478d9  2026-09-25  [Bugfix][Frontend] Document 404 response for `/generative_scoring` (#58788)\nbb35e2587  2026-09-25  [Pooling] Preserve reranker tokenization with document limits (#57666)\n2365177dd  2026-10-18  [Doc][RL] Document the weight-transfer HTTP protocol for trainers without vLLM (#62267)\nc0fe6c499  2026-10-20  [Model] Support updated Ling FP8 quantization exclusions and MLA gates (#62681)\nbe712f560  2026-10-30  [RL] NCCL weight transfer: release cached memory after a weight update (#64691)\n54d9b1cb4  2026-10-15  [GLM5.3 Perf] Inplace update draft decode metadata, 1.7% E2E Throughput Improvement (#61873)\nfed7de909  2026-10-29  [KV Offload] Update KVCR to v0.2.0 (#64224)\n602811546  2026-10-31  [Perf][GLM-5.3-Flash] Update FlashKDA pin, consume row-strided QKV directly (#61614)\nc37711463  2026-09-12  [Bugfix][CI] Update CuTeDSL indexer Q sentinel test for migrated wrappers (#56594)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c83",
+     "name": "show_commit",
+     "args": {
+      "ref": "60053",
+      "diff_path": "docs/getting_started/installation/cpu.md"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3040,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 7279
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c83",
+     "name": "show_commit",
+     "content": "commit 1c47ebfc5\nmerged 2026-10-09T19:43:55+08:00\nauthor Praneeth Reddy A\nsubject [Docs] Fix VLLM_CPU_KVCACHE_SPACE default and units (#60053)\n\nSigned-off-by: Praneeth <praneethreddyarikatla@gmail.com>\nCo-authored-by: Li, Jiang <jiang1.li@intel.com>\n\nfiles changed (3):\n  docs/configuration/conserving_memory.md\n  docs/getting_started/installation/cpu.md\n  vllm/platforms/cpu.py\n\ndiff of docs/getting_started/installation/cpu.md:\ndiff --git a/docs/getting_started/installation/cpu.md b/docs/getting_started/installation/cpu.md\nindex d27753413..1e58a68fc 100644\n--- a/docs/getting_started/installation/cpu.md\n+++ b/docs/getting_started/installation/cpu.md\n@@ -293,7 +293,7 @@ See [AMD Zen optimizations](#amd-zen-optimizations) for detection rules, support\n \n ### How to decide `VLLM_CPU_KVCACHE_SPACE`?\n \n-This value is 4GB by default. Larger space can support more concurrent requests, longer context length. However, users should take care of memory capacity of each NUMA node. The memory usage of each TP rank is the sum of `weight shard size` and `VLLM_CPU_KVCACHE_SPACE`, if it exceeds the capacity of a single NUMA node, the TP worker will be killed with `exitcode 9` due to out-of-memory.\n+This value is 0 by default, which means vLLM doesn't override the KV cache size through this variable. When set, the value is in GiB (e.g, `VLLM_CPU_KVCACHE_SPACE`=40 means 40 GiB). Larger space can support more concurrent requests, longer context length. However, users should take care of memory capacity of each NUMA node. The memory usage of each TP rank is the sum of `weight shard size` and `VLLM_CPU_KVCACHE_SPACE`, if it exceeds the capacity of a single NUMA node, the TP worker will be killed with `exitcode 9` due to out-of-memory. This is a legacy setting; use `--kv-cache-memory-bytes` instead.\n \n ### How to do performance tuning for vLLM CPU?\n \n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `1c47ebfc5` (PR #60053) directly fixes the documentation issue by updating the default value of `VLLM_CPU_KVCACHE_SPACE` from \"4GB\" to \"0\" and clarifies that the unit is GiB, aligning with the code's actual behavior in `vllm/envs.py` and the comment that it is a legacy setting.\n\nThis change matches the bug report's key points:\n- Removes the incorrect \"4GB by default\" statement.\n- Corrects the unit from GB to GiB.\n- Notes that the default is 0, consistent with the code.\n- Mentions the ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3626,
+    "output_tokens": 247,
+    "malformed_calls": 0,
+    "gen_ms": 13977
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c84",
+     "name": "submit",
+     "args": {
+      "pr_number": 60053,
+      "confidence": "high",
+      "reason": "The commit fixes the documentation to correctly state that VLLM_CPU_KVCACHE_SPACE defaults to 0 and uses GiB units, matching the code in vllm/envs.py. It also marks the setting as legacy and directs users to --kv-cache-memory-bytes, exactly as suggested in the bug report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3788,
+    "output_tokens": 98,
+    "malformed_calls": 0,
+    "gen_ms": 10787
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c84",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

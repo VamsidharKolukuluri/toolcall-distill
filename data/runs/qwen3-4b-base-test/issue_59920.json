@@ -1,0 +1,121 @@
+{
+ "task_id": "issue:59920",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 59931,
+  "confidence": "high",
+  "reason": "The commit 2f1cb151f (PR #59931) directly fixes the bug by replacing the hardcoded bfloat16 cast with a cast to the pointer's element type (dot_dtype), preserving the model's native fp16 precision in the legacy fused MoE LoRA kernel. This matches the suggested fix in the report and addresses the root cause of silent precision loss."
+ },
+ "failed": null,
+ "seconds": 24.82,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c62",
+     "name": "find_files",
+     "args": {
+      "pattern": "fused_moe_lora_op.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1758,
+    "output_tokens": 34,
+    "malformed_calls": 0,
+    "gen_ms": 4336
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c62",
+     "name": "find_files",
+     "content": "vllm/lora/ops/triton_ops/fused_moe_lora_op.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c63",
+     "name": "search_commits",
+     "args": {
+      "query": "fused_moe_lora kernel cast bfloat16",
+      "path": "fused_moe_lora_op.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1816,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 5149
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c63",
+     "name": "search_commits",
+     "content": "8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n042f30f6e  2026-10-31  [Perf][LoRA][MoE] Use the shrink/expand kernels for MoE-LoRA batches of up to 64 tokens (#64653)\n199cb9b96  2026-09-06  [Kernel] Remove unused fake implementation (#55535)\n2f1cb151f  2026-10-26  [Bugfix] Preserve fp16 in legacy fused MoE LoRA (#59931)\n8c60714da  2026-10-02  [Bugfix][LoRA] Fall back for high-rank MoE LoRA (#55161)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c64",
+     "name": "show_commit",
+     "args": {
+      "ref": "59931",
+      "diff_path": "vllm/lora/ops/triton_ops/fused_moe_lora_op.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2097,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 6343
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c64",
+     "name": "show_commit",
+     "content": "commit 2f1cb151f\nmerged 2026-10-26T21:45:35+08:00\nauthor sudhanshu shukla\nsubject [Bugfix] Preserve fp16 in legacy fused MoE LoRA (#59931)\n\nSigned-off-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: sudhanshu shukla <sudhanshu112233shukla@users.noreply.github.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (2):\n  tests/lora/test_fused_moe_lora_kernel.py\n  vllm/lora/ops/triton_ops/fused_moe_lora_op.py\n\ndiff of vllm/lora/ops/triton_ops/fused_moe_lora_op.py:\ndiff --git a/vllm/lora/ops/triton_ops/fused_moe_lora_op.py b/vllm/lora/ops/triton_ops/fused_moe_lora_op.py\nindex 18bef4406..09336c355 100644\n--- a/vllm/lora/ops/triton_ops/fused_moe_lora_op.py\n+++ b/vllm/lora/ops/triton_ops/fused_moe_lora_op.py\n@@ -1131,11 +1131,13 @@ def _fused_moe_lora_kernel(\n             )\n             a_ptrs += BLOCK_SIZE_K * SPLIT_K * stride_ak\n \n-        # Cast operands to matching dtype for tl.dot. On ROCm, Triton's\n-        # compiler may infer different types for a and b when merging\n-        # if/else branches (TMA desc path returns fp32, tl.load returns\n-        # the pointer's element type).\n-        accumulator += tl.dot(a.to(tl.bfloat16), b.to(tl.bfloat16))\n+        # Cast operands to the input dtype for tl.dot. On ROCm, Triton's\n+        # compiler may infer different types for a and b when merging if/else\n+        # branches (TMA desc path returns fp32, tl.load returns the pointer's\n+        # element type). Casting to bfloat16 here silently changes fp16 LoRA\n+        # operands and can produce incorrect results.\n+        dot_dtype = a_ptr.dtype.element_ty\n+        accumulator += tl.dot(a.to(dot_dtype), b.to(dot_dtype))\n \n     if MUL_ROUTED_WEIGHT:\n         moe_weight = tl.load(topk_weights_ptr + offs_token, mask=token_mask, other=0.0)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c65",
+     "name": "submit",
+     "args": {
+      "pr_number": 59931,
+      "confidence": "high",
+      "reason": "The commit 2f1cb151f (PR #59931) directly fixes the bug by replacing the hardcoded bfloat16 cast with a cast to the pointer's element type (dot_dtype), preserving the model's native fp16 precision in the legacy fused MoE LoRA kernel. This matches the suggested fix in the report and addresses the root cause of silent precision loss."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2770,
+    "output_tokens": 117,
+    "malformed_calls": 0,
+    "gen_ms": 8903
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c65",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

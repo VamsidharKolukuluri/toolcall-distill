@@ -1,0 +1,151 @@
+{
+ "task_id": "issue:59590",
+ "backend": "qwen3-4b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 56.33,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c5",
+     "name": "find_files",
+     "args": {
+      "pattern": "derender"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1814,
+    "output_tokens": 28,
+    "malformed_calls": 0,
+    "gen_ms": 4396
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c5",
+     "name": "find_files",
+     "content": "docs/serving/online_serving/derenderer.md\ntests/entrypoints/scale_out/derender/__init__.py\ntests/entrypoints/scale_out/derender/test_derender.py\ntests/entrypoints/scale_out/derender/test_derender_parity.py\ntests/entrypoints/scale_out/derender/test_derender_stream.py\ntests/entrypoints/scale_out/derender/test_generate_logprobs_conversion.py\ntests/entrypoints/scale_out/derender/test_logprobs_endpoint_parity.py\ntests/entrypoints/scale_out/derender/utils.py\nvllm/entrypoints/scale_out/derender/__init__.py\nvllm/entrypoints/scale_out/derender/api_router.py\nvllm/entrypoints/scale_out/derender/serving.py\nvllm/renderers/online_derenderer.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c6",
+     "name": "search_commits",
+     "args": {
+      "query": "logprobs derender stream",
+      "path": "derender"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2034,
+    "output_tokens": 32,
+    "malformed_calls": 0,
+    "gen_ms": 4890
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c6",
+     "name": "search_commits",
+     "content": "024c5188b  2026-10-16  [Frontend] Resolve logprobs on the parsed streaming derender path (#60437)\n4dc57d44c  2026-09-29  [Frontend] Attach resolved logprobs to streaming derender chunks (#55029)\n26cc01901  2026-10-22  [Bugfix][Frontend] Keep completion derender stream logprob offsets aligned with tokens (#62163)\n4c40d683c  2026-11-06  [Bugfix][Frontend] Honor token ID logprob overrides on derender paths (#63173)\n7b665f7a5  2026-10-06  [Frontend] Integer token IDs for generate output logprobs (GenerateLogProbs) (#58181)\n5747d4500  2026-09-24  [Perf][Frontend] Offload streaming derender detokenization (#57528)\n8b98b7d0b  2026-09-21  [Frontend] Add streaming parity tests and docs for derender (#57922)\n5ea2c7ff1  2026-10-21  [Frontend] Share ChatStreamProcessor between chat streaming and derender (#62706)\n70164bdad  2026-09-18  [Frontend] Add stream reasoning and tool calls from the derender endpoint (#50550)\n5a92788a1  2026-11-06  [Bugfix] Read generate usage.prompt_tokens in non-streaming derender (#64781)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c7",
+     "name": "show_commit",
+     "args": {
+      "ref": "60437"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2518,
+    "output_tokens": 23,
+    "malformed_calls": 0,
+    "gen_ms": 5711
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c7",
+     "name": "show_commit",
+     "content": "commit 024c5188b\nmerged 2026-10-16T18:04:15+08:00\nauthor Shimi Bandiel\nsubject [Frontend] Resolve logprobs on the parsed streaming derender path (#60437)\n\nSigned-off-by: Shimi Bandiel <shimib@google.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: wang.yuqi <yuqi.wang@daocloud.io>\nCo-authored-by: Kevin H. Luu <khluu000@gmail.com>\n\nfiles changed (6):\n  docs/serving/online_serving/derenderer.md\n  tests/entrypoints/scale_out/derender/test_derender.py\n  tests/entrypoints/scale_out/derender/test_derender_parity.py\n  tests/entrypoints/scale_out/derender/test_derender_stream.py\n  tests/entrypoints/scale_out/derender/utils.py\n  vllm/renderers/online_derenderer.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c8",
+     "name": "show_commit",
+     "args": {
+      "ref": "60437",
+      "diff_path": "vllm/renderers/online_derenderer.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2787,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 6851
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c8",
+     "name": "show_commit",
+     "content": "commit 024c5188b\nmerged 2026-10-16T18:04:15+08:00\nauthor Shimi Bandiel\nsubject [Frontend] Resolve logprobs on the parsed streaming derender path (#60437)\n\nSigned-off-by: Shimi Bandiel <shimib@google.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: wang.yuqi <yuqi.wang@daocloud.io>\nCo-authored-by: Kevin H. Luu <khluu000@gmail.com>\n\nfiles changed (6):\n  docs/serving/online_serving/derenderer.md\n  tests/entrypoints/scale_out/derender/test_derender.py\n  tests/entrypoints/scale_out/derender/test_derender_parity.py\n  tests/entrypoints/scale_out/derender/test_derender_stream.py\n  tests/entrypoints/scale_out/derender/utils.py\n  vllm/renderers/online_derenderer.py\n\ndiff of vllm/renderers/online_derenderer.py:\ndiff --git a/vllm/renderers/online_derenderer.py b/vllm/renderers/online_derenderer.py\nindex 0c9412816..3578c65c9 100644\n--- a/vllm/renderers/online_derenderer.py\n+++ b/vllm/renderers/online_derenderer.py\n@@ -202,13 +202,21 @@ class OnlineDerenderer:\n             if has_parser and chat_request is not None\n             else {}\n         )\n-\n+        # Like the coupled chat endpoint, hide per-token metadata (logprobs,\n+        # token ids) when a parser is configured and reasoning is hidden:\n+        # either would otherwise leak the reasoning text.\n+        hide_metadata = (\n+            has_parser\n+            and chat_request is not None\n+            and not chat_request.include_reasoning\n+        )\n         return_token_ids = (\n             chat_request is not None\n             and chat_request.return_token_ids\n-            and (not has_parser or chat_request.include_reasoning)\n+            and not hide_metadata\n         )\n         top_limit = _chat_top_logprobs_limit(chat_request)\n+\n         for choice in generate_response.choices:\n             if not choice.token_ids:\n                 raise ValueError(f\"choice {choice.index} has empty or null token_ids\")\n@@ -219,7 +227,7 @@ class OnlineDerenderer:\n                     tokenizer,\n                   \n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "The commit `024c5188b` (PR #60437) directly addresses the bug by resolving logprobs on the parsed streaming derender path. It introduces logic to attach logprobs to streaming derender chunks and aligns the behavior with the `/v1/chat/completions` endpoint, including hiding metadata when `include_reasoning=false` and a parser is present. The changes in `vllm/renderers/online_derenderer.py` confirm this fix matches the reported issue.\n\nI am confident this is the fix.\n\n```json\n{\n  \"pr_number\": 6043",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3409,
+    "output_tokens": 199,
+    "malformed_calls": 0,
+    "gen_ms": 12370
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 60437, \"confidence\": \"high\", \"reason\": \"The commit (PR #60437) introduces logic to resolve and attach logprobs to streaming derender chunks, matching the reported requirement to provide logprobs on the parsed path. It also correctly hides metadata when `include_reasoning=false` with a parser, and modifies `return_token_ids` to align with the engine's behavior. The changes are directly in the relevant file `vllm/renderers/online_derenderer.py` and match the bug report's scope and re",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3563,
+    "output_tokens": 124,
+    "malformed_calls": 0,
+    "gen_ms": 10524
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "{\"pr_number\": 60437, \"confidence\": \"high\", \"reason\": \"The commit (PR #60437) introduces logic to resolve and attach logprobs to streaming derender chunks, matching the reported requirement to provide logprobs on the parsed path. It also correctly hides metadata when `include_reasoning=false` with a parser, and modifies `return_token_ids` to align with the engine's behavior. The changes are directly in the relevant file `vllm/renderers/online_derenderer.py` and match the bug report's scope and re",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3708,
+    "output_tokens": 124,
+    "malformed_calls": 0,
+    "gen_ms": 10730
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

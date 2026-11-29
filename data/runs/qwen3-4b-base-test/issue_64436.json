@@ -1,0 +1,133 @@
+{
+ "task_id": "issue:64436",
+ "backend": "qwen3-4b-base",
+ "answer": {
+  "pr_number": 64437,
+  "confidence": "high",
+  "reason": "The commit adds `is_3d_moe_weight: ClassVar[bool] = True` to Gemma4ForCausalLM, enabling the 3D MoE LoRA wrapper to handle fused 3D expert weights. This directly fixes the failure in `_validate_moe_lora_format` when loading PEFT LoRA adapters for Gemma4 MoE models."
+ },
+ "failed": null,
+ "seconds": 44.87,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c527",
+     "name": "find_files",
+     "args": {
+      "pattern": "Gemma4"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2037,
+    "output_tokens": 29,
+    "malformed_calls": 0,
+    "gen_ms": 5366
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c527",
+     "name": "find_files",
+     "content": "examples/tool_chat_template_gemma4.jinja\nrust/src/parser/benches/gemma4.rs\nrust/src/parser/src/unified/gemma4.rs\ntests/kernels/moe/test_gemma4router.py\ntests/lora/test_gemma4_moe_lora.py\ntests/lora/test_gemma4_tp.py\ntests/models/multimodal/processing/test_gemma4.py\ntests/models/multimodal/processing/test_gemma4_unified.py\ntests/parser/engine/test_gemma4_streaming_reasoning.py\ntests/reasoning/test_gemma4_reasoning_parser.py\ntests/renderers/test_gemma4_chat_template.py\ntests/tool_parsers/test_gemma4_tool_parser.py\ntests/tool_use/test_gemma4_responses_adjust_request.py\ntests/v1/e2e/spec_decode/mtp/gemma4/__init__.py\ntests/v1/e2e/spec_decode/mtp/gemma4/test_mtp.py\nvllm/model_executor/layers/rotary_embedding/gemma4_rope.py\nvllm/model_executor/models/gemma4.py\nvllm/model_executor/models/gemma4_dspark.py\nvllm/model_executor/models/gemma4_mm.py\nvllm/model_executor/models/gemma4_mtp.py\nvllm/model_executor/models/gemma4_unified.py\nvllm/parser/gemma4.py\nvllm/reasoning/gemma4_engine_reasoning_parser.py\nvllm/reasoning/gemma4_utils.py\nvllm/tool_parsers/gemma4_engine_tool_parser.py\nvllm/tool_parsers/gemma4_utils.py\nvllm/v1/worker/gpu/spec_decode/gemma4/__init__.py\nvllm/v1/worker/gpu/spec_decode/gemma4/config.py\nvllm/v1/worker/gpu/spec_decode/gemma4/speculator.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c528",
+     "name": "search_commits",
+     "args": {
+      "query": "Gemma4 MoE LoRA",
+      "path": "vllm/model_executor/models/gemma4.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2461,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 6178
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c528",
+     "name": "search_commits",
+     "content": "b6ed63d2a  2026-11-09  [Bugfix][LoRA] Use 3D MoE LoRA wrapper for Gemma4 (#64437)\nbc09e63d7  2026-11-02  [Bugfix][LoRA] respect `attention_k_eq_v=True` QKK LoRA layers (#61267)\nb65a4b4d8  2026-11-10  [XPU][Model] Gemma4: route MoE with topk_softmax on XPU (#63330)\n89f0c8c66  2026-10-26  [MoE][Model] Gemma 4: skip CUDA-graph padding rows in the routing kernel (#62525)\n1a2bb39cd  2026-11-06  [Bugfix][Gemma4] Read per-layer embeddings on later pipeline stages (#65989)\n2c99ee933  2026-10-09  [Chore] Remove vendored code made redundant by Transformers 5.16.1 (#60623)\nb936e1427  2026-11-09  [Spec Decode][PP] Centralize auxiliary hidden-state relay (#66177)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c529",
+     "name": "show_commit",
+     "args": {
+      "ref": "64437",
+      "diff_path": "vllm/model_executor/models/gemma4.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2840,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 7060
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c529",
+     "name": "show_commit",
+     "content": "commit b6ed63d2a\nmerged 2026-11-09T15:08:28+08:00\nauthor Guancheng Fu\nsubject [Bugfix][LoRA] Use 3D MoE LoRA wrapper for Gemma4 (#64437)\n\nSigned-off-by: Guancheng Fu <guancheng.fu@intel.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\n\nfiles changed (3):\n  tests/lora/test_gemma4_moe_lora.py\n  vllm/model_executor/models/gemma4.py\n  vllm/model_executor/models/gemma4_mm.py\n\ndiff of vllm/model_executor/models/gemma4.py:\ndiff --git a/vllm/model_executor/models/gemma4.py b/vllm/model_executor/models/gemma4.py\nindex 234f94eb9..49a411fa8 100644\n--- a/vllm/model_executor/models/gemma4.py\n+++ b/vllm/model_executor/models/gemma4.py\n@@ -21,6 +21,7 @@\n from collections.abc import Iterable\n from dataclasses import replace\n from itertools import islice\n+from typing import ClassVar\n \n import torch\n from torch import nn\n@@ -1427,6 +1428,8 @@ class Gemma4Model(nn.Module, EagleModelMixin, SupportsQuant):\n class Gemma4ForCausalLM(\n     nn.Module, SupportsLoRA, SupportsPP, MixtureOfExperts, SupportsEagle3\n ):\n+    is_3d_moe_weight: ClassVar[bool] = True\n+\n     hf_to_vllm_mapper = WeightsMapper(\n         orig_to_new_substr={\n             # Multimodal weights are handled by the multimodal wrapper.\n@@ -1459,6 +1462,10 @@ class Gemma4ForCausalLM(\n \n     def __init__(self, *, vllm_config: VllmConfig, prefix: str = \"\"):\n         config = _get_text_config(vllm_config.model_config.hf_config)\n+        # Nested Gemma4 checkpoints only declare architectures at the top level;\n+        # the 3D MoE LoRA wrapper reads them from this config.\n+        if not config.architectures:\n+            config.architectures = [\"Gemma4ForCausalLM\"]\n         quant_config = vllm_config.quant_config\n \n         super().__init__()\n"
+    }
+   ]
+  },
+  {
+   "text": "The commit `b6ed63d2a` (PR #64437) introduces `is_3d_moe_weight: ClassVar[bool] = True` in `Gemma4ForCausalLM`, which directly addresses the bug by enabling the 3D MoE LoRA wrapper for Gemma4. This fixes the failure in `_validate_moe_lora_format` by properly handling the fused 3D expert weights during LoRA loading, without requiring the `--enable-mixed-moe-lora-format` flag.\n\nEvidence:\n- The commit adds `is_3d_moe_weight = True` to `Gemma4ForCausalLM`, which is the root cause of the failure in t",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3439,
+    "output_tokens": 310,
+    "malformed_calls": 0,
+    "gen_ms": 15315
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c530",
+     "name": "submit",
+     "args": {
+      "pr_number": 64437,
+      "confidence": "high",
+      "reason": "The commit adds `is_3d_moe_weight: ClassVar[bool] = True` to Gemma4ForCausalLM, enabling the 3D MoE LoRA wrapper to handle fused 3D expert weights. This directly fixes the failure in `_validate_moe_lora_format` when loading PEFT LoRA adapters for Gemma4 MoE models."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3613,
+    "output_tokens": 111,
+    "malformed_calls": 0,
+    "gen_ms": 10048
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c530",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

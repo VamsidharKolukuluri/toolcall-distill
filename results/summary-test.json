@@ -43,6 +43,30 @@
     "file_history": 100
    }
   },
+  "qwen3-4b-base": {
+   "n": 120,
+   "accuracy": 0.4583333333333333,
+   "accuracy_ci": [
+    0.36666666666666664,
+    0.55
+   ],
+   "answered": 73,
+   "precision_when_answered": 0.7534246575342466,
+   "no_submit": 45,
+   "failed": 38,
+   "mean_turns": 7.083333333333333,
+   "mean_tool_calls": 4.8,
+   "mean_seconds": 106.49491666666667,
+   "turns_with_valid_call": 0.7635294117647059,
+   "malformed_calls": 24,
+   "tools_used": {
+    "find_files": 130,
+    "search_commits": 200,
+    "show_commit": 214,
+    "submit": 75,
+    "file_history": 32
+   }
+  },
   "teacher claude-opus-5-5-medium": {
    "n": 120,
    "accuracy": 0.9583333333333334,
@@ -84,6 +108,16 @@
    "a_only": 0,
    "b_only": 47
   },
+  "qwen2.5-1.5b-base - qwen3-4b-base": {
+   "n": 120,
+   "diff": -0.4583333333333333,
+   "ci": [
+    -0.55,
+    -0.36666666666666664
+   ],
+   "a_only": 0,
+   "b_only": 55
+  },
   "qwen2.5-1.5b-base - teacher claude-opus-5-5-medium": {
    "n": 120,
    "diff": -0.9583333333333334,
@@ -104,6 +138,16 @@
    "a_only": 0,
    "b_only": 55
   },
+  "qwen2.5-1.5b-lora - qwen3-4b-base": {
+   "n": 120,
+   "diff": -0.06666666666666667,
+   "ci": [
+    -0.175,
+    0.05
+   ],
+   "a_only": 20,
+   "b_only": 28
+  },
   "qwen2.5-1.5b-lora - teacher claude-opus-5-5-medium": {
    "n": 120,
    "diff": -0.5666666666666667,
@@ -123,6 +167,26 @@
    ],
    "a_only": 22,
    "b_only": 30
+  },
+  "qwen3-4b-base - teacher claude-opus-5-5-medium": {
+   "n": 120,
+   "diff": -0.5,
+   "ci": [
+    -0.5916666666666667,
+    -0.4083333333333333
+   ],
+   "a_only": 2,
+   "b_only": 62
+  },
+  "qwen3-4b-base - bm25": {
+   "n": 120,
+   "diff": 0.0,
+   "ci": [
+    -0.10833333333333334,
+    0.10833333333333334
+   ],
+   "a_only": 24,
+   "b_only": 24
   },
   "teacher claude-opus-5-5-medium - bm25": {
    "n": 120,
