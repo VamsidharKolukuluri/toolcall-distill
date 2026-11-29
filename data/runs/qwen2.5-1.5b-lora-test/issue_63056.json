@@ -1,0 +1,80 @@
+{
+ "task_id": "issue:63056",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 63138,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the proposed change: it exposes --sleep_mode_backend on the CLI, which is the requested feature."
+ },
+ "failed": null,
+ "seconds": 9.8,
+ "turns": [
+  {
+   "text": "<tool_call>\n{\"name\": \"search_commits\", \"arguments\": {\"query\": \"sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend sleep_mode_backend ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1663,
+    "output_tokens": 320,
+    "malformed_calls": 1,
+    "gen_ms": 4834
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c214",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/engine/arg_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1773,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 1867
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c214",
+     "name": "file_history",
+     "content": "dc74b8cbb  2026-11-09  [Core] Add max_async_kv_loads_per_step to cap new async KV loads per step (#61725)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n73864f836  2026-11-08  [Bugfix][Mamba] Validate CLI stochastic rounding against the platform (#66315)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nb2094acc8  2026-11-06  [feature] shuffle safetensor weight files (#42837)\n2a777ce26  2026-11-04  [Core] Add cache-aware admission ordering (#54625)\n56e993a68  2026-11-03  [Core][KV Connector] Start capped async KV loads while the batch is full (#65319)\na12e12220  2026-11-03  [ROCm][Kernel] New \"hip\" GDN backend for gfx1151 (#56307)\n6ad164f7a  2026-11-02  [Mamba] Postpone --mamba-cache-mode removal to v0.34.0 (#64838)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\nd731ff928  2026-10-30  [Doc] Fix %% rendering in CLI reference for --safetensors-load-strategy (#46335)\n4d95f222e  2026-10-27  [Feature][Core] Enable best-effort NUMA binding by default (#61258)\n05a303fdc  2026-10-27  [Core][Frontend] Process checkpoint lifecycle with HTTP prepare/status/resume (#62570)\na50259bb3  2026-10-23  [vLLM IR] Deprecate ir_op_priority ahead of vLLM IR removal (#63371)\nd0eb5d2f2  2026-10-22  [Frontend] Expose --sleep-mode-backend on the CLI (#63138)\n1c8799197  2026-10-21  [Feat][Frontend] Add Watchdog for Engine and Worker Monitoring (#55700)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n38168d5b8  2026-10-19  [XPU] [Feature] Adding triton/sycl GDN toggle (#56835)\n81e42c998  2026-10-15  [Feature][Frontend] Control the log level of request JSON body using env var (#60630)\naa0c433a3  2026-10-14  [Frontend] Accept `--reasoning-parser none` as the unset default (#61525)\n2631afd3f  2026-10-14  [Bugfix][Platform] Fall back to torch when device-level NVML memory is unsupported (GB10) (#57378)\ncc2a6eea1  2026-10-13  [ROCm][Perf][DSv4.1] Mono decode on every b\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c215",
+     "name": "submit",
+     "args": {
+      "pr_number": 63138,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the proposed change: it exposes --sleep_mode_backend on the CLI, which is the requested feature."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2774,
+    "output_tokens": 62,
+    "malformed_calls": 0,
+    "gen_ms": 3087
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c215",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

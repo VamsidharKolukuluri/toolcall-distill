@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:64874",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 12.2,
+ "turns": [
+  {
+   "text": "### Search Query\n\n**Error text:** `AssertionError: Workspace is locked but allocation from 'rocm_aiter_mla_sparse.py:782:rocm_fp8_paged_mqa_logits' requires 276.00 MB, current size is 265.00 MB.`\n**Function:** `rocm_fp8_paged_mqa_logits`\n**Model:** `GLM-5.3-Flash`\n**File:** `rocm_aiter_mla_sparse.py:782`\n\n### Commits\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"AssertionError: Workspace is locked\",\n    \"path\": \"rocm_aiter_mla_sparse.py:782\",\n    \"after\": \"2023-10-01\",\n  ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2233,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4656
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n\n**Error text:** `AssertionError: Workspace is locked but allocation from 'rocm_aiter_mla_sparse.py:782:rocm_fp8_paged_mqa_logits' requires 276.00 MB, current size is 265.00 MB.`\n**Function:** `rocm_fp8_paged_mqa_logits`\n**Model:** `GLM-5.3-Flash`\n**File:** `rocm_aiter_mla_sparse.py:782`\n\n### Commits\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"AssertionError: Workspace is locked\",\n    \"path\": \"rocm_aiter_mla_sparse.py:782\",\n    \"after\": \"2023-10-01\",\n  ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2437,
+    "output_tokens": 192,
+    "malformed_calls": 0,
+    "gen_ms": 3684
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n\n**Error text:** `AssertionError: Workspace is locked but allocation from 'rocm_aiter_mla_sparse.py:782:rocm_fp8_paged_mqa_logits' requires 276.00 MB, current size is 265.00 MB.`\n**Function:** `rocm_fp8_paged_mqa_logits`\n**Model:** `GLM-5.3-Flash`\n**File:** `rocm_aiter_mla_sparse.py:782`\n\n### Commits\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"AssertionError: Workspace is locked\",\n    \"path\": \"rocm_aiter_mla_sparse.py:782\",\n    \"after\": \"2023-10-01\",\n  ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2641,
+    "output_tokens": 192,
+    "malformed_calls": 0,
+    "gen_ms": 3832
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

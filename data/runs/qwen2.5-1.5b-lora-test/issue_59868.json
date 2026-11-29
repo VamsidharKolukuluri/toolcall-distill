@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:59868",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 59862,
+  "confidence": "high",
+  "reason": "The commit subject is \"Release pending CPU lookup pins on cache reset\" which is exactly the failure the report describes. It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.33,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c14",
+     "name": "search_commits",
+     "args": {
+      "query": "PLE pinned-host fp8 e4m3fn lookup fp8e4nv",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2070,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "gen_ms": 2323
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c14",
+     "name": "search_commits",
+     "content": "b0b23a48d  2026-10-06  [Bugfix] Fix Qwen4Exp FP8 PLE pinned lookup kernel failing to compile below SM89 (#60142)\n91dab0eb7  2026-09-30  [ROCm][Perf] Allocate the pinned PLE prefetch buffer lazily (#58797)\n48d8880d0  2026-09-25  [Bugfix][Qwen4Exp] Keep pinned PLE prefetch ids out of the CUDA graph pool (#58489)\n4c2d27764  2026-10-01  [Perf][DSv4.1] Faster Engram host lookups: sorted rows, inline big lookups (#59327)\nd4d703caf  2026-09-03  [Bugfix][Model] Fix FP8 PLE loading in mixed ModelOpt checkpoints (#54882)\n18f8f9602  2026-10-04  [Bugfix][KV Offload] Release pending CPU lookup pins on cache reset (#59862)\n1cf655521  2026-09-11  [Bugfix] Pin EPLB and MLA host-to-device transfer buffers (#56138)\n6936e77ba  2026-09-25  [Perf][Engram] Serialize offloaded lookups and pack host tables into huge pages (#56926)\nb027ac831  2026-10-09  [XPU] Support register KV offload mmap region as pinned host memory on XPU (#51956)\n49f944be3  2026-10-15  [Perf][HiSparse] Reuse pinned host pool after graph profiling (#61668)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c15",
+     "name": "submit",
+     "args": {
+      "pr_number": 59862,
+      "confidence": "high",
+      "reason": "The commit subject is \"Release pending CPU lookup pins on cache reset\" which is exactly the failure the report describes. It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2604,
+    "output_tokens": 66,
+    "malformed_calls": 0,
+    "gen_ms": 2999
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c15",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:61709",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.51,
+ "turns": [
+  {
+   "text": "### Search terms\n\n- `hidden_size`\n- `word_embed_proj_dim`\n- `get_hidden_size()`\n- `get_inputs_embeds_size()`\n- `prompt_embeds`\n- `validation`\n- `project_in`\n- `hidden_size 512`\n- `hidden_size 1024`\n- `word_embed_proj_dim 512`\n- `word_embed_proj_dim 1024`\n\n### Commits\n\n```text\ncommit 4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2127,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4579
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n\n- `hidden_size`\n- `word_embed_proj_dim`\n- `get_hidden_size()`\n- `get_inputs_embeds_size()`\n- `prompt_embeds`\n- `validation`\n- `project_in`\n- `hidden_size 512`\n- `hidden_size 1024`\n- `word_embed_proj_dim 512`\n- `word_embed_proj_dim 1024`\n\n### Commits\n\n```text\ncommit 4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2464,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4855
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n\n- `hidden_size`\n- `word_embed_proj_dim`\n- `get_hidden_size()`\n- `get_inputs_embeds_size()`\n- `prompt_embeds`\n- `validation`\n- `project_in`\n- `hidden_size 512`\n- `hidden_size 1024`\n- `word_embed_proj_dim 512`\n- `word_embed_proj_dim 1024`\n\n### Commits\n\n```text\ncommit 4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2801,
+    "output_tokens": 314,
+    "malformed_calls": 0,
+    "gen_ms": 5050
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

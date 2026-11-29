@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:63732",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.53,
+ "turns": [
+  {
+   "text": "### Your current environment\n\n- GPU: NVIDIA GeForce RTX 5080 16 GB (compute capability 12.0, SM120), single GPU, TP=1\n- Driver: 595.91.07\n- Images: official `vllm/vllm-openai` images, unmodified\n\n| image | transformers | torch |\n|---|---|---|\n| v0.22.0 | 5.9.0 | 2.11.0+cu130 |\n| v0.23.0 | 5.12.0 | 2.11.0+cu130 |\n| v0.32.0 | 5.19.0 | 2.13.0+cu130 |\n\n- Model: `google/gemma-4-E4B-it` (bf16 checkpoint, quantized online with `--quantization fp8`)\n\n_Environment (collect_env): vLLM 0.32.0 \u00b7 PyTorch 2.1",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2238,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4620
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n- GPU: NVIDIA GeForce RTX 5080 16 GB (compute capability 12.0, SM120), single GPU, TP=1\n- Driver: 595.91.07\n- Images: official `vllm/vllm-openai` images, unmodified\n\n| image | transformers | torch |\n|---|---|---|\n| v0.22.0 | 5.9.0 | 2.11.0+cu130 |\n| v0.23.0 | 5.12.0 | 2.11.0+cu130 |\n| v0.32.0 | 5.19.0 | 2.13.0+cu130 |\n\n- Model: `google/gemma-4-E4B-it` (bf16 checkpoint, quantized online with `--quantization fp8`)\n\n_Environment (collect_env): vLLM 0.32.0 \u00b7 PyTorch 2.1",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2495,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4827
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n- GPU: NVIDIA GeForce RTX 5080 16 GB (compute capability 12.0, SM120), single GPU, TP=1\n- Driver: 595.91.07\n- Images: official `vllm/vllm-openai` images, unmodified\n\n| image | transformers | torch |\n|---|---|---|\n| v0.22.0 | 5.9.0 | 2.11.0+cu130 |\n| v0.23.0 | 5.12.0 | 2.11.0+cu130 |\n| v0.32.0 | 5.19.0 | 2.13.0+cu130 |\n\n- Model: `google/gemma-4-E4B-it` (bf16 checkpoint, quantized online with `--quantization fp8`)\n\n_Environment (collect_env): vLLM 0.32.0 \u00b7 PyTorch 2.1",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2752,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 5060
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

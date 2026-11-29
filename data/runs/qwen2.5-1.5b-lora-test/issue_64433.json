@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:64433",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 65377,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it drops tool calls under tool_choice=none for split tool parsers, merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 4.61,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c276",
+     "name": "search_commits",
+     "args": {
+      "query": "vllm-rs render none tools",
+      "after": "2026-09-30"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1734,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 1948
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c276",
+     "name": "search_commits",
+     "content": "6ae1051bd  2026-10-21  [Rust Frontend] Support --exclude-tools-when-tool-choice-none (#62741)\ncaec40bce  2026-11-04  [Rust Frontend] Drop tool calls under tool_choice=none for split tool parsers (#65377)\n537d919f5  2026-11-04  [Rust Frontend] Coerce replayed tool-call arguments that are not an object (#65371)\n8fa5ae844  2026-10-15  [Frontend] Let an unset `--tool-strict-level` fall back to the tool parser's default (#61328)\n9ee62c8c1  2026-11-09  [Rust Frontend] Support tool_reference content parts (#66106)\n6bbad6acd  2026-10-06  [Rust Frontend] Pass tool defer_loading through to chat templates (#60203)\n1b99dc5e8  2026-10-23  [Rust Frontend] Render empty tool call arguments as an empty object like Python (#63314)\nfc9b7e654  2026-10-21  [XPU][Test] Relax streaming/non-streaming equality in mistral tool_choice=none test (#62638)\n153a17166  2026-10-16  [Frontend] Add the Beam reasoning and tool parsers (#62052)\n76a0ccc20  2026-11-05  [Rust Frontend] Pass assistant and tool content parts to HF templates like Python (#65623)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c277",
+     "name": "submit",
+     "args": {
+      "pr_number": 65377,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it drops tool calls under tool_choice=none for split tool parsers, merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2231,
+    "output_tokens": 66,
+    "malformed_calls": 0,
+    "gen_ms": 2656
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c277",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

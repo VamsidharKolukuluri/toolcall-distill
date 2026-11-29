@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:62703",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 62704,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Return 400 for structurally-corrupted PNG images\" on 2026-10-22, merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.11,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c188",
+     "name": "search_commits",
+     "args": {
+      "query": "ImageMediaIO load_bytes corrupted PNG chunk",
+      "after": "2026-09-21"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1930,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 2113
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c188",
+     "name": "search_commits",
+     "content": "49dbf7c44  2026-10-22  [Bugfix][Multimodal] Return 400 for structurally-corrupted PNG images (#62704)\nd81d6a93c  2026-10-27  [Bugfix][Multimodal] Return 400 for corrupt AVIF and BLP images (#63433)\nf5cda48c9  2026-10-12  [Bugfix][Rust Frontend] Export corrupted request metric (#59937)\n2edbb32e5  2026-09-25  [Bugfix][GLM-5.3-Flash] SM90 sparse MLA: index_kpool mismatch leads to corruption via unread query token (#58704)\n2268d83bd  2026-10-16  [Bugfix][Multimodal] Honor RGB PNG transparency when loading images (#61986)\nd1ad431de  2026-10-29  [Bugfix][Compile] Fix KV-cache corruption under whole-graph compile (revert #42129) (#64279)\n2617fe938  2026-09-25  [Bugfix][GLM-5.3-Flash] kpool corruption with speculative decoding (#58454)\n783380af3  2026-10-16  [Bugfix] Fix NaN output of the Mamba2 chunk scan kernel on sm90 (#61718)\n0f112d180  2026-10-08  [Bugfix][Pooling] Preserve cache_salt for chunked embeddings (#47696)\n887cf91e3  2026-09-21  [Pooling] Fix normalization of chunked long-text embeddings (#57498)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c189",
+     "name": "submit",
+     "args": {
+      "pr_number": 62704,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Return 400 for structurally-corrupted PNG images\" on 2026-10-22, merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2455,
+    "output_tokens": 79,
+    "malformed_calls": 0,
+    "gen_ms": 2982
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c189",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

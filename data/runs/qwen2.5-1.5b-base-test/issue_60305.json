@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:60305",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.1,
+ "turns": [
+  {
+   "text": "### Search terms\n\n- `RequestLogger.log_request_body`\n- `max_log_len=None`\n- `--max-log-len`\n- `--enable-log-requests`\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1674,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4191
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n\n- `RequestLogger.log_request_body`\n- `max_log_len=None`\n- `--max-log-len`\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1870,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4366
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n\n- `RequestLogger.log_request_body`\n- `max_log_len=None`\n- `--max-log-len`\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max-log-len` unset\n- `--max-log-len` default\n- `--max",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2067,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4526
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

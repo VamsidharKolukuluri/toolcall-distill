@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:60691",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 58124,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the proposed feature: it applies model-owned MTP shard selection to RunAI ModelStreamer, merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 7.64,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c101",
+     "name": "search_commits",
+     "args": {
+      "query": "mtp is_unused_checkpoint_weight",
+      "after": "2026-09-11"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1869,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 2023
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c101",
+     "name": "search_commits",
+     "content": "924707f1b  2026-09-27  [CI] Split (H200 MIG 35GB) Spec Decode Speculators + MTP into 4 named jobs (#57237)\n76081b9ee  2026-10-16  [Bugfix][Model] Honor quantization config in Inkling MTP (#61921)\n276db94fb  2026-09-22  [Bugfix][Model][Spec Decode] Defer disposable GLM MTP head (#55442)\ndd5f5eebd  2026-10-30  [Bugfix] Fix multi-layer MTP module selection for Qwen3.5 and Qwen3-Next (#62111)\n29b6280ec  2026-11-10  [Bugfix][GLM-5.3] Build the MTP eh_proj low-latency GEMM plan (#65704)\ne572e02d2  2026-10-07  [UX] Skip checkpoint shards an MTP head does not load  (#60152)\nf6877f563  2026-09-28  [Bugfix][Spec Decode] Implement get_top_tokens() on the ROCm DeepSeek V4 MTP drafter (#57568)\n62966a7e0  2026-11-03  [Bugfix][Spec Decode] Align speculator hidden norm in GLM-4.5/4.6 MoE and GLM-OCR MTP with GLM5Next to recycle post-final-hidden. (#62234)\n9b34fec74  2026-11-04  [Bugfix][ROCm][Qwen4Exp] Remap Quark layer names for the MTP draft model (#61770)\nc4fc3c7d3  2026-10-01  [Bugfix][Spec Decode] Per-module LM heads for multi-layer MTP on Model Runner V2 (#58921)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c102",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/model_loader/runai_streamer_loader.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2440,
+    "output_tokens": 38,
+    "malformed_calls": 0,
+    "gen_ms": 2526
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c102",
+     "name": "file_history",
+     "content": "ff5a91a45  2026-10-15  [Feature][Model Loader] Apply model-owned MTP shard selection to RunAI ModelStreamer (#60759)\nc83935b30  2026-10-07  [Bugfix][Model Loader] Support reload_weights with runai_streamer load format (#58124)\n344fcc252  2026-09-24  [Bugfix] Resolve the Hub revision once per repo (#56092)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c103",
+     "name": "submit",
+     "args": {
+      "pr_number": 58124,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the proposed feature: it applies model-owned MTP shard selection to RunAI ModelStreamer, merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2721,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "gen_ms": 3069
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c103",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:60301",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 12.55,
+ "turns": [
+  {
+   "text": "### Your current environment\n\n_Environment (collect_env): vLLM 0.30.1.dev0+gf9c9e8ac2 (git sha: f9c9e8ac2) \u00b7 PyTorch 2.14.1+cpu \u00b7 Python 3.12.14 \u00b7 OS Ubuntu 22.04.5 LTS (x86_64)_\n\nvLLM is an editable install of `main` at `e37e51dd24` (the version string above is a placeholder set at install time), run on CPU (`VLLM_TARGET_DEVICE=cpu`, CPU build of torch). The bug is in Python code that does not depend on the device.\n\n### \ud83d\udc1b Describe the bug\n\nWith `--enable-lora --max-loras N` and `--pipeline-para",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2001,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4422
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n_Environment (collect_env): vLLM 0.30.1.dev0+gf9c9e8ac2 (git sha: f9c9e8ac2) \u00b7 PyTorch 2.14.1+cpu \u00b7 Python 3.12.14 \u00b7 OS Ubuntu 22.04.5 LTS (x86_64)_\n\nvLLM is an editable install of `main` at `e37e51dd24` (the version string above is a placeholder set at install time), run on CPU (`VLLM_TARGET_DEVICE=cpu`, CPU build of torch). The bug is in Python code that does not depend on the device.\n\n### \ud83d\udc1b Describe the bug\n\nWith `--enable-lora --max-loras N` and `--pipeline-para",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2206,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4579
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n_Environment (collect_env): vLLM 0.30.1.dev0+gf9c9e8ac2 (git sha: f9c9e8ac2) \u00b7 PyTorch 2.14.1+cpu \u00b7 Python 3.12.14 \u00b7 OS Ubuntu 22.04.5 LTS (x86_64)_\n\nvLLM is an editable install of `main` at `e37e51dd24` (the version string above is a placeholder set at install time), run on CPU (`VLLM_TARGET_DEVICE=cpu`, CPU build of torch). The bug is in Python code that does not depend on the device.\n\n### \ud83d\udc1b Describe the bug\n\nWith `--enable-lora --max-loras N` and `--pipeline-para",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2411,
+    "output_tokens": 182,
+    "malformed_calls": 0,
+    "gen_ms": 3528
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:65071",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 65083,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Keep numeric-string prompts as strings in CustomDataset\" merged on 2026-11-02, the day after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.19,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c296",
+     "name": "search_commits",
+     "args": {
+      "query": "CustomDataset prompt prompt_len",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2002,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 2143
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c296",
+     "name": "search_commits",
+     "content": "f48cc6262  2026-11-02  [Bugfix][Benchmark] Keep numeric-string prompts as strings in CustomDataset (#65083)\nd8e6fbe46  2026-10-29  [Bugfix] Consume prompt embedding sentinel IDs before model execution (#64367)\n47e2b610b  2026-10-22  [Bugfix][Core] Validate prompt token ids when skip_tokenizer_init is set (#62911)\n16d667348  2026-11-02  [MRV2] Cap torch.topk rows in chunked prompt logprobs (#64914)\n42258ca4a  2026-10-31  [ModelRunner V2] Reduce peak memory of chunked prompt logprobs (#64841)\n92dc3dd39  2026-10-16  [Bugfix] Honor OPT token embedding width for prompt embeddings (#61736)\n60a7d568f  2026-10-23  [Feature] [Frontend] [Reasoning] Support Prompt Embeds inputs for reasoning traces (#62765)\nd74f4180c  2026-10-17  [Bugfix][Frontend] Detokenize echoed prompts after truncation (#61876)\ne265b7798  2026-10-08  [CI][Mamba] Use well-conditioned prompts for FlashInfer ReplaySSM parity tests (#60515)\nfd7701142  2026-11-06  [Bugfix][Frontend] Count prompts over max_model_len in Anthropic count_tokens (#65697)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c297",
+     "name": "submit",
+     "args": {
+      "pr_number": 65083,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Keep numeric-string prompts as strings in CustomDataset\" merged on 2026-11-02, the day after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2504,
+    "output_tokens": 78,
+    "malformed_calls": 0,
+    "gen_ms": 3040
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c297",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

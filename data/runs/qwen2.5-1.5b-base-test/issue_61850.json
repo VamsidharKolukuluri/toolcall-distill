@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:61850",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.82,
+ "turns": [
+  {
+   "text": "### Search terms\n\n- `Zyphra/Zamba2-7B-instruct`\n- `enable_lora=True`\n- `AssertionError`\n- `EngineArgs.create_engine_config()`\n- `initialize_model`\n- `Zamba2Model.__init__`\n- `assert not is_lora_enabled`\n\n### Commits\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"Zyphra/Zamba2-7B-instruct enable_lora=True\",\n    \"path\": \"vllm/model_executor/models/zamba2.py\",\n    \"after\": \"2026-10-15\",\n    \"before\": \"2026-10-15\",\n    \"limit\": 10\n  }\n}\n```\n\n### Commits that fixed the bug\n\n```",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2083,
+    "output_tokens": 277,
+    "malformed_calls": 0,
+    "gen_ms": 4171
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n\n- `Zyphra/Zamba2-7B-instruct`\n- `enable_lora=True`\n- `AssertionError`\n- `EngineArgs.create_engine_config()`\n- `initialize_model`\n- `Zamba2Model.__init__`\n- `assert not is_lora_enabled`\n\n### Commits that fixed the bug\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"Zyphra/Zamba2-7B-instruct enable_lora=True\",\n    \"path\": \"vllm/model_executor/models/zamba2.py\",\n    \"after\": \"2026-10-15\",\n    \"before\": \"2026-10-15\",\n    \"limit\": 10\n  }\n}\n```\n\n### Commits that",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2284,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4734
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n\n- `Zyphra/Zamba2-7B-instruct`\n- `enable_lora=True`\n- `AssertionError`\n- `EngineArgs.create_engine_config()`\n- `initialize_model`\n- `Zamba2Model.__init__`\n- `assert not is_lora_enabled`\n\n### Commits that fixed the bug\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"Zyphra/Zamba2-7B-instruct enable_lora=True\",\n    \"path\": \"vllm/model_executor/models/zamba2.py\",\n    \"after\": \"2026-10-15\",\n    \"before\": \"2026-10-15\",\n    \"limit\": 10\n  }\n}\n```\n\n### Commits that",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2484,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4889
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

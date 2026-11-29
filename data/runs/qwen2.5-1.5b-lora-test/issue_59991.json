@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:59991",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 59992,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it fixes the DiffusionGemma read the causal mask as int32 and compile the sample step, merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.06,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c34",
+     "name": "search_commits",
+     "args": {
+      "query": "CPU attention int32 mask",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1922,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 2092
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c34",
+     "name": "search_commits",
+     "content": "331382598  2026-10-06  [Bugfix][DiffusionGemma] Read the causal mask as int32 and compile the sample step (#59992)\n689effee6  2026-10-18  [Bugfix][Attention] Fix Triton MLA decode int32 overflow and logits workspace accounting (#61938)\n755541443  2026-09-08  [Bugfix][ROCm] Mask paged attention V cache padding (#53856)\n228b1e3d2  2026-10-27  [ROCm][DSV4.1][Perf] Single-launch DSA decode candidate mask (#59668)\n6ee5bb0a0  2026-09-10  [DCP][Kernel][Perf] Fuse the empty-shard LSE mask into the A2A pack kernel (#54889)\ndabc4362b  2026-09-14  [ROCm][DSV4.1][Perf] Stride the DSA decode candidate mask over the live context (#56628)\n1117140ed  2026-09-30  [Bugfix][Model] Fix DiffusionGemma silently freezing attention mask under CUDA graph replay (#51994)\nd6d5412ca  2026-10-21  [XPU][Attention] Route multimodal prefix masks through the Triton/FlashAttention composite (#62014)\n87a4bf664  2026-10-01  [Perf][GDN] Slice pure spec-decode rows instead of a host-mask gather (#58763)\n238cb2b19  2026-09-14  [Perf][GLM-5.3-Flash] Dense/masked-MHA sparse prefill for the NoPE (256, 0, 256) layout + skip the NoPE K concat (#55738)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c35",
+     "name": "submit",
+     "args": {
+      "pr_number": 59992,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it fixes the DiffusionGemma read the causal mask as int32 and compile the sample step, merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2487,
+    "output_tokens": 73,
+    "malformed_calls": 0,
+    "gen_ms": 2960
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c35",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

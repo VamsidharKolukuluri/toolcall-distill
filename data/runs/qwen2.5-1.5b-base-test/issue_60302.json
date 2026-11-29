@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:60302",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 9.33,
+ "turns": [
+  {
+   "text": "### Search terms\n\n- `/v1/chat/completions/batch`\n- `presence_penalty`\n- `frequency_penalty`\n- `generation_config`\n- `default_sampling_params`\n- `ChatCompletionRequest`\n- `BatchChatCompletionRequest`\n- `ChatCompletionRequest`\n- `default_sampling_params`\n- `server_defaults`\n\n### Commits\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"presence_penalty frequency_penalty generation_config ChatCompletionRequest BatchChatCompletionRequest ChatCompletionRequest default_sampling_par",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1798,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4253
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n\n- `/v1/chat/completions/batch`\n- `presence_penalty`\n- `frequency_penalty`\n- `generation_config`\n- `default_sampling_params`\n- `ChatCompletionRequest`\n- `BatchChatCompletionRequest`\n- `ChatCompletionRequest`\n- `default_sampling_params`\n- `server_defaults`\n\n### Commits\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"presence_penalty frequency_penalty generation_config ChatCompletionRequest BatchChatCompletionRequest ChatCompletionRequest default_sampling_par",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1933,
+    "output_tokens": 112,
+    "malformed_calls": 0,
+    "gen_ms": 2476
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n\n- `/v1/chat/completions/batch`\n- `presence_penalty`\n- `frequency_penalty`\n- `generation_config`\n- `default_sampling_params`\n- `ChatCompletionRequest`\n- `BatchChatCompletionRequest`\n- `ChatCompletionRequest`\n- `default_sampling_params`\n- `server_defaults`\n\n### Commits\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"presence_penalty frequency_penalty generation_config ChatCompletionRequest BatchChatCompletionRequest ChatCompletionRequest default_sampling_par",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2068,
+    "output_tokens": 112,
+    "malformed_calls": 0,
+    "gen_ms": 2586
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

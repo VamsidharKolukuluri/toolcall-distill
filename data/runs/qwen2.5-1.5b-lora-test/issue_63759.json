@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:63759",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 63761,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels\". It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.76,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c242",
+     "name": "search_commits",
+     "args": {
+      "query": "int32 qwen35 overflow q_gate offset",
+      "after": "2026-09-27"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2270,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "gen_ms": 2450
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c242",
+     "name": "search_commits",
+     "content": "2f6f7861b  2026-10-30  [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n689effee6  2026-10-18  [Bugfix][Attention] Fix Triton MLA decode int32 overflow and logits workspace accounting (#61938)\ned7ae705a  2026-10-09  [Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)\n33a73daf1  2026-10-26  [2/N][Bugfix] Make persistent TopK exact on candidate overflow (#62936)\n612e92801  2026-10-20  [Bugfix] Make cooperative TopK exact on candidate overflow (#59645)\n331382598  2026-10-06  [Bugfix][DiffusionGemma] Read the causal mask as int32 and compile the sample step (#59992)\n283d76d56  2026-10-07  [Bugfix] Widen ep_gather output offset to int64 (#58373)\n44198f577  2026-10-03  [Bugfix][Model] Fix M-RoPE offset double-count in Qwen3-Omni (#58890)\n29e58d1bb  2026-11-04  [Bugfix][Attention] Keep FlashInfer TRTLLM prefill query offsets in a persistent buffer (#65598)\n7691ff6e5  2026-11-10  [ROCm][DSv4.1] Avoid runtime JIT for offset combine_topk_swa_indices inputs (#64001)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c243",
+     "name": "submit",
+     "args": {
+      "pr_number": 63761,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels\". It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2806,
+    "output_tokens": 78,
+    "malformed_calls": 0,
+    "gen_ms": 3304
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c243",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

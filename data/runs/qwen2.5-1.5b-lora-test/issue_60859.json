@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60859",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 60885,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it rejects the mismatched float16/bfloat16 KV cache dtype on the flash_attn backend, merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.1,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c110",
+     "name": "search_commits",
+     "args": {
+      "query": "kv_cache_dtype float16 flash_attn",
+      "after": "2026-09-10"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2075,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "gen_ms": 2234
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c110",
+     "name": "search_commits",
+     "content": "48f17b77b  2026-10-15  [Bugfix] Reject mismatched float16/bfloat16 KV cache dtype (#60885)\n91ed2859c  2026-10-15  [CPU][Zen] Update zentorch to 2.14.0.1 & enable float16 on Venice and later (#61411)\nf0a5f111f  2026-10-09  [XPU] Add tuned Mamba SSU configs for Intel Arc Pro B60 (#56765)\n4cf1307e7  2026-10-08  [XPU] Add tuned Mamba SSU configs for 2 more B70 shapes (#57565)\nd79b52b18  2026-10-12  [Misc] Consolidate csrc shared headers and prune dead code (#60721)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c111",
+     "name": "submit",
+     "args": {
+      "pr_number": 60885,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it rejects the mismatched float16/bfloat16 KV cache dtype on the flash_attn backend, merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2374,
+    "output_tokens": 74,
+    "malformed_calls": 0,
+    "gen_ms": 2855
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c111",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:65095",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 11.89,
+ "turns": [
+  {
+   "text": "### Your current environment\n\nvLLM version\uff1av0.30.0\nweight\uff1ads v4.1 1017\n\n### \ud83d\udc1b Describe the bug\n\nCurrently, `min_tokens` is supported in the responses API, but it is not supported in the `message` API.\n\nWhen using the PD separation deployment method, the response interface does not support the `min_tokens` parameter. The P node might infer an EOS, causing the request to be prefetched by a DP on the D node. At this point, the graph mode can easily switch to eager mode, leading to different DPs run",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1293,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 3857
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\udc1b Describe the bug\n\nCurrently, `min_tokens` is supported in the responses API, but it is not supported in the `message` API.\n\nWhen using the PD separation deployment method, the response interface does not support the `min_tokens` parameter. The P node might infer an EOS, causing the request to be prefetched by a DP on the D node. At this point, the graph mode can easily switch to eager mode, leading to different DPs running in different graph modes, which can then cause the D node to freeze",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1444,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 3968
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\udc1b Describe the bug\n\nCurrently, `min_tokens` is supported in the responses API, but it is not supported in the `message` API.\n\nWhen using the PD separation deployment method, the response interface does not support the `min_tokens` parameter. The P node might infer an EOS, causing the request to be prefetched by a DP on the D node. At this point, the graph mode can easily switch to eager mode, leading to different DPs running in different graph modes, which can then cause the D node to freeze",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1578,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4046
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:63759",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.53,
+ "turns": [
+  {
+   "text": "### Your current environment\n\n**Environment (abridged)**\n\n```text\nvLLM          : 0.32.1rc1.dev524+gffcabb8c7 (main ffcabb8c7a, precompiled wheel)\nPyTorch       : 2.14.0+cu132\nTriton        : 3.8.0\nFlashInfer    : 0.7.2.post1\nGPU           : 1x NVIDIA B200 (178 GiB), TP=1, two machines\nModel         : Qwen/Qwen3.5-9B @ c202236235\n```\n\n### \ud83d\uded1 Describe the bug\n\nThree Triton kernels on the Qwen3.5 prefill path compute `token * row_stride` in int32. Once the product passes `2**31 - 1`, the offset wra",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2270,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4642
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n**Environment (abridged)**\n\n```text\nvLLM          : 0.32.1rc1.dev524+gffcabb8c7 (main ffcabb8c7a, precompiled wheel)\nPyTorch       : 2.14.0+cu132\nTriton        : 3.8.0\nFlashInfer    : 0.7.2.post1\nGPU           : 1x NVIDIA B200 (178 GiB), TP=1, two machines\nModel         : Qwen/Qwen3.5-9B @ c202236235\n```\n\n### \ud83d\uded1 Describe the bug\n\nThree Triton kernels on the Qwen3.5 prefill path compute `token * row_stride` in int32. Once the product passes `2**31 - 1`, the offset wra",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2494,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4837
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n**Environment (abridged)**\n\n```text\nvLLM          : 0.32.1rc1.dev524+gffcabb8c7 (main ffcabb8c7a, precompiled wheel)\nPyTorch       : 2.14.0+cu132\nTriton        : 3.8.0\nFlashInfer    : 0.7.2.post1\nGPU           : 1x NVIDIA B200 (178 GiB), TP=1, two machines\nModel         : Qwen/Qwen3.5-9B @ c202236235\n```\n\n### \ud83d\uded1 Describe the bug\n\nThree Triton kernels on the Qwen3.5 prefill path compute `token * row_stride` in int32. Once the product passes `2**31 - 1`, the offset wra",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2718,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 5025
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

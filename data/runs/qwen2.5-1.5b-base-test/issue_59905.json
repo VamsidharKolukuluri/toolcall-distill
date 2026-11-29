@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:59905",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 11.42,
+ "turns": [
+  {
+   "text": "### Search Terms\n\n- `audio_tower.layers.0.self_attn.k_proj.linear.weight`\n- `Gemma4ForConditionalGeneration`\n- `quantization gptq`\n- `max-model-len 16384`\n- `gpu-memory-utilization 0.60`\n- `enforce-eager`\n- `enable-auto-tool-choice`\n- `tool-call-parser gemma4`\n- `enable-prefix-caching`\n\n### Commits\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"audio_tower.layers.0.self_attn.k_proj.linear.weight\",\n    \"path\": \"vllm/v1/engine\",\n    \"after\": \"2026-10-04\",\n    \"before\": \"2026",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2028,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4462
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Terms\n\n- `audio_tower.layers.0.self_attn.k_proj.linear.weight`\n- `Gemma4ForConditionalGeneration`\n- `quantization gptq`\n- `max-model-len 16384`\n- `gpu-memory-utilization 0.60`\n- `enforce-eager`\n- `enable-auto-tool-choice`\n- `tool-call-parser gemma4`\n- `enable-prefix-caching`\n\n### Commits\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"audio_tower.layers.0.self_attn.k_proj.linear.weight\",\n    \"path\": \"vllm/v1/engine\",\n    \"after\": \"2026-10-04\",\n    \"before\": \"2026",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2220,
+    "output_tokens": 188,
+    "malformed_calls": 0,
+    "gen_ms": 3423
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Terms\n\n- `audio_tower.layers.0.self_attn.k_proj.linear.weight`\n- `Gemma4ForConditionalGeneration`\n- `quantization gptq`\n- `max-model-len 16384`\n- `gpu-memory-utilization 0.60`\n- `enforce-eager`\n- `enable-auto-tool-choice`\n- `tool-call-parser gemma4`\n- `enable-prefix-caching`\n\n### Commits\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"audio_tower.layers.0.self_attn.k_proj.linear.weight\",\n    \"path\": \"vllm/v1/engine\",\n    \"after\": \"2026-10-04\",\n    \"before\": \"2026",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2412,
+    "output_tokens": 180,
+    "malformed_calls": 0,
+    "gen_ms": 3520
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

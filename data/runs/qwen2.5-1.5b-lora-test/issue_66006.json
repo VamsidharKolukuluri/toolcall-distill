@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:66006",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 66012,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it does not retry the safetensors metadata lookup in offline mode, which is the retry the report asks for."
+ },
+ "failed": null,
+ "seconds": 5.19,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c313",
+     "name": "search_commits",
+     "args": {
+      "query": "HF_HUB_OFFLINE offline mode draft model safetensors",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2044,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 2245
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c313",
+     "name": "search_commits",
+     "content": "f29cbad49  2026-11-06  [Bugfix] Do not retry safetensors metadata lookup in offline mode (#66012)\nb2094acc8  2026-11-06  [feature] shuffle safetensor weight files (#42837)\n4683d4654  2026-11-07  [Sleep] Warn when level-2 sleep discards draft weights (#66165)\nd731ff928  2026-10-30  [Doc] Fix %% rendering in CLI reference for --safetensors-load-strategy (#46335)\n239a3fa3a  2026-10-11  [Sleep] Retain draft-private weights with existing parameter selector (#61046)\n814301b26  2026-10-08  [Bugfix][Quant] Read safetensors headers of checkpoints with other file names (#60411)\ncebcc5d8c  2026-10-27  [Bugfix] Keep MRV2 model state in the runtime pool under sleep mode (#63548)\n25e7c5728  2026-11-04  [CI] Use test models from the vllm-project Hub org (#64762)\n20f0890b6  2026-11-03  [Bugfix] Stop offline beam search at the context limit (#64728)\n31f84f6b9  2026-11-04  [GLM 5.3 Perf] Align draft model kv cache dtype align with target, 50% GPU Memory saved for each draft model (#65198)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c314",
+     "name": "submit",
+     "args": {
+      "pr_number": 66012,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it does not retry the safetensors metadata lookup in offline mode, which is the retry the report asks for."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2546,
+    "output_tokens": 68,
+    "malformed_calls": 0,
+    "gen_ms": 2934
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c314",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

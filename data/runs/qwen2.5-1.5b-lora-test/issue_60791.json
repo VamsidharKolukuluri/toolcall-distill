@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60791",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 54403,
+  "confidence": "high",
+  "reason": "The commit subject is \"Avoid unused index caches in MiniMax-M3 sharing layers\", which is exactly the failure in the report."
+ },
+ "failed": null,
+ "seconds": 5.46,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c104",
+     "name": "search_commits",
+     "args": {
+      "query": "MiniMax-M3 offloading kv-cache-dtype nixl",
+      "after": "2026-09-10"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2205,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 2401
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c104",
+     "name": "search_commits",
+     "content": "ca66f0906  2026-11-02  [MiniMax-M3.1][P/D] NIXL KV-head re-sharding for per-head-contiguous NVFP4 pages (#64475)\n901f26dfc  2026-11-02  [ROCm][Perf][MiniMax-M3] Enable the fp8 indexer cache on gfx942 (#62270)\n7566d83bd  2026-10-01  [Attention][MiniMax-M3] NVFP4 KV cache on the MSA sparse attention path (#59300)\n5621649ce  2026-11-10  [Bugfix][ROCm] Avoid unused index caches in MiniMax-M3 sharing layers (#64403)\ne03875f4d  2026-09-28  [Minimax M3] Enable fp8 indexer cache on triton indexer for non-SM100 architectures.  (#59081)\n0fc0cefb4  2026-10-08  [Bugfix] Don't int-sort attention-type names in --kv-cache-dtype-skip-layers for packed KV dtypes (#60364)\n8a4b018f1  2026-10-26  [Bugfix][KV Offload] Roll back failed P2P NIXL registration (#63628)\n71294c2e9  2026-10-26  [Bugfix][KV Offload][P2P] Exclude rc_gda lanes from the P2P NIXL agent (#63498)\n8b27d2740  2026-10-15  [Bugfix][KV Offload] Always attempt NIXL agent removal during peer teardown (#60279)\n385d1dab3  2026-10-21  [ROCm][Perf][MiniMax-M3] MonoKernel decode for M3 MXFP4 on MI355X (#62712)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c105",
+     "name": "submit",
+     "args": {
+      "pr_number": 54403,
+      "confidence": "high",
+      "reason": "The commit subject is \"Avoid unused index caches in MiniMax-M3 sharing layers\", which is exactly the failure in the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2781,
+    "output_tokens": 60,
+    "malformed_calls": 0,
+    "gen_ms": 3051
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c105",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

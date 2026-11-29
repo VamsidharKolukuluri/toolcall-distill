@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:65075",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.56,
+ "turns": [
+  {
+   "text": "### Search terms\n\n- `Bi-encoder scoring`\n- `MistralTokenizer`\n- `max_tokens_per_query`\n- `max_tokens_per_doc`\n- `return_offsets_mapping=True`\n- `MistralCommonBackend`\n- `MistralRenderer`\n- `BiEncoderIOProcessor`\n- `ScoringData`\n- `vLLM`\n- `vLLM N/A`\n- `Python source checkout`\n- `mistral-common`\n- `mistral`\n- `vLLM N/A`\n- `Python source checkout`\n\n### Commits\n\n**Commit 1:** [Bugfix] Fix scoring token limits (#61363)\n**Commit 2:** [Bugfix] Fix scoring token limits (#61524)\n**Commit 3:** [Bugfix] F",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1885,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4334
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Commits\n\n**Commit 1:** [Bugfix] Fix scoring token limits (#61363)\n**Commit 2:** [Bugfix] Fix scoring token limits (#61524)\n**Commit 3:** [Bugfix] Fix scoring token limits (#61524)\n\n### Commits\n\n**Commit 1:** [Bugfix] Fix scoring token limits (#61363)\n**Commit 2:** [Bugfix] Fix scoring token limits (#61524)\n**Commit 3:** [Bugfix] Fix scoring token limits (#61524)\n\n### Commits\n\n**Commit 1:** [Bugfix] Fix scoring token limits (#61363)\n**Commit 2:** [Bugfix] Fix scoring token limits (#61524)\n**C",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2074,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4515
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Commits\n\n**Commit 1:** [Bugfix] Fix scoring token limits (#61363)\n**Commit 2:** [Bugfix] Fix scoring token limits (#61524)\n**Commit 3:** [Bugfix] Fix scoring token limits (#61524)\n\n### Commits\n\n**Commit 1:** [Bugfix] Fix scoring token limits (#61363)\n**Commit 2:** [Bugfix] Fix scoring token limits (#61524)\n**Commit 3:** [Bugfix] Fix scoring token limits (#61524)\n\n### Commits\n\n**Commit 1:** [Bugfix] Fix scoring token limits (#61363)\n**Commit 2:** [Bugfix] Fix scoring token limits (#61524)\n**C",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2271,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4695
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

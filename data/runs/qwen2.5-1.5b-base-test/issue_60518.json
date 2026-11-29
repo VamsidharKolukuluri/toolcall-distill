@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:60518",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 12.58,
+ "turns": [
+  {
+   "text": "### Search terms\n\n- `webm`\n- `mkv`\n- `pipe`\n- `opencv`\n- `h.264`\n- `total_num_frames`\n- `negative`\n- `total_frames_num`\n- `Qwen`\n- `Qwen2VLVideoBackend`\n- `Qwen3VLVideoBackend`\n- `vllm/multimodal/video.py`\n- `vllm/multimodal/video_decoders/opencv.py`\n- `vllm/v1/engine`\n- `vllm/v1/models`\n- `vllm/v1/video`\n- `vllm/v1/video_decoders`\n- `vllm/v1/video_decoders/opencv.py`\n- `vllm/v1/video_decoders/opencv.py:79`\n- `vllm/v1/video.py`\n- `vllm/v1/video.py:232`\n\n### Search result\n\n```json\n{\n  \"name\": \"se",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2196,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4611
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search result\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"webm mkv pipe opencv h.264 total_num_frames negative total_frames_num Qwen Qwen2VLVideoBackend Qwen3VLVideoBackend vllm/multimodal/video.py vllm/multimodal/video_decoders/opencv.py vllm/v1/engine vllm/v1/models vllm/v1/video vllm/v1/video_decoders vllm/v1/video_decoders/opencv.py vllm/v1/video_decoders/opencv.py:79 vllm/v1/video.py vllm/v1/video.py:232\",\n    \"path\": \"vllm/v1/video_decoders/opencv.py:79\",\n    ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2423,
+    "output_tokens": 216,
+    "malformed_calls": 0,
+    "gen_ms": 3890
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search result\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"webm mkv pipe opencv h.264 total_num_frames negative total_frames_num Qwen Qwen2VLVideoBackend Qwen3VLVideoBackend vllm/multimodal/video.py vllm/multimodal/video_decoders/opencv.py vllm/v1/engine vllm/v1/models vllm/v1/video vllm/v1/video_decoders vllm/v1/video_decoders/opencv.py vllm/v1/video_decoders/opencv.py:79 vllm/v1/video.py vllm/v1/video.py:232\",\n    \"path\": \"vllm/v1/video_decoders/opencv.py:79\",\n    ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2619,
+    "output_tokens": 216,
+    "malformed_calls": 0,
+    "gen_ms": 4057
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

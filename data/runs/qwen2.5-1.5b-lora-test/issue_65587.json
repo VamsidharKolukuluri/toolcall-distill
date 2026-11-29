@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:65587",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 61118,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it enables inductor batch-invariant mode under VLLM_BATCH_INVARIANT, merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.31,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c309",
+     "name": "search_commits",
+     "args": {
+      "query": "VLLM_BATCH_INVARIANT batch invariant",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2093,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 2266
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c309",
+     "name": "search_commits",
+     "content": "03e8300d2  2026-10-17  [Bugfix] Enable inductor batch-invariant mode under VLLM_BATCH_INVARIANT (#61118)\n68fc39555  2026-10-13  [Bugfix] Keep GateLinear batch invariant under VLLM_BATCH_INVARIANT (#59985)\n6d30b7abd  2026-10-23  [Bugfix] Make online FP8 MoE experts batch-invariant under VLLM_BATCH_INVARIANT (#57092)\n829902026  2026-11-06  [Bugfix] Register the aten::mm out_dtype overloads for batch invariance (#60047)\n5cadabfaf  2026-10-09  [Docs] Add Qwen2.5-Coder-7B-Instruct to batch invariance tested models (#46368)\n128eb0f9c  2026-11-04  [Docs] Add Qwen3-4B and tidy Qwen entries in batch invariance tested models (#63348)\n9226d6e59  2026-11-03  [Feature] Support batch invariance for ShortConv (LFM2) models (#62367)\n5fd62688f  2026-10-19  [Docs] Add Gemma-2, Granite SWA, Qwen3-0.6B to batch invariance validated models (#61254)\nf869d6478  2026-10-23  [CI][ROCm] Run the online FP8 MoE batch-invariance test on ROCm (#63283)\nd1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c310",
+     "name": "submit",
+     "args": {
+      "pr_number": 61118,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it enables inductor batch-invariant mode under VLLM_BATCH_INVARIANT, merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2634,
+    "output_tokens": 68,
+    "malformed_calls": 0,
+    "gen_ms": 3032
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c310",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:59681",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 59688,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it rejects cudagraph_mode=FULL at startup, merged 2026-10-05, after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.3,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c3",
+     "name": "search_commits",
+     "args": {
+      "query": "cudagraph_mode FULL prefill_backend",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2069,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 2233
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c3",
+     "name": "search_commits",
+     "content": "54d93af9f  2026-10-05  [Bugfix][HiSparse] Reject cudagraph_mode=FULL at startup (#59688)\n2691c6cc5  2026-09-02  [Bugfix][CI] Set cudagraph_mode=FULL for the Ernie4.5-VL ViT cudagraph test (#54957)\n0239bd254  2026-09-26  [CI] Stabilize batch submission in full CUDA graph tests (#58810)\n0a742da27  2026-09-08  [Perf] Eliminate full-history reasoning scans for structured outputs (#55223)\n23110a0c9  2026-09-24  [Bugfix] Capture prefill kernels for mixed FULL graphs (#58275)\n59d58fd26  2026-10-30  [ROCm][CI] Run MI355 MoE Kernels on a full MI355 instead of DPX (#64740)\n35b4c82ee  2026-11-07  [Bugfix][MRV2] Use promised max_query_len for encoder-only FULL CUDA graphs (#65275)\n86ce4d10e  2026-09-21  [BUGFIX][HY4]  Record indexer completion event for full CUDA graph capture (#57811)\n66b431888  2026-10-19  [PCP] Allow decode-only full CUDA graphs for DSv3.2/GLM-5.2/5.3 sparse MLA with DCP=1 (#62377)\ne8570ef75  2026-11-02  [Perf][Frontend] Validate plain embedding inputs before the full union (#65166)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c4",
+     "name": "submit",
+     "args": {
+      "pr_number": 59688,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it rejects cudagraph_mode=FULL at startup, merged 2026-10-05, after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2600,
+    "output_tokens": 74,
+    "malformed_calls": 0,
+    "gen_ms": 3053
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c4",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

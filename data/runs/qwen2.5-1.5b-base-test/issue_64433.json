@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:64433",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 10.0,
+ "turns": [
+  {
+   "text": "### Search Query\n\n**Error text:** `drops tools for tool_choice \"none\"` and `rejects empty content`\n\n**Function:** `get_weather`\n\n**Model:** `DeepSeek-V4.1-Flash`\n\n**Tool Call:** `deepseek_v41`\n\n**Tool Choice:** `none`\n\n**Empty Content:** `\"\"`\n\n**Expected:** `200, renders an empty user turn (30 tokens)`\n\n**Expected:** `400: `messages: Validation error: message content cannot be empty`\n\n### Commits\n\n**Commit 1:** \n- **Ref:** `ref1`\n- **Files:** `vllm/v1/engine/ChatCompletion.rs`\n- **Subject:** `Bu",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1734,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4220
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n\n**Error text:** `drops tools for tool_choice \"none\"` and `rejects empty content`\n\n**Function:** `get_weather`\n\n**Model:** `DeepSeek-V4.1-Flash`\n\n**Tool Call:** `deepseek_v41`\n\n**Tool Choice:** `none`\n\n**Empty Content:** `\"\"`\n\n**Expected:** `200, renders an empty user turn (30 tokens)`\n\n**Expected:** `400: `messages: Validation error: message content cannot be empty`\n\n### Commits\n\n**Commit 1:** \n- **Ref:** `ref1`\n- **Files:** `vllm/v1/engine/ChatCompletion.rs`\n- **Subject:** `Bu",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1905,
+    "output_tokens": 148,
+    "malformed_calls": 0,
+    "gen_ms": 2809
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n\n**Error text:** `drops tools for tool_choice \"none\"` and `rejects empty content`\n\n**Function:** `get_weather`\n\n**Model:** `DeepSeek-V4.1-Flash`\n\n**Tool Call:** `deepseek_v41`\n\n**Tool Choice:** `none`\n\n**Empty Content:** `\"\"`\n\n**Expected:** `200, renders an empty user turn (30 tokens)`\n\n**Expected:** `400: `messages: Validation error: message content cannot be empty`\n\n### Commits\n\n**Commit 1:** \n- **Ref:** `ref1`\n- **Files:** `vllm/v1/engine/ChatCompletion.rs`\n- **Subject:** `Bu",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2076,
+    "output_tokens": 148,
+    "malformed_calls": 0,
+    "gen_ms": 2957
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

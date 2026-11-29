@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:65075",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 65093,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Fix scoring token limits with MistralTokenizer\" merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 4.91,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c298",
+     "name": "search_commits",
+     "args": {
+      "query": "MistralTokenizer scoring token limits max_tokens_per_query max_tokens_per_doc",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1885,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "gen_ms": 2135
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c298",
+     "name": "search_commits",
+     "content": "20ca5e895  2026-11-03  [Bugfix][Pooling] Fix scoring token limits with MistralTokenizer (#65093)\n5af272e53  2026-10-22  [Bugfix][Pooling] Fix HTTP 500 from max_tokens_per_doc when the query\u2026 (#61871)\n3fbc8d8b4  2026-11-02  [Bugfix][Mistral] Keep skip_special_tokens for MistralTokenizer in Responses / legacy parser path (#65118)\n5fa7b7b01  2026-10-22  [Bugfix][Pooling] Keep the JinaVL score token when truncating score prompts (#62783)\n19c0e170d  2026-10-23  [Test][Pooling] Cover explicit right truncation for the JinaVL score token (#63146)\nf2d8fbf45  2026-10-05  [CI/Build] Run the prefill token scoring test under batch invariance (#60056)\ne744eacf6  2026-10-17  [Rust Frontend] Validate bad_words limits during request lowering (#61933)\n10e8e921b  2026-10-19  [Bugfix][Frontend] Fix auto truncation without an output token limit (#62010)\n5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\n85752a43c  2026-10-21  [Bugfix][Model] Preserve target-token scoring rows during DeepSeek-V4.1 replay (#62652)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c299",
+     "name": "submit",
+     "args": {
+      "pr_number": 65093,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Fix scoring token limits with MistralTokenizer\" merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2404,
+    "output_tokens": 62,
+    "malformed_calls": 0,
+    "gen_ms": 2764
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c299",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

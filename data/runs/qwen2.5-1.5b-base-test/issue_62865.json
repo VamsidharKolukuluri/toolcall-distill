@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:62865",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.98,
+ "turns": [
+  {
+   "text": "### Search Query\n\n**Bug:** Compile mode 2 leads to incorrect kernels when the Transformers backend is used\n\n**Search Words:**\n- `mode 2`\n- `Transformers backend`\n- `inductor`\n- `fallback`\n- `PyTorch`\n- `custom ops`\n- `layout constraint`\n- `reshape_and_cache_flash`\n- `packed heads`\n\n**Files:**\n- `vllm/transformers/transformers.py`\n- `vllm/aiter/aiter.py`\n- `vllm/aiter/aiter_transformers.py`\n- `vllm/aiter/aiter_flash.py`\n- `vllm/aiter/aiter_flash_transformers.py`\n\n**After:** `2023-01-01`\n**Before:",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2051,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4448
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n\n**Bug:** Compile mode 2 leads to incorrect kernels when the Transformers backend is used\n\n**Search Words:**\n- `mode 2`\n- `Transformers backend`\n- `inductor`\n- `fallback`\n- `PyTorch`\n- `custom ops`\n- `layout constraint`\n- `reshape_and_cache_flash`\n- `packed heads`\n\n**Files:**\n- `vllm/transformers/transformers.py`\n- `vllm/aiter/aiter.py`\n- `vllm/aiter/aiter_transformers.py`\n- `vllm/aiter/aiter_flash.py`\n- `vllm/aiter/aiter_flash_transformers.py`\n\n**After:** `2023-01-01`\n**Before:",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2243,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4661
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n\n**Bug:** Compile mode 2 leads to incorrect kernels when the Transformers backend is used\n\n**Search Words:**\n- `mode 2`\n- `Transformers backend`\n- `inductor`\n- `fallback`\n- `PyTorch`\n- `custom ops`\n- `layout constraint`\n- `reshape_and_cache_flash`\n- `packed heads`\n\n**Files:**\n- `vllm/transformers/transformers.py`\n- `vllm/aiter/aiter.py`\n- `vllm/aiter/aiter_transformers.py`\n- `vllm/aiter/aiter_flash.py`\n- `vllm/aiter/aiter_flash_transformers.py`\n\n**After:** `2023-01-01`\n**Before:",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2435,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4852
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

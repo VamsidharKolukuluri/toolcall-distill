@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:61766",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 61809,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it validates draft-token capacity in the forward benchmark, merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 4.98,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c146",
+     "name": "search_commits",
+     "args": {
+      "query": "draft capacity draft_tokens draft_tokens_shape draft_tokens",
+      "after": "2026-09-16"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1944,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "gen_ms": 2133
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c146",
+     "name": "search_commits",
+     "content": "ad2688ab3  2026-10-17  [Bugfix] Validate draft-token capacity in forward benchmark (#61809)\nfe341a53d  2026-10-12  [HiSparse] Report host pool in KV cache capacity logs (#60285)\n1afb02983  2026-10-08  [Bugfix][HiSparse] Route by swap-row capacity, not the index-group workspace (#60682)\n8082b62f3  2026-10-13  [Mooncake] Allow Mamba cache mode `none` for capacity-only workers (#60712)\n5b06b5f8e  2026-10-26  [Metrics][KV Offload] Fill vllm:kv_offload_config_info with the CPU cache capacity (#53902)\n31f84f6b9  2026-11-04  [GLM 5.3 Perf] Align draft model kv cache dtype align with target, 50% GPU Memory saved for each draft model (#65198)\nd8fad9202  2026-10-31  [Bugfix][Spec Decode] Honor draft moe/attention backend overrides for MRV2 standalone draft model (#64751)\nde83f5584  2026-10-29  [ROCm][DSv4.1] Lift the skinny-GEMM cap in the gfx942 draft lm_head test (#64532)\nf7adac322  2026-11-10  [Bugfix][Spec Decode] Keep nested-config and YaRN drafts within their rotary cache (#63432)\nfe4df3df0  2026-10-12  [Bugfix][GLM-5.3-Flash] Restore MTP index sharing across draft iterations (#61079)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c147",
+     "name": "submit",
+     "args": {
+      "pr_number": 61809,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it validates draft-token capacity in the forward benchmark, merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2479,
+    "output_tokens": 62,
+    "malformed_calls": 0,
+    "gen_ms": 2841
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c147",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

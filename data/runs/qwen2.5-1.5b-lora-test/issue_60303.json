@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60303",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 60308,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Return 400 for images rejected by Pillow's bomb check\" merged 2026-11-06, after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.28,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c61",
+     "name": "search_commits",
+     "args": {
+      "query": "Image open decompression bomb limit",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2026,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 2189
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c61",
+     "name": "search_commits",
+     "content": "0bebae99a  2026-11-06  [Bugfix][Frontend] Return 400 for images rejected by Pillow's bomb check (#60308)\n7940e5e06  2026-11-05  [CI] Limit ROCm Docker Hub login to image publishing (#65889)\nbf049ddb8  2026-10-06  [Docs] Run pr-checklist before opening a PR (#60235)\na529c1a74  2026-09-15  [Bugfix] Handle bare and malformed tool call openers in Gemma4 parser (#53444)\n0f0172d90  2026-11-05  [Bugfix][Parser] DeepSeek V4.1: don't leak a `<\uff5cDSML\uff5c tool_calls>` opener into content (#62517)\n4b1c04e76  2026-10-26  [Doc] Update Muse Spark Open  (#63651)\n3f466c852  2026-10-14  [Bugfix][Parser] Recover genuine tool calls after unclosed Qwen3 <function= opener in prose (#59928)\n2b08392a5  2026-10-27  [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)\n8121025f7  2026-10-22  [Bugfix] Include multimodal limits in the model compile-cache hash (#54642)\na982c81e3  2026-10-07  [Bugfix] Limit GlmMoeDsaForCausalLM fp8 KV cache default to SM100 (#60281)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c62",
+     "name": "submit",
+     "args": {
+      "pr_number": 60308,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Return 400 for images rejected by Pillow's bomb check\" merged 2026-11-06, after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2544,
+    "output_tokens": 79,
+    "malformed_calls": 0,
+    "gen_ms": 3085
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c62",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

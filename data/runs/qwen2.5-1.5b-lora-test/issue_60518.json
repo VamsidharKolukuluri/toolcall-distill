@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60518",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 49053,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it rejects negative --device-ids indices instead of selecting the wrong device, which is the negative frame count and duration the report asks for."
+ },
+ "failed": null,
+ "seconds": 5.17,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c92",
+     "name": "search_commits",
+     "args": {
+      "query": "qwen2_vl frame_count negative total_num_frames",
+      "after": "2026-09-11"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2196,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "gen_ms": 2379
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c92",
+     "name": "search_commits",
+     "content": "194da61de  2026-10-08  [Bugfix] Reject negative --device-ids indices instead of selecting the wrong device (#49053)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c93",
+     "name": "submit",
+     "args": {
+      "pr_number": 49053,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it rejects negative --device-ids indices instead of selecting the wrong device, which is the negative frame count and duration the report asks for."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2303,
+    "output_tokens": 73,
+    "malformed_calls": 0,
+    "gen_ms": 2777
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c93",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

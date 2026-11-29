@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:64319",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.66,
+ "turns": [
+  {
+   "text": "### Search terms extracted from the report:\n\n- `max_concurrency`\n- `--max-concurrency`\n- `--sweep-max-concurrency`\n- `ValueError`\n- `--max-concurrency 0`\n- `--sweep-max-concurrency 0`\n- `--sweep-max-concurrency 1`\n- `--sweep-max-concurrency 0,1`\n\n### Commits containing `max_concurrency`:\n\n- `rust/src/bench/src/cli.rs`\n- `sweep.rs`\n\n### Commits containing `--max-concurrency`:\n\n- `rust/src/bench/src/cli.rs`\n- `sweep.rs`\n\n### Commits containing `--sweep-max-concurrency`:\n\n- `sweep.rs`\n\n### Commits ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1935,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4387
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Commits containing `max_concurrency`:\n\n- `rust/src/bench/src/cli.rs`\n- `sweep.rs`\n\n### Commits containing `--max-concurrency`:\n\n- `rust/src/bench/src/cli.rs`\n- `sweep.rs`\n\n### Commits containing `--sweep-max-concurrency`:\n\n- `sweep.rs`\n\n### Commits containing `max_concurrency`:\n\n- `rust/src/bench/src/cli.rs`\n- `sweep.rs`\n\n### Commits containing `--max-concurrency`:\n\n- `rust/src/bench/src/cli.rs`\n- `sweep.rs`\n\n### Commits containing `--sweep-max-concurrency`:\n\n- `sweep.rs`\n\n### Commits contai",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2113,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4539
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Commits containing `max_concurrency`:\n\n- `rust/src/bench/src/cli.rs`\n- `sweep.rs`\n\n### Commits containing `--max-concurrency`:\n\n- `rust/src/bench/src/cli.rs`\n- `sweep.rs`\n\n### Commits containing `--sweep-max-concurrency`:\n\n- `sweep.rs`\n\n### Commits containing `max_concurrency`:\n\n- `rust/src/bench/src/cli.rs`\n- `sweep.rs`\n\n### Commits containing `--max-concurrency`:\n\n- `rust/src/bench/src/cli.rs`\n- `sweep.rs`\n\n### Commits containing `--sweep-max-concurrency`:\n\n- `sweep.rs`\n\n### Commits contai",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2285,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4714
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

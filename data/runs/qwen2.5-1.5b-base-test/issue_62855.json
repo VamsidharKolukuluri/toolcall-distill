@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:62855",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 10.92,
+ "turns": [
+  {
+   "text": "### Search words\n\nbug report, responses API, safety_identifier, prompt_cache_retention, prompt_cache_options, ResponsesRequest, ResponsesResponse, ResponsesRequest.model_extra, ResponsesResponse.model_dump, ResponsesResponse.status, ResponsesResponse.output, ResponsesResponse.created_time, ResponsesResponse.safety_identifier, ResponsesResponse.prompt_cache_key, ResponsesRequest.safety_identifier, ResponsesRequest.prompt_cache_retention, ResponsesRequest.prompt_cache_key, ResponsesRequest.model_e",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1793,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4245
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search words\n\nbug report, responses API, safety_identifier, prompt_cache_retention, prompt_cache_options, ResponsesRequest, ResponsesResponse, ResponsesRequest.model_extra, ResponsesResponse.model_dump, ResponsesResponse.status, ResponsesResponse.output, ResponsesResponse.created_time, ResponsesResponse.safety_identifier, ResponsesResponse.prompt_cache_key, ResponsesRequest.safety_identifier, ResponsesRequest.prompt_cache_retention, ResponsesRequest.prompt_cache_key, ResponsesRequest.model_e",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1902,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4359
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search words\n\nbug report, responses API, safety_identifier, prompt_cache_retention, prompt_cache_options, ResponsesRequest, ResponsesResponse, ResponsesRequest.model_extra, ResponsesResponse.model_dump, ResponsesResponse.status, ResponsesResponse.output, ResponsesResponse.created_time, ResponsesResponse.safety_identifier, ResponsesResponse.prompt_cache_key, ResponsesRequest.safety_identifier, ResponsesRequest.prompt_cache_retention, ResponsesRequest.prompt_cache_key, ResponsesRequest.model_e",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2011,
+    "output_tokens": 86,
+    "malformed_calls": 0,
+    "gen_ms": 2298
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

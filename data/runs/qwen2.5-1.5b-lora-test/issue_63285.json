@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:63285",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 63286,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Load the head of SEQ_CLS adapters saved without modules_to_save\". It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 4.71,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c220",
+     "name": "search_commits",
+     "args": {
+      "query": "LoRA seq_cls modules_to_save null",
+      "after": "2026-09-24"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1764,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 1963
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c220",
+     "name": "search_commits",
+     "content": "dc9278ee2  2026-10-29  [Bugfix][LoRA] Load the head of SEQ_CLS adapters saved without modules_to_save (#63286)\n49e0f4797  2026-10-05  [Bugfix][DSv4.1] Keep the compressor ring out of the null block (#58560)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\nf60edccd0  2026-10-28  [Bugfix] Omit null `annotations` and `usage.prompt_tokens_details` in chat completions (#64177)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\n574084bfe  2026-10-23  [Rust Frontend] Serialize unset chat response fields as null like Python (#63061)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)\n4a705c7b5  2026-10-05  [Bugfix][Frontend] Preserve logprobs when top_logprobs is null (#47838)\n240785b82  2026-10-08  [Bugfix] Keep the GLM-5.3 kpool tail and Qwen4 QSA ring out of the null block (#59528)\n19b0efce3  2026-10-15  [Perf][Core] Skip the null head of sliding-window block tables (#61724)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c221",
+     "name": "submit",
+     "args": {
+      "pr_number": 63286,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Load the head of SEQ_CLS adapters saved without modules_to_save\". It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2288,
+    "output_tokens": 70,
+    "malformed_calls": 0,
+    "gen_ms": 2734
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c221",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

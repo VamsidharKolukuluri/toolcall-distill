@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:61114",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.03,
+ "turns": [
+  {
+   "text": "### Your current environment\n\n**Environment (from the run logs; collect_env.py was not captured on that machine)**\n\n```text\nvLLM 0.31.0, torch 2.13.0+cu130, Python 3.12\nGPU: Tesla T4 (sm_75), driver 580.82.07 (Colab), V2 model runner\nKernel-level check also run on main 1dfe9fbdae73 under TRITON_INTERPRET=1 (triton 3.8.0, torch 2.13.0+cpu)\n```\n\n### \ud83d\uded1 Describe the bug\n\nWith the V2 runner, `rejection_sample_method=\"block\"` and temperature > 0, the sampled output does not follow the target model's d",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2071,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4484
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n**Environment (from the run logs; collect_env.py was not captured on that machine)**\n\n```text\nvLLM 0.31.0, torch 2.13.0+cu130, Python 3.12\nGPU: Tesla T4 (sm_75), driver 580.82.07 (Colab), V2 model runner\nKernel-level check also run on main 1dfe9fbdae73 under TRITON_INTERPRET=1 (triton 3.8.0, torch 2.13.0+cpu)\n```\n\n### \ud83d\uded1 Describe the bug\n\nWith the V2 runner, `rejection_sample_method=\"block\"` and temperature > 0, the sampled output does not follow the target model's d",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2271,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4663
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n**Environment (from the run logs; collect_env.py was not captured on that machine)**\n\n```text\nvLLM 0.31.0, torch 2.13.0+cu130, Python 3.12\nGPU: Tesla T4 (sm_75), driver 580.82.07 (Colab), V2 model runner\nKernel-level check also run on main 1dfe9fbdae73 under TRITON_INTERPRET=1 (triton 3.8.0, torch 2.13.0+cpu)\n```\n\n### \ud83d\uded1 Describe the bug\n\nWith the V2 runner, `rejection_sample_method=\"block\"` and temperature > 0, the sampled output does not follow the target model's d",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2471,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4861
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

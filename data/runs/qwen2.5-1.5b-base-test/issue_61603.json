@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:61603",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.27,
+ "turns": [
+  {
+   "text": "### Search Query\nBug report filed on 2026-10-14.\n\n### Your current environment\n\n==============================\n        System Info\n==============================\nOS                           : Ubuntu 22.04.5 LTS (x86_64)\nGCC version                  : (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nClang version                : Could not collect\nCMake version                : version 3.22.1\nLibc version                 : glibc-2.35\n\n==============================\n       PyTorch Info\n===================",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2157,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4586
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\nBug report filed on 2026-10-14.\n\n### Your current environment\n\n==============================\n        System Info\n==============================\nOS                           : Ubuntu 22.04.5 LTS (x86_64)\nGCC version                  : (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nClang version                : Could not collect\nCMake version                : version 3.22.1\nLibc version                 : glibc-2.35\n\n==============================\n       PyTorch Info\n===================",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2314,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4788
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\nBug report filed on 2026-10-14.\n\n### Your current environment\n\n==============================\n        System Info\n==============================\nOS                           : Ubuntu 22.04.5 LTS (x86_64)\nGCC version                  : (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nClang version                : Could not collect\nCMake version                : version 3.22.1\nLibc version                 : glibc-2.35\n\n==============================\n       PyTorch Info\n===================",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2471,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4868
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

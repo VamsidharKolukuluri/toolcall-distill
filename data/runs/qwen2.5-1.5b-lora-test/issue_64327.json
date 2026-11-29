@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:64327",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 65418,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it raises the extensible KV cache margin floor to 3 GiB, merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.45,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c274",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse kv-cache-memory-bytes 12 GiB",
+      "after": "2026-10-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2151,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 2379
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c274",
+     "name": "search_commits",
+     "content": "bb86df34d  2026-11-03  [Bugfix][ROCm] Raise the extensible KV cache margin floor to 3 GiB (#65418)\n507a3f7f1  2026-11-05  [HiSparse][Core] Move HiSparse hot-page stride alignment into its spec (#64562)\n8493b34b7  2026-10-30  [Bugfix][HiSparse] Reserve in-flight imports' host pages at admission (#62979)\n70cb50dab  2026-10-27  [Feature][HiSparse] Add a platform backend for device operations (#62592)\n3bc521d9e  2026-10-27  [Bugfix][HiSparse][KV Connector] Fix DecodeBenchConnector crash on bounded KV cache groups (#61543)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n520bb1c1d  2026-11-09  [HiSparse] Alternative to #55398: promote P/D imports into GPU pages without NIXL changes (#65888)\nc3117c744  2026-10-23  [CPU][Bugfix] Skip KV cache memory reservation for pooling models (#59405)\nae525e95b  2026-11-03  [HiSparse] Remove dead code, unused custom-op arguments, and a stale connector check (#64559)\nbc01b9b83  2026-11-06  [Tests] Add TP2 PCP2 canonical mapping byte coverage (#62529)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c275",
+     "name": "submit",
+     "args": {
+      "pr_number": 65418,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it raises the extensible KV cache margin floor to 3 GiB, merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2661,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "gen_ms": 3057
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c275",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

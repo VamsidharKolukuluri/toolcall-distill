@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:63811",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 63382,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it fixes NaN logits and garbage output from uninitialized fused act+quant scales, merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.2,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c244",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse decode NaN logits",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2082,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 2208
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c244",
+     "name": "search_commits",
+     "content": "b42f25b00  2026-10-29  [Bugfix][NVFP4] Fix NaN logits and garbage output from uninitialized fused act+quant scales (#63382)\n0f0b352dd  2026-11-09  [Bugfix][Spec Decode][XPU] greedy_argmax: treat NaN as -inf on the torch fallback (#64897)\n820be160c  2026-10-27  [Spec Decode] Disable batch-sharded draft logits for PCP (#64151)\n0d6f92ae7  2026-10-29  [Bugfix][Spec Decode] Don't specialize MRV2 logits-stats kernels on num_logits (#64137)\nd48202060  2026-10-28  [Bugfix][Core] Defer async KV loads on HiSparse decoders until in-flight steps finish (#63827)\n4056c8ac1  2026-10-01  [Bugfix][HiSparse] Fix MTP acceptance collapse under FULL graphs with a saturated GPU pool (#59309)\n3bc521d9e  2026-10-27  [Bugfix][HiSparse][KV Connector] Fix DecodeBenchConnector crash on bounded KV cache groups (#61543)\n663e53564  2026-10-16  [Perf][Spec Decode] Skip bonus-logit reduction for short drafts in rejection sampling (#61451)\n317081fb6  2026-10-28  [Bugfix][DSA] Reserve the decode indexer logits in the memory profile (#62860)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c245",
+     "name": "submit",
+     "args": {
+      "pr_number": 63382,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it fixes NaN logits and garbage output from uninitialized fused act+quant scales, merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2610,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "gen_ms": 2978
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c245",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

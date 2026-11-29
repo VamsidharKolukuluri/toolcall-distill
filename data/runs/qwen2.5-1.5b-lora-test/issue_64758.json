@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:64758",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 64759,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Pin FlashKDA and FlashMLA with NaN fixes\". It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.42,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c284",
+     "name": "search_commits",
+     "args": {
+      "query": "flashkda NaN fill",
+      "after": "2026-09-11"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2200,
+    "output_tokens": 39,
+    "malformed_calls": 0,
+    "gen_ms": 2302
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c284",
+     "name": "search_commits",
+     "content": "3b6eeb060  2026-11-02  [Bugfix][Kimi-K3] Pin FlashKDA and FlashMLA with NaN fixes (#64759)\n602811546  2026-10-31  [Perf][GLM-5.3-Flash] Update FlashKDA pin, consume row-strided QKV directly (#61614)\n3c39dda2a  2026-10-29  [Performance][KV Offload] Avoid zero-filling the SimpleCPUOffload host KV pool (#64345)\n877ddcc45  2026-10-05  [Bugfix][Spec Decode] Reserve the bonus KV slot for fill-in DSpark (#59105)\n330c5bffe  2026-10-26  [Bugfix][KV Events] Prevent replay truncation when the send queue fills (#63224)\n523d74e2a  2026-10-16  [Bugfix][LoRA] Fix garbage/NaN lora_expand output on SM90 with fp32 i\u2026 (#61906)\neb2975565  2026-11-03  [Bugfix][Kernel] Fill K-padded output in silu_and_mul_nvfp4_quant (#61755)\n18751bc6a  2026-10-08  [ROCm][CI] Add coverage for AiterExperts token padding: inf/nan garbage rows (#59334)\n0f0b352dd  2026-11-09  [Bugfix][Spec Decode][XPU] greedy_argmax: treat NaN as -inf on the torch fallback (#64897)\ne18e2c70c  2026-10-29  [Bugfix][ROCm][DSv4.1] Guard NaN scores in gfx942 mono routing (#63816)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c285",
+     "name": "submit",
+     "args": {
+      "pr_number": 64759,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Pin FlashKDA and FlashMLA with NaN fixes\". It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2746,
+    "output_tokens": 68,
+    "malformed_calls": 0,
+    "gen_ms": 3105
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c285",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

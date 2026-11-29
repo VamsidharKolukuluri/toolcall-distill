@@ -1,0 +1,67 @@
+{
+ "task_id": "issue:59590",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 60437,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the feature request: it resolves logprobs on the parsed streaming derender path on 2026-10-16, the day after the report."
+ },
+ "failed": null,
+ "seconds": 4.63,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c3",
+     "name": "search_commits",
+     "args": {
+      "query": "derender logprobs parsed path"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1816,
+    "output_tokens": 26,
+    "malformed_calls": 0,
+    "gen_ms": 1813
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c3",
+     "name": "search_commits",
+     "content": "024c5188b  2026-10-16  [Frontend] Resolve logprobs on the parsed streaming derender path (#60437)\n4c40d683c  2026-11-06  [Bugfix][Frontend] Honor token ID logprob overrides on derender paths (#63173)\n3fb1cd796  2026-10-05  [Frontend] Extract parse and assembly out of batch chat derender (#60073)\n4dc57d44c  2026-09-29  [Frontend] Attach resolved logprobs to streaming derender chunks (#55029)\n26cc01901  2026-10-22  [Bugfix][Frontend] Keep completion derender stream logprob offsets aligned with tokens (#62163)\n663d7f679  2026-09-13  [Bugfix] Fix --lora-modules name=path parsing when path contains '=' (#53353)\n7b665f7a5  2026-10-06  [Frontend] Integer token IDs for generate output logprobs (GenerateLogProbs) (#58181)\n3dcfaeb4e  2026-10-15  [Frontend] Apply each endpoint's top_logprobs cut in derender (#59518)\neec140387  2026-11-09  [Bugfix] Report reasoning and cached tokens in chat derender usage (#64041)\n8420dd20f  2026-10-22  [Bugfix][Frontend] Cut stop strings and stop tokens on derender (#62719)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c4",
+     "name": "submit",
+     "args": {
+      "pr_number": 60437,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the feature request: it resolves logprobs on the parsed streaming derender path on 2026-10-16, the day after the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2299,
+    "output_tokens": 77,
+    "malformed_calls": 0,
+    "gen_ms": 2802
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c4",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

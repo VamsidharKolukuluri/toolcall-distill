@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:64845",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 64885,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Enable Matryoshka dimensions for EmbeddingGemma 2\". It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 7.86,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c286",
+     "name": "search_commits",
+     "args": {
+      "query": "EmbeddingGemma2ModelConfig.verify_and_update_config matryoshka_dimensions",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2001,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "gen_ms": 2243
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c286",
+     "name": "search_commits",
+     "content": "No commits match (searched 2776 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c287",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/models/config.py",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2085,
+    "output_tokens": 33,
+    "malformed_calls": 0,
+    "gen_ms": 2151
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c287",
+     "name": "file_history",
+     "content": "4088c2838  2026-11-09  [Core][Kimi K3.1] KV cache and attention changes to serve Kimi K3.1 at TP8 (Kimi K3.1 split 3/5) (#66037)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n266e163d1  2026-11-06  [ROCm][Model] Add fusions for Muse Glimmer for AMD backend (#61448)\n389975502  2026-11-06  [Model] Add LFM3-VL (#65827)\nfce61a05a  2026-11-06  [Bugfix][Pooling] Enable Matryoshka dimensions for EmbeddingGemma 2 (#64885)\nb4acf7bb2  2026-11-04  [GLM 5.3 Perf] Enable fp8 kv cache for glm 5.3 flash draft model dspark, 960MB GPU memory saved each rank (#65553)\nda0b6ac22  2026-11-04  [Model] Add Unlimited-OCR-2 DASH attention support (#64016)\n31f84f6b9  2026-11-04  [GLM 5.3 Perf] Align draft model kv cache dtype align with target, 50% GPU Memory saved for each draft model (#65198)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\nab4e04d2d  2026-11-03  [Kernel][DSA] Restore FP32 indexer MQA logits for non-DeepSeek models and add `indexer_logits_dtype` (#64580)\nd15be0856  2026-10-30  [GLM5.3 Perf] Switching dlfash fp8 kv cache draft model, 2.85 GB memory saved per rank (#64612)\n42379a4c2  2026-10-30  [Model Runner V2][Spec Decode] Speculator config classes and custom speculators (#63205)\ncf3f6405b  2026-10-29  [Bugfix] Default Nemotron Omni mamba_ssm_cache_dtype to float32 (#63218)\ndbd49af22  2026-10-28  [New Model] Add MiniMax-M3.1-Flash Model and Kernels (#64111)\nee9ba3719  2026-10-28  [Model] Add Nemotron-3.5-Transcribe (#64282)\na2ad4b74b  2026-10-27  [Perf] Enable DeepGEMM sparse MQA logits on the FP8 indexer cache, DSv4.1 (#62011)\nc6f6e6a98  2026-10-27  [GLM5.3 Perf] Enable dspark fp8 kv cache for draft model, 5.38 GB GPU Memory saved per rank (#63841)\n5c1eb11cb  2026-10-27  [Bugfix] Allow pipeline parallelism for Qwen4Exp PLE models and their MTP drafter (#60234)\nf120f1d\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c288",
+     "name": "submit",
+     "args": {
+      "pr_number": 64885,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Enable Matryoshka dimensions for EmbeddingGemma 2\". It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3089,
+    "output_tokens": 70,
+    "malformed_calls": 0,
+    "gen_ms": 3446
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c288",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:64090",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.52,
+ "turns": [
+  {
+   "text": "### Search Query\n**[CI Failure]: flashinfer-nvfp4-xqa-dgx-spark - test_flashinfer_xqa_nvfp4_decode_correctness** - **test_flashinfer_nvfp4_decode_correctness** - **flashinfer-ai/flashinfer#6024** - **nvfp4_decode_correctness** - **nvfp4_sink_prefill** - **sm12x** - **sm8x** - **sm90** - **sm100** - **sm120** - **sm121** - **sm8x** - **sm90** - **sm100** - **sm120** - **sm121** - **sm8x** - **sm90** - **sm100** - **sm120** - **sm121** - **sm8x** - **sm90** - **sm100** - **sm120** - **sm121** - **",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2200,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4604
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n**[CI Failure]: flashinfer-nvfp4-xqa-dgx-spark - test_flashinfer_xqa_nvfp4_decode_correctness** - **test_flashinfer_nvfp4_decode_correctness** - **flashinfer-ai/flashinfer#6024** - **nvfp4_decode_correctness** - **nvfp4_sink_prefill** - **sm12x** - **sm8x** - **sm90** - **sm100** - **sm120** - **sm121** - **sm8x** - **sm90** - **sm100** - **sm120** - **sm121** - **sm8x** - **sm90** - **sm100** - **sm120** - **sm121** - **sm8x** - **sm90** - **sm100** - **sm120** - **sm121** - **",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2443,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4848
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n**[CI Failure]: flashinfer-nvfp4-xqa-dgx-spark - test_flashinfer_xqa_nvfp4_decode_correctness** - **test_flashinfer_nvfp4_decode_correctness** - **flashinfer-ai/flashinfer#6024** - **nvfp4_decode_correctness** - **nvfp4_sink_prefill** - **sm12x** - **sm8x** - **sm90** - **sm100** - **sm120** - **sm121** - **sm8x** - **sm90** - **sm100** - **sm120** - **sm121** - **sm8x** - **sm90** - **sm100** - **sm120** - **sm121** - **sm8x** - **sm90** - **sm100** - **sm120** - **sm121** - **",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2686,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 5045
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

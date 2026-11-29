@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:61043",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.62,
+ "turns": [
+  {
+   "text": "### Search terms extracted from the report:\n\n- `response_format: {\"type\": \"json_object\"}`  \n- `structured-output-manager._create_grammar`  \n- `EngineCore.shutdown()`  \n- `EngineCore: trigger received signal=SIGTERM`  \n- `SIGTERM`  \n- `destroy()`  \n- `destroyed object`  \n- `None`  \n- `compiler`  \n- `XgrammarBackend`  \n- `del self.compiler`  \n- `destroy()`  \n- `compile_grammar`  \n- `None`  \n- `destroyed object`  \n- `destroy()`  \n- `destroyed object`  \n- `destroyed object`  \n- `destroyed object`  \n",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1948,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4373
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms extracted from the report:\n\n- `response_format: {\"type\": \"json_object\"}`  \n- `structured-output-manager._create_grammar`  \n- `EngineCore.shutdown()`  \n- `EngineCore: trigger received signal=SIGTERM`  \n- `SIGTERM`  \n- `destroy()`  \n- `destroyed object`  \n- `None`  \n- `compiler`  \n- `XgrammarBackend`  \n- `del self.compiler`  \n- `destroy()`  \n- `compile_grammar`  \n- `None`  \n- `destroyed object`  \n- `destroyed object`  \n- `destroyed object`  \n- `destroyed object`  \n\n### Commits tou",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2116,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4546
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Commits to search:\n\n- `EngineCore.shutdown()`  \n- `EngineCore: trigger received signal=SIGTERM`  \n- `SIGTERM`  \n- `destroy()`  \n- `destroyed object`  \n- `None`  \n- `compiler`  \n- `XgrammarBackend`  \n- `del self.compiler`  \n- `destroy()`  \n- `compile_grammar`  \n- `None`  \n- `destroyed object`  \n- `destroyed object`  \n- `destroyed object`  \n- `destroyed object`  \n\n### Commits to search:\n\n- `EngineCore.shutdown()`  \n- `EngineCore: trigger received signal=SIGTERM`  \n- `SIGTERM`  \n- `destroy()`  ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2283,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4681
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

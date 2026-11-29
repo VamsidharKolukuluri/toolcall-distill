@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:61997",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.28,
+ "turns": [
+  {
+   "text": "### Search Query\n\n**Search Query:** \n- **Error Text:** \"split top-p mask kernel restarts its tie count every 8192 entries\"\n- **Function:** `apply_top_k_top_p_triton`\n- **Model:** `topk_topp_triton.py`\n- **File:** `ops/topk_topp_triton.py`\n\n### Commits\n\n**Commit 1:** \n- **sha:** `fa75d34`\n- **merge date:** `2026-10-16`\n- **PR number:** `61996`\n- **subject:** \"[Bugfix] Fix streaming tool-call deltas (#61996)\"\n\n**Commit 2:** \n- **sha:** `fa75d34`\n- **merge date:** `2026-10-16`\n- **PR number:** `619",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2252,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4667
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n\n**Search Query:** \n- **Error Text:** \"split top-p mask kernel restarts its tie count every 8192 entries\"\n- **Function:** `apply_top_k_top_p_triton`\n- **Model:** `topk_topp_triton.py`\n- **File:** `ops/topk_topp_triton.py`\n\n### Commits\n\n**Commit 1:** \n- **sha:** `fa75d34`\n- **merge date:** `2026-10-16`\n- **PR number:** `61996`\n- **subject:** \"[Bugfix] Fix streaming tool-call deltas (#61996)\"\n\n**Commit 2:** \n- **sha:** `fa75d34`\n- **merge date:** `2026-10-16`\n- **PR number:** `619",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2463,
+    "output_tokens": 315,
+    "malformed_calls": 0,
+    "gen_ms": 4782
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n\n**Search Query:** \n- **Error Text:** \"split top-p mask kernel restarts its tie count every 8192 entries\"\n- **Function:** `apply_top_k_top_p_triton`\n- **Model:** `topk_topp_triton.py`\n- **File:** `ops/topk_topp_triton.py`\n\n### Commits\n\n**Commit 1:** \n- **sha:** `fa75d34`\n- **merge date:** `2026-10-16`\n- **PR number:** `61996`\n- **subject:** \"[Bugfix] Fix streaming tool-call deltas (#61996)\"\n\n**Commit 2:** \n- **sha:** `fa75d34`\n- **merge date:** `2026-10-16`\n- **PR number:** `619",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2674,
+    "output_tokens": 188,
+    "malformed_calls": 0,
+    "gen_ms": 3804
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

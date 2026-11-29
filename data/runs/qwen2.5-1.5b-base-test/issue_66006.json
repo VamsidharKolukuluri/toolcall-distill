@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:66006",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.89,
+ "turns": [
+  {
+   "text": "### Search terms extracted from the report:\n\n- `HF_HUB_OFFLINE`\n- `offline mode`\n- `safetensors`\n- `model.safetensors`\n- `retrying`\n- `sleeping`\n- `startup`\n- `draft model`\n- `local cache`\n- `HuggingFace Hub`\n- `speculative decoding`\n- `Application startup complete`\n\n### Commits search:\n\n- **Commit 1:** Search for `HF_HUB_OFFLINE` in the commit message\n- **Commit 2:** Search for `offline mode` in the commit message\n- **Commit 3:** Search for `safetensors` in the commit message\n- **Commit 4:** Se",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2044,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4464
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms extracted from the report:\n\n- `HF_HUB_OFFLINE`\n- `offline mode`\n- `safetensors`\n- `model.safetensors`\n- `retrying`\n- `sleeping`\n- `startup`\n- `draft model`\n- `local cache`\n- `HuggingFace Hub`\n- `speculative decoding`\n- `Application startup complete`\n\n### Commits search:\n\n- **Commit 1:** Search for `HF_HUB_OFFLINE` in the commit message\n- **Commit 2:** Search for `offline mode` in the commit message\n- **Commit 3:** Search for `safetensors` in the commit message\n- **Commit 4:** Se",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2214,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4641
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms extracted from the report:\n\n- `HF_HUB_OFFLINE`\n- `offline mode`\n- `safetensors`\n- `model.safetensors`\n- `retrying`\n- `sleeping`\n- `startup`\n- `draft model`\n- `local cache`\n- `HuggingFace Hub`\n- `speculative decoding`\n- `Application startup complete`\n\n### Commits search:\n\n- **Commit 1:** Search for `HF_HUB_OFFLINE` in the commit message\n- **Commit 2:** Search for `offline mode` in the commit message\n- **Commit 3:** Search for `safetensors` in the commit message\n- **Commit 4:** Se",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2384,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4758
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:61486",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.99,
+ "turns": [
+  {
+   "text": "### Your current environment\n\n- vLLM: ROCm build based on 0.29; `vllm/models/qwen4_exp/amd/model_state.py` sha1 81e31496 (identical to main e126687a9a); `ple_layer.py` path checked on main (e2414ec1db).\n- GPUs: 2x AMD Radeon AI PRO R9700 (gfx1201), ROCm 10.\n- Model: Qwen3.8-Flash-Next (quantized), MTP speculative decoding, CUDA graphs FULL_AND_PIECEWISE.\n\n### \ud83d\uded1 Describe the bug\n\n**Summary**\n- On the AMD backend, the PLE n-gram ID generation for Qwen4Exp (Qwen3.8-Flash-Next) runs inside the PIECE",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2059,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4451
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n- vLLM: ROCm build based on 0.29; `vllm/models/qwen4_exp/amd/model_state.py` sha1 81e31496 (identical to main e126687a9a); `ple_layer.py` path checked on main (e2414ec1db).\n- GPUs: 2x AMD Radeon AI PRO R9700 (gfx1201), ROCm 10.\n- Model: Qwen3.8-Flash-Next (quantized), MTP speculative decoding, CUDA graphs FULL_AND_PIECEWISE.\n\n### \ud83d\uded1 Describe the bug\n\n**Summary**\n- On the AMD backend, the PLE n-gram ID generation for Qwen4Exp (Qwen3.8-Flash-Next) runs inside the PIECE",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2268,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4647
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n- vLLM: ROCm build based on 0.29; `vllm/models/qwen4_exp/amd/model_state.py` sha1 81e31496 (identical to main e126687a9a); `ple_layer.py` path checked on main (e2414ec1db).\n- GPUs: 2x AMD Radeon AI PRO R9700 (gfx1201), ROCm 10.\n- Model: Qwen3.8-Flash-Next (quantized), MTP speculative decoding, CUDA graphs FULL_AND_PIECEWISE.\n\n### \ud83d\uded1 Describe the bug\n\n**Summary**\n- On the AMD backend, the PLE n-gram ID generation for Qwen4Exp (Qwen3.8-Flash-Next) runs inside the PIECE",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2477,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4869
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

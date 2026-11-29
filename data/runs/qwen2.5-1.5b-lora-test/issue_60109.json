@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60109",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 57027,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it preserves per-layer offsets in the KV cache bindings, merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.06,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c46",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse GLM-5.3 NvFP4",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1962,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 2194
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c46",
+     "name": "search_commits",
+     "content": "38ca7a899  2026-09-15  [Bugfix][HiSparse] Preserve per-layer offsets in KV cache bindings (#57027)\n80362712b  2026-11-09  [CI] Fit the GLM-5.2 TP1-PCP4 eval's KV cache on B200 (#66616)\n241e9391e  2026-09-15  [Bugfix][Attention] Stabilize sparse-MLA DCP for GLM PCP evals (#55879)\nec6b14c04  2026-09-14  [CI] Select the supported DCP backend for PCP eval (#56677)\n4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\na2ecc8ac4  2026-10-26  [Perf][HiSparse] Reduce residency hash probes (#61263)\n39dbf5183  2026-11-03  [Perf][HiSparse] Prefetch speculative groups with bounded copy workers (#63801)\n2e3154aa1  2026-10-05  [HiSparse] Log steady-state max concurrency and expose host-tier utilization gauges (#58949)\n4910ee107  2026-11-02  [Bugfix][HiSparse] Avoid the MNNVL FlashInfer all-reduce with HiSparse (#65201)\n29332cf93  2026-09-12  [4/N] Expose HiSparse cache metrics via KV connector stats (#56061)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c47",
+     "name": "submit",
+     "args": {
+      "pr_number": 57027,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it preserves per-layer offsets in the KV cache bindings, merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2474,
+    "output_tokens": 63,
+    "malformed_calls": 0,
+    "gen_ms": 2857
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c47",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

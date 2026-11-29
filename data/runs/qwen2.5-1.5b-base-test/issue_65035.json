@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:65035",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 12.51,
+ "turns": [
+  {
+   "text": "### Your current environment\n\n_Environment (collect_env): vLLM 0.32.0 \u00b7 PyTorch 2.13.0+git733fca1 \u00b7 ROCm 7.2.53211 \u00b7 Python 3.12.15 \u00b7 OS Ubuntu 22.04.5 LTS (x86_64)_\n\n### \ud83d\udc1b Describe the bug\n\nWith `--enable-prompt-tokens-details`, a streamed `/v1/messages` request puts the full prompt in `message_start.message.usage.input_tokens`, while `message_delta` splits the same prompt into `input_tokens`, `cache_read_input_tokens` and `cache_creation_input_tokens`. In Anthropic's usage `input_tokens` exclu",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1506,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4040
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\udc1b Describe the bug\n\nWith `--enable-prompt-tokens-details`, a streamed `/v1/messages` request puts the full prompt in `message_start.message.usage.input_tokens`, while `message_delta` splits the same prompt into `input_tokens`, `cache_read_input_tokens` and `cache_creation_input_tokens`. In Anthropic's usage `input_tokens` excludes cache reads and writes, so the two events disagree and anything that checks usage across the stream sees the uncached count drop.\n\nRepro on v0.32.0 with Qwen/Qwen3",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1690,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4160
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\udc1b Describe the bug\n\nWith `--enable-prompt-tokens-details`, a streamed `/v1/messages` request puts the full prompt in `message_start.message.usage.input_tokens`, while `message_delta` splits the same prompt into `input_tokens`, `cache_read_input_tokens` and `cache_creation_input_tokens`. In Anthropic's usage `input_tokens` excludes cache reads and writes, so the two events disagree and anything that checks usage across the stream sees the uncached count drop.\n\nRepro on v0.32.0 with Qwen/Qwen3",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1830,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4286
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

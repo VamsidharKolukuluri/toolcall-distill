@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:59756",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.41,
+ "turns": [
+  {
+   "text": "### Your current environment\n\n- vLLM `0.30.1rc1.dev558+g0cbac6cd1` (`vllm/vllm-openai:nightly-0cbac6cd1305f710e12193596b27488397bcb205`, main head `0cbac6cd`, 2026-10-02)\n- transformers `5.18.0`, torch `2.13.0+cu130`\n- NVIDIA RTX PRO 6000 Blackwell (sm_120), TP=1\n- Model: `RadixArk/Qwen3.8-Flash-Next-NVFP4` (resharded copy; `config.json` is the stock one: `model_type: qwen4_exp` / `qwen4_exp_text`, `layer_types` = `linear_attention` \u00d736 + `full_attention` \u00d712)\n- Previous nightly `ac68c308` (2026",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2130,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4563
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n- vLLM `0.30.1rc1.dev558+g0cbac6cd1` (`vllm/vllm-openai:nightly-0cbac6cd1305f710e12193596b27488397bcb205`, main head `0cbac6cd`, 2026-10-02)\n- transformers `5.18.0`, torch `2.13.0+cu130`\n- NVIDIA RTX PRO 6000 Blackwell (sm_120), TP=1\n- Model: `RadixArk/Qwen3.8-Flash-Next-NVFP4` (resharded copy; `config.json` is the stock one: `model_type: qwen4_exp` / `qwen4_exp_text`, `layer_types` = `linear_attention` \u00d736 + `full_attention` \u00d712)\n- Previous nightly `ac68c308` (2026",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2392,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4793
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n- vLLM `0.30.1rc1.dev558+g0cbac6cd1` (`vllm/vllm-openai:nightly-0cbac6cd1305f710e12193596b27488397bcb205`, main head `0cbac6cd`, 2026-10-02)\n- transformers `5.18.0`, torch `2.13.0+cu130`\n- NVIDIA RTX PRO 6000 Blackwell (sm_120), TP=1\n- Model: `RadixArk/Qwen3.8-Flash-Next-NVFP4` (resharded copy; `config.json` is the stock one: `model_type: qwen4_exp` / `qwen4_exp_text`, `layer_types` = `linear_attention` \u00d736 + `full_attention` \u00d712)\n- Previous nightly `ac68c308` (2026",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2654,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 5029
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:64517",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 64518,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside)\" merged 2026-11-03, after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.71,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c280",
+     "name": "search_commits",
+     "args": {
+      "query": "muse tool parser string type string",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2182,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 2346
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c280",
+     "name": "search_commits",
+     "content": "1fc9d008e  2026-11-03  [Bugfix][Tool Parser] Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside) (#64518)\n3497d72a7  2026-10-19  [Frontend] Add Muse Spark Open reasoning and tool parsers (#62207)\n974927f80  2026-10-29  [Bugfix][Parser] Stream DeepSeek V4/V3.2 string tool arguments incrementally (#58780)\n4c5ea86f5  2026-10-14  [Bugfix][Parser] Stream Gemma4 string tool arguments incrementally (#61494)\ne5d33a36e  2026-10-02  [Bugfix][Rust Frontend] Preserve whitespace in GLM string arguments (#59654)\n83773ecdf  2026-10-12  [Frontend] Support CustomToolCall in the non-Harmony Responses API (#57322)\n5219c4336  2026-11-10  [Rust Frontend] Write tool-call arguments in the template's JSON style (#66528)\ndb9277766  2026-11-04  [Rust Frontend] Drop incomplete tool-call markup at the end of output like Python (#65375)\ne347836d6  2026-10-19  [Bugfix][Tool Parser] Parse multi-line JSON arguments in the DeepSeek V3 and V3.1 parsers (#60362)\n3f4527305  2026-10-26  [Bugfix][Tool Parser] Anchor Jamba streamed tool arguments to what was sent (#55669)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c281",
+     "name": "submit",
+     "args": {
+      "pr_number": 64518,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside)\" merged 2026-11-03, after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2712,
+    "output_tokens": 91,
+    "malformed_calls": 0,
+    "gen_ms": 3351
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c281",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:62703",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 11.2,
+ "turns": [
+  {
+   "text": "### Search terms\n- Corrupt PNG image\n- HTTP 500\n- broken PNG file\n- PILSyntaxError\n- PILValueError\n- PILBadRequestError\n- PILInternalServerError\n\n### Commits\n- **[Bugfix] Fix streaming tool-call deltas (#61234)**\n\n### Show commit\n```diff\ndiff --git a/vllm/multimodal/media/image.py b/vllm/multimodal/media/image.py\n--- a/vllm/multimodal/media/image.py\n+++ b/vllm/multimodal/media/image.py\n@@ -19,6 +19,7 @@ def load_bytes(self, image_url):\n     image_bytes = io.BytesIO()\n     image_bytes.write(self.",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1930,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4378
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n- Corrupt PNG image\n- HTTP 500\n- broken PNG file\n- PILSyntaxError\n- PILValueError\n- PILBadRequestError\n- PILInternalServerError\n\n### Commits\n- **[Bugfix] Fix streaming tool-call deltas (#61234)**\n\n### Show commit\n```diff\ndiff --git a/vllm/multimodal/media/image.py b/vllm/multimodal/media/image.py\n--- a/vllm/multimodal/media/image.py\n+++ b/vllm/multimodal/media/image.py\n@@ -19,6 +19,7 @@ def load_bytes(self, image_url):\n     image_bytes = io.BytesIO()\n     image_bytes.write(self.",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2110,
+    "output_tokens": 217,
+    "malformed_calls": 0,
+    "gen_ms": 3602
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n- Corrupt PNG image\n- HTTP 500\n- broken PNG file\n- PILSyntaxError\n- PILValueError\n- PILBadRequestError\n- PILInternalServerError\n\n### Commits\n- **[Bugfix] Fix streaming tool-call deltas (#61234)**\n\n### Show commit\n```diff\ndiff --git a/vllm/multimodal/media/image.py b/vllm/multimodal/media/image.py\n--- a/vllm/multimodal/media/image.py\n+++ b/vllm/multimodal/media/image.py\n@@ -19,6 +19,7 @@ def load_bytes(self, image_url):\n     image_bytes = io.BytesIO()\n     image_bytes.write(self.",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2290,
+    "output_tokens": 157,
+    "malformed_calls": 0,
+    "gen_ms": 3202
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

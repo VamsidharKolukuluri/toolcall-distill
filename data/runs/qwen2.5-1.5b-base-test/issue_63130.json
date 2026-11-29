@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:63130",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 11.85,
+ "turns": [
+  {
+   "text": "### Search terms extracted from the bug report:\n\n- `reasoning`\n- `reasoning_content`\n- `duplicate field`\n- `reasoning` vs `reasoning_content`\n- `JSON body`\n- `JSON deserialization`\n- `semantic layer`\n- `error message`\n- `client-side reports`\n\n### Commits containing `reasoning` or `reasoning_content`:\n\n- **Commit 1**: Fixes the `reasoning` vs `reasoning_content` issue by normalizing `reasoning_content` to `reasoning`.\n- **Commit 2**: Refactors the `reasoning_content` handling to reject duplicate ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1926,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4400
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms extracted from the bug report:\n\n- `reasoning`\n- `reasoning_content`\n- `duplicate field`\n- `reasoning` vs `reasoning_content`\n- `JSON body`\n- `JSON deserialization`\n- `semantic layer`\n- `error message`\n- `client-side reports`\n\n### Commits containing `reasoning` or `reasoning_content`:\n\n- **Commit 1**: Fixes the `reasoning` vs `reasoning_content` issue by normalizing `reasoning_content` to `reasoning`.\n- **Commit 2**: Refactors the `reasoning_content` handling to reject duplicate ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2078,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4516
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms extracted from the bug report:\n\n- `reasoning`\n- `reasoning_content`\n- `duplicate field`\n- `reasoning` vs `reasoning_content`\n- `JSON body`\n- `JSON deserialization`\n- `semantic layer`\n- `error message`\n- `client-side reports`\n\n### Commits containing `reasoning` or `reasoning_content`:\n\n- **Commit 1**: Fixes the `reasoning` vs `reasoning_content` issue by normalizing `reasoning_content` to `reasoning`.\n- **Commit 2**: Refactors the `reasoning_content` handling to reject duplicate ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2230,
+    "output_tokens": 129,
+    "malformed_calls": 0,
+    "gen_ms": 2914
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

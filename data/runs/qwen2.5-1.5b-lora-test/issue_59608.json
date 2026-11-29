@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:59608",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 51450,
+  "confidence": "high",
+  "reason": "The commit subject is \"Keep invalid structured-output requests from stopping the engine\" which is exactly the reported failure. It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.21,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c7",
+     "name": "search_commits",
+     "args": {
+      "query": "structured-output tool_call_parser required",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2090,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 2248
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c7",
+     "name": "search_commits",
+     "content": "c55e15a44  2026-09-09  [Structured Output] Keep invalid structured-output requests from stopping the engine (#51450)\ne0cb3efce  2026-10-09  [Bugfix][Structured Output] Decode choice specs as JSON in outlines and LMFE (#60748)\n314ab8cff  2026-10-12  [Bugfix][Structured Output] Drain compilation tasks before releasing the backend (#61047)\n54db759ee  2026-10-13  [Bugfix][Structured Output] Reject structural_tag and unhandled specs in backend validation (#58862)\n4e5916571  2026-10-24  [Deprecation] Deprecate LM Format Enforcer structured outputs backend (#63423)\nf43e4c39e  2026-10-09  [Structured Output] Allow propertyNames with additionalProperties on xgrammar (#57594)\n1ea7c63f4  2026-09-22  [Bugfix][Structured Output] Disallow MRV1 + PP>1 + async sched + structured output (#56250)\n4ac1f8d2a  2026-10-16  [Bugfix][Structured Output] Mask grammar-invalid implicit reasoning ends (#61574)\n28d76f3ba  2026-10-09  [Bugfix][Structured Output] Reject unsupported regex inside groups (#60359)\n60932a640  2026-10-05  [Bugfix][Structured Output] Preserve literal values in Guidance disable_additional_properties (#58709)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c8",
+     "name": "submit",
+     "args": {
+      "pr_number": 51450,
+      "confidence": "high",
+      "reason": "The commit subject is \"Keep invalid structured-output requests from stopping the engine\" which is exactly the reported failure. It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2578,
+    "output_tokens": 65,
+    "malformed_calls": 0,
+    "gen_ms": 2952
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c8",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

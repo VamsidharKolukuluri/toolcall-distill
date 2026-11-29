@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:63003",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 11.98,
+ "turns": [
+  {
+   "text": "### Your current environment\n\n- Hardware: Ascend A5 NPU.\n- Backend: vLLM with the vllm-ascend hardware plugin.\n- Model: MiniMax-M3.\n- Upstream source reference used for the downstream fix: https://github.com/vllm-project/vllm/commit/c4df37dfcc7f72ca41cd43801a468526ecf99a2b.\n- Downstream fix and implementation details: https://github.com/vllm-project/vllm-ascend/pull/19129.\n\n### Describe the bug\n\nStarting MiniMax-M3 on Ascend A5 with the newer upstream vision path encounters a Triton compilation ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1860,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4341
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n- Hardware: Ascend A5 NPU.\n- Backend: vLLM with the vllm-ascend hardware plugin.\n- Model: MiniMax-M3.\n- Upstream source reference used for the downstream fix: https://github.com/vllm-project/vllm/commit/c4df37dfcc7f72ca41cd43801a468526ecf99a2b.\n- Downstream fix and implementation details: https://github.com/vllm-project/vllm-ascend/pull/19129.\n\n### Describe the bug\n\nStarting MiniMax-M3 on Ascend A5 with the newer upstream vision path encounters a Triton compilation ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2040,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4463
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n- Hardware: Ascend A5 NPU.\n- Backend: vLLM with the vllm-ascend hardware plugin.\n- Model: MiniMax-M3.\n- Upstream source reference used for the downstream fix: https://github.com/vllm-project/vllm/commit/c4df37dfcc7f72ca41cd43801a468526ecf99a2b.\n- Downstream fix and implementation details: https://github.com/vllm-project/vllm-ascend/pull/19129.\n\n### Describe the bug\n\nStarting MiniMax-M3 on Ascend A5 with the newer upstream vision path encounters a Triton compilation ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2220,
+    "output_tokens": 157,
+    "malformed_calls": 0,
+    "gen_ms": 3158
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

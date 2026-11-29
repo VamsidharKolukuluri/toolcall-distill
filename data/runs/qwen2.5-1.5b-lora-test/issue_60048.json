@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60048",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 60053,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Fix VLLM_CPU_KVCACHE_SPACE default and units\" merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 4.24,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c38",
+     "name": "search_commits",
+     "args": {
+      "query": "VLLM_CPU_KVCACHE_SPACE default 0 GiB",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1503,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 1792
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c38",
+     "name": "search_commits",
+     "content": "1c47ebfc5  2026-10-09  [Docs] Fix VLLM_CPU_KVCACHE_SPACE default and units (#60053)\nbb86df34d  2026-11-03  [Bugfix][ROCm] Raise the extensible KV cache margin floor to 3 GiB (#65418)\nd77cf8115  2026-10-07  [Bugfix][Frontend] Honor default penalties in batch chat completions (#60307)\n89d9fd83e  2026-09-23  [CI] Disable JIT warmup by default in VllmRunner (#58452)\n0f09c4b7c  2026-10-22  [Bugfix] Apply default multimodal LoRA per batch conversation (#62906)\nf3b77eff6  2026-10-01  [Rust][Benchmark] Warn when temperature is left to the server default (#59247)\na982c81e3  2026-10-07  [Bugfix] Limit GlmMoeDsaForCausalLM fp8 KV cache default to SM100 (#60281)\na205fb317  2026-10-10  [Bugfix][Model] Restore AXK1 config defaults dropped with the vendored config (#60954)\ncf3f6405b  2026-10-29  [Bugfix] Default Nemotron Omni mamba_ssm_cache_dtype to float32 (#63218)\naa0c433a3  2026-10-14  [Frontend] Accept `--reasoning-parser none` as the unset default (#61525)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c39",
+     "name": "submit",
+     "args": {
+      "pr_number": 60053,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Fix VLLM_CPU_KVCACHE_SPACE default and units\" merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2016,
+    "output_tokens": 66,
+    "malformed_calls": 0,
+    "gen_ms": 2436
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c39",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

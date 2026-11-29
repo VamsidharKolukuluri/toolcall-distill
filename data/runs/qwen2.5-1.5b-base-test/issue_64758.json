@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:64758",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.81,
+ "turns": [
+  {
+   "text": "### Search Query\n\nSearch for the bug report filed on 2026-10-30 with the following details:\n\n- **Title**: [Bug]: Kimi-K3 outputs turn into `!!!!` (token 0) streams under load (FlashKDA spreads one NaN across requests; FlashMLA SM90 decode PDL race)\n- **Body**: Under heavy load, some Kimi-K3 requests stop producing text and emit token id 0 (`!`) until `max_tokens`. Behind each `!` is a NaN logit. It starts when one request's activations go NaN for a single step. The leading suspect is a race in F",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2200,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4589
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n\nSearch for the bug report filed on 2026-10-30 with the following details:\n\n- **Title**: [Bug]: Kimi-K3 outputs turn into `!!!!` (token 0) streams under load (FlashKDA spreads one NaN across requests; FlashMLA SM90 decode PDL race)\n- **Body**: Under heavy load, some Kimi-K3 requests stop producing text and emit token id 0 (`!`) until `max_tokens`. Behind each `!` is a NaN logit. It starts when one request's activations go NaN for a single step. The leading suspect is a race in F",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2360,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4740
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n\nSearch for the bug report filed on 2026-10-30 with the following details:\n\n- **Title**: [Bug]: Kimi-K3 outputs turn into `!!!!` (token 0) streams under load (FlashKDA spreads one NaN across requests; FlashMLA SM90 decode PDL race)\n- **Body**: Under heavy load, some Kimi-K3 requests stop producing text and emit token id 0 (`!`) until `max_tokens`. Behind each `!` is a NaN logit. It starts when one request's activations go NaN for a single step. The leading suspect is a race in F",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2520,
+    "output_tokens": 273,
+    "malformed_calls": 0,
+    "gen_ms": 4460
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

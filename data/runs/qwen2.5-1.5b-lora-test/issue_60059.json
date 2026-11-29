@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60059",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 60062,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it passes reasoning_ended and reasoning_parser_kwargs through the render \u2192 generate path."
+ },
+ "failed": null,
+ "seconds": 4.57,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c40",
+     "name": "search_commits",
+     "args": {
+      "query": "chat template_kwargs reasoning_ended",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1749,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 1940
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c40",
+     "name": "search_commits",
+     "content": "18c8a65ed  2026-10-05  [BugFix][Frontend] Pass reasoning_ended through render \u2192 generate (#[this-report]) (#60062)\n76f5e4701  2026-11-05  [Rust Frontend] Choose chat content format by probing the template (#65293)\n0f0bc4dbb  2026-10-15  [Test] Split the chat_utils tests. (#61765)\ne52da038d  2026-09-16  [Rust Frontend] Normalize native renderer reasoning controls (#56998)\nff05baf8b  2026-11-07  [Rust Frontend] Kimi K3.1 chat renderer (Kimi K3.1 split 2/5) (#66028)\n60a7d568f  2026-10-23  [Feature] [Frontend] [Reasoning] Support Prompt Embeds inputs for reasoning traces (#62765)\na1b6763df  2026-09-24  [Rust Frontend] Accept custom chat roles for HF templates (#58311)\n8b30f56b1  2026-11-03  [Bugfix][Benchmark] Skip the client-side chat template on chat backends (#65245)\nbab0ac61f  2026-10-08  [Bugfix][Frontend] Forward the reasoning wiring to the engine for batch chat completions (#59263)\na70e48deb  2026-10-30  [Rust Frontend] Reject chat templates for native renderers (#64274)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c41",
+     "name": "submit",
+     "args": {
+      "pr_number": 60062,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it passes reasoning_ended and reasoning_parser_kwargs through the render \u2192 generate path."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2246,
+    "output_tokens": 61,
+    "malformed_calls": 0,
+    "gen_ms": 2623
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c41",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

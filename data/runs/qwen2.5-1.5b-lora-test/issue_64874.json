@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:64874",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 65092,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it reserves kpool decode indexer logits in workspace during profiling, which is the exact failure in rocm_fp8_paged_mqa_logits."
+ },
+ "failed": null,
+ "seconds": 5.64,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c289",
+     "name": "search_commits",
+     "args": {
+      "query": "rocm_fp8_paged_mqa_logits workspace lock",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2233,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "gen_ms": 2415
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c289",
+     "name": "search_commits",
+     "content": "e96b490b1  2026-10-28  [Bugfix][Kimi-K3] Reserve KDA prefill workspace before profiling (#63989)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\nf9b40a5d4  2026-11-04  [Bugfix] Keep the HiSparse FlashInfer all-reduce backend on lazy workspace creation (#65522)\n0d5306aac  2026-11-06  [CI] Recompile the KV connector lock against the raised opentelemetry floors (#66175)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\n0719975ce  2026-10-06  [CI][Rust Frontend] Pass `--locked` to cargo binstall (#60182)\nb3466364b  2026-10-25  [Bugfix] Release cached cuBLAS workspaces after daemon warmup (#63451)\n1afb02983  2026-10-08  [Bugfix][HiSparse] Route by swap-row capacity, not the index-group workspace (#60682)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c290",
+     "name": "submit",
+     "args": {
+      "pr_number": 65092,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it reserves kpool decode indexer logits in workspace during profiling, which is the exact failure in rocm_fp8_paged_mqa_logits."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2761,
+    "output_tokens": 73,
+    "malformed_calls": 0,
+    "gen_ms": 3210
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c290",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

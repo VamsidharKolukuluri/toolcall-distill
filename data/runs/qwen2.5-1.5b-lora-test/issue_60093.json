@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60093",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 61284,
+  "confidence": "high",
+  "reason": "The commit subject is \"Disable shared-expert aux stream with fully-sharded LoRA\" which matches the report exactly. It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.39,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c44",
+     "name": "search_commits",
+     "args": {
+      "query": "enable_moe_shared_loras shared lora_a_stacked",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2127,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 2334
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c44",
+     "name": "search_commits",
+     "content": "d7ada3aac  2026-10-21  [CI][ROCm] Give the M3 embed-sharing fixture a kernel_config (#62869)\nefad40009  2026-10-14  [HiSparse] Prefault the shared host pool in parallel (#60869)\n58f09211d  2026-09-07  [CI] Synchronize shared offload unlink test before observing pathname (#55604)\n7bac28707  2026-10-22  [Bugfix][LoRA] Disable shared-expert aux stream with fully-sharded LoRA (#61284)\nf85e39ea0  2026-10-20  [ROCm][Quantization][MOE] Enable fused shared experts for MXFP8 checkpoints (#57916)\nf235b89bd  2026-10-22  [Model] NemotronHMTP: share the target's embedding and LM head (#62194)\n9dbb5e37d  2026-11-06  [Bugfix][Attention] Fix KV-sharing fast prefill hang from unsynchronized host offsets (#64986)\n8bd7737a0  2026-10-06  [Docs] Clarify that vLLM does not isolate tenants sharing a server (#59811)\n2a54f6b62  2026-10-07  [ROCm][Perf][GLM-5.3-Flash] Enable AITER fused shared experts on gfx950 (#59221)\nc3941c032  2026-10-26  [Bugfix][ROCm] Match the DeepSeek-V4.1 FP8 config in the shared-expert FSE compatibility check (#63099)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c45",
+     "name": "submit",
+     "args": {
+      "pr_number": 61284,
+      "confidence": "high",
+      "reason": "The commit subject is \"Disable shared-expert aux stream with fully-sharded LoRA\" which matches the report exactly. It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2652,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "gen_ms": 3041
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c45",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

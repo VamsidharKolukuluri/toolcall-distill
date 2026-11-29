@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60970",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 60979,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it handles ragged Qwen audio batches from the Rust frontend, merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.0,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c115",
+     "name": "search_commits",
+     "args": {
+      "query": "qwen3_asr scheduler batch audio duration",
+      "after": "2026-09-11"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1976,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "gen_ms": 2147
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c115",
+     "name": "search_commits",
+     "content": "426f3bd36  2026-10-13  [Bugfix][Model][Rust Frontend] Qwen3_ASR: Handle ragged Qwen audio batches from Rust frontend (#60979)\n26302eb93  2026-10-28  [Security] Bound FunAudioChat runtime audio to the profiled duration (#57411)\ne7aad419d  2026-10-30  [Bugfix] Preserve batch audio handler error status codes (#61973)\nbfbcde26d  2026-10-01  [Observability] add model initializing duration log (#52141)\nc54dca96b  2026-10-15  [Bugfix][Benchmark] Fix probe latency and duration in bench serve (#60511)\nc84edac4c  2026-10-21  [ROCm][CI] Enable batch invariance for eagle3 scheduling accuracy (#62893)\n307c5844a  2026-10-16  [ROCm][CI] Enable batch invariance for the ngram scheduling accuracy test (#62048)\n7dfe3338d  2026-10-03  [EPLB] Add contention-aware expert migration batching (#52641)\n35f6047c1  2026-09-16  [XPU][Bugfix] Fix Qwen2-Audio ValueError on audio clips longer than 30s (#56912)\n0872ddf4b  2026-10-04  [Bugfix][Multimodal] Normalize single-channel audio to 1D (#56691)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c116",
+     "name": "submit",
+     "args": {
+      "pr_number": 60979,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it handles ragged Qwen audio batches from the Rust frontend, merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2473,
+    "output_tokens": 65,
+    "malformed_calls": 0,
+    "gen_ms": 2842
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c116",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

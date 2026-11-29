@@ -1,0 +1,95 @@
+{
+ "task_id": "issue:59756",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 57387,
+  "confidence": "high",
+  "reason": "Commit \"[Model] Use upstream GLM-5.3 and Qwen4-Exp configs and processor\" merged 2026-10-02, the day after the report was filed. It touches the transformers/models/qwen4_exp/nvidia/model.py file, which is the model.py file the report points to."
+ },
+ "failed": null,
+ "seconds": 8.58,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c7",
+     "name": "search_commits",
+     "args": {
+      "query": "qwen_sparse_attention indexed_attention",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2130,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 2269
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c7",
+     "name": "search_commits",
+     "content": "No commits match (searched 4312 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c8",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/models/qwen4_exp/nvidia/model.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2204,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 2298
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c8",
+     "name": "file_history",
+     "content": "5ea76f99b  2026-11-09  [Model][Qwen4Exp] Run routed experts on DeepGEMM MegaMoE (MXFP8 or MXFP4) (#64315)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n9a56d4fec  2026-11-04  [Perf][Qwen4Exp] Share the QSA top-k buffer across layers (#65619)\naf4db2a67  2026-10-28  [Quantization] Enable per-layer fused shared expert selection (#61457)\na91a1d06b  2026-10-27  [Bugfix][Model] Qwen3.8-Flash-Next: load checkpoints with quantized q/k/v and a BF16 QSA indexer (#62318)\n5c1eb11cb  2026-10-27  [Bugfix] Allow pipeline parallelism for Qwen4Exp PLE models and their MTP drafter (#60234)\n168a86ab8  2026-10-22  [Multimodal] Skip encoder towers on later PP stages under V2 (#60238)\n29345f42a  2026-10-15  [ROCm][Qwen4Exp] Support HC and MoE sequence parallelism on ROCm (#61471)\nc75cb63cd  2026-10-12  [Qwen4Exp] support Sequence Parallelism for Qwen3.8-Flash-Next (#56322)\n042ab0305  2026-10-05  [Perf][Qwen4Exp] Merge QSA QKVG and indexer QK projections (#59533)\n9e0b6fcf7  2026-10-04  [CI] Bump Transformers version to 5.18.0 (#59621)\ne3cae8d2a  2026-10-02  [Model] Use upstream GLM-5.3 and Qwen4-Exp configs and processor (#57387)\ncb6458c5c  2026-10-01  [Core] Remove deprecated mamba_cache_mode \"all\" (#58997)\n491f44adf  2026-09-29  [Model] Extend device-side mm normalization to Qwen3VL/Qwen3.5/Qwen4Next (#51289)\nd6cce94fd  2026-09-28  [Perf][Qwen4Exp] Fuse HC down projection and SiLU on NVIDIA (#58957)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\nec4a3a537  2026-09-16  [CI] Bump Transformers version to 5.17.0 (#56108)\n3f55ad2f0  2026-09-14  [Qwen3.8-Flash-Next] Fuse PLE residual and QSA output gate (#55309)\n3116c5d06  2026-09-09  [Qwen4Exp] Support UVA PLE-offload and Engram tensor parallelism (#54371)\nd9105ea80  2026-09-06  [Qwen3.8-Flash-Next] Remove torch.compile for NVIDIA implementation (#55272)\nfd4a15126  2026-09-04  [Kernel] Reuse Qwen4Exp HC combine-norm for MTP input (#54687)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c9",
+     "name": "submit",
+     "args": {
+      "pr_number": 57387,
+      "confidence": "high",
+      "reason": "Commit \"[Model] Use upstream GLM-5.3 and Qwen4-Exp configs and processor\" merged 2026-10-02, the day after the report was filed. It touches the transformers/models/qwen4_exp/nvidia/model.py file, which is the model.py file the report points to."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3236,
+    "output_tokens": 104,
+    "malformed_calls": 0,
+    "gen_ms": 3990
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c9",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

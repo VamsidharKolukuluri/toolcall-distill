@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:62651",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 57990,
+  "confidence": "high",
+  "reason": "The commit subject is \"Preserve prompt_logprobs in /v1/completions/derender\" which is exactly the fix the report asks for. It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.44,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c174",
+     "name": "search_commits",
+     "args": {
+      "query": "DeepSeek-V4.1 prompt_logprob_token_ids prompt_logprobs",
+      "after": "2026-09-21"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2053,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "gen_ms": 2298
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c174",
+     "name": "search_commits",
+     "content": "984a4181d  2026-10-27  [Rust Frontend] Keep completions top_logprobs and prompt_logprobs in the engine's order like Python (#63763)\na8a0520e4  2026-10-30  [Bugfix] [Frontend] Preserve prompt_logprobs in /v1/completions/derender (#57990)\n139feb453  2026-10-24  [ROCm][Perf][DSv4] Standalone mono decode layer for DeepSeek-V4-Pro on MI355X (#61482)\n3ff10ddeb  2026-10-19  [Doc] Document DeepSeek-V4.1-Flash Dynamo sidecar serving / \u8bb0\u5f55 DeepSeek-V4.1-Flash Dynamo sidecar \u90e8\u7f72 (#62534)\nedc7181bd  2026-11-05  [Bugfix][LoRA] Apply DeepSeek-V4 compressor and wo_a adapters (#64880)\n0eeae6a47  2026-11-03  [Perf][Model] DeepSeek V4/V4.1 Vision: encode a call's images in packed passes (#65030)\nf6e3944e3  2026-10-07  [ROCm][DSv4] AITER MegaMoEV2 Integration For DeepSeek V4 (#59685)\n7822663cb  2026-10-24  [DeepSeek][ROCm] V4.1-Flash: enable --monokernel on MI325X (#62713)\n542bc671b  2026-11-02  [Docs] Add DeepSeek-V4.1-Flash MI325X AgentX preset (#64589)\n15166efab  2026-11-09  [DeepSeek-V4] Support sequence parallelism with pipeline parallelism for MegaMoE (#65766)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c175",
+     "name": "submit",
+     "args": {
+      "pr_number": 57990,
+      "confidence": "high",
+      "reason": "The commit subject is \"Preserve prompt_logprobs in /v1/completions/derender\" which is exactly the fix the report asks for. It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2632,
+    "output_tokens": 75,
+    "malformed_calls": 0,
+    "gen_ms": 3133
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c175",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

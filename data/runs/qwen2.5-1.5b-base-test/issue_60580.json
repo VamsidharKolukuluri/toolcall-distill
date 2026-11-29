@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:60580",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.94,
+ "turns": [
+  {
+   "text": "### Your current environment\n\n**Environment (trimmed)**\n\n~~~text\nvLLM 0.30.0 (official vllm/vllm-openai:v0.30.0 image), xgrammar 0.2.8 (upgraded from the bundled 0.2.7)\n2x NVIDIA H200, CUDA image default, Python 3.12\n\nvllm serve RedHatAI/Muse-Glimmer-30B-FP8-block \\\n  --tensor-parallel-size 2 \\\n  --enable-auto-tool-choice --tool-call-parser muse_glimmer \\\n  --reasoning-parser muse_glimmer \\\n  --structured-outputs-config '{\"backend\": \"xgrammar\", \"disable_any_whitespace\": true}' \\\n  --generation-c",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2027,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4501
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n**Environment (trimmed)**\n\n~~~text\nvLLM 0.30.0 (official vllm/vllm-openai:v0.30.0 image), xgrammar 0.2.8 (upgraded from the bundled 0.2.7)\n2x NVIDIA H200, CUDA image default, Python 3.12\n\nvllm serve RedHatAI/Muse-Glimmer-30B-FP8-block \\\n  --tensor-parallel-size 2 \\\n  --enable-auto-tool-choice --tool-call-parser muse_glimmer \\\n  --reasoning-parser muse_glimmer \\\n  --structured-outputs-config '{\"backend\": \"xgrammar\", \"disable_any_whitespace\": true}' \\\n  --generation-c",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2214,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4642
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n**Environment (trimmed)**\n\n~~~text\nvLLM 0.30.0 (official vllm/vllm-openai:v0.30.0 image), xgrammar 0.2.8 (upgraded from the bundled 0.2.7)\n2x NVIDIA H200, CUDA image default, Python 3.12\n\nvllm serve RedHatAI/Muse-Glimmer-30B-FP8-block \\\n  --tensor-parallel-size 2 \\\n  --enable-auto-tool-choice --tool-call-parser muse_glimmer \\\n  --reasoning-parser muse_glimmer \\\n  --structured-outputs-config '{\"backend\": \"xgrammar\", \"disable_any_whitespace\": true}' \\\n  --generation-c",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2401,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4779
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

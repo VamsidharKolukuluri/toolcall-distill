@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:60059",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 11.19,
+ "turns": [
+  {
+   "text": "### Search Query\n**Search words:** \n- `Bug`: [Bug]: `/inference/v1/generate` doesn't pass `reasoning_ended` or `reasoning_parser_kwargs`, so structured outputs start later than on `/v1/chat/completions`\n- `reasoning_ended`: `reasoning_ended=True` when `include_reasoning=false` or when the Mistral grammar came from the parser (`request._grammar_from_parser`). Otherwise it checks the prompt with the parser.\n- `reasoning_parser_kwargs`: `reasoning_parser_kwargs={\"chat_template_kwargs\": ...}`, so th",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1749,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4196
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n**Search words:** \n- `Bug`: [Bug]: `/inference/v1/generate` doesn't pass `reasoning_ended` or `reasoning_parser_kwargs`, so structured outputs start later than on `/v1/chat/completions`\n- `reasoning_ended`: `reasoning_ended=True` when `include_reasoning=false` or when the Mistral grammar came from the parser (`request._grammar_from_parser`). Otherwise it checks the prompt with the parser.\n- `reasoning_parser_kwargs`: `reasoning_parser_kwargs={\"chat_template_kwargs\": ...}`, so th",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1895,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4320
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n**Search words:** \n- `Bug`: [Bug]: `/inference/v1/generate` doesn't pass `reasoning_ended` or `reasoning_parser_kwargs`, so structured outputs start later than on `/v1/chat/completions`\n- `reasoning_ended`: `reasoning_ended=True` when `include_reasoning=false` or when the Mistral grammar came from the parser (`request._grammar_from_parser`). Otherwise it checks the prompt with the parser.\n- `reasoning_parser_kwargs`: `reasoning_parser_kwargs={\"chat_template_kwargs\": ...}`, so th",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2041,
+    "output_tokens": 123,
+    "malformed_calls": 0,
+    "gen_ms": 2655
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

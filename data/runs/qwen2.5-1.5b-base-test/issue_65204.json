@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:65204",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.02,
+ "turns": [
+  {
+   "text": "### Your current environment\n\n_Environment (collect_env): vLLM 0.33.0rc1.dev504+g6044ab060 (git sha: 6044ab060) \u00b7 PyTorch 2.14.0+cu130 \u00b7 CUDA 13.4.92 \u00b7 Python 3.13.13 \u00b7 OS Arch Linux (x86_64) \u00b7 GPU 8x NVIDIA GeForce RTX 3090_\n\n### \ud83d\udc1b Describe the bug\n\nAcross 8 RTX 3090 on a single node, a model served with **tensor parallelism** and a **KV cache offload connector** (`--kv-offloading-size`) fails to start on the latest nightly carrying **PR #56492 \"[Core] Extensible KV cache\"** by **@njhill**: htt",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2101,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4488
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\udc1b Describe the bug\n\nAcross 8 RTX 3090 on a single node, a model served with **tensor parallelism** and a **KV cache offload connector** (`--kv-offloading-size`) fails to start on the latest nightly carrying **PR #56492 \"[Core] Extensible KV cache\"** by **@njhill**: https://github.com/vllm-project/vllm/pull/56492. The new pre-warmup granule-alignment step (`align_extensible_kv_cache_capacity` in `vllm/v1/core/kv_cache_planning.py`) rounds the reserved KV block count down to **0 blocks**, rais",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2318,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4682
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\udc1b Describe the bug\n\nAcross 8 RTX 3090 on a single node, a model served with **tensor parallelism** and a **KV cache offload connector** (`--kv-offloading-size`) fails to start on the latest nightly carrying **PR #56492 \"[Core] Extensible KV cache\"** by **@njhill**: https://github.com/vllm-project/vllm/pull/56492. The new pre-warmup granule-alignment step (`align_extensible_kv_cache_capacity` in `vllm/v1/core/kv_cache_planning.py`) rounds the reserved KV block count down to **0 blocks**, rais",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2487,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4827
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

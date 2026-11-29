@@ -1,0 +1,75 @@
+{
+ "task_id": "issue:63565",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 12.53,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c7",
+     "name": "search_commits",
+     "args": {
+      "query": "kv offload hybrid models",
+      "path": "offloading/scheduler.py",
+      "after": "2026-10-23",
+      "before": "2026-10-25",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1852,
+    "output_tokens": 71,
+    "malformed_calls": 0,
+    "gen_ms": 2030
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c7",
+     "name": "search_commits",
+     "content": "921ed7fa1  2026-10-25  [Bugfix][KV Offload] Reset a resumed streaming session's block table in OffloadingConnector and SimpleCPUOffloadConnector (#60810)\n6f5143383  2026-10-25  [Bugfix][KV Offload] Reset the store cursor when a request restarts from token 0 (#63010)\nfc0cfcdc0  2026-10-25  [Bugfix][KV Connector] Serve and store OffloadingConnector partial tails with EAGLE/MTP groups (#61019)"
+    }
+   ]
+  },
+  {
+   "text": "The fix for the bug was proposed by the following pull request:\n\n- **[Bugfix][KV Offload] Reset a resumed streaming session's block table in OffloadingConnector and SimpleCPUOffloadConnector (#60810)**\n\n- **[Bugfix][KV Offload] Reset the store cursor when a request restarts from token 0 (#63010)**\n\n- **[Bugfix][KV Connector] Serve and store OffloadingConnector partial tails with EAGLE/MTP groups (#61019)**\n\nThese pull requests address the issue by resetting the block table in the `OffloadingConn",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2091,
+    "output_tokens": 185,
+    "malformed_calls": 0,
+    "gen_ms": 3297
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "The fix for the bug was proposed by the following pull request:\n\n- **[Bugfix][KV Offload] Reset a resumed streaming session's block table in OffloadingConnector and SimpleCPUOffloadConnector (#60810)**\n\n- **[Bugfix][KV Offload] Reset the store cursor when a request restarts from token 0 (#63010)**\n\n- **[Bugfix][KV Connector] Serve and store OffloadingConnector partial tails with EAGLE/MTP groups (#61019)**\n\nThese pull requests address the issue by resetting the block table in the `OffloadingConn",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2243,
+    "output_tokens": 152,
+    "malformed_calls": 0,
+    "gen_ms": 3128
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "The fix for the bug was proposed by the following pull request:\n\n- **[Bugfix][KV Offload] Reset a resumed streaming session's block table in OffloadingConnector and SimpleCPUOffloadConnector (#60810)**\n\n- **[Bugfix][KV Offload] Reset the store cursor when a request restarts from token 0 (#63010)**\n\n- **[Bugfix][KV Connector] Serve and store OffloadingConnector partial tails with EAGLE/MTP groups (#61019)**\n\nThese pull requests address the issue by resetting the block table in the `OffloadingConn",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2395,
+    "output_tokens": 238,
+    "malformed_calls": 0,
+    "gen_ms": 4036
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

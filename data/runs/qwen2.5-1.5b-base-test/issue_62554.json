@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:62554",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.64,
+ "turns": [
+  {
+   "text": "### Your current environment\n\n**Environment (collect_env.py fails here on a non-executable conda; fields gathered directly)**\n\n```text\nvLLM: 0.27.2rc1.dev3331 (upstream main 3dc6def360 + fix branch; bug reproduced with main's packed_tensor.py)\nPyTorch 2.14.0+cu130, CUDA 13.0, NCCL 2.30.7, Triton 3.8.0, transformers 5.19.0\nPython 3.12.13, Linux x86_64 (glibc 2.35), driver 580.159.03\n4x NVIDIA H100 80GB HBM3 (NVLink); repro forces NCCL NET/Socket transport\n```\n\n### \ud83d\uded1 Describe the bug\n\nWith packed ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1941,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4358
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\uded1 Describe the bug\n\nWith packed NCCL weight transfer (`packed=True`) and layerwise reload (the default for checkpoint-format NCCL updates), MoE expert weights can be silently wrong after a weight update. We first saw this in an RL deployment that used packed NCCL weight updates and the Triton unquantized MoE backend. After weight updates, the weight checker reported mismatched weights, and inference replicas that had received the same update disagreed with each other. Only the fused MoE `w13",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2166,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4584
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\uded1 Describe the bug\n\nWith packed NCCL weight transfer (`packed=True`) and layerwise reload (the default for checkpoint-format NCCL updates), MoE expert weights can be silently wrong after a weight update. We first saw this in an RL deployment that used packed NCCL weight updates and the Triton unquantized MoE backend. After weight updates, the weight checker reported mismatched weights, and inference replicas that had received the same update disagreed with each other. Only the fused MoE `w13",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2295,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4680
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

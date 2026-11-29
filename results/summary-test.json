@@ -1,0 +1,138 @@
+{
+ "split": "test",
+ "systems": {
+  "qwen2.5-1.5b-base": {
+   "n": 120,
+   "accuracy": 0.0,
+   "accuracy_ci": [
+    0.0,
+    0.0
+   ],
+   "answered": 0,
+   "precision_when_answered": null,
+   "no_submit": 120,
+   "failed": 120,
+   "mean_turns": 3.075,
+   "mean_tool_calls": 0.075,
+   "mean_seconds": 13.190916666666668,
+   "turns_with_valid_call": 0.024390243902439025,
+   "malformed_calls": 3,
+   "tools_used": {
+    "search_commits": 9
+   }
+  },
+  "qwen2.5-1.5b-lora": {
+   "n": 120,
+   "accuracy": 0.39166666666666666,
+   "accuracy_ci": [
+    0.30833333333333335,
+    0.48333333333333334
+   ],
+   "answered": 113,
+   "precision_when_answered": 0.415929203539823,
+   "no_submit": 7,
+   "failed": 2,
+   "mean_turns": 2.875,
+   "mean_tool_calls": 1.7583333333333333,
+   "mean_seconds": 7.870583333333333,
+   "turns_with_valid_call": 0.9391304347826087,
+   "malformed_calls": 21,
+   "tools_used": {
+    "search_commits": 111,
+    "submit": 113,
+    "file_history": 100
+   }
+  },
+  "teacher claude-opus-5-5-medium": {
+   "n": 120,
+   "accuracy": 0.9583333333333334,
+   "accuracy_ci": [
+    0.9166666666666666,
+    0.9916666666666667
+   ],
+   "answered": 119,
+   "precision_when_answered": 0.9663865546218487,
+   "no_submit": 0,
+   "failed": 0,
+   "mean_turns": 2.9,
+   "mean_tool_calls": 2.25,
+   "mean_seconds": 6.7100833333333325,
+   "turns_with_valid_call": 1.0,
+   "malformed_calls": 0,
+   "tools_used": {
+    "search_commits": 164,
+    "file_history": 35,
+    "submit": 120,
+    "show_commit": 68,
+    "first_release": 2,
+    "find_files": 1
+   }
+  },
+  "bm25": {
+   "n": 120,
+   "accuracy": 0.4583333333333333
+  }
+ },
+ "paired": {
+  "qwen2.5-1.5b-base - qwen2.5-1.5b-lora": {
+   "n": 120,
+   "diff": -0.39166666666666666,
+   "ci": [
+    -0.48333333333333334,
+    -0.30833333333333335
+   ],
+   "a_only": 0,
+   "b_only": 47
+  },
+  "qwen2.5-1.5b-base - teacher claude-opus-5-5-medium": {
+   "n": 120,
+   "diff": -0.9583333333333334,
+   "ci": [
+    -0.9916666666666667,
+    -0.9166666666666666
+   ],
+   "a_only": 0,
+   "b_only": 115
+  },
+  "qwen2.5-1.5b-base - bm25": {
+   "n": 120,
+   "diff": -0.4583333333333333,
+   "ci": [
+    -0.55,
+    -0.36666666666666664
+   ],
+   "a_only": 0,
+   "b_only": 55
+  },
+  "qwen2.5-1.5b-lora - teacher claude-opus-5-5-medium": {
+   "n": 120,
+   "diff": -0.5666666666666667,
+   "ci": [
+    -0.65,
+    -0.475
+   ],
+   "a_only": 0,
+   "b_only": 68
+  },
+  "qwen2.5-1.5b-lora - bm25": {
+   "n": 120,
+   "diff": -0.06666666666666667,
+   "ci": [
+    -0.18333333333333332,
+    0.05
+   ],
+   "a_only": 22,
+   "b_only": 30
+  },
+  "teacher claude-opus-5-5-medium - bm25": {
+   "n": 120,
+   "diff": 0.5,
+   "ci": [
+    0.4083333333333333,
+    0.5916666666666667
+   ],
+   "a_only": 62,
+   "b_only": 2
+  }
+ }
+}

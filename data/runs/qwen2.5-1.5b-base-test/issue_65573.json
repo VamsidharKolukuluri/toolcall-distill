@@ -1,0 +1,75 @@
+{
+ "task_id": "issue:65573",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.55,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c9",
+     "name": "search_commits",
+     "args": {
+      "query": "mm_device_do_normalize",
+      "path": "vllm/v1/engine",
+      "after": "2026-11-04",
+      "before": "2026-11-04",
+      "limit": 10
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1535,
+    "output_tokens": 71,
+    "malformed_calls": 0,
+    "gen_ms": 1782
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c9",
+     "name": "search_commits",
+     "content": "No commits match (searched 2 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "No commits match the search terms. Let's try searching by the error text instead.\n\n### \ud83d\ude80 The feature, motivation and pitch\n\nWith `mm_device_do_normalize`, vLLM calls the HF processor with `do_rescale=False` / `do_normalize=False` and the model applies the per-channel affine on the device (`FusedMMInputNorm`), which takes that work off the CPU processor and cuts the pixel bytes sent to the GPU. Gemma 3 got it in #64487; Gemma 4 (`Gemma4ForConditionalGeneration`, e.g. `google/gemma-4-E2B-it`) does",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1637,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4111
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\ude80 The feature, motivation and pitch\n\nWith `mm_device_do_normalize`, vLLM calls the HF processor with `do_rescale=False` / `do_normalize=False` and the model applies the per-channel affine on the device (`FusedMMInputNorm`), which takes that work off the CPU processor and cuts the pixel bytes sent to the GPU. Gemma 3 got it in #64487; Gemma 4 (`Gemma4ForConditionalGeneration`, e.g. `google/gemma-4-E2B-it`) does not support it yet. The multimodality workstream lists \"support `mm_device_do_norm",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1793,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4235
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\ude80 The feature, motivation and pitch\n\nWith `mm_device_do_normalize`, vLLM calls the HF processor with `do_rescale=False` / `do_normalize=False` and the model applies the per-channel affine on the device (`FusedMMInputNorm`), which takes that work off the CPU processor and cuts the pixel bytes sent to the GPU. Gemma 3 got it in #64487; Gemma 4 (`Gemma4ForConditionalGeneration`, e.g. `google/gemma-4-E2B-it`) does not support it yet. The multimodality workstream lists \"support `mm_device_do_norm",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1951,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4387
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

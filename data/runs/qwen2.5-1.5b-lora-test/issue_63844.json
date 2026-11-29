@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:63844",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 63853,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it applies the draft max_model_len limit before model config hooks, which is the fix the report asks for."
+ },
+ "failed": null,
+ "seconds": 5.03,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c246",
+     "name": "search_commits",
+     "args": {
+      "query": "mamba_block_size max_model_len",
+      "after": "2026-10-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2060,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 2206
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c246",
+     "name": "search_commits",
+     "content": "fd7701142  2026-11-06  [Bugfix][Frontend] Count prompts over max_model_len in Anthropic count_tokens (#65697)\n92e379001  2026-10-20  [Rust Frontend] Cap request token histogram buckets at max_model_len (#62644)\n2b08392a5  2026-10-27  [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)\n97a82d3c9  2026-10-20  [Rust Frontend] Truncate prompts against max_model_len like Python (#62642)\ne0ca7d9cc  2026-10-21  [Rust Frontend] Report prompts over max_model_len like Python (#62824)\nb1c66e554  2026-10-23  [ROCm][Model] Muse Spark: share one RoPE cache sized by max_model_len (#62757)\ne4c2afdc1  2026-10-28  [Rust Frontend] Reject max_tokens above max_model_len like Python (#63964)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c247",
+     "name": "submit",
+     "args": {
+      "pr_number": 63853,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it applies the draft max_model_len limit before model config hooks, which is the fix the report asks for."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2431,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "gen_ms": 2815
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c247",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

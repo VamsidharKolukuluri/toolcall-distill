@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:64327",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.1,
+ "turns": [
+  {
+   "text": "### Search terms\n\n- `HiSparse`\n- `GPU pool`\n- `HiSparseConnector`\n- `GPU KV`\n- `HiSparseConnector host pool`\n- `HiSparseConnector host pool capacity`\n- `HiSparseConnector host pool memory`\n- `HiSparseConnector host pool memory usage`\n- `HiSparseConnector host pool memory limit`\n- `HiSparseConnector host pool memory limit exceeded`\n- `HiSparseConnector host pool memory limit exceeded error`\n- `HiSparseConnector host pool memory limit exceeded error CUDA`\n- `HiSparseConnector host pool memory limi",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2151,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4579
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n\n- `HiSparse`\n- `GPU pool`\n- `HiSparseConnector`\n- `GPU KV`\n- `HiSparseConnector host pool`\n- `HiSparseConnector host pool capacity`\n- `HiSparseConnector host pool memory`\n- `HiSparseConnector host pool memory usage`\n- `HiSparseConnector host pool memory limit`\n- `HiSparseConnector host pool memory limit exceeded`\n- `HiSparseConnector host pool memory limit exceeded error`\n- `HiSparseConnector host pool memory limit exceeded error CUDA`\n- `HiSparseConnector host pool memory limi",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2291,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4686
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n\n- `HiSparse`\n- `GPU pool`\n- `HiSparseConnector`\n- `GPU KV`\n- `HiSparseConnector host pool`\n- `HiSparseConnector host pool capacity`\n- `HiSparseConnector host pool memory`\n- `HiSparseConnector host pool memory usage`\n- `HiSparseConnector host pool memory limit`\n- `HiSparseConnector host pool memory limit exceeded`\n- `HiSparseConnector host pool memory limit exceeded error`\n- `HiSparseConnector host pool memory limit exceeded error CUDA`\n- `HiSparseConnector host pool memory limi",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2431,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4813
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:59539",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.94,
+ "turns": [
+  {
+   "text": "### Your current environment\n\nvLLM `0.28.1rc1.dev580+g385dce36b` (source commit 385dce36bcee42309924a5ece951a96db3dce7f2), `nvidia/GLM-5.3-Flash-NVFP4` at revision `423acf37583782c51c142d145aef733d72943d93`, two DGX Spark (GB10) nodes, `max_num_batched_tokens` 2048, vision enabled (image only). The sizing code below is unchanged on main as of 4c2d277643e217344056e1d2c42115d5f005912f.\n\n### \ud83d\uded1 Describe the bug\n\nValid images that the model's own processor accepts are rejected with HTTP 400:\n\n```\nThe",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2367,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4753
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\nvLLM `0.28.1rc1.dev580+g385dce36b` (source commit 385dce36bcee42309924a5ece951a96db3dce7f2), `nvidia/GLM-5.3-Flash-NVFP4` at revision `423acf37583782c51c142d145aef733d72943d93`, two DGX Spark (GB10) nodes, `max_num_batched_tokens` 2048, vision enabled (image only). The sizing code below is unchanged on main as of 4c2d277643e217344056e1d2c42115d5f005912f.\n\n### \ud83d\uded1 Describe the bug\n\nValid images that the model's own processor accepts are rejected with HTTP 400:\n\n```\nThe",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2628,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4959
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\nvLLM `0.28.1rc1.dev580+g385dce36b` (source commit 385dce36bcee42309924a5ece951a96db3dce7f2), `nvidia/GLM-5.3-Flash-NVFP4` at revision `423acf37583782c51c142d145aef733d72943d93`, two DGX Spark (GB10) nodes, `max_num_batched_tokens` 2048, vision enabled (image only). The sizing code below is unchanged on main as of 4c2d277643e217344056e1d2c42115d5f005912f.\n\n### \ud83d\uded1 Describe the bug\n\nValid images that the model's own processor accepts are rejected with HTTP 400:\n\n```\nThe",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2889,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 5205
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

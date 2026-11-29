@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:62651",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 12.6,
+ "turns": [
+  {
+   "text": "### Search for the fix\n\n**Search for the fix:**\n\n**Query:** \"DeepSeek-V4.1 decoder replay can return incorrect target-token scores\"\n\n**Search words:** \"DeepSeek-V4.1\", \"decoder replay\", \"incorrect target-token scores\"\n\n**Limit:** 10\n\n**After:** 2026-10-20\n\n**Before:** 2026-10-20\n\n**Result:**\n\n```json\n[\n  {\n    \"name\": \"search_commits\",\n    \"arguments\": {\n      \"query\": \"DeepSeek-V4.1 decoder replay can return incorrect target-token scores\",\n      \"path\": \"vllm/v1/engine\",\n      \"after\": \"2026-10",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2053,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4449
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search for the fix\n\n**Search for the fix:**\n\n**Query:** \"DeepSeek-V4.1 decoder replay can return incorrect target-token scores\"\n\n**Search words:** \"DeepSeek-V4.1\", \"decoder replay\", \"incorrect target-token scores\"\n\n**Limit:** 10\n\n**After:** 2026-10-20\n\n**Before:** 2026-10-20\n\n**Result:**\n\n```json\n[\n  {\n    \"name\": \"search_commits\",\n    \"arguments\": {\n      \"query\": \"DeepSeek-V4.1 decoder replay can return incorrect target-token scores\",\n      \"path\": \"vllm/v1/engine\",\n      \"after\": \"2026-10",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2235,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4626
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search for the fix\n\n**Search for the fix:**\n\n**Query:** \"DeepSeek-V4.1 decoder replay can return incorrect target-token scores\"\n\n**Search words:** \"DeepSeek-V4.1\", \"decoder replay\", \"incorrect target-token scores\"\n\n**Limit:** 10\n\n**After:** 2026-10-20\n\n**Before:** 2026-10-20\n\n**Result:**\n\n```json\n[\n  {\n    \"name\": \"search_commits\",\n    \"arguments\": {\n      \"query\": \"DeepSeek-V4.1 decoder replay can return incorrect target-token scores\",\n      \"path\": \"vllm/v1/engine\",\n      \"after\": \"2026-10",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2417,
+    "output_tokens": 177,
+    "malformed_calls": 0,
+    "gen_ms": 3502
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

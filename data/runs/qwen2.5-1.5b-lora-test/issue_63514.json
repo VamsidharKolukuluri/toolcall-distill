@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:63514",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 56198,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it supports int4_per_token_head on non-power-of-two head sizes, merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.32,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c224",
+     "name": "search_commits",
+     "args": {
+      "query": "int4_per_token_head hadacore_transform overflow",
+      "after": "2026-09-25"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2120,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 2291
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c224",
+     "name": "search_commits",
+     "content": "e8a53a55e  2026-10-05  [Bugfix][Attention] Support int4_per_token_head on non-power-of-two head sizes (#56198)\n33a73daf1  2026-10-26  [2/N][Bugfix] Make persistent TopK exact on candidate overflow (#62936)\n612e92801  2026-10-20  [Bugfix] Make cooperative TopK exact on candidate overflow (#59645)\n689effee6  2026-10-18  [Bugfix][Attention] Fix Triton MLA decode int32 overflow and logits workspace accounting (#61938)\n11558e37e  2026-11-04  [Perf][Kernel] Let cooperative_topk read the BF16 indexer logits (#62172)\na900ac810  2026-11-03  [Compile] Fix compile warning topk `csrc/topk_histogram_4096_overflow.cuh` (#65185)\ne31cf3dec  2026-10-30  [Perf][DSA] Read BF16 logits directly in persistent top-k (#64138)\ned7ae705a  2026-10-09  [Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)\n2f6f7861b  2026-10-30  [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n9ad002988  2026-11-09  [ROCm][Kernel] Support persistent_topk on ROCm (#63847)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c225",
+     "name": "submit",
+     "args": {
+      "pr_number": 56198,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it supports int4_per_token_head on non-power-of-two head sizes, merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2638,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "gen_ms": 3017
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c225",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

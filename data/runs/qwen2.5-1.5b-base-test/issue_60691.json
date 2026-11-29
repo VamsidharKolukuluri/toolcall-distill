@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:60691",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 11.7,
+ "turns": [
+  {
+   "text": "### \ud83d\ude80 The feature, motivation and pitch\n\nCould `RunaiModelStreamerLoader` reuse the model-owned `is_unused_checkpoint_weight(name)` hook introduced by #60152, selecting safetensors shards **before** passing them to RunAI ModelStreamer?\n\n#60152 now filters shards in `DefaultModelLoader`, but explicitly leaves RunAI unchanged. At inspected commit `705e124c05cffe7c00dd19434922c94e0610d674`, RunAI's `get_all_weights(model_config, model)` receives the model but passes only the weight source and revis",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1869,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4279
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\ude80 The feature, motivation and pitch\n\nCould `RunaiModelStreamerLoader` reuse the model-owned `is_unused_checkpoint_weight(name)` hook introduced by #60152, selecting safetensors shards **before** passing them to RunAI ModelStreamer?\n\n#60152 now filters shards in `DefaultModelLoader`, but explicitly leaves RunAI unchanged. At inspected commit `705e124c05cffe7c00dd19434922c94e0610d674`, RunAI's `get_all_weights(model_config, model)` receives the model but passes only the weight source and revis",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2035,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4426
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\ude80 The feature, motivation and pitch\n\nCould `RunaiModelStreamerLoader` reuse the model-owned `is_unused_checkpoint_weight(name)` hook introduced by #60152, selecting safetensors shards **before** passing them to RunAI ModelStreamer?\n\n#60152 now filters shards in `DefaultModelLoader`, but explicitly leaves RunAI unchanged. At inspected commit `705e124c05cffe7c00dd19434922c94e0610d674`, RunAI's `get_all_weights(model_config, model)` receives the model but passes only the weight source and revis",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2201,
+    "output_tokens": 143,
+    "malformed_calls": 0,
+    "gen_ms": 2971
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

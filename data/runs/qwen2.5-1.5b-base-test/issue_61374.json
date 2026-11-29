@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:61374",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.49,
+ "turns": [
+  {
+   "text": "### Your current environment\n\nReproduced on October 13, 2026:\n\n| Component | Value |\n|---|---|\n| Hardware | NVIDIA Jetson AGX Thor Developer Kit, one GPU, SM110, aarch64 |\n| OS / kernel | Ubuntu 24.04.3 LTS / Linux 6.8.12-1021-tegra |\n| NVIDIA driver | 595.78 |\n| Python | 3.12.3 |\n| vLLM | `0.31.1rc1.dev296+gfe4df3df0` |\n| PyTorch | `2.13.0+cu130` |\n| Triton | `3.7.1` |\n| Transformers | `5.19.0` |\n| FlashInfer | `0.7.0.post1` |\n| CUDA | PyTorch built with CUDA 13.0; runtime reported by `collect_",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2215,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4596
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\nReproduced on October 13, 2026:\n\n| Component | Value |\n|---|---|\n| Hardware | NVIDIA Jetson AGX Thor Developer Kit, one GPU, SM110, aarch64 |\n| OS / kernel | Ubuntu 24.04.3 LTS / Linux 6.8.12-1021-tegra |\n| NVIDIA driver | 595.78 |\n| Python | 3.12.3 |\n| vLLM | `0.31.1rc1.dev296+gfe4df3df0` |\n| PyTorch | `2.13.0+cu130` |\n| Triton | `3.7.1` |\n| Transformers | `5.19.0` |\n| FlashInfer | `0.7.0.post1` |\n| CUDA | PyTorch built with CUDA 13.0; runtime reported by `collect_",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2455,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4798
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\nReproduced on October 13, 2026:\n\n| Component | Value |\n|---|---|\n| Hardware | NVIDIA Jetson AGX Thor Developer Kit, one GPU, SM110, aarch64 |\n| OS / kernel | Ubuntu 24.04.3 LTS / Linux 6.8.12-1021-tegra |\n| NVIDIA driver | 595.78 |\n| Python | 3.12.3 |\n| vLLM | `0.31.1rc1.dev296+gfe4df3df0` |\n| PyTorch | `2.13.0+cu130` |\n| Triton | `3.7.1` |\n| Transformers | `5.19.0` |\n| FlashInfer | `0.7.0.post1` |\n| CUDA | PyTorch built with CUDA 13.0; runtime reported by `collect_",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2695,
+    "output_tokens": 217,
+    "malformed_calls": 0,
+    "gen_ms": 4080
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

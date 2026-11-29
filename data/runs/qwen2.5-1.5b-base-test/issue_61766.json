@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:61766",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.58,
+ "turns": [
+  {
+   "text": "### Search terms extracted from the bug report\n\n- `bench forward`\n- `draft capacity`\n- `CUDA illegal memory access`\n- `verify case`\n- `draft tokens`\n- `capacity 3`\n- `max-model-len`\n- `max-num-batched-tokens`\n\n### Commits containing the search terms\n\n- **Commit 1**: Subject: \"Bugfix: Fix CUDA illegal memory access in bench forward (#61339)\"\n- **Commit 2**: Subject: \"Bugfix: Ensure draft capacity validation before token reading (#61340)\"\n- **Commit 3**: Subject: \"Bugfix: Add draft capacity valida",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1944,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4368
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms extracted from the bug report\n\n- `bench forward`\n- `draft capacity`\n- `CUDA illegal memory access`\n- `verify case`\n- `draft tokens`\n- `capacity 3`\n- `max-model-len`\n- `max-num-batched-tokens`\n\n### Commits containing the search terms\n\n- **Commit 1**: Subject: \"Bugfix: Fix CUDA illegal memory access in bench forward (#61339)\"\n- **Commit 2**: Subject: \"Bugfix: Ensure draft capacity validation before token reading (#61340)\"\n- **Commit 3**: Subject: \"Bugfix: Add draft capacity valida",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2101,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4522
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms extracted from the bug report\n\n- `bench forward`\n- `draft capacity`\n- `CUDA illegal memory access`\n- `verify case`\n- `draft tokens`\n- `capacity 3`\n- `max-model-len`\n- `max-num-batched-tokens`\n\n### Commits containing the search terms\n\n- **Commit 1**: Subject: \"Bugfix: Fix CUDA illegal memory access in bench forward (#61339)\"\n- **Commit 2**: Subject: \"Bugfix: Ensure draft capacity validation before token reading (#61340)\"\n- **Commit 3**: Subject: \"Bugfix: Add draft capacity valida",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2258,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4671
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

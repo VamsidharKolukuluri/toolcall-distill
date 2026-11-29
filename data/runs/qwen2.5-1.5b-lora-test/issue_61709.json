@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:61709",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 55451,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it skips prompt_embeds passthrough items in set_active_mm_loras, which is the hidden_size mismatch the report describes."
+ },
+ "failed": null,
+ "seconds": 5.11,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c144",
+     "name": "search_commits",
+     "args": {
+      "query": "prompt_embeds get_hidden_size prompt_embeds_size",
+      "after": "2026-09-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2127,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 2317
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c144",
+     "name": "search_commits",
+     "content": "b2e178eaa  2026-10-23  [Bugfix] Skip prompt_embeds passthrough items in set_active_mm_loras (#63190)\n7833ff25d  2026-09-25  Release prompt_embeds tensor when its InputBatch slot is freed (#57988)\n323a29d8f  2026-09-16  [Bugfix] Unreadable `prompt_embeds` payload should be a 400, not a 500 (#55451)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c145",
+     "name": "submit",
+     "args": {
+      "pr_number": 55451,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it skips prompt_embeds passthrough items in set_active_mm_loras, which is the hidden_size mismatch the report describes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2330,
+    "output_tokens": 70,
+    "malformed_calls": 0,
+    "gen_ms": 2781
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c145",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

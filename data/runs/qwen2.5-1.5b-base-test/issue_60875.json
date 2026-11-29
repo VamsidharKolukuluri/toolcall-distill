@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:60875",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.67,
+ "turns": [
+  {
+   "text": "### Search terms extracted from the bug report:\n\n- **\"use_beam_search\"`\n- **\"echo\"`\n- **\"logprobs\"`\n- **\"max_tokens\"`\n- **\"HTTP 500\"`\n- **\"empty error message\"`\n- **\"400\"`\n- **\"assert prompt_logprobs is not None\"`\n- **\"assert out_logprobs is not None\"`\n- **\"Did not output logprobs\"`\n- **\"RequestOutput(prompt_logprobs=None)\"`\n- **\"CompletionRequest.check_logprobs\"`\n- **\"generic handler\"`\n- **\"vLLMValidationError\"`\n- **\"VLLMValidationError\"`\n- **\"AssertionError\"`\n- **\"beam search\"`\n- **\"prompt log",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1978,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4368
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms extracted from the bug report:\n\n- **\"use_beam_search\"`\n- **\"echo\"`\n- **\"logprobs\"`\n- **\"max_tokens\"`\n- **\"HTTP 500\"`\n- **\"empty error message\"`\n- **\"400\"`\n- **\"assert prompt_logprobs is not None\"`\n- **\"assert out_logprobs is not None\"`\n- **\"Did not output logprobs\"`\n- **\"RequestOutput(prompt_logprobs=None)\"`\n- **\"CompletionRequest.check_logprobs\"`\n- **\"generic handler\"`\n- **\"vLLMValidationError\"`\n- **\"VLLMValidationError\"`\n- **\"AssertionError\"`\n- **\"beam search\"`\n- **\"prompt log",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2153,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4559
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms extracted from the bug report:\n\n- **\"use_beam_search\"`\n- **\"echo\"`\n- **\"logprobs\"`\n- **\"max_tokens\"`\n- **\"HTTP 500\"`\n- **\"empty error message\"`\n- **\"400\"`\n- **\"assert prompt_logprobs is not None\"`\n- **\"assert out_logprobs is not None\"`\n- **\"Did not output logprobs\"`\n- **\"RequestOutput(prompt_logprobs=None)\"`\n- **\"CompletionRequest.check_logprobs\"`\n- **\"generic handler\"`\n- **\"vLLMValidationError\"`\n- **\"VLLMValidationError\"`\n- **\"AssertionError\"`\n- **\"beam search\"`\n- **\"prompt log",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2328,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4720
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

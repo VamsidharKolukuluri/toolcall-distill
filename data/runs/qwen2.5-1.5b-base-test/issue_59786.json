@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:59786",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 12.46,
+ "turns": [
+  {
+   "text": "### Search Terms\n\n- `Bugfix` - Fixing the bug\n- `CPU` - CPU sampling\n- `Gumbel noise` - Gumbel noise in sampling\n- `2^20` - Size of the noise table\n- `2^31` - Range of seeds\n- `torch.ops._C.fused_gumbel_argmax` - Function name\n- `unreachable tokens` - Unreachable tokens in sampling\n\n### Commits\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"Bugfix CPU Gumbel noise 2^20 2^31 torch.ops._C.fused_gumbel_argmax unreachable tokens\",\n    \"after\": \"2026-10-02\",\n    \"before\": \"2026",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2315,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4732
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Terms\n\n- `Bugfix` - Fixing the bug\n- `CPU` - CPU sampling\n- `Gumbel noise` - Gumbel noise in sampling\n- `2^20` - Size of the noise table\n- `2^31` - Range of seeds\n- `torch.ops._C.fused_gumbel_argmax` - Function name\n- `unreachable tokens` - Unreachable tokens in sampling\n\n### Commits\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"Bugfix CPU Gumbel noise 2^20 2^31 torch.ops._C.fused_gumbel_argmax unreachable tokens\",\n    \"after\": \"2026-10-02\",\n    \"before\": \"2026",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2516,
+    "output_tokens": 197,
+    "malformed_calls": 0,
+    "gen_ms": 3768
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Terms\n\n- `Bugfix` - Fixing the bug\n- `CPU` - CPU sampling\n- `Gumbel noise` - Gumbel noise in sampling\n- `2^20` - Size of the noise table\n- `2^31` - Range of seeds\n- `torch.ops._C.fused_gumbel_argmax` - Function name\n- `unreachable tokens` - Unreachable tokens in sampling\n\n### Commits\n\n```json\n{\n  \"name\": \"search_commits\",\n  \"arguments\": {\n    \"query\": \"Bugfix CPU Gumbel noise 2^20 2^31 torch.ops._C.fused_gumbel_argmax unreachable tokens\",\n    \"after\": \"2026-10-02\",\n    \"before\": \"2026",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2717,
+    "output_tokens": 197,
+    "malformed_calls": 0,
+    "gen_ms": 3940
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

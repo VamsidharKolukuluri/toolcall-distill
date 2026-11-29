@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60067",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 65697,
+  "confidence": "high",
+  "reason": "The commit subject is \"[Bugfix][Frontend] Count prompts over max_model_len in Anthropic count_tokens\", merged 2026-11-06, which is the day after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.36,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c42",
+     "name": "search_commits",
+     "args": {
+      "query": "pooling prompt max_model_len",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2073,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "gen_ms": 2227
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c42",
+     "name": "search_commits",
+     "content": "fd7701142  2026-11-06  [Bugfix][Frontend] Count prompts over max_model_len in Anthropic count_tokens (#65697)\ne0ca7d9cc  2026-10-21  [Rust Frontend] Report prompts over max_model_len like Python (#62824)\n97a82d3c9  2026-10-20  [Rust Frontend] Truncate prompts against max_model_len like Python (#62642)\n0cf266a46  2026-09-13  [Pooling] Support prompt embeddings in MRV2 decoder pooling (#56639)\n5fa7b7b01  2026-10-22  [Bugfix][Pooling] Keep the JinaVL score token when truncating score prompts (#62783)\ne82e6d422  2026-10-28  [Bugfix][Pooling] Reject prompt-wide truncation for Jina ranking (#55200)\n71a239284  2026-09-22  [Bugfix][V1] Read ModelState max_model_len from model config (#58149)\n92e379001  2026-10-20  [Rust Frontend] Cap request token histogram buckets at max_model_len (#62644)\n2b08392a5  2026-10-27  [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)\n2186b89a9  2026-10-09  [Bugfix][Model] Voxtral realtime: fix boot OOM and engine crash at max_model_len (#45022)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c43",
+     "name": "submit",
+     "args": {
+      "pr_number": 65697,
+      "confidence": "high",
+      "reason": "The commit subject is \"[Bugfix][Frontend] Count prompts over max_model_len in Anthropic count_tokens\", merged 2026-11-06, which is the day after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2578,
+    "output_tokens": 81,
+    "malformed_calls": 0,
+    "gen_ms": 3121
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c43",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:60303",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.88,
+ "turns": [
+  {
+   "text": "### Search terms\n\n- Pillow's decompression-bomb limit\n- Image.open\n- PIL.Image.DecompressionBombError\n- OpenAI-compatible server\n- HTTP 500 InternalServerError\n- Python code\n- vLLM_MAX_IMAGE_PIXELS\n- ImageMediaIO.load_bytes\n- Exception\n- Value Error\n- FastAPI\n- FastAPI.testclient\n- pybase64\n- FastAPI.state.args\n- SimpleNamespace\n- MediaConnector\n- FastAPI.post(\"/v1/chat/completions\")\n- HTTP status code 500\n- HTTP status code 400\n\n### Commits\n\n- **[Bugfix] Fix streaming tool-call deltas (#61234)*",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2026,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4449
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n\n- Pillow's decompression-bomb limit\n- Image.open\n- PIL.Image.DecompressionBombError\n- OpenAI-compatible server\n- HTTP 500 InternalServerError\n- Python code\n- vLLM_MAX_IMAGE_PIXELS\n- ImageMediaIO.load_bytes\n- Exception\n- Value Error\n- FastAPI\n- FastAPI.testclient\n- pybase64\n- FastAPI.state.args\n- SimpleNamespace\n- MediaConnector\n- FastAPI.post(\"/v1/chat/completions\")\n- HTTP status code 500\n- HTTP status code 400\n\n### Commits\n\n- **[Bugfix] Fix streaming tool-call deltas (#61234)*",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2199,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4627
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n\n- Pillow's decompression-bomb limit\n- Image.open\n- PIL.Image.DecompressionBombError\n- OpenAI-compatible server\n- HTTP 500 InternalServerError\n- Python code\n- vLLM_MAX_IMAGE_PIXELS\n- ImageMediaIO.load_bytes\n- Exception\n- Value Error\n- FastAPI\n- FastAPI.testclient\n- pybase64\n- FastAPI.state.args\n- SimpleNamespace\n- MediaConnector\n- FastAPI.post(\"/v1/chat/completions\")\n- HTTP status code 500\n- HTTP status code 400\n\n### Commits\n\n- **[Bugfix] Fix streaming tool-call deltas (#61234)*",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2372,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4780
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

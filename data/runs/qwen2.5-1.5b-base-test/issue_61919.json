@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:61919",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 12.78,
+ "turns": [
+  {
+   "text": "### Search words\n\nbug report, server exits at startup, OLMo 3, Anthropic merge probe, jinja2.TemplateError, TypeError, undefined tools, tools is None, _detect_merge_inline_system, _should_merge_inline_system, chat template, tools | tojson, TypeError: Object of type Undefined is not JSON serializable\n\n### Commits\n\n1. [Bugfix] Fix streaming tool-call deltas (#61234): This pull request fixes the issue by catching `Exception` locally in `_detect_merge_inline_system` and treating it as a template err",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1621,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4133
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search words\n\nbug report, server exits at startup, OLMo 3, Anthropic merge probe, jinja2.TemplateError, TypeError, undefined tools, tools is None, _detect_merge_inline_system, _should_merge_inline_system, chat template, tools | tojson, TypeError: Object of type Undefined is not JSON serializable\n\n### Commits\n\n1. [Bugfix] Fix streaming tool-call deltas (#61234): This pull request fixes the issue by catching `Exception` locally in `_detect_merge_inline_system` and treating it as a template err",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1762,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4256
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search words\n\nbug report, server exits at startup, OLMo 3, Anthropic merge probe, jinja2.TemplateError, TypeError, undefined tools, tools is None, _detect_merge_inline_system, _should_merge_inline_system, chat template, tools | tojson, TypeError: Object of type Undefined is not JSON serializable\n\n### Commits\n\n1. [Bugfix] Fix streaming tool-call deltas (#61234): This pull request fixes the issue by catching `Exception` locally in `_detect_merge_inline_system` and treating it as a template err",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1903,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4368
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

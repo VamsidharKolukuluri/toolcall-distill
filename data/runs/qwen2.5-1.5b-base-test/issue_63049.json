@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:63049",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.23,
+ "turns": [
+  {
+   "text": "### Your current environment\n\nvLLM 0.32.1rc1.dev276+gdf6603f05 (ROCm nightly wheel), torch 2.13.0+rocm10.0.0, one AMD Instinct MI300X.\n\n### \ud83d\udc1b Describe the bug\n\n`triton_w4a16_gemm_kernel` computes its row offsets in int32 (`offs_m = pid_m * BLOCK_M + tl.arange(0, BLOCK_M)`), so `offs_m * stride_am` and `offs_m * stride_cm` wrap once M \u00d7 K or M \u00d7 N passes 2^31. On MI300X this kernel is the first choice for compressed-tensors W4A16, and it faults with `HSA_STATUS_ERROR_MEMORY_FAULT` in `triton_w4a1",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1762,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4239
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\nvLLM 0.32.1rc1.dev276+gdf6603f05 (ROCm nightly wheel), torch 2.13.0+rocm10.0.0, one AMD Instinct MI300X.\n\n### \ud83d\udc1b Describe the bug\n\n`triton_w4a16_gemm_kernel` computes its row offsets in int32 (`offs_m = pid_m * BLOCK_M + tl.arange(0, BLOCK_M)`), so `offs_m * stride_am` and `offs_m * stride_cm` wrap once M \u00d7 K or M \u00d7 N passes 2^31. On MI300X this kernel is the first choice for compressed-tensors W4A16, and it faults with `HSA_STATUS_ERROR_MEMORY_FAULT` in `triton_w4a1",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1971,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4387
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\nvLLM 0.32.1rc1.dev276+gdf6603f05 (ROCm nightly wheel), torch 2.13.0+rocm10.0.0, one AMD Instinct MI300X.\n\n### \ud83d\udc1b Describe the bug\n\n`triton_w4a16_gemm_kernel` computes its row offsets in int32 (`offs_m = pid_m * BLOCK_M + tl.arange(0, BLOCK_M)`), so `offs_m * stride_am` and `offs_m * stride_cm` wrap once M \u00d7 K or M \u00d7 N passes 2^31. On MI300X this kernel is the first choice for compressed-tensors W4A16, and it faults with `HSA_STATUS_ERROR_MEMORY_FAULT` in `triton_w4a1",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2180,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4588
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

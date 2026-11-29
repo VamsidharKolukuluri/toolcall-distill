@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:62965",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.34,
+ "turns": [
+  {
+   "text": "### \ud83d\ude80 The feature, motivation and pitch\n\nSince #59532, `DecoderReplayCudaGraphManager` captures the decoder replay graphs after the model graphs, in a `CudaGraphManager.capture()` call of its own ([model_state.py#L603](https://github.com/vllm-project/vllm/blob/90c4a1a73eecea0428ee4303ad96c9fdeaac3f80/vllm/models/deepseek_v41/nvidia/model_state.py#L603), [decoder_replay_cudagraph.py#L89](https://github.com/vllm-project/vllm/blob/90c4a1a73eecea0428ee4303ad96c9fdeaac3f80/vllm/models/deepseek_v41/nv",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2149,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4598
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\ude80 The feature, motivation and pitch\n\nSince #59532, `DecoderReplayCudagraphManager` captures the decoder replay graphs after the model graphs, in a `CudaGraphManager.capture()` call of its own ([model_state.py#L603](https://github.com/vllm-project/vllm/blob/90c4a1a73eecea0428ee4303ad96c9fdeaac3f80/vllm/models/deepseek_v41/nvidia/model_state.py#L603), [decoder_replay_cudagraph.py#L89](https://github.com/vllm-project/vllm/blob/90c4a1a73eecea0428ee4303ad96c9fdeaac3f80/vllm/models/deepseek_v41/nv",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2369,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4763
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\ude80 The feature, motivation and pitch\n\nSince #59532, `DecoderReplayCudagraphManager` captures the decoder replay graphs after the model graphs, in a `CudaGraphManager.capture()` call of its own ([model_state.py#L603](https://github.com/vllm-project/vllm/blob/90c4a1a73eecea0428ee4303ad96c9fdeaac3f80/vllm/models/deepseek_v41/nvidia/model_state.py#L603), [decoder_replay_cudagraph.py#L89](https://github.com/vllm-project/vllm/blob/90c4a1a73eecea0428ee4303ad96c9fdeaac3f80/vllm/models/deepseek_v41/nv",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2589,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4963
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:61603",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 61718,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Fix NaN output of the Mamba2 chunk scan kernel on sm90\". It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.57,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c138",
+     "name": "search_commits",
+     "args": {
+      "query": "nemotronh/mamba2 chunk scan_fwd_kernel nan rows autotune",
+      "after": "2026-09-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2157,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "gen_ms": 2418
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c138",
+     "name": "search_commits",
+     "content": "783380af3  2026-10-16  [Bugfix] Fix NaN output of the Mamba2 chunk scan kernel on sm90 (#61718)\n18751bc6a  2026-10-08  [ROCm][CI] Add coverage for AiterExperts token padding: inf/nan garbage rows (#59334)\n109669cfb  2026-10-23  [Bugfix][Kernel] Fix cooperative_topk illegal memory access on NaN scores (#63118)\nfc3931739  2026-10-09  [Bugfix][Kernel] Remove invalid NC from Kimi-K3 KDA autotune keys (#60446)\n16d667348  2026-11-02  [MRV2] Cap torch.topk rows in chunked prompt logprobs (#64914)\n628c455e9  2026-11-02  [Bugfix][Attention] Bound SM100 decode indexer logits with query-row chunks (#64806)\na625e6206  2026-11-03  [Bugfix][Kernel] hadacore: fix skipped wait_group on partial-chunk warp for odd row counts (#63514) (#63614)\nb389f03ff  2026-11-09  [Perf][DSv4.1] Replay one row for far prefill chunks (#65524)\ne4a676cdc  2026-10-20  [Perf][Mamba] Reduce host overhead in the Mamba2 Triton SSD prefill path (#61497)\n3dc6def36  2026-10-16  [Attention][Spec Decode] Enable varlen Mamba2 decode for adaptive verification (#53036)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c139",
+     "name": "submit",
+     "args": {
+      "pr_number": 61718,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Fix NaN output of the Mamba2 chunk scan kernel on sm90\". It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2700,
+    "output_tokens": 72,
+    "malformed_calls": 0,
+    "gen_ms": 3143
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c139",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

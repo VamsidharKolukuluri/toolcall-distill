@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:63346",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 13.62,
+ "turns": [
+  {
+   "text": "### Search Query\n\nSearch for \"streaming chat keeps tool calls for `tool_choice: \"none\"`\" in the vLLM project's git history.\n\n### Commits\n\n```bash\nsearch_commits \"streaming chat keeps tool calls for `tool_choice: \"none\"`\"\n```\n\n### Result\n\n```json\n[\n  {\n    \"name\": \"search_commits\",\n    \"arguments\": {\n      \"query\": \"streaming chat keeps tool calls for `tool_choice: \\\"none\\\"`\"\n    }\n  }\n]\n```\n\n### Commits Result\n\n```json\n[\n  {\n    \"name\": \"search_commits\",\n    \"arguments\": {\n      \"query\": \"stream",
+   "calls": [],
+   "usage": {
+    "input_tokens": 1952,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4368
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n\nSearch for \"streaming chat keeps tool calls for `tool_choice: \"none\"`\" in the vLLM project's git history.\n\n### Commits\n\n```bash\nsearch_commits \"streaming chat keeps tool calls for `tool_choice: \\\"none\\\"`\"\n```\n\n### Result\n\n```json\n[\n  {\n    \"name\": \"search_commits\",\n    \"arguments\": {\n      \"query\": \"streaming chat keeps tool calls for `tool_choice: \\\"none\\\"`\"\n    }\n  }\n]\n```\n\n### Commits Result\n\n```json\n[\n  {\n    \"name\": \"search_commits\",\n    \"arguments\": {\n      \"query\": \"stre",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2117,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4551
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search Query\n\nSearch for \"streaming chat keeps tool calls for `tool_choice: \"none\"`\" in the vLLM project's git history.\n\n### Commits\n\n```bash\nsearch_commits \"streaming chat keeps tool calls for `tool_choice: \\\"none\\\"`\"\n```\n\n### Result\n\n```json\n[\n  {\n    \"name\": \"search_commits\",\n    \"arguments\": {\n      \"query\": \"streaming chat keeps tool calls for `tool_choice: \\\"none\\\"`\"\n    }\n  }\n]\n```\n\n### Commits Result\n\n```json\n[\n  {\n    \"name\": \"search_commits\",\n    \"arguments\": {\n      \"query\": \"stre",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2283,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4683
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

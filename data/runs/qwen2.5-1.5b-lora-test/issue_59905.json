@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:59905",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 59935,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Quantize audio towers independently\" on 2026-10-14, merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.4,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c28",
+     "name": "search_commits",
+     "args": {
+      "query": "gemma4-E4B-it-W4A16-AutoRound-GPTQ quantization unquantized audio tower",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2028,
+    "output_tokens": 59,
+    "malformed_calls": 0,
+    "gen_ms": 2376
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c28",
+     "name": "search_commits",
+     "content": "d39c2fb05  2026-10-14  [Bugfix][Gemma4] Quantize audio towers independently (#59935)\n2b50973f4  2026-10-19  [Quantization][Autoround][ARK] Add ARK W4A16(moe) Support (#50396)\n72e7874fa  2026-09-30  [Hardware][Power] Enable W4A16 (AWQ & GPTQ) quantization on POWER10 using VSX (#59149)\n2c9d68f80  2026-09-08  [Quant][Kernel] Remove GPTQ Group/Dynamic Activation Ordering (#54809)\ndfe4a3025  2026-11-02  [Model] Nemotron-3.5-Transcribe: pack the audio tower's valid frames for MMEncoderAttention (#64944)\n294fbb4f5  2026-09-07  add 2/3/5/6/7 CUDA support in AutoRound format (#52890)\n625d2d74e  2026-11-04  [Feature][Quantization] Support AWQ/GPTQ Marlin cache restarts (#64182)\n57371c4e2  2026-11-02  [Bugfix] Keep GPTQ linear layers batch invariant (#60479)\n1e47ec00d  2026-09-15  [Bugfix][Gemma 4] Don't read fft_length when profiling unified audio (#56721)\n268e54951  2026-10-22  [Bugfix][Model] Fix Gemma 4 image/audio placeholder strings (#61196)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c29",
+     "name": "submit",
+     "args": {
+      "pr_number": 59935,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Quantize audio towers independently\" on 2026-10-14, merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2569,
+    "output_tokens": 72,
+    "malformed_calls": 0,
+    "gen_ms": 3015
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c29",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:60067",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.01,
+ "turns": [
+  {
+   "text": "### Your current environment\n\n- vLLM 0.30.0 (CUDA 13 build, `vllm/vllm-openai` image), torch 2.13.0+cu130, transformers 5.17.0, flashinfer-python 0.6.18.post1\n- NVIDIA L4 24 GB, driver 580.173.02 (also running on RTX PRO 6000 Blackwell 96 GB, same driver)\n- `runner=\"pooling\"`, `PoolerConfig(task=\"token_embed\", tok_pooling_type=\"ALL\")`, a Qwen3.5-based model, `max_model_len=16384`\n\n### Describe the bug\n\nA pooling request whose prompt is exactly `max_model_len` tokens passes input validation but i",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2073,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4484
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n- vLLM 0.30.0 (CUDA 13 build, `vllm/vllm-openai` image), torch 2.13.0+cu130, transformers 5.17.0, flashinfer-python 0.6.18.post1\n- NVIDIA L4 24 GB, driver 580.173.02 (also running on RTX PRO 6000 Blackwell 96 GB, same driver)\n- `runner=\"pooling\"`, `PoolerConfig(task=\"token_embed\", tok_pooling_type=\"ALL\")`, a Qwen3.5-based model, `max_model_len=16384`\n\n### Describe the bug\n\nA pooling request whose prompt is exactly `max_model_len` tokens passes input validation but i",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2278,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4675
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Your current environment\n\n- vLLM 0.30.0 (CUDA 13 build, `vllm/vllm-openai` image), torch 2.13.0+cu130, transformers 5.17.0, flashinfer-python 0.6.18.post1\n- NVIDIA L4 24 GB, driver 580.173.02 (also running on RTX PRO 6000 Blackwell 96 GB, same driver)\n- `runner=\"pooling\"`, `PoolerConfig(task=\"token_embed\", tok_pooling_type=\"ALL\")`, a Qwen3.5-based model, `max_model_len=16384`\n\n### Describe the bug\n\nA pooling request whose prompt is exactly `max_model_len` tokens passes input validation but i",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2483,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4833
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

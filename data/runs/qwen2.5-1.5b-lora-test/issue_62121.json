@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:62121",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 64495,
+  "confidence": "high",
+  "reason": "The commit subject is \"Preserve multimodal processor-cache hits during request eviction\" which is exactly the assertion failure in the report."
+ },
+ "failed": null,
+ "seconds": 5.28,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c156",
+     "name": "search_commits",
+     "args": {
+      "query": "mm_processor cache drift multimodal cache miss",
+      "after": "2026-09-18"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2126,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 2305
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c156",
+     "name": "search_commits",
+     "content": "3f1b04e04  2026-10-18  [Bugfix] Fix Opencv video backend frames count missing for WebM video inputs (#61759)\n537a79f0f  2026-10-26  [CI] Add missing `&&` in the Multi-Modal Models (Standard) 3 command (#63422)\n3ad096faf  2026-10-13  [Bugfix][EC Connector] Don't create hash directories on cache-miss lookups in ECExampleConnector (#60826)\nf120f1dbf  2026-10-23  [Bugfix][ROCm][MiniMax-M3] Reject IndexCache overrides that miss text_config (#63082)\n7268f6e38  2026-09-21  [Security] Prefer fresh multimodal payloads over a stale receiver cache (#57833)\n8472c01d8  2026-10-30  [Bugfix] Preserve multimodal processor-cache hits during request eviction (#64495)\n0d00d8b9c  2026-10-20  [CI][Bugfix] ColPali miss hidden_size (#62627)\n443dccd3c  2026-10-02  [Bugfix][Multimodal] Fix reference counting of the SHM processor cache (#59695)\n6a95c89c3  2026-10-30  [Multimodal] Cache PyNvVideoCodec decoder caps (#64618)\n4527515cd  2026-11-04  [CI] Run pip-compile pre-commit hooks only when requirements change (#59526)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c157",
+     "name": "submit",
+     "args": {
+      "pr_number": 64495,
+      "confidence": "high",
+      "reason": "The commit subject is \"Preserve multimodal processor-cache hits during request eviction\" which is exactly the assertion failure in the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2630,
+    "output_tokens": 60,
+    "malformed_calls": 0,
+    "gen_ms": 2962
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c157",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

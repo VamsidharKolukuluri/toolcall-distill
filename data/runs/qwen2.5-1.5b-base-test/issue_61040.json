@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:61040",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 12.57,
+ "turns": [
+  {
+   "text": "### Search terms extracted from the report\n\n- `DeepSeek-V4.1`\n- `crashes`\n- `decoder-replay CUDA graph`\n- `--moe-backend flashinfer_moe_ep_*`\n- `input_ids int32 vs int64`\n- `RuntimeError: Expected out tensor to have dtype int, but got long int instead`\n\n### Commits searching\n\n**Search terms:** `DeepSeek-V4.1 crashes`, `decoder-replay CUDA graph`, `--moe-backend flashinfer_moe_ep_*`, `input_ids int32 vs int64`, `RuntimeError: Expected out tensor to have dtype int, but got long int instead`\n\n**Sea",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2163,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4607
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms extracted from the report\n\n- `DeepSeek-V4.1`\n- `crashes`\n- `decoder-replay CUDA graph`\n- `--moe-backend flashinfer_moe_ep_*`\n- `input_ids int32 vs int64`\n- `RuntimeError: Expected out tensor to have dtype int, but got long int instead`\n\n### Commits searching\n\n**Search terms:** `DeepSeek-V4.1 crashes`, `decoder-replay CUDA graph`, `--moe-backend flashinfer_moe_ep_*`, `input_ids int32 vs int64`, `RuntimeError: Expected out tensor to have dtype int, but got long int instead`\n\n**Sea",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2328,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4703
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms extracted from the report\n\n- `DeepSeek-V4.1`\n- `crashes`\n- `decoder-replay CUDA graph`\n- `--moe-backend flashinfer_moe_ep_*`\n- `input_ids int32 vs int64`\n- `RuntimeError: Expected out tensor to have dtype int, but got long int instead`\n\n### Commits searching\n\n**Search terms:** `DeepSeek-V4.1 crashes`, `decoder-replay CUDA graph`, `--moe-backend flashinfer_moe_ep_*`, `input_ids int32 vs int64`, `RuntimeError: Expected out tensor to have dtype int, but got long int instead`\n\n**Sea",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2493,
+    "output_tokens": 143,
+    "malformed_calls": 0,
+    "gen_ms": 3235
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

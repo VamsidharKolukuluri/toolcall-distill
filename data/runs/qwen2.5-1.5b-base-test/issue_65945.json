@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:65945",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.0,
+ "turns": [
+  {
+   "text": "### \ud83d\udcdd Reproducible example\n\nHere is a script that reproduces the issue:\n\n```python\nimport json\nimport os\nimport tempfile\n\nos.environ.setdefault(\"VLLM_ENABLE_V1_MULTIPROCESSING\", \"0\")  # for apply_model\n\nimport torch\nfrom safetensors.torch import load_file, save_file\nfrom transformers import GPTJConfig\nfrom transformers import GPTJForCausalLM as HFGPTJForCausalLM\n\nfrom vllm import LLM, SamplingParams\n\nK_SCALES = [0.5, 0.75]\nV_SCALES = [0.25, 0.375]\n\ndef make_checkpoint(path: str) -> None:\n    con",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2085,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4510
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\udcdd Reproducible example\n\nHere is a script that reproduces the issue:\n\n```python\nimport json\nimport os\nimport tempfile\n\nos.environ.setdefault(\"VLLM_ENABLE_V1_MULTIPROCESSING\", \"0\")  # for apply_model\n\nimport torch\nfrom safetensors.torch import load_file, save_file\nfrom transformers import GPTJConfig\nfrom transformers import GPTJForCausalLM as HFGPTJForCausalLM\n\nfrom vllm import LLM, SamplingParams\n\nK_SCALES = [0.5, 0.75]\nV_SCALES = [0.25, 0.375]\n\ndef make_checkpoint(path: str) -> None:\n    con",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2266,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4648
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\udcdd Reproducible example\n\nHere is a script that reproduces the issue:\n\n```python\nimport json\nimport os\nimport tempfile\n\nos.environ.setdefault(\"VLLM_ENABLE_V1_MULTIPROCESSING\", \"0\")  # for apply_model\n\nimport torch\nfrom safetensors.torch import load_file, save_file\nfrom transformers import GPTJConfig\nfrom transformers import GPTJForCausalLM as HFGPTJForCausalLM\n\nfrom vllm import LLM, SamplingParams\n\nK_SCALES = [0.5, 0.75]\nV_SCALES = [0.25, 0.375]\n\ndef make_checkpoint(path: str) -> None:\n    con",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2447,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4823
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

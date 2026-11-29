@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:60223",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 12.25,
+ "turns": [
+  {
+   "text": "### Your current environment\n\n_Environment (collect_env): vLLM 0.30.0 \u00b7 PyTorch 2.13.0+cu130 \u00b7 CUDA 13.0 \u00b7 Python 3.13.5 | packaged by Anaconda, Inc. | \u00b7 OS Ubuntu 24.04.2 LTS (x86_64) \u00b7 GPU 1x NVIDIA GeForce RTX 3080, 1x NVIDIA GeForce RTX 3090_\n\n### \ud83d\udc1b Describe the bug\n\n`PEFTHelper.from_dict` (`vllm/lora/peft_helper.py`) keeps only the `adapter_config.json` keys it knows and drops the rest, and `_validate_features` only rejects DoRA and unsupported `modules_to_save`. So an adapter that relies o",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2054,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4476
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\udc1b Describe the bug\n\n`PEFTHelper.from_dict` (`vllm/lora/peft_helper.py`) keeps only the `adapter_config.json` keys it knows and drops the rest, and `_validate_features` only rejects DoRA and unsupported `modules_to_save`. So an adapter that relies on a PEFT feature vLLM doesn't implement loads without any error or warning and is served with wrong outputs. This is the same class of problem as #59799 (`rank_pattern` / `alpha_pattern`), for other fields.\n\nRepro on main (0872ddf4b9), tiny random ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2253,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4655
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\udc1b Describe the bug\n\n`PEFTHelper.from_dict` (`vllm/lora/peft_helper.py`) keeps only the `adapter_config.json` keys it knows and drops the rest, and `_validate_features` only rejects DoRA and unsupported `modules_to_save`. So an adapter that relies on a PEFT feature vLLM doesn't implement loads without any error or warning and is served with wrong outputs. This is the same class of problem as #59799 (`rank_pattern` / `alpha_pattern`), for other fields.\n\nRepro on main (0872ddf4b9), tiny random ",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2410,
+    "output_tokens": 134,
+    "malformed_calls": 0,
+    "gen_ms": 3092
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

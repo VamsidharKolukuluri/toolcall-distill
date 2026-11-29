@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:62121",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.01,
+ "turns": [
+  {
+   "text": "Bug report filed on 2026-10-17.\n\n### Your current environment\n\n_Environment (collect_env): vLLM 0.31.0 \u00b7 PyTorch 2.13.0+cu130 \u00b7 CUDA 13.0.88 \u00b7 Python 3.12.3 \u00b7 OS Red Hat Enterprise Linux 9.8 (Plow) (x86_64)_\n\n### \ud83d\uded1 Describe the bug\n\nImage chat requests on the default LRU processor cache sometimes can fail with **HTTP 500 `Expected a cached item for mm_hash='...'`** right after a P0/P1 processor-cache diverge. The divergence itself is the documented, self-healing case (`Multi-modal cache miss ...",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2126,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4524
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\uded1 Describe the bug\n\nImage chat requests on the default LRU processor cache sometimes can fail with **HTTP 500 `Expected a cached item for mm_hash='...'`** right after a P0/P1 processor-cache diverge. The divergence itself is the documented, self-healing case (`Multi-modal cache miss ... P0/P1 cache drift; returning a retryable response`). Not the 500 error, this is an `AssertionError` raised in the frontend's multimodal processor while it renders another request for the same image.\n\nEvery as",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2313,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4673
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### \ud83d\uded1 Describe the bug\n\nImage chat requests on the default LRU processor cache sometimes can fail with **HTTP 500 `Expected a cached item for mm_hash='...'`** right after a P0/P1 processor-cache diverge. The divergence itself is the documented, self-healing case (`Multi-modal cache miss ... P0/P1 cache drift; returning a retryable response`). Not the 500 error, this is an `AssertionError` raised in the frontend's multimodal processor while it renders another request for the same image.\n\nEvery as",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2453,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4791
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

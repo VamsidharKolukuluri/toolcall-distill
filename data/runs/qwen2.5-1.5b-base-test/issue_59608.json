@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:59608",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 11.03,
+ "turns": [
+  {
+   "text": "### Reproduction\n\n**2. Agent reads a file that mentions GLM's tags, then must call `Write`.**\n\n```bash\ncurl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{\n  \"model\": \"RedHatAI/GLM-5.3-Flash-NVFP4\", \"temperature\": 0.7, \"seed\": 8, \"max_tokens\": 1500,\n  \"messages\": [\n    {\"role\": \"user\", \"content\": \"Read docs/parser.md and save a one-sentence summary of it to /tmp/summary.md.\"},\n    {\"role\": \"assistant\", \"content\": \"\", \"tool_calls\": [{\"id\": \"call_1\", \"type\": \"functi",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2090,
+    "output_tokens": 228,
+    "malformed_calls": 0,
+    "gen_ms": 3703
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Reproduction\n\n**3. Agent reads a file that mentions GLM's tags, then must call `Write`.**\n\n```bash\ncurl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{\n  \"model\": \"RedHatAI/GLM-5.3-Flash-NVFP4\", \"temperature\": 0.7, \"seed\": 8, \"max_tokens\": 1500,\n  \"messages\": [\n    {\"role\": \"user\", \"content\": \"Read docs/parser.md and save a one-sentence summary of it to /tmp/summary.md.\"},\n    {\"role\": \"assistant\", \"content\": \"\", \"tool_calls\": [{\"id\": \"call_1\", \"type\": \"functi",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2280,
+    "output_tokens": 228,
+    "malformed_calls": 0,
+    "gen_ms": 3846
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Reproduction\n\n**4. Agent reads a file that mentions GLM's tags, then must call `Write`.**\n\n```bash\ncurl -s localhost:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{\n  \"model\": \"RedHatAI/GLM-5.3-Flash-NVFP4\", \"temperature\": 0.7, \"seed\": 8, \"max_tokens\": 1500,\n  \"messages\": [\n    {\"role\": \"user\", \"content\": \"Read docs/parser.md and save a one-sentence summary of it to /tmp/summary.md.\"},\n    {\"role\": \"assistant\", \"content\": \"\", \"tool_calls\": [{\"id\": \"call_1\", \"type\": \"functi",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2470,
+    "output_tokens": 167,
+    "malformed_calls": 0,
+    "gen_ms": 3457
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

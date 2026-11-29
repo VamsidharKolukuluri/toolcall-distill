@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:61775",
+ "backend": "qwen2.5-1.5b-lora",
+ "answer": {
+  "pr_number": 61780,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: it treats failed secondary-tier stores as back-pressure on the KV Offload manager, merged 2026-10-25, after the report was filed."
+ },
+ "failed": null,
+ "seconds": 5.25,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c148",
+     "name": "search_commits",
+     "args": {
+      "query": "backpressure secondary tier offloading offloading backpressure failure",
+      "after": "2026-09-16"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1984,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "gen_ms": 2180
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c148",
+     "name": "search_commits",
+     "content": "2b1f75c80  2026-10-25  [Bugfix][KV Offload] Treat failed secondary-tier stores as back-pressure (#61780)\n02653fa22  2026-10-14  [Bugfix][KV Offload] Fix inaccurate proportional store dropping (#59140)\n08567505b  2026-10-07  [Bugfix][KV Offload] Restore KVCR construction through the secondary-tier factory (#58088)\n4a8c0da9e  2026-10-29  [KV Offload] Reject secondary tiers on engines that span nodes (#62930)\n23e26e058  2026-09-18  [KV Offloading] Back-pressure detection and remediation (#50045)\na68dbbad0  2026-10-14  [Bugfix][KV Offload] Retain offload mappings after unsafe KVCR startup failure (#57500)\n4bd75e952  2026-10-19  [Bugfix][KV Offload][P2P] Report NIXL submission failures and escalate persistent faults to session teardown (#60374)\n0beab6c25  2026-10-28  [KV Offload][Tiering] Let a tier fail a promotion and defer releasing its chunks (#63779)\ne10c10a64  2026-10-15  [Core] Add PROMOTION_LATENCY histogram metric for tiering offload (#53910)\n5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c149",
+     "name": "submit",
+     "args": {
+      "pr_number": 61780,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: it treats failed secondary-tier stores as back-pressure on the KV Offload manager, merged 2026-10-25, after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2489,
+    "output_tokens": 80,
+    "malformed_calls": 0,
+    "gen_ms": 3058
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c149",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

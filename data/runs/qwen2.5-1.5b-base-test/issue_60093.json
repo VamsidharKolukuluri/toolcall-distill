@@ -1,0 +1,45 @@
+{
+ "task_id": "issue:60093",
+ "backend": "qwen2.5-1.5b-base",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 14.24,
+ "turns": [
+  {
+   "text": "### Search terms\n\n- `enable_moe_shared_loras`\n- `startup`\n- `3D-weight MoE`\n- `GPT-OSS`\n- `Qwen3-VL-MoE`\n- `Qwen3.5 MoE`\n- `Qwen3-Omni-MoE-Thinker`\n- `InternS1-Pro`\n- `FusedMoE3DWithLoRA`\n- `BaseLayerWithLoRA`\n- `MoERunner`\n- `create_lora_weights`\n- `BaseLayerWithLoRA.__getattr__`\n- `create_dummy_lora`\n- `lora_a_stacked`\n- `LLM()`\n- `Model loading took 2.62 GiB`\n- `engine dies`\n- `warmup`\n- `max_lora_rank`\n- `max_model_len`\n\n### Commits\n\n- **[Bugfix] Fix streaming tool-call deltas (#61234)**\n\n##",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2127,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4540
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n\n- `enable_moe_shared_loras`\n- `startup`\n- `3D-weight MoE`\n- `GPT-OSS`\n- `Qwen3-VL-MoE`\n- `Qwen3.5 MoE`\n- `Qwen3-Omni-MoE-Thinker`\n- `InternS1-Pro`\n- `FusedMoE3DWithLoRA`\n- `BaseLayerWithLoRA`\n- `MoERunner`\n- `create_lora_weights`\n- `BaseLayerWithLoRA.__getattr__`\n- `create_dummy_lora`\n- `lora_a_stacked`\n- `LLM()`\n- `Model loading took 2.62 GiB`\n- `engine dies`\n- `warmup`\n- `max_lora_rank`\n- `max_model_len`\n\n### Commits\n\n- **[Bugfix] Fix streaming tool-call deltas (#61234)**\n\n##",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2350,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4726
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "### Search terms\n\n- `enable_moe_shared_loras`\n- `startup`\n- `3D-weight MoE`\n- `GPT-OSS`\n- `Qwen3-VL-MoE`\n- `Qwen3.5 MoE`\n- `Qwen3-Omni-MoE-Thinker`\n- `InternS1-Pro`\n- `FusedMoE3DWithLoRA`\n- `BaseLayerWithLoRA`\n- `MoERunner`\n- `create_lora_weights`\n- `BaseLayerWithLoRA.__getattr__`\n- `create_dummy_lora`\n- `lora_a_stacked`\n- `LLM()`\n- `Model loading took 2.62 GiB`\n- `engine dies`\n- `warmup`\n- `max_lora_rank`\n- `max_model_len`\n\n### Commits\n\n- **[Bugfix] Fix streaming tool-call deltas (#61234)**\n\n##",
+   "calls": [],
+   "usage": {
+    "input_tokens": 2573,
+    "output_tokens": 320,
+    "malformed_calls": 0,
+    "gen_ms": 4955
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}
