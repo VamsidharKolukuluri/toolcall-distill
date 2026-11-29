@@ -1,0 +1,39 @@
+[project]
+name = "toolcall-distill"
+version = "0.1.0"
+description = "Distil a tool-calling agent from Claude into a 4-bit model that runs on a laptop, and measure what is lost."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = [
+    "fixtrace",
+    "mlx-lm>=0.32.2",
+    "typer>=0.12",
+    "numpy>=1.26",
+]
+
+[project.scripts]
+toolcall-distill = "toolcall_distill.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8.2", "ruff>=0.5"]
+
+[tool.uv.sources]
+fixtrace = { path = "../fixtrace", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/toolcall_distill"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
