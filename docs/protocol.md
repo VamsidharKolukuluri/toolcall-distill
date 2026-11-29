@@ -32,3 +32,9 @@ well-formed tool call, turns and seconds per report on an M3 Pro, adapter size.
 - The student is "useful" only if it also beats BM25 top-1 with a CI above 0. A tool-calling
   model that loses to one keyword search is not worth running.
 - The gap to the teacher is reported as is.
+
+## Changes after the protocol was written
+
+- 2026-11-29, before training: 65 of 558 examples were longer than the 4096-token training
+  window. The trainer cuts a long sequence at the end, which would remove the target, so examples
+  above 4000 tokens are dropped when the dataset is built. No setting was changed.

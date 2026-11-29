@@ -34,11 +34,19 @@ def _tasks(split: str):
 
 
 @app.command()
-def data(teacher: str = TEACHER_RUN) -> None:
+def data(teacher: str = TEACHER_RUN, student: str = "mlx-community/Qwen2.5-1.5B-Instruct-4bit") -> None:
     """Build train/valid examples from the teacher's correct traces on the train split."""
     traces = evals.read_traces(FIXTRACE / "data" / "runs" / f"{teacher}-train")
     tasks = {t.id: t for t in _tasks("train")}
-    stats = D.build_dataset(traces, tasks, DATA / "sft")
+    from transformers import AutoTokenizer
+
+    tok = AutoTokenizer.from_pretrained(student)
+
+    def n_tokens(ex) -> int:
+        ids = tok.apply_chat_template(ex["messages"], tools=ex["tools"])
+        return len(ids if isinstance(ids, list) else ids["input_ids"])
+
+    stats = D.build_dataset(traces, tasks, DATA / "sft", n_tokens=n_tokens)
     stats["teacher"] = teacher
     stats["limits"] = {"body_chars": D.BODY_CHARS, "result_chars": D.RESULT_CHARS}
     (DATA / "sft" / "stats.json").write_text(json.dumps(stats, indent=1))
@@ -56,7 +64,7 @@ def train(model: str = "mlx-community/Qwen2.5-1.5B-Instruct-4bit", name: str = "
            "--num-layers", str(layers),
            "--learning-rate", str(lr), "--max-seq-length", str(max_seq), "--mask-prompt",
            "--steps-per-report", "20", "--steps-per-eval", "100", "--val-batches", "20",
-           "--save-every", "100", "--seed", "0"]
+           "--save-every", "100", "--seed", "0", "--grad-checkpoint"]
     t0 = time.time()
     with (out / "train.log").open("w") as log:
         proc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, check=False)

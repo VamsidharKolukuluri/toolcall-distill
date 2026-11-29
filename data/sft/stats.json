@@ -1,0 +1,19 @@
+{
+ "teacher_traces": 200,
+ "teacher_correct": 186,
+ "valid": {
+  "tasks": 19,
+  "examples": 54,
+  "dropped_too_long": 3
+ },
+ "train": {
+  "tasks": 167,
+  "examples": 430,
+  "dropped_too_long": 71
+ },
+ "teacher": "claude-opus-5-5-medium",
+ "limits": {
+  "body_chars": 3000,
+  "result_chars": 2000
+ }
+}

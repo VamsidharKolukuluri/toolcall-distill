@@ -61,8 +61,13 @@ def trace_to_examples(trace: dict[str, Any], task: Task) -> list[dict[str, Any]]
 
 
 def build_dataset(traces: dict[str, dict[str, Any]], tasks: dict[str, Task], out_dir: Path,
-                  valid_fraction: float = 0.1, seed: int = 0) -> dict[str, Any]:
-    """Write train.jsonl / valid.jsonl, split by task so no report is in both."""
+                  valid_fraction: float = 0.1, seed: int = 0, n_tokens=None,
+                  max_tokens: int = 4000) -> dict[str, Any]:
+    """Write train.jsonl / valid.jsonl, split by task so no report is in both.
+
+    `n_tokens(example)` counts tokens; examples above `max_tokens` are dropped, because the
+    trainer would otherwise cut the end of the sequence, which is the target.
+    """
     good = sorted(i for i, t in traces.items()
                   if i in tasks and (t.get("answer") or {}).get("pr_number") == tasks[i].gold_pr)
     rng = random.Random(seed)
@@ -73,7 +78,9 @@ def build_dataset(traces: dict[str, dict[str, Any]], tasks: dict[str, Task], out
     stats: dict[str, Any] = {"teacher_traces": len(traces), "teacher_correct": len(good)}
     for name, ids in parts.items():
         rows = [ex for i in ids for ex in trace_to_examples(traces[i], tasks[i])]
+        kept = [ex for ex in rows if n_tokens is None or n_tokens(ex) <= max_tokens]
+        dropped, rows = len(rows) - len(kept), kept
         rng.shuffle(rows)
         (out_dir / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-        stats[name] = {"tasks": len(ids), "examples": len(rows)}
+        stats[name] = {"tasks": len(ids), "examples": len(rows), "dropped_too_long": dropped}
     return stats

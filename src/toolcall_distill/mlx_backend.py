@@ -54,8 +54,9 @@ class MLXBackend:
         self._messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
 
     def _render(self) -> list[int]:
-        return self.tokenizer.apply_chat_template(self._messages, tools=oai_tools(),
-                                                  add_generation_prompt=True)
+        ids = self.tokenizer.apply_chat_template(self._messages, tools=oai_tools(),
+                                                 add_generation_prompt=True)
+        return list(ids if isinstance(ids, list) else ids["input_ids"])
 
     def _prompt(self) -> list[int]:
         ids = self._render()
