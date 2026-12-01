@@ -1,0 +1,347 @@
+{
+ "task_id": "issue:52907",
+ "backend": "qwen3-4b-lora",
+ "answer": null,
+ "failed": null,
+ "seconds": 95.19,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c65",
+     "name": "search_commits",
+     "args": {
+      "query": "in_the_same_node_as deadlock",
+      "after": "2026-07-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2178,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6006
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c65",
+     "name": "search_commits",
+     "content": "77b519912  2026-08-04  [CI][Bugfix] Fix `test_shutdown_on_engine_failure` startup deadlock (#51050)\n4aba9bf3a  2026-10-31  [Bugfix] Flashinfer attention warmup deadlock under PP>1 (#64338)\n1641765ff  2026-10-19  [Bugfix][Scheduler] Fix encoder cache deadlock with drafter look-ahead (#60553)\nd04d3e0a0  2026-08-27  [Bugfix] Revert renderer warmup overlap to avoid fork deadlock (#54023)\n7c9042c05  2026-10-17  [Bugfix][MRV2] Fix speculative warmup deadlock with pipeline parallelism (#62129)\n72d4d8315  2026-09-12  [ROCm][Bugfix] Fix elastic EP scaling deadlock (#56610)\n3403e0f17  2026-10-06  [Bugfix] Persist FlashInfer autotune cache per rank to fix the rank-0-only cache-hit deadlock (#57635)\n6c3d9816a  2026-09-16  [BugFix][KV Connector] Fix Deadlock with KVConnector + MTP under KV Pressure (#57104)\ndca96bf97  2026-09-12  [Bugfix][Spec Decode] Avoid fastsafetensors deadlock for PP draft models (#54416)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c66",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/model_executor/models/model_executor.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2635,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7025
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c66",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/model_executor/models/model_executor.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c67",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/model_executor/models/model_executor.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2710,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 7149
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c67",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/model_executor/models/model_executor.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c68",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/model_executor/models/model_executor.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2785,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 7334
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c68",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/model_executor/models/model_executor.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c69",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/model_executor/models/model_executor.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2860,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 7685
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c69",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/model_executor/models/model_executor.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c70",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/model_executor/models/model_executor.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2935,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 7845
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c70",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/model_executor/models/model_executor.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c71",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/model_executor/models/model_executor.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3010,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8147
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c71",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/model_executor/models/model_executor.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c72",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/model_executor/models/model_executor.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3085,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8335
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c72",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/model_executor/models/model_executor.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c73",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/model_executor/models/model_executor.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3160,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8464
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c73",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/model_executor/models/model_executor.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c74",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/model_executor/models/model_executor.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3235,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8742
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c74",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/model_executor/models/model_executor.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c75",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/model_executor/models/model_executor.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3310,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8682
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c75",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/model_executor/models/model_executor.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c76",
+     "name": "search_commits",
+     "args": {
+      "query": "in_the_same_node_as deadlock",
+      "after": "2026-08-10",
+      "before": "2026-08-20",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3406,
+    "output_tokens": 66,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9638
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c76",
+     "name": "search_commits",
+     "content": "No commits match (searched 499 commits in the window)."
+    }
+   ]
+  }
+ ]
+}

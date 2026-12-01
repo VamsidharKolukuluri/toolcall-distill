@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:57324",
+ "backend": "qwen3-4b-lora-guard",
+ "answer": {
+  "pr_number": 57693,
+  "confidence": "high",
+  "reason": "Commit 28c57456d, \"[Bugfix][Frontend] Accept Anthropic tool_addition and tool_removal content blocks\", merged 2026-10-01, matches the report exactly. It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 13.44,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c160",
+     "name": "search_commits",
+     "args": {
+      "query": "AnthropicTool tool_addition content block 400",
+      "after": "2026-08-18"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2048,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5450
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c160",
+     "name": "search_commits",
+     "content": "28c57456d  2026-10-01  [Bugfix][Frontend] Accept Anthropic tool_addition and tool_removal content blocks (#57693)\nace90aeb2  2026-10-27  [Rust Frontend] Separate DeepSeek V4 content blocks like deepseek-recipe (#63762)\nc1249873a  2026-10-22  [CI] Expect 400 from /v1/embeddings for bge-m3 token_embed (#63067)\nd81d6a93c  2026-10-27  [Bugfix][Multimodal] Return 400 for corrupt AVIF and BLP images (#63433)\n49dbf7c44  2026-10-22  [Bugfix][Multimodal] Return 400 for structurally-corrupted PNG images (#62704)\n114abd1c1  2026-09-09  [Bugfix][Frontend] Reject unsupported Responses API input items with 400 instead of 500 (#55974)\n0bebae99a  2026-11-06  [Bugfix][Frontend] Return 400 for images rejected by Pillow's bomb check (#60308)\n299ebd094  2026-08-25  [Bugfix][Multimodal] Reject malformed base64 audio with 400 instead of 500 (#53744)\n9bf4e5103  2026-10-06  [Bugfix][Frontend] Malformed `$defs` in a tool schema should be a 400, not a 500 (#54850)\ndb7f2d7c4  2026-11-02  [Build] Fetch `triton_kernels` from a source tarball instead of a `git clone` (avoiding +400 MB pull) (#65162)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c161",
+     "name": "submit",
+     "args": {
+      "pr_number": 57693,
+      "confidence": "high",
+      "reason": "Commit 28c57456d, \"[Bugfix][Frontend] Accept Anthropic tool_addition and tool_removal content blocks\", merged 2026-10-01, matches the report exactly. It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2617,
+    "output_tokens": 99,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7976
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c161",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

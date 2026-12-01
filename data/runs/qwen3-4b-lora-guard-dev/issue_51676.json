@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:51676",
+ "backend": "qwen3-4b-lora-guard",
+ "answer": {
+  "pr_number": 51678,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][Profiler] Fix API server crash on double /stop_profile\" was merged after the report was filed. It was merged on 2026-09-01, which is after the report was filed."
+ },
+ "failed": null,
+ "seconds": 13.01,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c16",
+     "name": "search_commits",
+     "args": {
+      "query": "stop_profile double call segfault",
+      "after": "2026-07-11"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1810,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5219
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c16",
+     "name": "search_commits",
+     "content": "55178f2d0  2026-09-01  [Bugfix][Profiler] Fix API server crash on double /stop_profile (#51678)\n4c6c1a40b  2026-09-18  [ROCm][Bugfix] Fix intermittent ROCR host segfault (#57328)\n8b06a343e  2026-09-24  [Bugfix][CPU][MoE] Fix out-of-bounds write and segfault when router weights are fp32 (#56168)\nef2f382fd  2026-10-27  [Bugfix][LoRA] Avoid double rounding in fused MoE expand (#63894)\n5b54aea9e  2026-11-09  [CI][Deps] Bump truststore to 0.10.5 to stop the OpenSSL segfault in HF downloads (#66425)\na85d0738d  2026-09-04  [Bugfix] Fix double BOS in LLM.chat() for multimodal models (#55288)\nf143f65d7  2026-10-21  [CI][ROCm] Set the FP8 MLA prefill scale cache in the test double (#62882)\n14d593115  2026-10-26  [Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing (#61636)\n44198f577  2026-10-03  [Bugfix][Model] Fix M-RoPE offset double-count in Qwen3-Omni (#58890)\nb706fd162  2026-08-07  [CI][XPU] Work around intermittent segfault in Intel XPU CI with VLLM_DISABLE_COMPILE_CACHE=1 (#51337)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c17",
+     "name": "submit",
+     "args": {
+      "pr_number": 51678,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][Profiler] Fix API server crash on double /stop_profile\" was merged after the report was filed. It was merged on 2026-09-01, which is after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2351,
+    "output_tokens": 88,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7779
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c17",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

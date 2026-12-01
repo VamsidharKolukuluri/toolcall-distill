@@ -30,7 +30,9 @@ def _history() -> History:
 
 
 def _tasks(split: str):
-    return load_tasks(FIXTRACE / "data" / "tasks" / f"{split}.jsonl")
+    # train and test come from fixtrace; dev and test2 are the unsampled rest of the same pools
+    local = DATA / "tasks" / f"{split}.jsonl"
+    return load_tasks(local if local.exists() else FIXTRACE / "data" / "tasks" / f"{split}.jsonl")
 
 
 @app.command()
@@ -76,11 +78,12 @@ def train(model: str = "mlx-community/Qwen2.5-1.5B-Instruct-4bit", name: str = "
 
 @app.command("eval")
 def eval_(model: str = "mlx-community/Qwen2.5-1.5B-Instruct-4bit", adapter: str = "", name: str = "",
-          split: str = "test", limit: int = 0) -> None:
+          split: str = "test", limit: int = 0, repeat_guard: bool = False) -> None:
     """Run a local model as the agent, with the real tools, and save its traces."""
     from .mlx_backend import MLXBackend
 
-    backend = MLXBackend(model, str(DATA / "adapters" / adapter) if adapter else None, name or None)
+    backend = MLXBackend(model, str(DATA / "adapters" / adapter) if adapter else None, name or None,
+                         repeat_guard=repeat_guard)
     h = _history()
     todo = _tasks(split)
     todo = todo[:limit] if limit else todo

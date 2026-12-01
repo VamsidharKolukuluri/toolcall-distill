@@ -1,0 +1,356 @@
+{
+ "task_id": "issue:52947",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 52956,
+  "confidence": "high",
+  "reason": "Commit 52956, \"[Tests] Delete deprecate torchao tests for v1 configs\", was merged after the report was filed. It removes the version-1 validation error from the tests, which is the exact failure the report describes."
+ },
+ "failed": null,
+ "seconds": 108.56,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c77",
+     "name": "search_commits",
+     "args": {
+      "query": "torchao version 1 Int8WeightOnlyConfig",
+      "after": "2026-07-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2143,
+    "output_tokens": 48,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5982
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c77",
+     "name": "search_commits",
+     "content": "bc3629b1c  2026-07-27  [ROCm][CI] Skip three torchao tests of gfx950 until `torchao==0.18` is released (#49732)\n62f948258  2026-09-16  [Tests] Delete deprecate torchao tests for v1 configs (#52956)\n59e6682c2  2026-09-19  [CI][AMD] Bump torchao to v18 for Python 3.14 (#53009)\n61a09532f  2026-07-22  Bump Flashinfer version to 0.6.15 (#48914)\n689be2bcd  2026-08-18  Upgrade Flashinfer version to 0.6.17 (#52681)\ncbe1f9740  2026-10-06  [NIXL] Bump NIXL version to 1.5.0 (#56907)\n10ad649d6  2026-07-31  Update torch version to 2.13.0+cpu (#50412)\nf18e10a7e  2026-08-09  Bump Flashinfer version to 0.6.16.post3 (#50892)\nbc9a3ac5d  2026-11-05  [Bugfix] Update humming-kernels version to 0.1.19 (#64802)\n24c939c47  2026-08-04  [XPU] fix collecting oneccl version info (#47104)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c78",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/quantization/torchao.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2643,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7143
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c78",
+     "name": "file_history",
+     "content": "8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n7d7b6f26f  2026-08-16  [Refactor] Remove dead code for quantization (#52221)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c79",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/quantization/torchao.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2776,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 7544
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c79",
+     "name": "file_history",
+     "content": "8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n7d7b6f26f  2026-08-16  [Refactor] Remove dead code for quantization (#52221)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c80",
+     "name": "search_commits",
+     "args": {
+      "query": "torchao version 1 Int8WeightOnlyConfig",
+      "after": "2026-08-10",
+      "path": "vllm/model_executor/layers/quantization/torchao.py",
+      "before": "2026-08-20",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2909,
+    "output_tokens": 89,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9121
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c80",
+     "name": "search_commits",
+     "content": "7d7b6f26f  2026-08-16  [Refactor] Remove dead code for quantization (#52221)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c81",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/quantization/torchao.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3046,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8298
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c81",
+     "name": "file_history",
+     "content": "8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n7d7b6f26f  2026-08-16  [Refactor] Remove dead code for quantization (#52221)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c82",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/quantization/torchao.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3179,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8676
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c82",
+     "name": "file_history",
+     "content": "8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n7d7b6f26f  2026-08-16  [Refactor] Remove dead code for quantization (#52221)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c83",
+     "name": "search_commits",
+     "args": {
+      "query": "torchao version 1 Int8WeightOnlyConfig",
+      "after": "2026-08-10",
+      "path": "vllm/model_executor/layers/quantization/torchao.py",
+      "before": "2026-08-20",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3312,
+    "output_tokens": 89,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10395
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c83",
+     "name": "search_commits",
+     "content": "7d7b6f26f  2026-08-16  [Refactor] Remove dead code for quantization (#52221)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c84",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/quantization/torchao.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3449,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9392
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c84",
+     "name": "file_history",
+     "content": "8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n7d7b6f26f  2026-08-16  [Refactor] Remove dead code for quantization (#52221)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c85",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/quantization/torchao.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3582,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9593
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c85",
+     "name": "file_history",
+     "content": "8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n7d7b6f26f  2026-08-16  [Refactor] Remove dead code for quantization (#52221)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c86",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/quantization/torchao.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3715,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9897
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c86",
+     "name": "file_history",
+     "content": "8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n7d7b6f26f  2026-08-16  [Refactor] Remove dead code for quantization (#52221)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c87",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/layers/quantization/torchao.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3848,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10333
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c87",
+     "name": "file_history",
+     "content": "8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n7d7b6f26f  2026-08-16  [Refactor] Remove dead code for quantization (#52221)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c88",
+     "name": "submit",
+     "args": {
+      "pr_number": 52956,
+      "confidence": "high",
+      "reason": "Commit 52956, \"[Tests] Delete deprecate torchao tests for v1 configs\", was merged after the report was filed. It removes the version-1 validation error from the tests, which is the exact failure the report describes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4002,
+    "output_tokens": 91,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 12050
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c88",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

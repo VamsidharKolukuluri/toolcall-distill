@@ -1,0 +1,157 @@
+{
+ "task_id": "issue:51439",
+ "backend": "qwen3-4b-lora-guard",
+ "answer": {
+  "pr_number": 51100,
+  "confidence": "high",
+  "reason": "The commit subject is \"Fix Mamba all-mode CPU offload boundary alignment\", which is the exact failure the report describes: Mamba align mode \"all\" (where the offload happens) and the retrying of keys that are thrown out."
+ },
+ "failed": null,
+ "seconds": 42.44,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c9",
+     "name": "search_commits",
+     "args": {
+      "query": "tiered offloading lookup retry secondary lookup",
+      "after": "2026-07-08"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1912,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5440
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c9",
+     "name": "search_commits",
+     "content": "da3a252fd  2026-07-26  [KVOffload][P2P] Generic P2P secondary tier: peer lookup and serving via ParentManager (#48021)\n41a7e7da0  2026-08-04  [KV Offload] Support partial secondary-tier load results (#50321)\n08567505b  2026-10-07  [Bugfix][KV Offload] Restore KVCR construction through the secondary-tier factory (#58088)\n2b1f75c80  2026-10-25  [Bugfix][KV Offload] Treat failed secondary-tier stores as back-pressure (#61780)\n4a8c0da9e  2026-10-29  [KV Offload] Reject secondary tiers on engines that span nodes (#62930)\n5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\n000c7df9f  2026-09-15  [KV Offload] Add KVCR secondary-tier adapter (#53624)\na8f296083  2026-07-28  [KV Offload] Make compact secondary identity TP-independent (#49858)\n1b0ce31f3  2026-08-09  [KV Offload] Fix failed-load livelock by marking the lookup verdict as a miss (#49328)\nfc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c10",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2406,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6767
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c10",
+     "name": "file_history",
+     "content": "9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\nb022bb7a4  2026-11-08  [Bugfix][KV Offload] Refresh streaming request keys after preemption (#65640)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n226104db5  2026-11-04  [KV Offload] Describe complete stores from request context (#63696)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n01b6a05b7  2026-11-02  [Bugfix][KV Offload] Anchor the partial-tail lookup on the full-attention prefix (#58618)\ndfe4d99e4  2026-10-30  [Bugfix][KV Offload] Preserve stored event prefix order (#63249)\n55b677b2d  2026-10-29  [Bugfix][KV Offload] Deduplicate in-flight partial-tail loads (#64400)\n4440f0e26  2026-10-29  [Bugfix][KV Offload] Make reset_cache re-entrant (#59099)\n482e47325  2026-10-29  [Bugfix][KV Offload] Pin a shared-prefix junction when a sparse group cuts the offload hit (#63566)\nd0ab3ba9b  2026-10-29  [Perf][KV Offload] Avoid repeated hash-prefix scans (#59322)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\nfa3b9d137  2026-10-29  [Bugfix][AMD] A GPU-CPU KV transfer fault in OffloadingConnector takes the engine down instead of degrading the cache. (#52838)\ne1e77a279  2026-10-27  [Bugfix] Bound prefix cache reuse by the first requested prompt score (#60960)\nc13d4a5a4  2026-10-26  [KV Offload] Expose the processed prefix at request finalization (#57646)\n14aefcd4f  2026-10-26  [Bugfix][KV Offload] Hold promotions after a cache reset until jobs report (#62929)\na64fc9408  2026-10-26  [Bugfix][KV Offload] Preserve new loads during same-step resu\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c11",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3320,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9067
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c11",
+     "name": "file_history",
+     "content": "9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\nb022bb7a4  2026-11-08  [Bugfix][KV Offload] Refresh streaming request keys after preemption (#65640)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n226104db5  2026-11-04  [KV Offload] Describe complete stores from request context (#63696)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n01b6a05b7  2026-11-02  [Bugfix][KV Offload] Anchor the partial-tail lookup on the full-attention prefix (#58618)\ndfe4d99e4  2026-10-30  [Bugfix][KV Offload] Preserve stored event prefix order (#63249)\n55b677b2d  2026-10-29  [Bugfix][KV Offload] Deduplicate in-flight partial-tail loads (#64400)\n4440f0e26  2026-10-29  [Bugfix][KV Offload] Make reset_cache re-entrant (#59099)\n482e47325  2026-10-29  [Bugfix][KV Offload] Pin a shared-prefix junction when a sparse group cuts the offload hit (#63566)\nd0ab3ba9b  2026-10-29  [Perf][KV Offload] Avoid repeated hash-prefix scans (#59322)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\nfa3b9d137  2026-10-29  [Bugfix][AMD] A GPU-CPU KV transfer fault in OffloadingConnector takes the engine down instead of degrading the cache. (#52838)\ne1e77a279  2026-10-27  [Bugfix] Bound prefix cache reuse by the first requested prompt score (#60960)\nc13d4a5a4  2026-10-26  [KV Offload] Expose the processed prefix at request finalization (#57646)\n14aefcd4f  2026-10-26  [Bugfix][KV Offload] Hold promotions after a cache reset until jobs report (#62929)\na64fc9408  2026-10-26  [Bugfix][KV Offload] Preserve new loads during same-step resu\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c12",
+     "name": "search_commits",
+     "args": {
+      "query": "tiered offloading retry secondary lookup hit",
+      "after": "2026-08-01",
+      "path": "offloading/scheduler.py",
+      "before": "2026-08-08",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3419,
+    "output_tokens": 78,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 10128
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c12",
+     "name": "search_commits",
+     "content": "c810e5ee9  2026-08-07  [Bugfix] Fix Mamba all-mode CPU offload boundary alignment (#51100)\n62c5e2162  2026-08-05  [KV Offloading] Support partial-tail prefix reuse with fine-grained prefix matching (#50507)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c13",
+     "name": "submit",
+     "args": {
+      "pr_number": 51100,
+      "confidence": "high",
+      "reason": "The commit subject is \"Fix Mamba all-mode CPU offload boundary alignment\", which is the exact failure the report describes: Mamba align mode \"all\" (where the offload happens) and the retrying of keys that are thrown out."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3594,
+    "output_tokens": 88,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 10990
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c13",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

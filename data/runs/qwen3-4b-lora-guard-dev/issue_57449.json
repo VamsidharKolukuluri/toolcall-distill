@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:57449",
+ "backend": "qwen3-4b-lora-guard",
+ "answer": {
+  "pr_number": 56902,
+  "confidence": "high",
+  "reason": "Commit 9612f7707, \"Release stale FlashMLA workspace views after growth\", merged 2026-09-17, the same day the report was filed, is the exact fix the report proposes."
+ },
+ "failed": null,
+ "seconds": 15.05,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c176",
+     "name": "search_commits",
+     "args": {
+      "query": "MLA attention workspace OOM",
+      "after": "2026-08-18"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2484,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6315
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c176",
+     "name": "search_commits",
+     "content": "b5ea0c710  2026-09-23  [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n624a5ddaf  2026-10-13  [Attention] Fetch MLA prefill workspace at use instead of init (#60654)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\n689effee6  2026-10-18  [Bugfix][Attention] Fix Triton MLA decode int32 overflow and logits workspace accounting (#61938)\nc37f86e57  2026-09-29  [Bugfix] GLM-5.3-Flash: fp8 plan dtype on SM90 sparse MLA, and right-size the indexer prefill workspace (#55222)\n1afb02983  2026-10-08  [Bugfix][HiSparse] Route by swap-row capacity, not the index-group workspace (#60682)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\n4da2a82a2  2026-10-28  [Bugfix][Attention] FlashInfer sparse MLA: launch at most 65535 tokens per trtllm-gen call  (#63791)\n241e9391e  2026-09-15  [Bugfix][Attention] Stabilize sparse-MLA DCP for GLM PCP evals (#55879)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c177",
+     "name": "submit",
+     "args": {
+      "pr_number": 56902,
+      "confidence": "high",
+      "reason": "Commit 9612f7707, \"Release stale FlashMLA workspace views after growth\", merged 2026-09-17, the same day the report was filed, is the exact fix the report proposes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3017,
+    "output_tokens": 90,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8717
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c177",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

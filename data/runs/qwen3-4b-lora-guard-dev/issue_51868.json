@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:51868",
+ "backend": "qwen3-4b-lora-guard",
+ "answer": {
+  "pr_number": 53036,
+  "confidence": "high",
+  "reason": "Commit 53036, \"[Attention][Spec Decode] Enable varlen Mamba2 decode for adaptive verification\", matches the report exactly. It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 10.45,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c18",
+     "name": "search_commits",
+     "args": {
+      "query": "DSpark varlen Mamba decode ragged batch",
+      "after": "2026-07-12"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1327,
+    "output_tokens": 48,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 4134
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c18",
+     "name": "search_commits",
+     "content": "3dc6def36  2026-10-16  [Attention][Spec Decode] Enable varlen Mamba2 decode for adaptive verification (#53036)\n133b71e0b  2026-09-19  [Bugfix] Take padded path for ragged decode batches in sparse_attn_indexer (#52500)\n8697bbae4  2026-10-27  [Bugfix][Attention] Fix FlashInfer MLA DCP decode on ragged spec-decode batches (#59392)\n6a9c69fa8  2026-08-24  [Attention][Spec Decode] Support varlen trtllm-gen decode for adaptive verification (#52157)\n8bb114781  2026-11-06  [Kernel][Perf] Fused GDN MTP: Support DSpark K=8 and use idle SMs at small batch sizes (#65874)\n5423fb8b9  2026-10-30  [Spec Decode][DSpark] Batch-sharded sequential block (#63886)\n90f4936d9  2026-10-07  [CI/Build] Widen the ragged prefill scoring tolerance, drop batch invariance (#60192)\nc4d424c2e  2026-09-22  [Bugfix][Spec Decode] Cap DFlash/DSpark profiling query batch (#56448)\n426f3bd36  2026-10-13  [Bugfix][Model][Rust Frontend] Qwen3_ASR: Handle ragged Qwen audio batches from Rust frontend (#60979)\n1596fa5f8  2026-09-20  [ROCm][DSv4.1][Perf] Reuse the decode topk ragged metadata across layers (#57434)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c19",
+     "name": "submit",
+     "args": {
+      "pr_number": 53036,
+      "confidence": "high",
+      "reason": "Commit 53036, \"[Attention][Spec Decode] Enable varlen Mamba2 decode for adaptive verification\", matches the report exactly. It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1865,
+    "output_tokens": 78,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6303
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c19",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

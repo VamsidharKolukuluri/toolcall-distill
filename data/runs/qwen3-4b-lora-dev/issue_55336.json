@@ -1,0 +1,350 @@
+{
+ "task_id": "issue:55336",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 65033,
+  "confidence": "high",
+  "reason": "Commit \"[Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2\" was merged 2026-11-03, after the report. It adds the lock_workspace call the V1 runner makes after capture, which is the fix the report asks for."
+ },
+ "failed": null,
+ "seconds": 170.03,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c140",
+     "name": "search_commits",
+     "args": {
+      "query": "V2 workspace lock capture",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1956,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5132
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c140",
+     "name": "search_commits",
+     "content": "685074cd6  2026-09-04  [Bugfix][V2] Warm up kernels before capturing CUDA graphs (#55341)\nc28feab98  2026-08-31  [Core][MRV2] Freeze gc during V2 CG capture; skip per-descriptor cleanup (#54646)\n73d2a8cf8  2026-09-13  [2/2][Model Runner V2] FULL CUDA graph capture for microbatched steps (DBO) (#51700)\n65faf4efa  2026-10-28  [Refactor][R3] Initialize routed experts capturer before KV cache profiling (#63237)\nde24e5190  2026-09-17  [MM][V2] Enable encoder-only ViT CUDA graph capture (#56922)\n75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\nbd2d7ae7c  2026-09-17  [Perf] Reuse MoE workspace for DeepGEMM warmup (#57268)\n2a1a3c56c  2026-10-21  [Feature][MoE] Add platform hook for routed-expert capture rows (#62624)\n12c01a22e  2026-10-22  [MoE] Revert platform hook for routed-expert capture rows (#62624) (#63013)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c141",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu_model_runner.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2450,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6174
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c141",
+     "name": "file_history",
+     "content": "aac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n4c38b653a  2026-10-30  [Bugfix][Core] Keep offline DP ranks' collectives aligned with async scheduling (#64457)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\nb3b0bc305  2026-10-22  [Refactor][Multimodal] Refactor and unify mm prefix range computation (#56937)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\nc3de0b37e  2026-10-17  [Core][Spec Decode] Replace EAGLE group heuristics with explicit draft-layer tags (#61455)\nb54458740  2026-10-16  [Core][Feat] Pluggable KVCacheConfigBuilder for platform/model-specific KV cache planning (#53558)\n5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\nb965ee564  2026-10-15  [Chore] Use upstream Transformers DeepseekV4Config (#61392)\n8530aed2b  2026-10-14  [Spec Decode] Remove Medusa and MLP speculator support (#61701)\ndf6c7ad03  2026-10-13  [Core][Refactor] Move KV cache planning logic to kv_cache_planning.py (#61183)\ne1a508625  2026-10-12  [Attention] Remove cascade attention (#61126)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\nf8471164b  2026-10-10  [MRV2] Detatch weight-reload logic from MRV1 (#60937)\nf2376cdc4  2026-10-10  [Fast Start] Preload the FlashInfer autotune table on the weight cache daemon (#60085)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\n702ce313f  2026-10-09  [Perf][Multimodal] Sort multimodal encoder inputs by mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c142",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu_model_runner.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3393,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8365
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c142",
+     "name": "file_history",
+     "content": "aac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n4c38b653a  2026-10-30  [Bugfix][Core] Keep offline DP ranks' collectives aligned with async scheduling (#64457)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\nb3b0bc305  2026-10-22  [Refactor][Multimodal] Refactor and unify mm prefix range computation (#56937)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\nc3de0b37e  2026-10-17  [Core][Spec Decode] Replace EAGLE group heuristics with explicit draft-layer tags (#61455)\nb54458740  2026-10-16  [Core][Feat] Pluggable KVCacheConfigBuilder for platform/model-specific KV cache planning (#53558)\n5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\nb965ee564  2026-10-15  [Chore] Use upstream Transformers DeepseekV4Config (#61392)\n8530aed2b  2026-10-14  [Spec Decode] Remove Medusa and MLP speculator support (#61701)\ndf6c7ad03  2026-10-13  [Core][Refactor] Move KV cache planning logic to kv_cache_planning.py (#61183)\ne1a508625  2026-10-12  [Attention] Remove cascade attention (#61126)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\nf8471164b  2026-10-10  [MRV2] Detatch weight-reload logic from MRV1 (#60937)\nf2376cdc4  2026-10-10  [Fast Start] Preload the FlashInfer autotune table on the weight cache daemon (#60085)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\n702ce313f  2026-10-09  [Perf][Multimodal] Sort multimodal encoder inputs by mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c143",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu_model_runner.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4336,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10795
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c143",
+     "name": "file_history",
+     "content": "aac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n4c38b653a  2026-10-30  [Bugfix][Core] Keep offline DP ranks' collectives aligned with async scheduling (#64457)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\nb3b0bc305  2026-10-22  [Refactor][Multimodal] Refactor and unify mm prefix range computation (#56937)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\nc3de0b37e  2026-10-17  [Core][Spec Decode] Replace EAGLE group heuristics with explicit draft-layer tags (#61455)\nb54458740  2026-10-16  [Core][Feat] Pluggable KVCacheConfigBuilder for platform/model-specific KV cache planning (#53558)\n5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\nb965ee564  2026-10-15  [Chore] Use upstream Transformers DeepseekV4Config (#61392)\n8530aed2b  2026-10-14  [Spec Decode] Remove Medusa and MLP speculator support (#61701)\ndf6c7ad03  2026-10-13  [Core][Refactor] Move KV cache planning logic to kv_cache_planning.py (#61183)\ne1a508625  2026-10-12  [Attention] Remove cascade attention (#61126)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\nf8471164b  2026-10-10  [MRV2] Detatch weight-reload logic from MRV1 (#60937)\nf2376cdc4  2026-10-10  [Fast Start] Preload the FlashInfer autotune table on the weight cache daemon (#60085)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\n702ce313f  2026-10-09  [Perf][Multimodal] Sort multimodal encoder inputs by mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c144",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu_model_runner.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 5279,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 13264
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c144",
+     "name": "file_history",
+     "content": "aac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n4c38b653a  2026-10-30  [Bugfix][Core] Keep offline DP ranks' collectives aligned with async scheduling (#64457)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\nb3b0bc305  2026-10-22  [Refactor][Multimodal] Refactor and unify mm prefix range computation (#56937)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\nc3de0b37e  2026-10-17  [Core][Spec Decode] Replace EAGLE group heuristics with explicit draft-layer tags (#61455)\nb54458740  2026-10-16  [Core][Feat] Pluggable KVCacheConfigBuilder for platform/model-specific KV cache planning (#53558)\n5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\nb965ee564  2026-10-15  [Chore] Use upstream Transformers DeepseekV4Config (#61392)\n8530aed2b  2026-10-14  [Spec Decode] Remove Medusa and MLP speculator support (#61701)\ndf6c7ad03  2026-10-13  [Core][Refactor] Move KV cache planning logic to kv_cache_planning.py (#61183)\ne1a508625  2026-10-12  [Attention] Remove cascade attention (#61126)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\nf8471164b  2026-10-10  [MRV2] Detatch weight-reload logic from MRV1 (#60937)\nf2376cdc4  2026-10-10  [Fast Start] Preload the FlashInfer autotune table on the weight cache daemon (#60085)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\n702ce313f  2026-10-09  [Perf][Multimodal] Sort multimodal encoder inputs by mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c145",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu_model_runner.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 6222,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 15885
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c145",
+     "name": "file_history",
+     "content": "aac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n4c38b653a  2026-10-30  [Bugfix][Core] Keep offline DP ranks' collectives aligned with async scheduling (#64457)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\nb3b0bc305  2026-10-22  [Refactor][Multimodal] Refactor and unify mm prefix range computation (#56937)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\nc3de0b37e  2026-10-17  [Core][Spec Decode] Replace EAGLE group heuristics with explicit draft-layer tags (#61455)\nb54458740  2026-10-16  [Core][Feat] Pluggable KVCacheConfigBuilder for platform/model-specific KV cache planning (#53558)\n5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\nb965ee564  2026-10-15  [Chore] Use upstream Transformers DeepseekV4Config (#61392)\n8530aed2b  2026-10-14  [Spec Decode] Remove Medusa and MLP speculator support (#61701)\ndf6c7ad03  2026-10-13  [Core][Refactor] Move KV cache planning logic to kv_cache_planning.py (#61183)\ne1a508625  2026-10-12  [Attention] Remove cascade attention (#61126)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\nf8471164b  2026-10-10  [MRV2] Detatch weight-reload logic from MRV1 (#60937)\nf2376cdc4  2026-10-10  [Fast Start] Preload the FlashInfer autotune table on the weight cache daemon (#60085)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\n702ce313f  2026-10-09  [Perf][Multimodal] Sort multimodal encoder inputs by mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c146",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu_model_runner.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7165,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 18653
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c146",
+     "name": "file_history",
+     "content": "aac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n4c38b653a  2026-10-30  [Bugfix][Core] Keep offline DP ranks' collectives aligned with async scheduling (#64457)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\nb3b0bc305  2026-10-22  [Refactor][Multimodal] Refactor and unify mm prefix range computation (#56937)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\nc3de0b37e  2026-10-17  [Core][Spec Decode] Replace EAGLE group heuristics with explicit draft-layer tags (#61455)\nb54458740  2026-10-16  [Core][Feat] Pluggable KVCacheConfigBuilder for platform/model-specific KV cache planning (#53558)\n5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\nb965ee564  2026-10-15  [Chore] Use upstream Transformers DeepseekV4Config (#61392)\n8530aed2b  2026-10-14  [Spec Decode] Remove Medusa and MLP speculator support (#61701)\ndf6c7ad03  2026-10-13  [Core][Refactor] Move KV cache planning logic to kv_cache_planning.py (#61183)\ne1a508625  2026-10-12  [Attention] Remove cascade attention (#61126)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\nf8471164b  2026-10-10  [MRV2] Detatch weight-reload logic from MRV1 (#60937)\nf2376cdc4  2026-10-10  [Fast Start] Preload the FlashInfer autotune table on the weight cache daemon (#60085)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\n702ce313f  2026-10-09  [Perf][Multimodal] Sort multimodal encoder inputs by mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c147",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu_model_runner.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 6781,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 17456
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c147",
+     "name": "file_history",
+     "content": "aac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n4c38b653a  2026-10-30  [Bugfix][Core] Keep offline DP ranks' collectives aligned with async scheduling (#64457)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\nb3b0bc305  2026-10-22  [Refactor][Multimodal] Refactor and unify mm prefix range computation (#56937)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\nc3de0b37e  2026-10-17  [Core][Spec Decode] Replace EAGLE group heuristics with explicit draft-layer tags (#61455)\nb54458740  2026-10-16  [Core][Feat] Pluggable KVCacheConfigBuilder for platform/model-specific KV cache planning (#53558)\n5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\nb965ee564  2026-10-15  [Chore] Use upstream Transformers DeepseekV4Config (#61392)\n8530aed2b  2026-10-14  [Spec Decode] Remove Medusa and MLP speculator support (#61701)\ndf6c7ad03  2026-10-13  [Core][Refactor] Move KV cache planning logic to kv_cache_planning.py (#61183)\ne1a508625  2026-10-12  [Attention] Remove cascade attention (#61126)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\nf8471164b  2026-10-10  [MRV2] Detatch weight-reload logic from MRV1 (#60937)\nf2376cdc4  2026-10-10  [Fast Start] Preload the FlashInfer autotune table on the weight cache daemon (#60085)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\n702ce313f  2026-10-09  [Perf][Multimodal] Sort multimodal encoder inputs by mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c148",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu_model_runner.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 6835,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 17687
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c148",
+     "name": "file_history",
+     "content": "aac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n4c38b653a  2026-10-30  [Bugfix][Core] Keep offline DP ranks' collectives aligned with async scheduling (#64457)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\nb3b0bc305  2026-10-22  [Refactor][Multimodal] Refactor and unify mm prefix range computation (#56937)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\nc3de0b37e  2026-10-17  [Core][Spec Decode] Replace EAGLE group heuristics with explicit draft-layer tags (#61455)\nb54458740  2026-10-16  [Core][Feat] Pluggable KVCacheConfigBuilder for platform/model-specific KV cache planning (#53558)\n5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\nb965ee564  2026-10-15  [Chore] Use upstream Transformers DeepseekV4Config (#61392)\n8530aed2b  2026-10-14  [Spec Decode] Remove Medusa and MLP speculator support (#61701)\ndf6c7ad03  2026-10-13  [Core][Refactor] Move KV cache planning logic to kv_cache_planning.py (#61183)\ne1a508625  2026-10-12  [Attention] Remove cascade attention (#61126)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\nf8471164b  2026-10-10  [MRV2] Detatch weight-reload logic from MRV1 (#60937)\nf2376cdc4  2026-10-10  [Fast Start] Preload the FlashInfer autotune table on the weight cache daemon (#60085)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\n702ce313f  2026-10-09  [Perf][Multimodal] Sort multimodal encoder inputs by mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c149",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu_model_runner.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 6889,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 17955
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c149",
+     "name": "file_history",
+     "content": "aac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n4c38b653a  2026-10-30  [Bugfix][Core] Keep offline DP ranks' collectives aligned with async scheduling (#64457)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\nb3b0bc305  2026-10-22  [Refactor][Multimodal] Refactor and unify mm prefix range computation (#56937)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\nc3de0b37e  2026-10-17  [Core][Spec Decode] Replace EAGLE group heuristics with explicit draft-layer tags (#61455)\nb54458740  2026-10-16  [Core][Feat] Pluggable KVCacheConfigBuilder for platform/model-specific KV cache planning (#53558)\n5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\nb965ee564  2026-10-15  [Chore] Use upstream Transformers DeepseekV4Config (#61392)\n8530aed2b  2026-10-14  [Spec Decode] Remove Medusa and MLP speculator support (#61701)\ndf6c7ad03  2026-10-13  [Core][Refactor] Move KV cache planning logic to kv_cache_planning.py (#61183)\ne1a508625  2026-10-12  [Attention] Remove cascade attention (#61126)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\nf8471164b  2026-10-10  [MRV2] Detatch weight-reload logic from MRV1 (#60937)\nf2376cdc4  2026-10-10  [Fast Start] Preload the FlashInfer autotune table on the weight cache daemon (#60085)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\n702ce313f  2026-10-09  [Perf][Multimodal] Sort multimodal encoder inputs by mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c150",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu_model_runner.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 6943,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 18154
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c150",
+     "name": "file_history",
+     "content": "aac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n4c38b653a  2026-10-30  [Bugfix][Core] Keep offline DP ranks' collectives aligned with async scheduling (#64457)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\nb3b0bc305  2026-10-22  [Refactor][Multimodal] Refactor and unify mm prefix range computation (#56937)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\nc3de0b37e  2026-10-17  [Core][Spec Decode] Replace EAGLE group heuristics with explicit draft-layer tags (#61455)\nb54458740  2026-10-16  [Core][Feat] Pluggable KVCacheConfigBuilder for platform/model-specific KV cache planning (#53558)\n5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\nb965ee564  2026-10-15  [Chore] Use upstream Transformers DeepseekV4Config (#61392)\n8530aed2b  2026-10-14  [Spec Decode] Remove Medusa and MLP speculator support (#61701)\ndf6c7ad03  2026-10-13  [Core][Refactor] Move KV cache planning logic to kv_cache_planning.py (#61183)\ne1a508625  2026-10-12  [Attention] Remove cascade attention (#61126)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\nf8471164b  2026-10-10  [MRV2] Detatch weight-reload logic from MRV1 (#60937)\nf2376cdc4  2026-10-10  [Fast Start] Preload the FlashInfer autotune table on the weight cache daemon (#60085)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\n702ce313f  2026-10-09  [Perf][Multimodal] Sort multimodal encoder inputs by mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c151",
+     "name": "submit",
+     "args": {
+      "pr_number": 65033,
+      "confidence": "high",
+      "reason": "Commit \"[Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2\" was merged 2026-11-03, after the report. It adds the lock_workspace call the V1 runner makes after capture, which is the fix the report asks for."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7018,
+    "output_tokens": 106,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 20296
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c151",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

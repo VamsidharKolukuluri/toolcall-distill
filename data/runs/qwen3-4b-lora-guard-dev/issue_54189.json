@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:54189",
+ "backend": "qwen3-4b-lora-guard",
+ "answer": {
+  "pr_number": 54427,
+  "confidence": "high",
+  "reason": "Commit 54427, \"Route weight only NVFP4 checkpoints through W4A16\", was merged after the report was filed. It makes the MoE path for NVFP4 weight-only checkpoints go through the W4A16 path, which is the one that guards against this. I did not open the diff."
+ },
+ "failed": null,
+ "seconds": 13.29,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c121",
+     "name": "search_commits",
+     "args": {
+      "query": "NVFP4 weight-only MoE uninitialised input scale",
+      "after": "2026-07-29"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1972,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5287
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c121",
+     "name": "search_commits",
+     "content": "9d0fe9bac  2026-08-30  [Bugfix][Quantization][MoE] Route weight only NVFP4 checkpoints through W4A16 (#54427)\nb7e0cdac5  2026-09-13  [Bugfix] Detect unloaded NVFP4 weight scales with a NaN sentinel (#52501)\n13cf9e05c  2026-09-08  [Perf][Quant][NVFP4] Prefer W4A4 linear kernels over weight-only ones on SM120/121 (#55170)\n3652f35e7  2026-09-24  [Bugfix][Quantization] Refresh online NVFP4 scales before reload post-processing (#57954)\n6748217fb  2026-09-07  [Bugfix] Fix Kimi K3 NVFP4 MoE weight conversion OOM (#55407)\n4f140a23d  2026-10-26  [Bugfix] Initialize valid ModelOpt NVFP4 MoE dummy scales (#63698)\n44965a109  2026-11-03  [Fast Start] Support online FP8 and CUTLASS NVFP4 weight-cache restarts (#63672)\n5addde2a0  2026-10-01  [CPU][Zen] Pass f32 weight scales to the zentorch INT8 MoE (#59434)\nb5d418630  2026-09-11  [Bugfix][LoRA] Use stored rsLoRA scaling factor in MoE expert packing (#55548)\nc25093a30  2026-08-05  [Kernel] Batch invariant NVFP4 MoE using cutlass (#40372)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c122",
+     "name": "submit",
+     "args": {
+      "pr_number": 54427,
+      "confidence": "high",
+      "reason": "Commit 54427, \"Route weight only NVFP4 checkpoints through W4A16\", was merged after the report was filed. It makes the MoE path for NVFP4 weight-only checkpoints go through the W4A16 path, which is the one that guards against this. I did not open the diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2500,
+    "output_tokens": 108,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7988
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c122",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

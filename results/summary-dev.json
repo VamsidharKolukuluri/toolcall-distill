@@ -1,0 +1,61 @@
+{
+ "split": "dev",
+ "systems": {
+  "qwen3-4b-lora": {
+   "n": 60,
+   "accuracy": 0.6666666666666666,
+   "accuracy_ci": [
+    0.55,
+    0.7833333333333333
+   ],
+   "answered": 56,
+   "precision_when_answered": 0.7142857142857143,
+   "no_submit": 4,
+   "failed": 0,
+   "mean_turns": 4.566666666666666,
+   "mean_tool_calls": 3.6333333333333333,
+   "mean_seconds": 39.71166666666667,
+   "turns_with_valid_call": 1.0,
+   "malformed_calls": 0,
+   "tools_used": {
+    "search_commits": 65,
+    "submit": 56,
+    "file_history": 153
+   }
+  },
+  "qwen3-4b-lora-guard": {
+   "n": 60,
+   "accuracy": 0.6833333333333333,
+   "accuracy_ci": [
+    0.5666666666666667,
+    0.8
+   ],
+   "answered": 60,
+   "precision_when_answered": 0.6833333333333333,
+   "no_submit": 0,
+   "failed": 0,
+   "mean_turns": 4.35,
+   "mean_tool_calls": 3.35,
+   "mean_seconds": 32.37683333333333,
+   "turns_with_valid_call": 1.0,
+   "malformed_calls": 0,
+   "tools_used": {
+    "search_commits": 80,
+    "submit": 60,
+    "file_history": 121
+   }
+  }
+ },
+ "paired": {
+  "qwen3-4b-lora - qwen3-4b-lora-guard": {
+   "n": 60,
+   "diff": -0.016666666666666666,
+   "ci": [
+    -0.05,
+    0.0
+   ],
+   "a_only": 0,
+   "b_only": 1
+  }
+ }
+}

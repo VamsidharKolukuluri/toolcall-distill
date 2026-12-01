@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:56209",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 56211,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][Beam Search] Respect skip_special_tokens during decoding\" was merged after the report was filed. It matches the report exactly: Beam Search now filters special tokens in the decoded output."
+ },
+ "failed": null,
+ "seconds": 12.78,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c168",
+     "name": "search_commits",
+     "args": {
+      "query": "skip_special_tokens Beam Search special tokens",
+      "after": "2026-08-11"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2027,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5407
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c168",
+     "name": "search_commits",
+     "content": "10e8d5614  2026-09-14  [Bugfix][Beam Search] Respect skip_special_tokens during decoding (#56211)\nff01a6b14  2026-10-18  [Bugfix][Frontend] Stop beam search on generation config EOS tokens (#62072)\nca67438c0  2026-09-15  [Bugfix][Frontend] Handle aborted requests in beam search (#56249)\n7d5335936  2026-10-22  [Bugfix][Frontend] Normalize beam search scores by generated length (#62928)\n20f0890b6  2026-11-03  [Bugfix] Stop offline beam search at the context limit (#64728)\neb8de8d1a  2026-10-17  [Bugfix][OpenAI] Respect allowed_token_ids in beam search (#47630)\n283d48f4e  2026-10-19  [Bugfix][Frontend] Preserve scheduling priority for online and offline beam search (#62253)\nf02297596  2026-10-12  [Bugfix] Reject beam search in completion render (#61212)\nc81194313  2026-10-09  [Bugfix][Frontend] Reject beam search with echo and logprobs in /v1/completions (#60876)\n3a092abe9  2026-11-09  [Rust Frontend] Keep special tokens' spelling in logprob tokens (#66477)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c169",
+     "name": "submit",
+     "args": {
+      "pr_number": 56211,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][Beam Search] Respect skip_special_tokens during decoding\" was merged after the report was filed. It matches the report exactly: Beam Search now filters special tokens in the decoded output."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2510,
+    "output_tokens": 79,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7353
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c169",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

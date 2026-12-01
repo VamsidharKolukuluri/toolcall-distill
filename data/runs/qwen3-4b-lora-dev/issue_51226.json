@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:51226",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 51866,
+  "confidence": "high",
+  "reason": "Commit \"Fix seed loss when batch contains unseeded requests\" was merged after the report was filed. It was merged on 2026-08-20, which is after the report was filed."
+ },
+ "failed": null,
+ "seconds": 16.14,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c5",
+     "name": "search_commits",
+     "args": {
+      "query": "seed batch unseeded",
+      "after": "2026-07-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2511,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6860
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c5",
+     "name": "search_commits",
+     "content": "2f41c894e  2026-08-20  Fix seed loss when batch contains unseeded requests (#51866)\ndb1bfdd4f  2026-09-20  [Bugfix][GLM-5.3-Flash] Address kpool tail blocks by the padded indexer stride in the NVIDIA prefill seed kernel (#57477)\n65f3fca56  2026-09-09  [Bugfix][Parser] Seed-OSS turn-boundary tokens + boundary-fallback tests (#54264)\n82a48b7c1  2026-11-03  [Bugfix] Validate global model seed range (#65127)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n925ea7e60  2026-08-14  [CI][Test] Seed the DeepEP v2 MoE workers, not just the parent (#50589)\nea1d65fe6  2026-07-16  [Rust Frontend] Add Seed-OSS tool parser (#47741)\n3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\n6e4efafc6  2026-10-02  [Model] Migrate GPT-NeoX, Phi, Seed-OSS and Jais2 to the Transformers modeling backend (#59701)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c6",
+     "name": "submit",
+     "args": {
+      "pr_number": 51866,
+      "confidence": "high",
+      "reason": "Commit \"Fix seed loss when batch contains unseeded requests\" was merged after the report was filed. It was merged on 2026-08-20, which is after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3024,
+    "output_tokens": 83,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9259
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c6",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

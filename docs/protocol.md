@@ -63,3 +63,15 @@ give-up rule.
 paired-bootstrap 95% CI above 0, and the model is "useful" only if it beats BM25 top-1 with a CI
 above 0. Caveat stated in advance: the untuned 4B's test result was seen before this was
 written, and it motivated the experiment. No test report is used for training.
+
+## Repeat guard (written 2026-12-01, after its dev run, before any test run)
+
+The fine-tuned 4B repeats an identical `file_history` call on 27 test reports. That was seen in
+the test traces, so a fix could not be tuned on them. The task pools held reports that no run
+had used: 60 from the train period (`data/tasks/dev.jsonl`) and 47 from the test period
+(`data/tasks/test2.jsonl`), rebuilt with the same seed and checked to reproduce the committed
+samples exactly. The guard (one design, written before its dev run) replaces what the model
+reads for a repeated identical call with a fixed message. Rule set before the dev run: take it
+to the test reports only if it helps on dev. It did not (40 → 41 of 60), so it was not run on
+either test set, and `test2.jsonl` is still unused.
+

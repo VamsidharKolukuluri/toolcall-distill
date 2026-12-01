@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:58080",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 58094,
+  "confidence": "high",
+  "reason": "Commit 85c1365bd, \"[Bugfix][Spec Decode] Propagate rope hf_overrides to MTP draft\", merged 2026-08-31, is the one that fixes the report. It makes the draft model inherit the rope overrides, which is the key to the draft's max_model_len being updated. I did not open the diff."
+ },
+ "failed": null,
+ "seconds": 14.92,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c214",
+     "name": "search_commits",
+     "args": {
+      "query": "MTP draft model --hf-overrides max_model_len",
+      "after": "2026-08-23"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2066,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5881
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c214",
+     "name": "search_commits",
+     "content": "fe4df3df0  2026-10-12  [Bugfix][GLM-5.3-Flash] Restore MTP index sharing across draft iterations (#61079)\n083fbac02  2026-11-09  [Bugfix][Spec Decode] Propagate rope hf_overrides to MTP draft (#58094)\n6ba5dbeeb  2026-10-28  [Model] Support MTP drafts in the Transformers modeling backend (#61270)\nee2f3cdf1  2026-09-24  [Bugfix][Spec Decode] Separate DSpark width from MTP stage validation (#54631)\n2b08392a5  2026-10-27  [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)\nd8fad9202  2026-10-31  [Bugfix][Spec Decode] Honor draft moe/attention backend overrides for MRV2 standalone draft model (#64751)\nf7adac322  2026-11-10  [Bugfix][Spec Decode] Keep nested-config and YaRN drafts within their rotary cache (#63432)\nbfd713bf8  2026-09-16  [Rust Frontend] Support HF config overrides `--hf-overrides` (#56931)\n85c1365bd  2026-08-31  [Bugfix] NemotronHMTP: add hf_to_vllm_mapper so quant exclusions reach the MTP draft (#53790)\nc723a831a  2026-09-22  [Fast Start] Cache the MTP draft model in a separate daemon group (#57312)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c215",
+     "name": "submit",
+     "args": {
+      "pr_number": 58094,
+      "confidence": "high",
+      "reason": "Commit 85c1365bd, \"[Bugfix][Spec Decode] Propagate rope hf_overrides to MTP draft\", merged 2026-08-31, is the one that fixes the report. It makes the draft model inherit the rope overrides, which is the key to the draft's max_model_len being updated. I did not open the diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2574,
+    "output_tokens": 120,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9027
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c215",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

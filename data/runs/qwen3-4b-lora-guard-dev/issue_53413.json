@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:53413",
+ "backend": "qwen3-4b-lora-guard",
+ "answer": {
+  "pr_number": 53755,
+  "confidence": "high",
+  "reason": "Commit 75dea9b4a, \"Update FlashMLA for sparse decode workspace fix\", was merged after the report was filed. It was merged on 2026-08-27, which is after the report was filed."
+ },
+ "failed": null,
+ "seconds": 13.24,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c98",
+     "name": "search_commits",
+     "args": {
+      "query": "flashmla sparse decode OOM",
+      "after": "2026-07-23"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2081,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5431
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c98",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\ne43db1f5e  2026-10-06  Pad to 64 not 128 Q heads in flashMLA sparse (#60029)\n63ff748f6  2026-08-19  [Attention][MLA] FlashMLA sparse: DCP on the fp8_ds_mla mixed-batch path + MTP (#46514)\n86b1c2ef1  2026-10-13  [Attention][DCP] Support a2a DCP comm backend for FlashMLA sparse (#61285)\n7dca18e20  2026-11-05  [Perf] Enable native small-head kernels in SM90 sparse FlashMLA (#64510)\nbca1bc651  2026-11-02  [Attention][DCP] Support DCP on the FlashMLA sparse bf16 KV path (#61609)\nb579949ed  2026-10-22  [Perf] Enable small-head FlashMLA sparse prefill for DS V4.1 on SM90 (#61615)\n699e180df  2026-08-31  [Bugfix][SM120] DSv4: pass contiguous C128A decode topk indices on SM120 (#53574)\n62af3df73  2026-09-18  [Bugfix][MLA] Reserve sparse prefill buffers before KV cache sizing (#57575)\n91d7324cb  2026-09-22  [perf] wire FA and FlashMLA for sm90 GLM5Next NoPE SparseMLA (#55385)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c99",
+     "name": "submit",
+     "args": {
+      "pr_number": 53755,
+      "confidence": "high",
+      "reason": "Commit 75dea9b4a, \"Update FlashMLA for sparse decode workspace fix\", was merged after the report was filed. It was merged on 2026-08-27, which is after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2615,
+    "output_tokens": 91,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7797
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c99",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:58009",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 58008,
+  "confidence": "high",
+  "reason": "Commit \"Fit kpool top-k indices to AITER\" with a single Triton kernel matches the report exactly. It was merged on 2026-09-30, after the report was filed."
+ },
+ "failed": null,
+ "seconds": 10.05,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c212",
+     "name": "search_commits",
+     "args": {
+      "query": "ROCm fit_kpool_indices_to_aiter triton kernel",
+      "after": "2026-08-22"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1217,
+    "output_tokens": 51,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 3912
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c212",
+     "name": "search_commits",
+     "content": "bda81524e  2026-11-05  [ROCm][Kernel] Follow-ups to the gfx942 MLA Triton verify kernel (#65971)\ne440b75bb  2026-09-25  [ROCm] Bump torch 2.13, triton 3.8, torchaudio, torchvision (#50605)\nf81a414fa  2026-10-30  [Bugfix][ROCm] Use 64-bit row offsets in the Triton W4A16 GEMM (#63054)\naa81e6784  2026-11-04  [ROCm][Bugfix] Serve gfx942 MLA verify past 4 tokens with a Triton kernel (#62725)\nd2fb35f66  2026-09-30  [CI][ROCm] Drop the duplicate OAI Triton MoE run from FP8 MoE Kernels (#59237)\n2df122e65  2026-09-30  [ROCm][Perf][GLM-5.3-Flash] \"Fit kpool top-k indices to AITER\" with a single Triton kernel (#58008)\n1904ed940  2026-09-23  [Perf][ROCm][Attention] Narrow the Triton prefill-attention KV tile on RDNA3/RDNA4 (#58225)\nacc2ed2a5  2026-09-17  [ROCm][CI][The Rock 10] Fix (MI355) Quantized Models failure on The Rock 10 with Triton 3.8.x (#54849)\n2d40c0609  2026-10-23  [ROCm][Perf] Triton port of the fused GDN MTP decode kernel (#61855)\n2f1cba799  2026-08-28  [ROCm] remove VLLM_ROCM_USE_AITER_FP4_ASM_GEMM environment variable; make w4a4 use the preshuffle triton+asm by default (#53141)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c213",
+     "name": "submit",
+     "args": {
+      "pr_number": 58008,
+      "confidence": "high",
+      "reason": "Commit \"Fit kpool top-k indices to AITER\" with a single Triton kernel matches the report exactly. It was merged on 2026-09-30, after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1824,
+    "output_tokens": 83,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6126
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c213",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

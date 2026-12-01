@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:55683",
+ "backend": "qwen3-4b-lora-guard",
+ "answer": {
+  "pr_number": 55897,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: LoRA support for DeepSeek-V4 Flash Vision."
+ },
+ "failed": null,
+ "seconds": 8.56,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c136",
+     "name": "search_commits",
+     "args": {
+      "query": "LoRA deepseek flash vision",
+      "after": "2026-08-08"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 3493
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c136",
+     "name": "search_commits",
+     "content": "dd4c84107  2026-09-13  [LoRA] Add LoRA support for DeepSeek-V4 Flash Vision (#55897)\n27757dde0  2026-09-20  [DSV4.1] Add encoder cuda graph support for deepseek-v4.1-flash (#56625)\n097989299  2026-10-02  [Bugfix][Multimodal] Fix GLM-5.3-Flash vision tower crashes on image input (#59126)\n95c914442  2026-08-13  [LoRA][Gemma4] Support vision tower LoRA (#42662)\n864844651  2026-09-07  [XPU][LoRA] Support LoRA for DeepSeek V4 on XPU (#53689)\n7fc467825  2026-11-02  [Doc] Move the Ascend content of the recipes to vllm-ascend overlays (#65044)\n3ff10ddeb  2026-10-19  [Doc] Document DeepSeek-V4.1-Flash Dynamo sidecar serving / \u8bb0\u5f55 DeepSeek-V4.1-Flash Dynamo sidecar \u90e8\u7f72 (#62534)\nac7f3e11e  2026-09-29  [Bugfix] Profile maximum DeepSeek V4.1 vision features (#57898)\n702e1d718  2026-08-24  [LoRA] feat: Support LoRA for DeepSeek V4 (#53361)\n0eeae6a47  2026-11-03  [Perf][Model] DeepSeek V4/V4.1 Vision: encode a call's images in packed passes (#65030)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c137",
+     "name": "submit",
+     "args": {
+      "pr_number": 55897,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: LoRA support for DeepSeek-V4 Flash Vision."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1740,
+    "output_tokens": 60,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5053
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c137",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

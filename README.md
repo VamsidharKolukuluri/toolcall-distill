@@ -69,6 +69,31 @@ Regenerate with `toolcall-distill report`; every number comes from the committed
   214 uses). The fine-tuned one never does, although 76 of the 430 training targets are
   `show_commit` calls. The 1.5B student shows the same gap.
 
+### The loop is a symptom, not the cause
+
+The obvious fix for the loop is to stop it. I tested that on **60 reports that nothing had
+touched before** (the part of the train-period pool that was never sampled, in
+[`data/tasks/dev.jsonl`](data/tasks/dev.jsonl)), so the 120 test reports were not used to tune it.
+With `--repeat-guard`, a repeated identical call gets a reply telling the model to do something
+else or submit, in place of the same tool result.
+
+| on 60 dev reports, fine-tuned 4B | no guard | with guard |
+|---|---:|---:|
+| named the right fix | 40 (66.7%) | 41 (68.3%) |
+| gave an answer | 56 | 60 |
+| repeated calls | 132 | 106 |
+| seconds per report | 39.7 | 32.4 |
+
+- **It does not help**: +1 report (paired difference +1.7 points, CI [0.0, +5.0]). The dev
+  accuracy without the guard (66.7%) also confirms the test result (69.2%) on fresh reports.
+- **Why**: on 14 of the 15 dev reports where it loops, the fix was never in any tool result.
+  The first search missed, and the model has no working way to recover: it asks for the history
+  of a path it guessed, and when pushed off that it re-runs nearly the same search with a
+  path filter. Breaking the loop makes it give up sooner, not search better.
+- When the first search does surface the fix, it is right on 35 of 39 dev reports.
+- The guard is off by default and was not run on the test reports. A further 47 never-used
+  test-period reports are kept in `data/tasks/test2.jsonl` for whatever is tried next.
+
 ### Where the 1.5B student fails
 
 | on 120 test reports | student | teacher |
@@ -132,12 +157,11 @@ tools without any training, and it works differently from the student:
 
 ## What I would try next
 
-- Stop the repeat loop: refuse an identical call the second time, or decode with a repetition
-  penalty. It accounts for 23 of the 37 misses, so it is the largest single target. I have not
-  tried it, because tuning it on these 120 reports would spoil them as a test set.
-- Train on more and longer traces: the teacher solves most reports in two turns, so the data
-  under-represents recovery after a failed search (only 430 examples), and neither student
-  learned to open a commit before answering.
+- Teach recovery after a failed first search, which is where 23 of the 37 test misses are.
+  The teacher solves most reports in two turns, so the 430 examples under-represent it, and
+  neither student learned to open a commit before answering. More teacher traces on hard
+  reports, or weighting the long traces, is the next experiment; `dev.jsonl` and `test2.jsonl`
+  are there to run it cleanly.
 - Constrained decoding for the tool-call JSON (6 malformed calls remain on the 4B, 21 on the 1.5B).
 
 ## Known limits
@@ -157,7 +181,7 @@ tools without any training, and it works differently from the student:
 # fixtrace must be checked out next to this repository (it provides the tools, tasks and traces)
 git clone https://github.com/VamsidharKolukuluri/fixtrace.git
 git clone https://github.com/VamsidharKolukuluri/toolcall-distill.git && cd toolcall-distill
-uv sync && uv run pytest                 # 3 offline tests
+uv sync && uv run pytest                 # 4 offline tests
 # (set up fixtrace's vLLM history first: see its README)
 uv run toolcall-distill report           # re-score from committed traces
 uv run toolcall-distill data             # rebuild the training set from teacher traces

@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:51142",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 54849,
+  "confidence": "high",
+  "reason": "Commit subject is \"Fix (MI355) Quantized Models failure on The Rock 10 with Triton 3.8.x\", which is the MI355 failure the report is asking about."
+ },
+ "failed": null,
+ "seconds": 15.5,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c3",
+     "name": "search_commits",
+     "args": {
+      "query": "Quantization mi300 mi355 test group",
+      "after": "2026-07-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2312,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6584
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c3",
+     "name": "search_commits",
+     "content": "224b2f54f  2026-10-23  [ROCm][CI] Move NFS-affected MI300 test groups to MI355 (#62934)\n706791d51  2026-10-16  [CI][AMD] Move 17 test groups from MI300 to MI355 and test large DeepSeek/Nemotron evals on AITER (#61955)\naca582857  2026-10-20  [CI][ROCm] Mirror the Distributed Preload group on MI355 (#62646)\n88eb946cb  2026-08-21  [ROCm][CI] Stabilize MI355 FusedMoE test group (#53025)\n69d5c81fc  2026-09-29  [ROCm][CI] Mirror split kernel groups on MI355 and fix exposed tests (#58654)\nc4cfd7007  2026-09-23  [CI][ROCm] Add an MI355 Kimi-K3 unit test group (#58012)\ndd5c299fb  2026-07-06  [ROCm][Bugfix] Convert ModelOpt FP8 per-channel weights to e4m3fnuz on MI300/MI325 (#47201)\n9ac3b7c69  2026-09-24  [ROCm][CI] Mirror the DSv4-Flash disaggregated DP EP group on MI355 (#58558)\nc2ea9f1a5  2026-09-12  [Kernel][Perf][Quantization] Fix odd-row performance cliff in per-token-group quantization (#56478)\nacc2ed2a5  2026-09-17  [ROCm][CI][The Rock 10] Fix (MI355) Quantized Models failure on The Rock 10 with Triton 3.8.x (#54849)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c4",
+     "name": "submit",
+     "args": {
+      "pr_number": 54849,
+      "confidence": "high",
+      "reason": "Commit subject is \"Fix (MI355) Quantized Models failure on The Rock 10 with Triton 3.8.x\", which is the MI355 failure the report is asking about."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2889,
+    "output_tokens": 82,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8904
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c4",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

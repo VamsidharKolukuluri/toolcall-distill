@@ -1,0 +1,345 @@
+{
+ "task_id": "issue:52330",
+ "backend": "qwen3-4b-lora",
+ "answer": null,
+ "failed": null,
+ "seconds": 190.77,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c33",
+     "name": "search_commits",
+     "args": {
+      "query": "startup_omp_num_threads DP",
+      "after": "2026-07-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2080,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5906
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c33",
+     "name": "search_commits",
+     "content": "18aa245a9  2026-08-21  using existing uvicorn configuration for dp supervisor (#52473)\nea3115e30  2026-08-10  [CI] Stabilize DP supervisor lifecycle tests (#51557)\n5a763c364  2026-11-06  [BugFix][DP] Hash the parallel config before engine init for DP validation (#65792)\naa85ff7f1  2026-10-30  [Bugfix][Rust Frontend] Send the DP rendezvous in coordinated-DP INIT (#64449)\nd46cb9a6d  2026-10-19  [Bugfix][Weight Cache] Key non-MoE DP daemons as DP=1 like the engine (#60179)\n451689662  2026-10-06  [CI/Build] Warm the DP engines before measuring load balance in test_load (#60241)\n7ddb50788  2026-08-18  [Bugfix][DP] Don't assume the engines started when forwarding a wake (#51481)\n6d1909a1f  2026-10-22  [Bugfix][ROCm][DSv4.1] Gather Engram hashes across DP replicas in the AMD model (#63007)\na34fd6910  2026-08-20  [CI][Bugfix] Update distributed DP API server test path (#52939)\n9e1cd262c  2026-09-17  [Bugfix] Use DP index for dense DP weight updates and EC CPU region (#56950)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c34",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/utils/torch_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2574,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7657
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c34",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\n7871c62b6  2026-11-04  [ROCm][DSv4.1][Perf] Overlap the mHC gate projection with attention and FFN (#59802)\n3c01fae69  2026-11-02  [Perf] Skip custom-op dispatch for FlashInfer dense GEMMs in eager (#64417)\nb4a0830f6  2026-10-27  [Perf] Avoid redundant tensor operations during serialization (#62464)\nf81f0f250  2026-10-26  [Bugfix][CUDA Graph] Weak-ref nested outputs of captured graphs (#63427)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n78e2f7960  2026-10-26  [Perf][MRV2] Stage buffer contents by reference and copy straight into UVA (#63633)\ncd9aa5b5e  2026-10-26  [Bugfix][Platform] Keep PIN_MEMORY eager; avoid resolving platform during import vllm (#63601)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n6e6e86078  2026-10-12  [Bugfix][Platform] Don't resolve current_platform during import vllm (#60766)\n385d86a6c  2026-10-06  [Attention] Add UltraQuant 4-bit KV cache backend (FlyDSL D=256) (#57057)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\n7230dfea5  2026-09-29  [XPU] Preserve non-contiguous strides when pinning CPU tensors for UVA view (#54874)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nf2aad6aa7  2026-09-15  [MRV2] Buffer util simplifications (#56888)\nbbbd0a02c  2026-09-14  [Bugfix] Carry over queued work when materializing the dedicated stream (#56382)\n73fb19151  2026-09-10  [Fast Start] Support fp4 (#55465)\n6b15bea08  2026-09-08  [Refactor] Remove utils dead code (#53941)\nd1c15e589  2026-09-01  [C\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c35",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/utils/torch_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3574,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9630
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c35",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\n7871c62b6  2026-11-04  [ROCm][DSv4.1][Perf] Overlap the mHC gate projection with attention and FFN (#59802)\n3c01fae69  2026-11-02  [Perf] Skip custom-op dispatch for FlashInfer dense GEMMs in eager (#64417)\nb4a0830f6  2026-10-27  [Perf] Avoid redundant tensor operations during serialization (#62464)\nf81f0f250  2026-10-26  [Bugfix][CUDA Graph] Weak-ref nested outputs of captured graphs (#63427)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n78e2f7960  2026-10-26  [Perf][MRV2] Stage buffer contents by reference and copy straight into UVA (#63633)\ncd9aa5b5e  2026-10-26  [Bugfix][Platform] Keep PIN_MEMORY eager; avoid resolving platform during import vllm (#63601)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n6e6e86078  2026-10-12  [Bugfix][Platform] Don't resolve current_platform during import vllm (#60766)\n385d86a6c  2026-10-06  [Attention] Add UltraQuant 4-bit KV cache backend (FlyDSL D=256) (#57057)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\n7230dfea5  2026-09-29  [XPU] Preserve non-contiguous strides when pinning CPU tensors for UVA view (#54874)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nf2aad6aa7  2026-09-15  [MRV2] Buffer util simplifications (#56888)\nbbbd0a02c  2026-09-14  [Bugfix] Carry over queued work when materializing the dedicated stream (#56382)\n73fb19151  2026-09-10  [Fast Start] Support fp4 (#55465)\n6b15bea08  2026-09-08  [Refactor] Remove utils dead code (#53941)\nd1c15e589  2026-09-01  [C\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c36",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/utils/torch_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4574,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 12500
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c36",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\n7871c62b6  2026-11-04  [ROCm][DSv4.1][Perf] Overlap the mHC gate projection with attention and FFN (#59802)\n3c01fae69  2026-11-02  [Perf] Skip custom-op dispatch for FlashInfer dense GEMMs in eager (#64417)\nb4a0830f6  2026-10-27  [Perf] Avoid redundant tensor operations during serialization (#62464)\nf81f0f250  2026-10-26  [Bugfix][CUDA Graph] Weak-ref nested outputs of captured graphs (#63427)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n78e2f7960  2026-10-26  [Perf][MRV2] Stage buffer contents by reference and copy straight into UVA (#63633)\ncd9aa5b5e  2026-10-26  [Bugfix][Platform] Keep PIN_MEMORY eager; avoid resolving platform during import vllm (#63601)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n6e6e86078  2026-10-12  [Bugfix][Platform] Don't resolve current_platform during import vllm (#60766)\n385d86a6c  2026-10-06  [Attention] Add UltraQuant 4-bit KV cache backend (FlyDSL D=256) (#57057)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\n7230dfea5  2026-09-29  [XPU] Preserve non-contiguous strides when pinning CPU tensors for UVA view (#54874)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nf2aad6aa7  2026-09-15  [MRV2] Buffer util simplifications (#56888)\nbbbd0a02c  2026-09-14  [Bugfix] Carry over queued work when materializing the dedicated stream (#56382)\n73fb19151  2026-09-10  [Fast Start] Support fp4 (#55465)\n6b15bea08  2026-09-08  [Refactor] Remove utils dead code (#53941)\nd1c15e589  2026-09-01  [C\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c37",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/utils/torch_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 5574,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 15657
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c37",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\n7871c62b6  2026-11-04  [ROCm][DSv4.1][Perf] Overlap the mHC gate projection with attention and FFN (#59802)\n3c01fae69  2026-11-02  [Perf] Skip custom-op dispatch for FlashInfer dense GEMMs in eager (#64417)\nb4a0830f6  2026-10-27  [Perf] Avoid redundant tensor operations during serialization (#62464)\nf81f0f250  2026-10-26  [Bugfix][CUDA Graph] Weak-ref nested outputs of captured graphs (#63427)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n78e2f7960  2026-10-26  [Perf][MRV2] Stage buffer contents by reference and copy straight into UVA (#63633)\ncd9aa5b5e  2026-10-26  [Bugfix][Platform] Keep PIN_MEMORY eager; avoid resolving platform during import vllm (#63601)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n6e6e86078  2026-10-12  [Bugfix][Platform] Don't resolve current_platform during import vllm (#60766)\n385d86a6c  2026-10-06  [Attention] Add UltraQuant 4-bit KV cache backend (FlyDSL D=256) (#57057)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\n7230dfea5  2026-09-29  [XPU] Preserve non-contiguous strides when pinning CPU tensors for UVA view (#54874)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nf2aad6aa7  2026-09-15  [MRV2] Buffer util simplifications (#56888)\nbbbd0a02c  2026-09-14  [Bugfix] Carry over queued work when materializing the dedicated stream (#56382)\n73fb19151  2026-09-10  [Fast Start] Support fp4 (#55465)\n6b15bea08  2026-09-08  [Refactor] Remove utils dead code (#53941)\nd1c15e589  2026-09-01  [C\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c38",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/utils/torch_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 6574,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 18579
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c38",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\n7871c62b6  2026-11-04  [ROCm][DSv4.1][Perf] Overlap the mHC gate projection with attention and FFN (#59802)\n3c01fae69  2026-11-02  [Perf] Skip custom-op dispatch for FlashInfer dense GEMMs in eager (#64417)\nb4a0830f6  2026-10-27  [Perf] Avoid redundant tensor operations during serialization (#62464)\nf81f0f250  2026-10-26  [Bugfix][CUDA Graph] Weak-ref nested outputs of captured graphs (#63427)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n78e2f7960  2026-10-26  [Perf][MRV2] Stage buffer contents by reference and copy straight into UVA (#63633)\ncd9aa5b5e  2026-10-26  [Bugfix][Platform] Keep PIN_MEMORY eager; avoid resolving platform during import vllm (#63601)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n6e6e86078  2026-10-12  [Bugfix][Platform] Don't resolve current_platform during import vllm (#60766)\n385d86a6c  2026-10-06  [Attention] Add UltraQuant 4-bit KV cache backend (FlyDSL D=256) (#57057)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\n7230dfea5  2026-09-29  [XPU] Preserve non-contiguous strides when pinning CPU tensors for UVA view (#54874)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nf2aad6aa7  2026-09-15  [MRV2] Buffer util simplifications (#56888)\nbbbd0a02c  2026-09-14  [Bugfix] Carry over queued work when materializing the dedicated stream (#56382)\n73fb19151  2026-09-10  [Fast Start] Support fp4 (#55465)\n6b15bea08  2026-09-08  [Refactor] Remove utils dead code (#53941)\nd1c15e589  2026-09-01  [C\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c39",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/utils/torch_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7137,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 20101
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c39",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\n7871c62b6  2026-11-04  [ROCm][DSv4.1][Perf] Overlap the mHC gate projection with attention and FFN (#59802)\n3c01fae69  2026-11-02  [Perf] Skip custom-op dispatch for FlashInfer dense GEMMs in eager (#64417)\nb4a0830f6  2026-10-27  [Perf] Avoid redundant tensor operations during serialization (#62464)\nf81f0f250  2026-10-26  [Bugfix][CUDA Graph] Weak-ref nested outputs of captured graphs (#63427)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n78e2f7960  2026-10-26  [Perf][MRV2] Stage buffer contents by reference and copy straight into UVA (#63633)\ncd9aa5b5e  2026-10-26  [Bugfix][Platform] Keep PIN_MEMORY eager; avoid resolving platform during import vllm (#63601)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n6e6e86078  2026-10-12  [Bugfix][Platform] Don't resolve current_platform during import vllm (#60766)\n385d86a6c  2026-10-06  [Attention] Add UltraQuant 4-bit KV cache backend (FlyDSL D=256) (#57057)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\n7230dfea5  2026-09-29  [XPU] Preserve non-contiguous strides when pinning CPU tensors for UVA view (#54874)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nf2aad6aa7  2026-09-15  [MRV2] Buffer util simplifications (#56888)\nbbbd0a02c  2026-09-14  [Bugfix] Carry over queued work when materializing the dedicated stream (#56382)\n73fb19151  2026-09-10  [Fast Start] Support fp4 (#55465)\n6b15bea08  2026-09-08  [Refactor] Remove utils dead code (#53941)\nd1c15e589  2026-09-01  [C\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c40",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/utils/torch_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7187,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 20164
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c40",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\n7871c62b6  2026-11-04  [ROCm][DSv4.1][Perf] Overlap the mHC gate projection with attention and FFN (#59802)\n3c01fae69  2026-11-02  [Perf] Skip custom-op dispatch for FlashInfer dense GEMMs in eager (#64417)\nb4a0830f6  2026-10-27  [Perf] Avoid redundant tensor operations during serialization (#62464)\nf81f0f250  2026-10-26  [Bugfix][CUDA Graph] Weak-ref nested outputs of captured graphs (#63427)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n78e2f7960  2026-10-26  [Perf][MRV2] Stage buffer contents by reference and copy straight into UVA (#63633)\ncd9aa5b5e  2026-10-26  [Bugfix][Platform] Keep PIN_MEMORY eager; avoid resolving platform during import vllm (#63601)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n6e6e86078  2026-10-12  [Bugfix][Platform] Don't resolve current_platform during import vllm (#60766)\n385d86a6c  2026-10-06  [Attention] Add UltraQuant 4-bit KV cache backend (FlyDSL D=256) (#57057)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\n7230dfea5  2026-09-29  [XPU] Preserve non-contiguous strides when pinning CPU tensors for UVA view (#54874)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nf2aad6aa7  2026-09-15  [MRV2] Buffer util simplifications (#56888)\nbbbd0a02c  2026-09-14  [Bugfix] Carry over queued work when materializing the dedicated stream (#56382)\n73fb19151  2026-09-10  [Fast Start] Support fp4 (#55465)\n6b15bea08  2026-09-08  [Refactor] Remove utils dead code (#53941)\nd1c15e589  2026-09-01  [C\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c41",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/utils/torch_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7237,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 20241
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c41",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\n7871c62b6  2026-11-04  [ROCm][DSv4.1][Perf] Overlap the mHC gate projection with attention and FFN (#59802)\n3c01fae69  2026-11-02  [Perf] Skip custom-op dispatch for FlashInfer dense GEMMs in eager (#64417)\nb4a0830f6  2026-10-27  [Perf] Avoid redundant tensor operations during serialization (#62464)\nf81f0f250  2026-10-26  [Bugfix][CUDA Graph] Weak-ref nested outputs of captured graphs (#63427)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n78e2f7960  2026-10-26  [Perf][MRV2] Stage buffer contents by reference and copy straight into UVA (#63633)\ncd9aa5b5e  2026-10-26  [Bugfix][Platform] Keep PIN_MEMORY eager; avoid resolving platform during import vllm (#63601)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n6e6e86078  2026-10-12  [Bugfix][Platform] Don't resolve current_platform during import vllm (#60766)\n385d86a6c  2026-10-06  [Attention] Add UltraQuant 4-bit KV cache backend (FlyDSL D=256) (#57057)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\n7230dfea5  2026-09-29  [XPU] Preserve non-contiguous strides when pinning CPU tensors for UVA view (#54874)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nf2aad6aa7  2026-09-15  [MRV2] Buffer util simplifications (#56888)\nbbbd0a02c  2026-09-14  [Bugfix] Carry over queued work when materializing the dedicated stream (#56382)\n73fb19151  2026-09-10  [Fast Start] Support fp4 (#55465)\n6b15bea08  2026-09-08  [Refactor] Remove utils dead code (#53941)\nd1c15e589  2026-09-01  [C\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c42",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/utils/torch_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7287,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 19574
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c42",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\n7871c62b6  2026-11-04  [ROCm][DSv4.1][Perf] Overlap the mHC gate projection with attention and FFN (#59802)\n3c01fae69  2026-11-02  [Perf] Skip custom-op dispatch for FlashInfer dense GEMMs in eager (#64417)\nb4a0830f6  2026-10-27  [Perf] Avoid redundant tensor operations during serialization (#62464)\nf81f0f250  2026-10-26  [Bugfix][CUDA Graph] Weak-ref nested outputs of captured graphs (#63427)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n78e2f7960  2026-10-26  [Perf][MRV2] Stage buffer contents by reference and copy straight into UVA (#63633)\ncd9aa5b5e  2026-10-26  [Bugfix][Platform] Keep PIN_MEMORY eager; avoid resolving platform during import vllm (#63601)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n6e6e86078  2026-10-12  [Bugfix][Platform] Don't resolve current_platform during import vllm (#60766)\n385d86a6c  2026-10-06  [Attention] Add UltraQuant 4-bit KV cache backend (FlyDSL D=256) (#57057)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\n7230dfea5  2026-09-29  [XPU] Preserve non-contiguous strides when pinning CPU tensors for UVA view (#54874)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nf2aad6aa7  2026-09-15  [MRV2] Buffer util simplifications (#56888)\nbbbd0a02c  2026-09-14  [Bugfix] Carry over queued work when materializing the dedicated stream (#56382)\n73fb19151  2026-09-10  [Fast Start] Support fp4 (#55465)\n6b15bea08  2026-09-08  [Refactor] Remove utils dead code (#53941)\nd1c15e589  2026-09-01  [C\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c43",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/utils/torch_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7337,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 19971
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c43",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\n7871c62b6  2026-11-04  [ROCm][DSv4.1][Perf] Overlap the mHC gate projection with attention and FFN (#59802)\n3c01fae69  2026-11-02  [Perf] Skip custom-op dispatch for FlashInfer dense GEMMs in eager (#64417)\nb4a0830f6  2026-10-27  [Perf] Avoid redundant tensor operations during serialization (#62464)\nf81f0f250  2026-10-26  [Bugfix][CUDA Graph] Weak-ref nested outputs of captured graphs (#63427)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n78e2f7960  2026-10-26  [Perf][MRV2] Stage buffer contents by reference and copy straight into UVA (#63633)\ncd9aa5b5e  2026-10-26  [Bugfix][Platform] Keep PIN_MEMORY eager; avoid resolving platform during import vllm (#63601)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n6e6e86078  2026-10-12  [Bugfix][Platform] Don't resolve current_platform during import vllm (#60766)\n385d86a6c  2026-10-06  [Attention] Add UltraQuant 4-bit KV cache backend (FlyDSL D=256) (#57057)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\n7230dfea5  2026-09-29  [XPU] Preserve non-contiguous strides when pinning CPU tensors for UVA view (#54874)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nf2aad6aa7  2026-09-15  [MRV2] Buffer util simplifications (#56888)\nbbbd0a02c  2026-09-14  [Bugfix] Carry over queued work when materializing the dedicated stream (#56382)\n73fb19151  2026-09-10  [Fast Start] Support fp4 (#55465)\n6b15bea08  2026-09-08  [Refactor] Remove utils dead code (#53941)\nd1c15e589  2026-09-01  [C\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c44",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/utils/torch_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7408,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 20525
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c44",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\n7871c62b6  2026-11-04  [ROCm][DSv4.1][Perf] Overlap the mHC gate projection with attention and FFN (#59802)\n3c01fae69  2026-11-02  [Perf] Skip custom-op dispatch for FlashInfer dense GEMMs in eager (#64417)\nb4a0830f6  2026-10-27  [Perf] Avoid redundant tensor operations during serialization (#62464)\nf81f0f250  2026-10-26  [Bugfix][CUDA Graph] Weak-ref nested outputs of captured graphs (#63427)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n78e2f7960  2026-10-26  [Perf][MRV2] Stage buffer contents by reference and copy straight into UVA (#63633)\ncd9aa5b5e  2026-10-26  [Bugfix][Platform] Keep PIN_MEMORY eager; avoid resolving platform during import vllm (#63601)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n6e6e86078  2026-10-12  [Bugfix][Platform] Don't resolve current_platform during import vllm (#60766)\n385d86a6c  2026-10-06  [Attention] Add UltraQuant 4-bit KV cache backend (FlyDSL D=256) (#57057)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\n7230dfea5  2026-09-29  [XPU] Preserve non-contiguous strides when pinning CPU tensors for UVA view (#54874)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nf2aad6aa7  2026-09-15  [MRV2] Buffer util simplifications (#56888)\nbbbd0a02c  2026-09-14  [Bugfix] Carry over queued work when materializing the dedicated stream (#56382)\n73fb19151  2026-09-10  [Fast Start] Support fp4 (#55465)\n6b15bea08  2026-09-08  [Refactor] Remove utils dead code (#53941)\nd1c15e589  2026-09-01  [C\n... (truncated)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:52767",
+ "backend": "qwen3-4b-lora-guard",
+ "answer": {
+  "pr_number": 50595,
+  "confidence": "high",
+  "reason": "Commit \"Mask request stop tokens in xgrammar until grammar terminates\" merged 2026-08-13, which is the day after the report was filed. It stops the grammar from receiving stop tokens after termination, which is the exact failure the report describes."
+ },
+ "failed": null,
+ "seconds": 13.96,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c56",
+     "name": "search_commits",
+     "args": {
+      "query": "grammar matcher stop token speculative decode structural tag",
+      "after": "2026-07-19"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2019,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5666
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c56",
+     "name": "search_commits",
+     "content": "e6b2a8ad5  2026-08-13  [Bugfix][Structured Output] Mask request stop tokens in xgrammar until grammar terminates (#50595)\n05f0a8001  2026-08-10  [Bugfix][Structured Output] Mask request stop tokens in xgrammar until grammar terminates (#49227)\n818f70c29  2026-10-13  [Bugfix] Mask special added tokens in xgrammar JSON, regex and EBNF grammars (#60749)\n12f64b39d  2026-08-18  [Bugfix][Structured Output] Stop XGrammar token batches at termination (#52805)\nac9126e58  2026-10-01  [Rust Frontend] Snapshot structural-tag grammars as readable outlines (#59393)\n39e276eae  2026-08-31  [Structured Output] Let terminal grammars stop under min_tokens (II) (#54218)\n405276b8f  2026-10-27  [Rust Frontend] Detect Lark grammars like the Python engine (#63709)\nc23ca06b6  2026-10-08  [Bugfix][Structured Output] Feed the token that implicitly ends reasoning to the grammar (#59627)\nc55e15a44  2026-09-09  [Structured Output] Keep invalid structured-output requests from stopping the engine (#51450)\n0416dab27  2026-07-23  [Bugfix][Structured Output][Spec Decode] Advance grammar across reasoning boundary (#44993)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c57",
+     "name": "submit",
+     "args": {
+      "pr_number": 50595,
+      "confidence": "high",
+      "reason": "Commit \"Mask request stop tokens in xgrammar until grammar terminates\" merged 2026-08-13, which is the day after the report was filed. It stops the grammar from receiving stop tokens after termination, which is the exact failure the report describes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2516,
+    "output_tokens": 94,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8287
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c57",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

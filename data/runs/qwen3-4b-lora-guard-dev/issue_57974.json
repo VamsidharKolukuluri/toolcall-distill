@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:57974",
+ "backend": "qwen3-4b-lora-guard",
+ "answer": {
+  "pr_number": 57988,
+  "confidence": "high",
+  "reason": "Commit 7833ff25d, \"Release prompt_embeds tensor when its InputBatch slot is freed\", merged 2026-09-25, matches the report exactly."
+ },
+ "failed": null,
+ "seconds": 12.32,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c192",
+     "name": "search_commits",
+     "args": {
+      "query": "InputBatch prompt_embeds stale prompt embedding",
+      "after": "2026-08-22"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1978,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5184
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c192",
+     "name": "search_commits",
+     "content": "7833ff25d  2026-09-25  Release prompt_embeds tensor when its InputBatch slot is freed (#57988)\nfba47397f  2026-09-27  [Bugfix] V1: clear stale allowed_token_ids mask in InputBatch.condense (#43931)\n323a29d8f  2026-09-16  [Bugfix] Unreadable `prompt_embeds` payload should be a 400, not a 500 (#55451)\n92dc3dd39  2026-10-16  [Bugfix] Honor OPT token embedding width for prompt embeddings (#61736)\n8ec00ec2b  2026-09-21  [Tests] Release HF embedding weights after prompt extraction (#57868)\nd8e6fbe46  2026-10-29  [Bugfix] Consume prompt embedding sentinel IDs before model execution (#64367)\n5abf85d27  2026-09-22  [Bugfix][Frontend] Validate mixed prompt embedding mask lengths (#57006)\n0cf266a46  2026-09-13  [Pooling] Support prompt embeddings in MRV2 decoder pooling (#56639)\n974cb6515  2026-09-25  [Bugfix] V1: fix allowed_token_ids_mask aliasing in InputBatch.swap_states (#48419)\nb2e178eaa  2026-10-23  [Bugfix] Skip prompt_embeds passthrough items in set_active_mm_loras (#63190)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c193",
+     "name": "submit",
+     "args": {
+      "pr_number": 57988,
+      "confidence": "high",
+      "reason": "Commit 7833ff25d, \"Release prompt_embeds tensor when its InputBatch slot is freed\", merged 2026-09-25, matches the report exactly."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2464,
+    "output_tokens": 81,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7120
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c193",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

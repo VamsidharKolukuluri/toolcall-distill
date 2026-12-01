@@ -61,3 +61,41 @@ def test_parse_tool_calls_accepts_valid_and_counts_malformed():
     assert parse_tool_calls("I think it is PR 200.") == ([], 0)
     two = ok + '\n<tool_call>{"name": "find_files", "arguments": "{\\"pattern\\": \\"x\\"}"}</tool_call>'
     assert [c["name"] for c in parse_tool_calls(two)[0]] == ["search_commits", "find_files"]
+
+
+class _Tok:
+    def apply_chat_template(self, messages, **_):
+        return [0] * len(messages)
+
+    def encode(self, text):
+        return text.split()
+
+
+def _backend(monkeypatch, outputs, guard):
+    import mlx_lm
+
+    from toolcall_distill.mlx_backend import MLXBackend
+
+    it = iter(outputs)
+    monkeypatch.setattr(mlx_lm, "generate", lambda *a, **k: next(it))
+    b = MLXBackend.__new__(MLXBackend)  # skip loading a model
+    b.model, b.tokenizer, b.name, b._n, b._idle = None, _Tok(), "stub", 0, 0
+    b.repeat_guard, b._seen, b._repeats = guard, set(), set()
+    return b
+
+
+def test_repeat_guard_replaces_what_the_model_reads_for_a_repeated_call(monkeypatch):
+    from toolcall_distill.mlx_backend import REPEATED
+
+    call = '<tool_call>\n{"name": "file_history", "arguments": {"path": "a.py"}}\n</tool_call>'
+    for guard in (True, False):
+        b = _backend(monkeypatch, [call, call, call], guard)
+        b.start("sys", [], "report")
+        first = b.step([], None)
+        second = b.step([{"id": first.calls[0].id, "name": "file_history", "content": "none"}], None)
+        assert first.usage["repeated_calls"] == 0 and second.usage["repeated_calls"] == 1
+        b.step([{"id": second.calls[0].id, "name": "file_history", "content": "none"}], None)
+        seen = [m["content"] for m in b._messages if m["role"] == "tool"]
+        assert seen == (["none", REPEATED] if guard else ["none", "none"])
+    b.start("sys", [], "next report")
+    assert not b._seen and not b._repeats, "state is per task"
