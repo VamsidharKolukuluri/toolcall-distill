@@ -42,3 +42,24 @@ well-formed tool call, turns and seconds per report on an M3 Pro, adapter size.
   base model writing prose for all 12 turns and never calling a tool (about 55 s per report). Local
   runs now stop after 3 consecutive turns with no well-formed tool call and count as wrong. The
   rule applies to every local model, fine-tuned or not.
+
+## Second student: Qwen3-4B (written 2026-12-01, before it was trained)
+
+**Why.** The untuned 4B model scored 45.8% on the test reports: right 75% of the time when it
+answered, but with no answer on 47 of 120. The question is whether the same teacher traces fix
+the unfinished runs without teaching it the 1.5B student's habit of answering after one search.
+
+**Settings, fixed in advance.** `mlx-community/Qwen3-4B-Instruct-2507-4bit`, the same 430 train
+and 54 validation examples (all fit the 4000-token limit under this model's chat template), and
+the same settings as the first student: LoRA on the last 16 layers, 400 iterations, batch 1,
+learning rate 1e-4, max sequence 4096, seed 0. One training run; the final adapter is the one
+evaluated, whatever the validation curve looks like. A mechanical failure (out of memory) may be
+fixed by lowering the number of layers, and that is recorded here.
+
+**Evaluation.** Unchanged: the same 120 test reports, tools, clipping, 12-turn limit and
+give-up rule.
+
+**Decision rules.** The same two: fine-tuning "works" if fine-tuned 4B minus untuned 4B has a
+paired-bootstrap 95% CI above 0, and the model is "useful" only if it beats BM25 top-1 with a CI
+above 0. Caveat stated in advance: the untuned 4B's test result was seen before this was
+written, and it motivated the experiment. No test report is used for training.
