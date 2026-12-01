@@ -80,7 +80,7 @@ def _backend(monkeypatch, outputs, guard):
     monkeypatch.setattr(mlx_lm, "generate", lambda *a, **k: next(it))
     b = MLXBackend.__new__(MLXBackend)  # skip loading a model
     b.model, b.tokenizer, b.name, b._n, b._idle = None, _Tok(), "stub", 0, 0
-    b.repeat_guard, b._seen, b._repeats = guard, set(), set()
+    b.repeat_guard, b._seen, b._repeats, b.max_prompt_tokens = guard, set(), set(), 7500
     return b
 
 
@@ -99,3 +99,13 @@ def test_repeat_guard_replaces_what_the_model_reads_for_a_repeated_call(monkeypa
         assert seen == (["none", REPEATED] if guard else ["none", "none"])
     b.start("sys", [], "next report")
     assert not b._seen and not b._repeats, "state is per task"
+
+
+def test_oldest_tool_results_are_blanked_first_until_the_example_fits():
+    msgs = [{"role": "user", "content": "u"}, {"role": "tool", "content": "a" * 50},
+            {"role": "assistant", "content": ""}, {"role": "tool", "content": "b" * 50}]
+    size = lambda ms: sum(len(m["content"]) for m in ms)  # noqa: E731
+    out = D.omit_oldest_results(msgs, lambda ms: size(ms) > 70)
+    assert [m["content"] for m in out][1::2] == [D.OMITTED, "b" * 50]
+    assert msgs[1]["content"] == "a" * 50, "the input is not modified"
+    assert D.omit_oldest_results(msgs, lambda ms: False) == msgs

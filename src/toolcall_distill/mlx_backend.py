@@ -10,7 +10,7 @@ from typing import Any
 from fixtrace.agent import ToolCall, Turn
 from fixtrace.env import TOOLS
 
-from .data import assistant_message, oai_tools, tool_messages
+from .data import assistant_message, oai_tools, omit_oldest_results, tool_messages
 
 TOOL_CALL = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.DOTALL)
 MAX_NEW_TOKENS = 320
@@ -49,7 +49,7 @@ class MLXBackend:
     """Greedy decoding with a local model. One instance is reused across tasks."""
 
     def __init__(self, model_id: str, adapter: str | None = None, name: str | None = None,
-                 repeat_guard: bool = False) -> None:
+                 repeat_guard: bool = False, max_prompt_tokens: int = MAX_PROMPT_TOKENS) -> None:
         from mlx_lm import load
 
         self.model, self.tokenizer = load(model_id, adapter_path=adapter)
@@ -58,6 +58,7 @@ class MLXBackend:
         self._n = 0
         self._idle = 0
         self.repeat_guard = repeat_guard
+        self.max_prompt_tokens = max_prompt_tokens
         self._seen: set[str] = set()
         self._repeats: set[str] = set()  # ids of calls that repeat an earlier one in this task
 
@@ -72,15 +73,13 @@ class MLXBackend:
         return list(ids if isinstance(ids, list) else ids["input_ids"])
 
     def _prompt(self) -> list[int]:
-        ids = self._render()
         # A long conversation can outgrow the window: blank the oldest tool results first.
-        i = 0
-        while len(ids) > MAX_PROMPT_TOKENS and i < len(self._messages):
-            if self._messages[i]["role"] == "tool" and self._messages[i]["content"] != "(omitted)":
-                self._messages[i] = {**self._messages[i], "content": "(omitted)"}
-                ids = self._render()
-            i += 1
-        return ids
+        def too_long(messages: list[dict[str, Any]]) -> bool:
+            self._messages = messages
+            return len(self._render()) > self.max_prompt_tokens
+
+        self._messages = omit_oldest_results(self._messages, too_long)
+        return self._render()
 
     def step(self, results: list[dict[str, str]], note: str | None) -> Turn:
         from mlx_lm import generate

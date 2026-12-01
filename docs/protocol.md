@@ -75,3 +75,27 @@ reads for a repeated identical call with a fixed message. The plan was to freeze
 then run it on the test reports. On dev it made no difference (40 → 41 of 60), so I decided
 after seeing that not to spend a test run on it; `test2.jsonl` is still unused.
 
+
+## Third run: keep the long examples (written 2026-12-01, before it was trained)
+
+**Why.** The first dataset dropped every example over 4000 tokens: 71 of 501 training examples.
+Those are the late turns of long traces, which is where the teacher recovers from a missed
+search. 22 of the 167 training reports lost even their final `submit`, so the student never saw
+how a long run ends. The 4B student's misses are mostly reports where the first search missed.
+
+**The one change.** An example that is too long has its oldest tool results replaced by
+`(omitted)` until it fits, in place of being dropped (`data/sft2`: 501 train, 57 validation
+examples, none dropped). The same rule is applied at inference at the same limit
+(`--max-prompt-tokens 4000`; it was 7500), so a long run looks the same in training and in use.
+
+**Settings, fixed in advance.** Qwen3-4B, LoRA on the last 16 layers, batch 1, learning rate
+1e-4, max sequence 4096, seed 0, and 500 iterations so that the run is still about one pass
+over the data (the first runs were 400 iterations over 430 examples). One run; the final adapter
+is the one evaluated. No repeat guard.
+
+**Decision rules.**
+1. Dev first (60 reports, `data/tasks/dev.jsonl`; the current adapter gets 40). If the new
+   adapter gets fewer than 43, stop: report the dev numbers and do not run it on test reports.
+2. Otherwise run both adapters on `test2.jsonl` (47 reports, never used) and the new one on the
+   original 120. The new adapter is "better" if new minus old on all 167 test-period reports has
+   a paired-bootstrap 95% CI above 0. The 47 fresh reports are also reported on their own.

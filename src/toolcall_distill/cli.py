@@ -36,7 +36,8 @@ def _tasks(split: str):
 
 
 @app.command()
-def data(teacher: str = TEACHER_RUN, student: str = "mlx-community/Qwen2.5-1.5B-Instruct-4bit") -> None:
+def data(teacher: str = TEACHER_RUN, student: str = "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+         out: str = "sft", omit_to_fit: bool = False) -> None:
     """Build train/valid examples from the teacher's correct traces on the train split."""
     traces = evals.read_traces(FIXTRACE / "data" / "runs" / f"{teacher}-train")
     tasks = {t.id: t for t in _tasks("train")}
@@ -48,20 +49,21 @@ def data(teacher: str = TEACHER_RUN, student: str = "mlx-community/Qwen2.5-1.5B-
         ids = tok.apply_chat_template(ex["messages"], tools=ex["tools"])
         return len(ids if isinstance(ids, list) else ids["input_ids"])
 
-    stats = D.build_dataset(traces, tasks, DATA / "sft", n_tokens=n_tokens)
+    stats = D.build_dataset(traces, tasks, DATA / out, n_tokens=n_tokens, omit_to_fit=omit_to_fit)
     stats["teacher"] = teacher
     stats["limits"] = {"body_chars": D.BODY_CHARS, "result_chars": D.RESULT_CHARS}
-    (DATA / "sft" / "stats.json").write_text(json.dumps(stats, indent=1))
+    (DATA / out / "stats.json").write_text(json.dumps(stats, indent=1))
     typer.echo(json.dumps(stats))
 
 
 @app.command()
 def train(model: str = "mlx-community/Qwen2.5-1.5B-Instruct-4bit", name: str = "qwen1.5b-lora",
-          iters: int = 400, layers: int = 16, lr: float = 1e-4, max_seq: int = 4096) -> None:
+          iters: int = 400, layers: int = 16, lr: float = 1e-4, max_seq: int = 4096,
+          dataset: str = "sft") -> None:
     """LoRA fine-tune with mlx-lm; the loss covers only the assistant's tool calls."""
     out = DATA / "adapters" / name
     out.mkdir(parents=True, exist_ok=True)
-    cmd = [sys.executable, "-m", "mlx_lm", "lora", "--model", model, "--train", "--data", str(DATA / "sft"),
+    cmd = [sys.executable, "-m", "mlx_lm", "lora", "--model", model, "--train", "--data", str(DATA / dataset),
            "--adapter-path", str(out), "--iters", str(iters), "--batch-size", "1",
            "--num-layers", str(layers),
            "--learning-rate", str(lr), "--max-seq-length", str(max_seq), "--mask-prompt",
@@ -78,12 +80,13 @@ def train(model: str = "mlx-community/Qwen2.5-1.5B-Instruct-4bit", name: str = "
 
 @app.command("eval")
 def eval_(model: str = "mlx-community/Qwen2.5-1.5B-Instruct-4bit", adapter: str = "", name: str = "",
-          split: str = "test", limit: int = 0, repeat_guard: bool = False) -> None:
+          split: str = "test", limit: int = 0, repeat_guard: bool = False,
+          max_prompt_tokens: int = 7500) -> None:
     """Run a local model as the agent, with the real tools, and save its traces."""
     from .mlx_backend import MLXBackend
 
     backend = MLXBackend(model, str(DATA / "adapters" / adapter) if adapter else None, name or None,
-                         repeat_guard=repeat_guard)
+                         repeat_guard=repeat_guard, max_prompt_tokens=max_prompt_tokens)
     h = _history()
     todo = _tasks(split)
     todo = todo[:limit] if limit else todo

@@ -22,6 +22,7 @@ from fixtrace.tasks import Task
 BODY_CHARS = 3000
 RESULT_CHARS = 2000
 MAX_TURNS = 12
+OMITTED = "(omitted)"
 
 
 def oai_tools() -> list[dict[str, Any]]:
@@ -60,13 +61,30 @@ def trace_to_examples(trace: dict[str, Any], task: Task) -> list[dict[str, Any]]
     return examples
 
 
+def omit_oldest_results(messages: list[dict[str, Any]], too_long) -> list[dict[str, Any]]:
+    """Blank tool results, oldest first, until `too_long(messages)` is false or none are left.
+
+    The same rule is used on a training example and on a live conversation, so a long run looks
+    the same to the model in both.
+    """
+    messages = list(messages)
+    for i, m in enumerate(messages):
+        if not too_long(messages):
+            break
+        if m["role"] == "tool" and m["content"] != OMITTED:
+            messages[i] = {**m, "content": OMITTED}
+    return messages
+
+
 def build_dataset(traces: dict[str, dict[str, Any]], tasks: dict[str, Task], out_dir: Path,
                   valid_fraction: float = 0.1, seed: int = 0, n_tokens=None,
-                  max_tokens: int = 4000) -> dict[str, Any]:
+                  max_tokens: int = 4000, omit_to_fit: bool = False) -> dict[str, Any]:
     """Write train.jsonl / valid.jsonl, split by task so no report is in both.
 
     `n_tokens(example)` counts tokens; examples above `max_tokens` are dropped, because the
-    trainer would otherwise cut the end of the sequence, which is the target.
+    trainer would otherwise cut the end of the sequence, which is the target. With
+    `omit_to_fit`, an example that is too long first has its oldest tool results blanked, and
+    is dropped only if that is not enough.
     """
     good = sorted(i for i, t in traces.items()
                   if i in tasks and (t.get("answer") or {}).get("pr_number") == tasks[i].gold_pr)
@@ -78,9 +96,17 @@ def build_dataset(traces: dict[str, dict[str, Any]], tasks: dict[str, Task], out
     stats: dict[str, Any] = {"teacher_traces": len(traces), "teacher_correct": len(good)}
     for name, ids in parts.items():
         rows = [ex for i in ids for ex in trace_to_examples(traces[i], tasks[i])]
+        fitted = 0
+        if omit_to_fit and n_tokens is not None:
+            for ex in rows:
+                if n_tokens(ex) > max_tokens:
+                    ex["messages"] = omit_oldest_results(
+                        ex["messages"], lambda ms, ex=ex: n_tokens({**ex, "messages": ms}) > max_tokens)
+                    fitted += n_tokens(ex) <= max_tokens
         kept = [ex for ex in rows if n_tokens is None or n_tokens(ex) <= max_tokens]
         dropped, rows = len(rows) - len(kept), kept
         rng.shuffle(rows)
         (out_dir / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-        stats[name] = {"tasks": len(ids), "examples": len(rows), "dropped_too_long": dropped}
+        stats[name] = {"tasks": len(ids), "examples": len(rows), "dropped_too_long": dropped,
+                       "fitted_by_omitting_results": fitted}
     return stats
