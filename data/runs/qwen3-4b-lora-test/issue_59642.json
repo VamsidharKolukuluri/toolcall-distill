@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:59642",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 65428,
+  "confidence": "high",
+  "reason": "Commit 70eaf457c, \"[Bugfix][CI] Keep the chat template on NixlConnector PD + SD acceptance prompts\", was merged 2026-11-03, after the report. It keeps the chat template on NixlConnector's PD and SD acceptance prompts, which is the exact fix the report asks for."
+ },
+ "failed": null,
+ "seconds": 15.09,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c29",
+     "name": "search_commits",
+     "args": {
+      "query": "NixlConnector MTP acceptance rate 0.000",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2071,
+    "output_tokens": 52,
+    "malformed_calls": 0,
+    "gen_ms": 5974
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c29",
+     "name": "search_commits",
+     "content": "70eaf457c  2026-11-03  [Bugfix][CI] Keep the chat template on NixlConnector PD + SD acceptance prompts (#65428)\n4a0b90a7b  2026-11-04  [CI] Shard Spec Decode AL MTP automatically and split its Gemma4 test by dataset (#64561)\n038cb14bd  2026-09-19  [CI][Bugfix] Correct the Laguna DFlash acceptance-length reference (#57647)\ne90b608c4  2026-09-01  [CI] Split nightly MTP acceptance tests (#52353)\nd3a323093  2026-11-04  [Bugfix] Fix DFlash draft acceptance of 0 with FULL CUDA graphs (#64059)\nff305934f  2026-10-13  [Tests][Mamba] Wait for accepted counts in fake MTP proposer (#61342)\ne52407ef4  2026-09-02  [ROCm][CI] Add MTP and other spec-decode acceptance coverage (#53399)\n44e70e086  2026-11-03  [Spec Decode] Support XPress + Acceptance Estimator (#65175)\nf81eb4193  2026-09-02  [Bugfix] `adjust_dcp_kv_cache_interleave_size` for NixlConnector only (#54803)\ndb7a24c23  2026-09-17  [Perf] Add fused DFlash2 grouped convolution (#55960)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c30",
+     "name": "submit",
+     "args": {
+      "pr_number": 65428,
+      "confidence": "high",
+      "reason": "Commit 70eaf457c, \"[Bugfix][CI] Keep the chat template on NixlConnector PD + SD acceptance prompts\", was merged 2026-11-03, after the report. It keeps the chat template on NixlConnector's PD and SD acceptance prompts, which is the exact fix the report asks for."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2568,
+    "output_tokens": 116,
+    "malformed_calls": 0,
+    "gen_ms": 9109
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c30",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

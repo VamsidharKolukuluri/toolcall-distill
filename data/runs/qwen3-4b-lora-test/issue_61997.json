@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:61997",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 62046,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][Sampler] Carry the boundary tie count across blocks in the split top-p mask kernel\" was merged after the report was filed. It changes the split top-p mask kernel, which is the one the report points to."
+ },
+ "failed": null,
+ "seconds": 13.86,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c313",
+     "name": "search_commits",
+     "args": {
+      "query": "topp mask restart tie count overflow",
+      "after": "2026-09-17"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2250,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "gen_ms": 5828
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c313",
+     "name": "search_commits",
+     "content": "ce49c47cb  2026-10-17  [Bugfix][Sampler] Carry the boundary tie count across blocks in the split top-p mask kernel (#62046)\n148426693  2026-10-12  [Perf] Improve `_topk_topp_kernel()` for masked logits (#61213)\n7900d2eab  2026-10-12  [Test] Accept tied tokens at the k-th value in the Triton top-k test (#60726)\n852989f58  2026-10-19  [Bugfix][Sampler] Fix split top-p masking every token for huge logits (thinking_token_budget + spec decode emits token 0) (#58231)\n69d27bf80  2026-11-04  [Fast Start] Support ModelOpt CUTLASS block FP8 cache restarts (#64119)\n625d2d74e  2026-11-04  [Feature][Quantization] Support AWQ/GPTQ Marlin cache restarts (#64182)\n39a7f9bf5  2026-11-03  [Fast Start] Support ModelOpt CUTLASS FP8 weight-cache restarts (#63754)\n33a73daf1  2026-10-26  [2/N][Bugfix] Make persistent TopK exact on candidate overflow (#62936)\n612e92801  2026-10-20  [Bugfix] Make cooperative TopK exact on candidate overflow (#59645)\n9a0f9b45d  2026-10-29  [Bugfix][Pooling] Skip weight tying for omitted LM heads (#64019)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c314",
+     "name": "submit",
+     "args": {
+      "pr_number": 62046,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][Sampler] Carry the boundary tie count across blocks in the split top-p mask kernel\" was merged after the report was filed. It changes the split top-p mask kernel, which is the one the report points to."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2757,
+    "output_tokens": 87,
+    "malformed_calls": 0,
+    "gen_ms": 8012
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c314",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

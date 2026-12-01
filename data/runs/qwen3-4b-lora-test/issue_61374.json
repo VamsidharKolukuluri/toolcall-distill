@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:61374",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 62133,
+  "confidence": "high",
+  "reason": "Commit #62133, \"Fix OAI Triton MXFP4 on SM110\", was merged after the report was filed. It is the only one that matches the report exactly: the failure on Jetson AGX Thor (SM110) for MXFP4. I did not open the diff."
+ },
+ "failed": null,
+ "seconds": 14.38,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c283",
+     "name": "search_commits",
+     "args": {
+      "query": "gpt-oss MXFP4 MoE backend",
+      "after": "2026-09-14"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2213,
+    "output_tokens": 48,
+    "malformed_calls": 0,
+    "gen_ms": 5866
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c283",
+     "name": "search_commits",
+     "content": "97b6a67d9  2026-10-23  [Quantization] Honor MoE activation override for Humming MXFP4 (#62751)\n3e267bae7  2026-09-16  [ROCm] triton+triton_kernels 3.8 mxfp4 MoE support (gpt-oss + DeepSeek-V4) (#55934)\nc03d46c7a  2026-11-05  [Bugfix][LoRA] Align GPT-OSS MXFP4 LoRA TP shards with base weights (#65825)\n40c86ae1c  2026-10-06  [Kernel] Enable OAI Triton MXFP4 MoE on SM12x (#58877)\nf03b704da  2026-10-27  [Bugfix][Kernel] Fix OAI Triton MXFP4 MoE on SM110 (#62133)\n2308b6f00  2026-10-14  [Perf][MoE] Cheaper triton_kernels 3.8 routing build in the OAI Triton MoE (#58897)\nfef55fd26  2026-09-17  [ROCm][CI] Adapt MoE tests to the triton_kernels 3.8 API (#57385)\n364bc81a9  2026-10-10  [Bugfix][LoRA] Fix GPT-OSS gate/up interleaving with mixed MoE LoRA formats (#60812)\n6e4efafc6  2026-10-02  [Model] Migrate GPT-NeoX, Phi, Seed-OSS and Jais2 to the Transformers modeling backend (#59701)\n2c74fd187  2026-10-14  [Model Runner V2] Enable batch-sharded sampling for GPT-OSS (#61257)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c284",
+     "name": "submit",
+     "args": {
+      "pr_number": 62133,
+      "confidence": "high",
+      "reason": "Commit #62133, \"Fix OAI Triton MXFP4 on SM110\", was merged after the report was filed. It is the only one that matches the report exactly: the failure on Jetson AGX Thor (SM110) for MXFP4. I did not open the diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2770,
+    "output_tokens": 106,
+    "malformed_calls": 0,
+    "gen_ms": 8497
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c284",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

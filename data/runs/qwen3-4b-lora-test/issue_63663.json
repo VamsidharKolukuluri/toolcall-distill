@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:63663",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 63896,
+  "confidence": "high",
+  "reason": "Commit 55382, merged 2026-10-29, matches the report exactly: it adds thinking_token_budget to ResponsesRequest and passes it to SamplingParams, the same way ChatCompletionRequest does."
+ },
+ "failed": null,
+ "seconds": 10.96,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c395",
+     "name": "search_commits",
+     "args": {
+      "query": "thinking_token_budget Responses API",
+      "after": "2026-09-27"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1650,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "gen_ms": 4407
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c395",
+     "name": "search_commits",
+     "content": "5c1939140  2026-10-29  [Frontend] Support thinking_token_budget in the Responses API (#63896)\n56e6da2c4  2026-10-08  [Bugfix][Frontend] Honor stop_token_ids on the Responses API (#56592)\n47c091b10  2026-10-22  [Bugfix][Frontend] Accept and echo prompt-cache and safety_identifier fields in the Responses API (#62856)\n6f75cc7d5  2026-10-04  [Bugfix][Responses API] Reuse streamed item ids in final harmony response (#59859)\n7ca31ef59  2026-09-30  [Bugfix][Responses API] Build streamed final response from streamed items (#59307)\n797505747  2026-09-29  [Bugfix][Frontend] Honor parallel_tool_calls=false in the Responses API (#59298)\n2ddde19e8  2026-10-08  [Frontend] Support min_p in the Responses API (#48084)\nc41b2639e  2026-10-10  [Bugfix][Responses API] Complete cache-write token accounting (#60973)\n0755e69e7  2026-09-29  [Bugfix][Responses API] Preserve built-in tool output call IDs (#55596)\n29f7e7013  2026-11-05  [Rust Frontend] Support namespace tools in the Responses API (#65853)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c396",
+     "name": "submit",
+     "args": {
+      "pr_number": 63896,
+      "confidence": "high",
+      "reason": "Commit 55382, merged 2026-10-29, matches the report exactly: it adds thinking_token_budget to ResponsesRequest and passes it to SamplingParams, the same way ChatCompletionRequest does."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2129,
+    "output_tokens": 87,
+    "malformed_calls": 0,
+    "gen_ms": 6534
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c396",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

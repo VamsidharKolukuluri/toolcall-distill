@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:64517",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 64518,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][Tool Parser] Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside)\" was merged 2026-11-03, after the report was filed. It matches the report exactly: for a string parameter with anyOf, the parser keeps the raw text."
+ },
+ "failed": null,
+ "seconds": 14.34,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c456",
+     "name": "search_commits",
+     "args": {
+      "query": "muse minicpm5 poolside_v1 string type string",
+      "after": "2026-09-30"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2180,
+    "output_tokens": 51,
+    "malformed_calls": 0,
+    "gen_ms": 5800
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c456",
+     "name": "search_commits",
+     "content": "1fc9d008e  2026-11-03  [Bugfix][Tool Parser] Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside) (#64518)\nf48cc6262  2026-11-02  [Bugfix][Benchmark] Keep numeric-string prompts as strings in CustomDataset (#65083)\nc3a347a54  2026-11-08  [Model] Muse Spark Open Cleanup (#66334)\n24edda7de  2026-11-10  [Model][Quantization] Muse Spark: online FP8 routed experts (fp8_per_channel) on Hopper (#66139)\nbecbaea9f  2026-10-30  [Perf] Fuse all-gather and norm for Muse Spark hybrid MoE (#64638)\nba9a98b88  2026-11-04  [Perf] Muse Spark Open Specialized Decode: Optimized GB300 Decode (1.5x) (#64077)\nbe09292f0  2026-11-01  [ROCm][Perf][Muse Spark] FlyDSL decode monokernel for DSpark verify steps on MI355X (--monokernel) (#63440)\n0f6b26191  2026-10-26  [Model] Add Muse Spark Open support (#61879)\n3497d72a7  2026-10-19  [Frontend] Add Muse Spark Open reasoning and tool parsers (#62207)\n262eefc9f  2026-10-29  [Model] Support hybrid MegaMoE/TRT-LLM execution for Muse Spark NVFP4 (#64525)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c457",
+     "name": "submit",
+     "args": {
+      "pr_number": 64518,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][Tool Parser] Keep raw text for string parameters with union/enum/$ref schemas (Muse, MiniCPM5, Poolside)\" was merged 2026-11-03, after the report was filed. It matches the report exactly: for a string parameter with anyOf, the parser keeps the raw text."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2708,
+    "output_tokens": 114,
+    "malformed_calls": 0,
+    "gen_ms": 8530
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c457",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:59828",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 59829,
+  "confidence": "high",
+  "reason": "Commit 4611c2c3d, \"[BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers\", merged 2026-10-08, matches the report exactly."
+ },
+ "failed": null,
+ "seconds": 14.01,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c50",
+     "name": "search_commits",
+     "args": {
+      "query": "async copy to np reuse buffer",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2229,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 5762
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c50",
+     "name": "search_commits",
+     "content": "4611c2c3d  2026-10-08  [BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers (#59829)\n9c778e9ff  2026-10-17  [Bugfix][EPLB] Wait for pending expert buffer copies before NIXL READs (#62081)\n47de9d4d0  2026-10-01  [KV Connector][NIXL] Coalesce host-buffer KV copies across cache groups (#54483)\nc723f6d3e  2026-10-22  [Bugfix][RL] Fix cross-stream reuse of packed NCCL receive buffers (#62555)\nc612e2bff  2026-09-14  [Bugfix][KV Offload] Reuse in-flight async lookup probes (#55823)\n78e2f7960  2026-10-26  [Perf][MRV2] Stage buffer contents by reference and copy straight into UVA (#63633)\nebc97ad8d  2026-11-08  [Multimodal] Refactor encoder cuda graph to support share graph buffer reuse (#65084)\n83f5de466  2026-11-10  [Perf][EPLB] Copy rebalanced experts back from the buffer in one launch per weight (#66660)\n956960f85  2026-10-07  [Perf][MRV2] Avoid stream syncs in NonUvaBuffer host-to-device copies (#60215)\n4aadb0f14  2026-09-08  [Core] Enhance cpu<->gpu sync checking to include paged async copies (#53491)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c51",
+     "name": "submit",
+     "args": {
+      "pr_number": 59829,
+      "confidence": "high",
+      "reason": "Commit 4611c2c3d, \"[BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers\", merged 2026-10-08, matches the report exactly."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2747,
+    "output_tokens": 91,
+    "malformed_calls": 0,
+    "gen_ms": 8224
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c51",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:64874",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 65092,
+  "confidence": "high",
+  "reason": "Commit subject is an exact match for the report: it reserves kpool decode indexer logits in the workspace during profiling, which is the fix the report asks for."
+ },
+ "failed": null,
+ "seconds": 13.54,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c474",
+     "name": "search_commits",
+     "args": {
+      "query": "ROCm fp8 paged mqa logits workspace size",
+      "after": "2026-09-22"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2231,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "gen_ms": 5843
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c474",
+     "name": "search_commits",
+     "content": "560fae64c  2026-10-09  [ROCm][Bugfix] Pass per-sequence context lengths to the AITER paged MQA-logits kernels (#59420)\n93d0bd9d5  2026-10-13  [ROCm][CI] Drop the -inf padding check from the AITER MQA logits test (#61420)\n2ce8012fa  2026-10-13  [ROCm][Perf] Skip cleaning sparse prefill MQA logits (#51314)\na2ad4b74b  2026-10-27  [Perf] Enable DeepGEMM sparse MQA logits on the FP8 indexer cache, DSv4.1 (#62011)\ne8ae84bf7  2026-10-20  [ROCm][Build] Compile paged attention kernels in parallel (7.6x faster attention build) (#62475)\n9d61ade7f  2026-10-21  [ROCm] Revert \"[ROCm][Build] Compile paged attention kernels in parallel (7.6x faster attention build) (#62475)\" (#62983)\n84e59a3b7  2026-11-02  [ROCm][Build][1/5] Speed up ROCm build: generate the paged attention instantiations from one variant list (#62716)\ncc1a6d313  2026-10-22  [ROCm][Build] Reland #62475: paged attention kernel split with `--offload-compress` => x4-x7 wheel build speedup on ROCm (#63105)\n25fc60723  2026-10-31  [Perf][Kernel] Single-launch fused scoring+top-k kernel for sparse-indexer prefill, without materializing logits (#60618)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c475",
+     "name": "submit",
+     "args": {
+      "pr_number": 65092,
+      "confidence": "high",
+      "reason": "Commit subject is an exact match for the report: it reserves kpool decode indexer logits in the workspace during profiling, which is the fix the report asks for."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2817,
+    "output_tokens": 70,
+    "malformed_calls": 0,
+    "gen_ms": 7669
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c475",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

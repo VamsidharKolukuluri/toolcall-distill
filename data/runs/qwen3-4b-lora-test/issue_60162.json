@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60162",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 60163,
+  "confidence": "high",
+  "reason": "Commit 54beee831, \"Fix Humming FP8 linear for per-tensor/per-channel FP8 weights\", was merged after the report was filed. It was merged on 2026-10-29, and it was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 13.84,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c125",
+     "name": "search_commits",
+     "args": {
+      "query": "Humming FP8 linear batch invariant",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2186,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "gen_ms": 5667
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c125",
+     "name": "search_commits",
+     "content": "54beee831  2026-10-31  [Kernel] Batch invariance: pin FlashInfer FP8 bmm and W4A16 NVFP4 kernels (#62192)\ne0317b28c  2026-10-12  [Feature] Support batch invariance on ROCm (#52231)\nf869d6478  2026-10-23  [CI][ROCm] Run the online FP8 MoE batch-invariance test on ROCm (#63283)\n57371c4e2  2026-11-02  [Bugfix] Keep GPTQ linear layers batch invariant (#60479)\nb33cb8123  2026-10-13  [Bugfix] Keep compressed-tensors wNa16 linear layers batch invariant (#60524)\n49fee5b34  2026-11-02  [Kernel] Batch invariance: combine the NVFP4 linear kernel overrides (follow-up to #62192) (#65000)\n5cf5c8fa6  2026-10-29  [Bugfix][Quantization] Fix Humming FP8 linear for per-tensor/per-channel FP8 weights (#60163)\n68fc39555  2026-10-13  [Bugfix] Keep GateLinear batch invariant under VLLM_BATCH_INVARIANT (#59985)\n6d30b7abd  2026-10-23  [Bugfix] Make online FP8 MoE experts batch-invariant under VLLM_BATCH_INVARIANT (#57092)\n829902026  2026-11-06  [Bugfix] Register the aten::mm out_dtype overloads for batch invariance (#60047)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c126",
+     "name": "submit",
+     "args": {
+      "pr_number": 60163,
+      "confidence": "high",
+      "reason": "Commit 54beee831, \"Fix Humming FP8 linear for per-tensor/per-channel FP8 weights\", was merged after the report was filed. It was merged on 2026-10-29, and it was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2711,
+    "output_tokens": 99,
+    "malformed_calls": 0,
+    "gen_ms": 8162
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c126",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

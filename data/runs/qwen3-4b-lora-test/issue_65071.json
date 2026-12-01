@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:65071",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 65083,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][Benchmark] Keep numeric-string prompts as strings in CustomDataset\" was merged on 2026-11-02, the same day the report was filed. It matches the report exactly: numeric-string prompts like \"00123\" are now kept as strings, and the prompt type is not changed."
+ },
+ "failed": null,
+ "seconds": 13.17,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c482",
+     "name": "search_commits",
+     "args": {
+      "query": "CustomDataset numeric prompt string",
+      "after": "2026-01-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2000,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "gen_ms": 5180
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c482",
+     "name": "search_commits",
+     "content": "f48cc6262  2026-11-02  [Bugfix][Benchmark] Keep numeric-string prompts as strings in CustomDataset (#65083)\n51144dd83  2026-10-09  [Bugfix][Spec Decode] Trim token_ids/logprobs left past a stop string under speculative decoding (#47616)\n2abd479ae  2026-10-15  [ROCm][CI] Add AMD job for DeepSeek-V4.1 Mono Decode Numerics (#61720)\n268e54951  2026-10-22  [Bugfix][Model] Fix Gemma 4 image/audio placeholder strings (#61196)\n7bf13a3db  2026-10-27  [CI][Test] Adjust TRT-LLM and GDN numerical tolerances for Rubin (#64081)\nec8a37256  2026-10-14  [ROCm][Bugfix] Pin AITER back to v0.1.24.post1 for DSv4.1 mono decode numerics (#61559)\n4c5ea86f5  2026-10-14  [Bugfix][Parser] Stream Gemma4 string tool arguments incrementally (#61494)\nd8e6fbe46  2026-10-29  [Bugfix] Consume prompt embedding sentinel IDs before model execution (#64367)\n47e2b610b  2026-10-22  [Bugfix][Core] Validate prompt token ids when skip_tokenizer_init is set (#62911)\n42258ca4a  2026-10-31  [ModelRunner V2] Reduce peak memory of chunked prompt logprobs (#64841)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c483",
+     "name": "submit",
+     "args": {
+      "pr_number": 65083,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][Benchmark] Keep numeric-string prompts as strings in CustomDataset\" was merged on 2026-11-02, the same day the report was filed. It matches the report exactly: numeric-string prompts like \"00123\" are now kept as strings, and the prompt type is not changed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2512,
+    "output_tokens": 110,
+    "malformed_calls": 0,
+    "gen_ms": 7975
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c483",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

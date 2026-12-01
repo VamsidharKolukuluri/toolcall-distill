@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:64436",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 64437,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][LoRA] Use 3D MoE LoRA wrapper for Gemma4\" was merged after the report was filed. It adds the 3D MoE LoRA wrapper to Gemma4, which is the fused 3D layout the report describes."
+ },
+ "failed": null,
+ "seconds": 13.29,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c454",
+     "name": "search_commits",
+     "args": {
+      "query": "Gemma4 MoE LoRA 3D expert weights",
+      "after": "2026-09-30"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2037,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "gen_ms": 5451
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c454",
+     "name": "search_commits",
+     "content": "b6ed63d2a  2026-11-09  [Bugfix][LoRA] Use 3D MoE LoRA wrapper for Gemma4 (#64437)\ne58f8dde7  2026-10-08  [Bugfix] Use FusedMoEWithLoRA for shared MoE LoRAs on 3D models (#60098)\n14d593115  2026-10-26  [Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing (#61636)\n51eeb0c58  2026-10-05  [Bugfix] Load stacked expert weights for non-gated MoE (#59031)\n837e87e1c  2026-10-17  [Feature][LoRA][MoE] Expert LoRA for FlashInfer TRTLLM MXFP4 experts (#61979)\n7dc44a001  2026-10-24  [Bugfix][LoRA][MoE] Process reloaded weights of LoRA-wrapped MoE layers (#63319)\n1c787a25c  2026-10-28  [Bugfix][LoRA] Reject non-linear expert placement with EP (#62797)\n364bc81a9  2026-10-10  [Bugfix][LoRA] Fix GPT-OSS gate/up interleaving with mixed MoE LoRA formats (#60812)\nc03d46c7a  2026-11-05  [Bugfix][LoRA] Align GPT-OSS MXFP4 LoRA TP shards with base weights (#65825)\n7bac28707  2026-10-22  [Bugfix][LoRA] Disable shared-expert aux stream with fully-sharded LoRA (#61284)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c455",
+     "name": "submit",
+     "args": {
+      "pr_number": 64437,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][LoRA] Use 3D MoE LoRA wrapper for Gemma4\" was merged after the report was filed. It adds the 3D MoE LoRA wrapper to Gemma4, which is the fused 3D layout the report describes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2585,
+    "output_tokens": 97,
+    "malformed_calls": 0,
+    "gen_ms": 7819
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c455",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

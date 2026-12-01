@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:61766",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 61809,
+  "confidence": "high",
+  "reason": "Commit subject is an exact match for the report: \"Validate draft-token capacity in forward benchmark\". It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 11.76,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c305",
+     "name": "search_commits",
+     "args": {
+      "query": "bench forward verify draft capacity overflow",
+      "after": "2026-09-16"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1942,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 5054
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c305",
+     "name": "search_commits",
+     "content": "ad2688ab3  2026-10-17  [Bugfix] Validate draft-token capacity in forward benchmark (#61809)\n39e6a1aaf  2026-10-25  [Benchmark] Include speculative drafting in bench forward (#63622)\n871473fa2  2026-11-09  [Bench] Time target sampling in vllm bench forward (#66483)\n237d2ffd0  2026-10-25  [Benchmark] Add PCP support to vllm bench forward (#63613)\n2e8a5930f  2026-10-14  [Benchmark] Remove the temporary bench forward dummy loader (#61676)\n3788269c9  2026-10-19  [Benchmark][XPU] Support XPU in forward bench graph capture/profiling (#62375)\nc0b6f74be  2026-10-17  [Benchmark] Add per-case kernel profiles to vllm bench forward (#61692)\na7407ab44  2026-10-25  [Benchmark] Add steady-state PP support to bench forward (#63616)\n6282c4c5c  2026-10-27  [Bench] Default to Zipf routing for forward benchmarks with dummy weights (#64167)\ne3ba8d00d  2026-10-27  [Bugfix][Bench] Handle packed hybrid KV and speculative recurrent state (#63873)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c306",
+     "name": "submit",
+     "args": {
+      "pr_number": 61809,
+      "confidence": "high",
+      "reason": "Commit subject is an exact match for the report: \"Validate draft-token capacity in forward benchmark\". It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2404,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "gen_ms": 6690
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c306",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:63565",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 63566,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Pin a shared-prefix junction when a sparse group cuts the offload hit\". It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 11.74,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c391",
+     "name": "search_commits",
+     "args": {
+      "query": "offloading shared prefix boundary offload hit",
+      "after": "2026-09-26"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1850,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 4915
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c391",
+     "name": "search_commits",
+     "content": "482e47325  2026-10-29  [Bugfix][KV Offload] Pin a shared-prefix junction when a sparse group cuts the offload hit (#63566)\nc1b7dffa1  2026-10-29  [Bugfix][KV Offload] Refresh CPU LRU for GPU-hit prefixes in eager SimpleCPUOffload (#62444)\n3eb6cec22  2026-09-30  [Bugfix][HiSparse] Adopt GPU prefix copies after the hit's allocation (#59282)\nd8fa463e2  2026-10-08  [Bugfix][Prefix caching] Fix inconsistent hybrid Mamba prefix cache boundaries (#60533)\n4b47db922  2026-10-29  [CI][KV Offload][P2P] Wait for the handshake in the idle peer-hit tests (#64555)\n65a904538  2026-11-03  [Bugfix][Scheduler] Don't split a multimodal item when a prefix cache hit ends inside it (#65271)\nf98d1fc49  2026-10-04  [ROCm][Bugfix] Fix ROCM_ATTN sliding-window boundary (#59550)\n3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\n65bc69835  2026-10-25  [Bugfix][KV Offload] Reject misaligned chunked-local CPU suffix hits (#63266)\n62c9b6263  2026-11-02  [Bugfix][Mooncake] Let decodes reuse divergent local hybrid prefix hits (#63971)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c392",
+     "name": "submit",
+     "args": {
+      "pr_number": 63566,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Pin a shared-prefix junction when a sparse group cuts the offload hit\". It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2371,
+    "output_tokens": 75,
+    "malformed_calls": 0,
+    "gen_ms": 6809
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c392",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

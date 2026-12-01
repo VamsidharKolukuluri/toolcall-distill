@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:63285",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 63286,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][LoRA] Load the head of SEQ_CLS adapters saved without modules_to_save\" was merged after the report was filed. It matches the report exactly: when the adapter's modules_to_save is null, the LoRA adapter is now loaded correctly."
+ },
+ "failed": null,
+ "seconds": 11.89,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c375",
+     "name": "search_commits",
+     "args": {
+      "query": "SEQ_CLS modules_to_save null LoRA load",
+      "after": "2026-09-24"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1762,
+    "output_tokens": 48,
+    "malformed_calls": 0,
+    "gen_ms": 4799
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c375",
+     "name": "search_commits",
+     "content": "dc9278ee2  2026-10-29  [Bugfix][LoRA] Load the head of SEQ_CLS adapters saved without modules_to_save (#63286)\n1c787a25c  2026-10-28  [Bugfix][LoRA] Reject non-linear expert placement with EP (#62797)\nf1ac0cf20  2026-10-26  [XPU][UT] Allow HF reference models to load LoRA adapters by adding PEFT to XPU test dependencies (#63694)\n49e0f4797  2026-10-05  [Bugfix][DSv4.1] Keep the compressor ring out of the null block (#58560)\n51eeb0c58  2026-10-05  [Bugfix] Load stacked expert weights for non-gated MoE (#59031)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\nf60edccd0  2026-10-28  [Bugfix] Omit null `annotations` and `usage.prompt_tokens_details` in chat completions (#64177)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\n574084bfe  2026-10-23  [Rust Frontend] Serialize unset chat response fields as null like Python (#63061)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c376",
+     "name": "submit",
+     "args": {
+      "pr_number": 63286,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][LoRA] Load the head of SEQ_CLS adapters saved without modules_to_save\" was merged after the report was filed. It matches the report exactly: when the adapter's modules_to_save is null, the LoRA adapter is now loaded correctly."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2274,
+    "output_tokens": 94,
+    "malformed_calls": 0,
+    "gen_ms": 7079
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c376",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

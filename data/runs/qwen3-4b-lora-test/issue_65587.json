@@ -1,0 +1,335 @@
+{
+ "task_id": "issue:65587",
+ "backend": "qwen3-4b-lora",
+ "answer": null,
+ "failed": null,
+ "seconds": 166.83,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c497",
+     "name": "search_commits",
+     "args": {
+      "query": "VLLM_BATCH_INVARIANT",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2091,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "gen_ms": 5434
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c497",
+     "name": "search_commits",
+     "content": "03e8300d2  2026-10-17  [Bugfix] Enable inductor batch-invariant mode under VLLM_BATCH_INVARIANT (#61118)\n68fc39555  2026-10-13  [Bugfix] Keep GateLinear batch invariant under VLLM_BATCH_INVARIANT (#59985)\n6d30b7abd  2026-10-23  [Bugfix] Make online FP8 MoE experts batch-invariant under VLLM_BATCH_INVARIANT (#57092)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c498",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/engine",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2283,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 5646
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c498",
+     "name": "file_history",
+     "content": "def85884a  2026-11-10  [Core][Metrics] Collect iteration details during scheduling (#61424)\nd5bd3d1f9  2026-11-09  [Bugfix][Spec Decode] Fix non-deferred structured-output draft retrieval (#66081)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\na6cf455ad  2026-11-09  [Bugfix] Tell a stopped engine core apart from a dead one during AsyncLLM shutdown (#63337)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n5efb24d54  2026-11-08  [Core][KVConnector] Keep the offloaded KV tier across pause/sleep (#57810)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nf8b116409  2026-11-07  [Sleep Mode] Level 2 discards only parameters (#66010)\n3204273e8  2026-11-06  [Bugfix][KV Cache] Re-fit `--max-model-len auto` after the extensible KV cache shrinks (#65463)\n51300e32e  2026-11-06  [Bugfix][DP] Log cross-engine step statistics ordering at debug level (#64159)\n5a763c364  2026-11-06  [BugFix][DP] Hash the parallel config before engine init for DP validation (#65792)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n2d9d3093e  2026-11-05  [Rust Frontend] Report system_fingerprint from the engine's config hash (#65636)\n22a25cfac  2026-11-05  [Rust Frontend] Export vllm:cache_config_info like Python (#65635)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\nebac032b9  2026-11-04  [Core] Cheapen the spin while waiting for model output (#65773)\ncbc77173e  2026-11-04  [Core] Handle new requests and aborts while waiting for model output (#65466)\n0f01fd2b0  2026-11-04  [Perf][Core] Keep per-request token and block id lists out of the cyclic GC (#65300)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\nf451c6254  20\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c499",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/engine",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3240,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 7856
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c499",
+     "name": "file_history",
+     "content": "def85884a  2026-11-10  [Core][Metrics] Collect iteration details during scheduling (#61424)\nd5bd3d1f9  2026-11-09  [Bugfix][Spec Decode] Fix non-deferred structured-output draft retrieval (#66081)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\na6cf455ad  2026-11-09  [Bugfix] Tell a stopped engine core apart from a dead one during AsyncLLM shutdown (#63337)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n5efb24d54  2026-11-08  [Core][KVConnector] Keep the offloaded KV tier across pause/sleep (#57810)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nf8b116409  2026-11-07  [Sleep Mode] Level 2 discards only parameters (#66010)\n3204273e8  2026-11-06  [Bugfix][KV Cache] Re-fit `--max-model-len auto` after the extensible KV cache shrinks (#65463)\n51300e32e  2026-11-06  [Bugfix][DP] Log cross-engine step statistics ordering at debug level (#64159)\n5a763c364  2026-11-06  [BugFix][DP] Hash the parallel config before engine init for DP validation (#65792)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n2d9d3093e  2026-11-05  [Rust Frontend] Report system_fingerprint from the engine's config hash (#65636)\n22a25cfac  2026-11-05  [Rust Frontend] Export vllm:cache_config_info like Python (#65635)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\nebac032b9  2026-11-04  [Core] Cheapen the spin while waiting for model output (#65773)\ncbc77173e  2026-11-04  [Core] Handle new requests and aborts while waiting for model output (#65466)\n0f01fd2b0  2026-11-04  [Perf][Core] Keep per-request token and block id lists out of the cyclic GC (#65300)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\nf451c6254  20\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c500",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/engine",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4197,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 10250
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c500",
+     "name": "file_history",
+     "content": "def85884a  2026-11-10  [Core][Metrics] Collect iteration details during scheduling (#61424)\nd5bd3d1f9  2026-11-09  [Bugfix][Spec Decode] Fix non-deferred structured-output draft retrieval (#66081)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\na6cf455ad  2026-11-09  [Bugfix] Tell a stopped engine core apart from a dead one during AsyncLLM shutdown (#63337)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n5efb24d54  2026-11-08  [Core][KVConnector] Keep the offloaded KV tier across pause/sleep (#57810)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nf8b116409  2026-11-07  [Sleep Mode] Level 2 discards only parameters (#66010)\n3204273e8  2026-11-06  [Bugfix][KV Cache] Re-fit `--max-model-len auto` after the extensible KV cache shrinks (#65463)\n51300e32e  2026-11-06  [Bugfix][DP] Log cross-engine step statistics ordering at debug level (#64159)\n5a763c364  2026-11-06  [BugFix][DP] Hash the parallel config before engine init for DP validation (#65792)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n2d9d3093e  2026-11-05  [Rust Frontend] Report system_fingerprint from the engine's config hash (#65636)\n22a25cfac  2026-11-05  [Rust Frontend] Export vllm:cache_config_info like Python (#65635)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\nebac032b9  2026-11-04  [Core] Cheapen the spin while waiting for model output (#65773)\ncbc77173e  2026-11-04  [Core] Handle new requests and aborts while waiting for model output (#65466)\n0f01fd2b0  2026-11-04  [Perf][Core] Keep per-request token and block id lists out of the cyclic GC (#65300)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\nf451c6254  20\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c501",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/engine",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 5154,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 12709
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c501",
+     "name": "file_history",
+     "content": "def85884a  2026-11-10  [Core][Metrics] Collect iteration details during scheduling (#61424)\nd5bd3d1f9  2026-11-09  [Bugfix][Spec Decode] Fix non-deferred structured-output draft retrieval (#66081)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\na6cf455ad  2026-11-09  [Bugfix] Tell a stopped engine core apart from a dead one during AsyncLLM shutdown (#63337)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n5efb24d54  2026-11-08  [Core][KVConnector] Keep the offloaded KV tier across pause/sleep (#57810)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nf8b116409  2026-11-07  [Sleep Mode] Level 2 discards only parameters (#66010)\n3204273e8  2026-11-06  [Bugfix][KV Cache] Re-fit `--max-model-len auto` after the extensible KV cache shrinks (#65463)\n51300e32e  2026-11-06  [Bugfix][DP] Log cross-engine step statistics ordering at debug level (#64159)\n5a763c364  2026-11-06  [BugFix][DP] Hash the parallel config before engine init for DP validation (#65792)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n2d9d3093e  2026-11-05  [Rust Frontend] Report system_fingerprint from the engine's config hash (#65636)\n22a25cfac  2026-11-05  [Rust Frontend] Export vllm:cache_config_info like Python (#65635)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\nebac032b9  2026-11-04  [Core] Cheapen the spin while waiting for model output (#65773)\ncbc77173e  2026-11-04  [Core] Handle new requests and aborts while waiting for model output (#65466)\n0f01fd2b0  2026-11-04  [Perf][Core] Keep per-request token and block id lists out of the cyclic GC (#65300)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\nf451c6254  20\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c502",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/engine",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 6111,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 15262
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c502",
+     "name": "file_history",
+     "content": "def85884a  2026-11-10  [Core][Metrics] Collect iteration details during scheduling (#61424)\nd5bd3d1f9  2026-11-09  [Bugfix][Spec Decode] Fix non-deferred structured-output draft retrieval (#66081)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\na6cf455ad  2026-11-09  [Bugfix] Tell a stopped engine core apart from a dead one during AsyncLLM shutdown (#63337)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n5efb24d54  2026-11-08  [Core][KVConnector] Keep the offloaded KV tier across pause/sleep (#57810)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nf8b116409  2026-11-07  [Sleep Mode] Level 2 discards only parameters (#66010)\n3204273e8  2026-11-06  [Bugfix][KV Cache] Re-fit `--max-model-len auto` after the extensible KV cache shrinks (#65463)\n51300e32e  2026-11-06  [Bugfix][DP] Log cross-engine step statistics ordering at debug level (#64159)\n5a763c364  2026-11-06  [BugFix][DP] Hash the parallel config before engine init for DP validation (#65792)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n2d9d3093e  2026-11-05  [Rust Frontend] Report system_fingerprint from the engine's config hash (#65636)\n22a25cfac  2026-11-05  [Rust Frontend] Export vllm:cache_config_info like Python (#65635)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\nebac032b9  2026-11-04  [Core] Cheapen the spin while waiting for model output (#65773)\ncbc77173e  2026-11-04  [Core] Handle new requests and aborts while waiting for model output (#65466)\n0f01fd2b0  2026-11-04  [Perf][Core] Keep per-request token and block id lists out of the cyclic GC (#65300)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\nf451c6254  20\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c503",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/engine",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7068,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 18116
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c503",
+     "name": "file_history",
+     "content": "def85884a  2026-11-10  [Core][Metrics] Collect iteration details during scheduling (#61424)\nd5bd3d1f9  2026-11-09  [Bugfix][Spec Decode] Fix non-deferred structured-output draft retrieval (#66081)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\na6cf455ad  2026-11-09  [Bugfix] Tell a stopped engine core apart from a dead one during AsyncLLM shutdown (#63337)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n5efb24d54  2026-11-08  [Core][KVConnector] Keep the offloaded KV tier across pause/sleep (#57810)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nf8b116409  2026-11-07  [Sleep Mode] Level 2 discards only parameters (#66010)\n3204273e8  2026-11-06  [Bugfix][KV Cache] Re-fit `--max-model-len auto` after the extensible KV cache shrinks (#65463)\n51300e32e  2026-11-06  [Bugfix][DP] Log cross-engine step statistics ordering at debug level (#64159)\n5a763c364  2026-11-06  [BugFix][DP] Hash the parallel config before engine init for DP validation (#65792)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n2d9d3093e  2026-11-05  [Rust Frontend] Report system_fingerprint from the engine's config hash (#65636)\n22a25cfac  2026-11-05  [Rust Frontend] Export vllm:cache_config_info like Python (#65635)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\nebac032b9  2026-11-04  [Core] Cheapen the spin while waiting for model output (#65773)\ncbc77173e  2026-11-04  [Core] Handle new requests and aborts while waiting for model output (#65466)\n0f01fd2b0  2026-11-04  [Perf][Core] Keep per-request token and block id lists out of the cyclic GC (#65300)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\nf451c6254  20\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c504",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/engine",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 6981,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 17837
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c504",
+     "name": "file_history",
+     "content": "def85884a  2026-11-10  [Core][Metrics] Collect iteration details during scheduling (#61424)\nd5bd3d1f9  2026-11-09  [Bugfix][Spec Decode] Fix non-deferred structured-output draft retrieval (#66081)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\na6cf455ad  2026-11-09  [Bugfix] Tell a stopped engine core apart from a dead one during AsyncLLM shutdown (#63337)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n5efb24d54  2026-11-08  [Core][KVConnector] Keep the offloaded KV tier across pause/sleep (#57810)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nf8b116409  2026-11-07  [Sleep Mode] Level 2 discards only parameters (#66010)\n3204273e8  2026-11-06  [Bugfix][KV Cache] Re-fit `--max-model-len auto` after the extensible KV cache shrinks (#65463)\n51300e32e  2026-11-06  [Bugfix][DP] Log cross-engine step statistics ordering at debug level (#64159)\n5a763c364  2026-11-06  [BugFix][DP] Hash the parallel config before engine init for DP validation (#65792)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n2d9d3093e  2026-11-05  [Rust Frontend] Report system_fingerprint from the engine's config hash (#65636)\n22a25cfac  2026-11-05  [Rust Frontend] Export vllm:cache_config_info like Python (#65635)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\nebac032b9  2026-11-04  [Core] Cheapen the spin while waiting for model output (#65773)\ncbc77173e  2026-11-04  [Core] Handle new requests and aborts while waiting for model output (#65466)\n0f01fd2b0  2026-11-04  [Perf][Core] Keep per-request token and block id lists out of the cyclic GC (#65300)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\nf451c6254  20\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c505",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/engine",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7029,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 17926
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c505",
+     "name": "file_history",
+     "content": "def85884a  2026-11-10  [Core][Metrics] Collect iteration details during scheduling (#61424)\nd5bd3d1f9  2026-11-09  [Bugfix][Spec Decode] Fix non-deferred structured-output draft retrieval (#66081)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\na6cf455ad  2026-11-09  [Bugfix] Tell a stopped engine core apart from a dead one during AsyncLLM shutdown (#63337)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n5efb24d54  2026-11-08  [Core][KVConnector] Keep the offloaded KV tier across pause/sleep (#57810)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nf8b116409  2026-11-07  [Sleep Mode] Level 2 discards only parameters (#66010)\n3204273e8  2026-11-06  [Bugfix][KV Cache] Re-fit `--max-model-len auto` after the extensible KV cache shrinks (#65463)\n51300e32e  2026-11-06  [Bugfix][DP] Log cross-engine step statistics ordering at debug level (#64159)\n5a763c364  2026-11-06  [BugFix][DP] Hash the parallel config before engine init for DP validation (#65792)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n2d9d3093e  2026-11-05  [Rust Frontend] Report system_fingerprint from the engine's config hash (#65636)\n22a25cfac  2026-11-05  [Rust Frontend] Export vllm:cache_config_info like Python (#65635)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\nebac032b9  2026-11-04  [Core] Cheapen the spin while waiting for model output (#65773)\ncbc77173e  2026-11-04  [Core] Handle new requests and aborts while waiting for model output (#65466)\n0f01fd2b0  2026-11-04  [Perf][Core] Keep per-request token and block id lists out of the cyclic GC (#65300)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\nf451c6254  20\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c506",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/engine",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7077,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 18119
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c506",
+     "name": "file_history",
+     "content": "def85884a  2026-11-10  [Core][Metrics] Collect iteration details during scheduling (#61424)\nd5bd3d1f9  2026-11-09  [Bugfix][Spec Decode] Fix non-deferred structured-output draft retrieval (#66081)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\na6cf455ad  2026-11-09  [Bugfix] Tell a stopped engine core apart from a dead one during AsyncLLM shutdown (#63337)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n5efb24d54  2026-11-08  [Core][KVConnector] Keep the offloaded KV tier across pause/sleep (#57810)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nf8b116409  2026-11-07  [Sleep Mode] Level 2 discards only parameters (#66010)\n3204273e8  2026-11-06  [Bugfix][KV Cache] Re-fit `--max-model-len auto` after the extensible KV cache shrinks (#65463)\n51300e32e  2026-11-06  [Bugfix][DP] Log cross-engine step statistics ordering at debug level (#64159)\n5a763c364  2026-11-06  [BugFix][DP] Hash the parallel config before engine init for DP validation (#65792)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n2d9d3093e  2026-11-05  [Rust Frontend] Report system_fingerprint from the engine's config hash (#65636)\n22a25cfac  2026-11-05  [Rust Frontend] Export vllm:cache_config_info like Python (#65635)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\nebac032b9  2026-11-04  [Core] Cheapen the spin while waiting for model output (#65773)\ncbc77173e  2026-11-04  [Core] Handle new requests and aborts while waiting for model output (#65466)\n0f01fd2b0  2026-11-04  [Perf][Core] Keep per-request token and block id lists out of the cyclic GC (#65300)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\nf451c6254  20\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c507",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/engine",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7125,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 18190
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c507",
+     "name": "file_history",
+     "content": "def85884a  2026-11-10  [Core][Metrics] Collect iteration details during scheduling (#61424)\nd5bd3d1f9  2026-11-09  [Bugfix][Spec Decode] Fix non-deferred structured-output draft retrieval (#66081)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\na6cf455ad  2026-11-09  [Bugfix] Tell a stopped engine core apart from a dead one during AsyncLLM shutdown (#63337)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n5efb24d54  2026-11-08  [Core][KVConnector] Keep the offloaded KV tier across pause/sleep (#57810)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\nf8b116409  2026-11-07  [Sleep Mode] Level 2 discards only parameters (#66010)\n3204273e8  2026-11-06  [Bugfix][KV Cache] Re-fit `--max-model-len auto` after the extensible KV cache shrinks (#65463)\n51300e32e  2026-11-06  [Bugfix][DP] Log cross-engine step statistics ordering at debug level (#64159)\n5a763c364  2026-11-06  [BugFix][DP] Hash the parallel config before engine init for DP validation (#65792)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n2d9d3093e  2026-11-05  [Rust Frontend] Report system_fingerprint from the engine's config hash (#65636)\n22a25cfac  2026-11-05  [Rust Frontend] Export vllm:cache_config_info like Python (#65635)\nfd75a7a92  2026-11-05  [Perf][Core] Keep prompt token ids as int32 buffers (#62702)\nebac032b9  2026-11-04  [Core] Cheapen the spin while waiting for model output (#65773)\ncbc77173e  2026-11-04  [Core] Handle new requests and aborts while waiting for model output (#65466)\n0f01fd2b0  2026-11-04  [Perf][Core] Keep per-request token and block id lists out of the cyclic GC (#65300)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\nf451c6254  20\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c508",
+     "name": "search_commits",
+     "args": {
+      "query": "VLLM_BATCH_INVARIANT",
+      "after": "2026-10-01",
+      "path": "vllm/v1/engine",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7194,
+    "output_tokens": 62,
+    "malformed_calls": 0,
+    "gen_ms": 19223
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c508",
+     "name": "search_commits",
+     "content": "No commits match (searched 67 commits in the window)."
+    }
+   ]
+  }
+ ]
+}

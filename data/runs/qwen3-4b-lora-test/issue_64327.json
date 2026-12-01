@@ -1,0 +1,338 @@
+{
+ "task_id": "issue:64327",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 56430,
+  "confidence": "high",
+  "reason": "Commit \"Fix KV block leak with fault tolerance enabled in P/D disaggregation\" was merged 2026-10-22, the day after the report. It touches async_utils.py, where the error happens. I did not open the diff."
+ },
+ "failed": null,
+ "seconds": 102.88,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c440",
+     "name": "search_commits",
+     "args": {
+      "query": "HiSparse overflow host KV",
+      "after": "2026-09-29"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2149,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "gen_ms": 5544
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c440",
+     "name": "search_commits",
+     "content": "fe341a53d  2026-10-12  [HiSparse] Report host pool in KV cache capacity logs (#60285)\n4c43254d5  2026-10-09  [HiSparse] Report host-pool block residency as HiSparse metrics (#59485)\n8493b34b7  2026-10-30  [Bugfix][HiSparse] Reserve in-flight imports' host pages at admission (#62979)\n73c7cae4d  2026-09-30  [Bugfix][HiSparse] Stop the host pool feeding device KV cache residency metrics (#58725)\n49f944be3  2026-10-15  [Perf][HiSparse] Reuse pinned host pool after graph profiling (#61668)\nefad40009  2026-10-14  [HiSparse] Prefault the shared host pool in parallel (#60869)\nbb197a852  2026-11-02  [Perf][HiSparse] Segment host KV pool backing files (#61680)\n2e3154aa1  2026-10-05  [HiSparse] Log steady-state max concurrency and expose host-tier utilization gauges (#58949)\n90e13fc75  2026-09-30  [Bugfix][HiSparse] Never allocate GPU pages without host backing (#59036)\ndaa908514  2026-10-08  [KV Connector][NIXL] Register HiSparse host pool under single TP Rank (#60161)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c441",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/kv_connector/hi_sparse.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2627,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "gen_ms": 6585
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c441",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/kv_connector/hi_sparse.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c442",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/kv_connector.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2704,
+    "output_tokens": 38,
+    "malformed_calls": 0,
+    "gen_ms": 6651
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c442",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/kv_connector.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c443",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/kv_connector.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2775,
+    "output_tokens": 38,
+    "malformed_calls": 0,
+    "gen_ms": 6790
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c443",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/v1/kv_connector.py'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c444",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu/async_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2846,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 7045
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c444",
+     "name": "file_history",
+     "content": "cb628eee9  2026-11-09  [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\n4611c2c3d  2026-10-08  [BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers (#59829)\n70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c445",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu/async_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3121,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 7722
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c445",
+     "name": "file_history",
+     "content": "cb628eee9  2026-11-09  [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\n4611c2c3d  2026-10-08  [BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers (#59829)\n70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c446",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu/async_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3396,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 8455
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c446",
+     "name": "file_history",
+     "content": "cb628eee9  2026-11-09  [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\n4611c2c3d  2026-10-08  [BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers (#59829)\n70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c447",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu/async_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3671,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 9094
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c447",
+     "name": "file_history",
+     "content": "cb628eee9  2026-11-09  [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\n4611c2c3d  2026-10-08  [BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers (#59829)\n70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c448",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu/async_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3946,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 9804
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c448",
+     "name": "file_history",
+     "content": "cb628eee9  2026-11-09  [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\n4611c2c3d  2026-10-08  [BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers (#59829)\n70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c449",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu/async_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4221,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 10473
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c449",
+     "name": "file_history",
+     "content": "cb628eee9  2026-11-09  [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\n4611c2c3d  2026-10-08  [BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers (#59829)\n70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c450",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu/async_utils.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4496,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 11176
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c450",
+     "name": "file_history",
+     "content": "cb628eee9  2026-11-09  [Perf] V2 runner decode optimizations for NVIDIA Confidential Computing (#59981)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\n4611c2c3d  2026-10-08  [BugFix][DiffusionGemma][CPU] Copy async output snapshots instead of aliasing reused buffers (#59829)\n70be6aae1  2026-10-01  [Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c451",
+     "name": "submit",
+     "args": {
+      "pr_number": 56430,
+      "confidence": "high",
+      "reason": "Commit \"Fix KV block leak with fault tolerance enabled in P/D disaggregation\" was merged 2026-10-22, the day after the report. It touches async_utils.py, where the error happens. I did not open the diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4792,
+    "output_tokens": 92,
+    "malformed_calls": 0,
+    "gen_ms": 13386
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c451",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

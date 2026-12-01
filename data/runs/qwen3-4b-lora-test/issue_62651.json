@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:62651",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 62652,
+  "confidence": "high",
+  "reason": "Commit 85752a43c, \"Preserve target-token scoring rows during DeepSeek-V4.1 replay\", was merged 2026-10-21, the day after the report. It matches the report exactly: prompt_logprob_token_ids is now checked in the row retention condition, and the trim positions are fixed."
+ },
+ "failed": null,
+ "seconds": 13.8,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c336",
+     "name": "search_commits",
+     "args": {
+      "query": "DeepSeek-V4.1 prompt_logprob_token_ids decoder replay trim rows",
+      "after": "2026-09-21"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2051,
+    "output_tokens": 53,
+    "malformed_calls": 0,
+    "gen_ms": 5517
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c336",
+     "name": "search_commits",
+     "content": "d12d5460a  2026-10-15  [Bugfix][MoE] Keep routing rows during DeepSeek V4.1 decoder replay (#61643)\nad73a4740  2026-10-09  [Perf][DSv4.1] Trim the last KV-source layer in decoder replay (#59894)\n85752a43c  2026-10-21  [Bugfix][Model] Preserve target-token scoring rows during DeepSeek-V4.1 replay (#62652)\neb2901b73  2026-10-05  [Perf][DSv4.1] Run decoder replay layers in CUDA graphs and trim in PIECEWISE graphs (#59532)\nb389f03ff  2026-11-09  [Perf][DSv4.1] Replay one row for far prefill chunks (#65524)\n4b2e1cfa7  2026-09-29  [Model] Decoder-side SWA bounded replay for DeepSeek-V4.1 (#58132)\nd7710bf05  2026-11-09  [ROCm][Bugfix] Build DSv4.1 replay builders at warmup and the DSv4/DSv4.1 mono runner at load (#66397)\nc7476c7a6  2026-10-23  [Feature][PCP] Support decoder-side SWA bounded replay with APC for DeepSeek-V4.1-Flash (#62384)\nffec22127  2026-10-12  [Bugfix][DSv4.1] Match decoder-replay input_ids dtype for FlashInfer MegaMoE (#61041)\nfc47cc8ff  2026-10-19  [Feature][PCP] Support APC and encoder-side SWA bounded replay for DeepSeek-V4.1-Flash (#62183)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c337",
+     "name": "submit",
+     "args": {
+      "pr_number": 62652,
+      "confidence": "high",
+      "reason": "Commit 85752a43c, \"Preserve target-token scoring rows during DeepSeek-V4.1 replay\", was merged 2026-10-21, the day after the report. It matches the report exactly: prompt_logprob_token_ids is now checked in the row retention condition, and the trim positions are fixed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2613,
+    "output_tokens": 113,
+    "malformed_calls": 0,
+    "gen_ms": 8267
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c337",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

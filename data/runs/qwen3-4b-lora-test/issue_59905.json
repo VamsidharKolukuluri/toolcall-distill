@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:59905",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 59935,
+  "confidence": "high",
+  "reason": "Commit subject is an exact match for the report: \"[Bugfix][Gemma4] Quantize audio towers independently\". It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 12.67,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c58",
+     "name": "search_commits",
+     "args": {
+      "query": "gemma4 audio_tower quantization unquantized",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2026,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "gen_ms": 5476
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c58",
+     "name": "search_commits",
+     "content": "d39c2fb05  2026-10-14  [Bugfix][Gemma4] Quantize audio towers independently (#59935)\n86564975c  2026-11-06  [Bugfix] Fix Gemma 4 vision crash with online FP8 quantization (#64168)\n44dd18fe0  2026-09-18  [Model][Gemma4] Load Weights with AutoWeightsLoader (#55911)\n183625d4f  2026-10-13  [Bugfix] Fall back to auto for unquantized MoE layers when --moe-backend is marlin (#60219)\nc32513b99  2026-09-30  Add support for unquantized ngram in CT format (#59431)\nb6ed63d2a  2026-11-09  [Bugfix][LoRA] Use 3D MoE LoRA wrapper for Gemma4 (#64437)\na98777775  2026-09-13  [Bugfix][Gemma4] Keep image kwargs out of video preprocessing (#56652)\n4920df120  2026-10-24  [Bugfix][Model] Fix Gemma4 encoder CG with `max_soft_tokens` set (#60687)\na529c1a74  2026-09-15  [Bugfix] Handle bare and malformed tool call openers in Gemma4 parser (#53444)\n19b6ff62f  2026-09-17  [ROCm][Bugfix] Ignore descales for unquantized AITER caches (#56726)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c59",
+     "name": "submit",
+     "args": {
+      "pr_number": 59935,
+      "confidence": "high",
+      "reason": "Commit subject is an exact match for the report: \"[Bugfix][Gemma4] Quantize audio towers independently\". It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2534,
+    "output_tokens": 73,
+    "malformed_calls": 0,
+    "gen_ms": 7177
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c59",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

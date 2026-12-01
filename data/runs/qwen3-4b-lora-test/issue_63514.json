@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:63514",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 63614,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][Kernel] hadacore: fix skipped wait_group on partial-chunk warp for odd row counts\" was merged 2026-11-03, the day after the report. It fixes the odd-row overflow in hadacore_transform."
+ },
+ "failed": null,
+ "seconds": 13.48,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c389",
+     "name": "search_commits",
+     "args": {
+      "query": "hadacore_transform odd row count overflow",
+      "after": "2026-09-25"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2118,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 5531
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c389",
+     "name": "search_commits",
+     "content": "a625e6206  2026-11-03  [Bugfix][Kernel] hadacore: fix skipped wait_group on partial-chunk warp for odd row counts (#[this-report]) (#63614)\n33a73daf1  2026-10-26  [2/N][Bugfix] Make persistent TopK exact on candidate overflow (#62936)\n612e92801  2026-10-20  [Bugfix] Make cooperative TopK exact on candidate overflow (#59645)\ned7ae705a  2026-10-09  [Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)\n11558e37e  2026-11-04  [Perf][Kernel] Let cooperative_topk read the BF16 indexer logits (#62172)\ne31cf3dec  2026-10-30  [Perf][DSA] Read BF16 logits directly in persistent top-k (#64138)\n9ad002988  2026-11-09  [ROCm][Kernel] Support persistent_topk on ROCm (#63847)\n24f632ca7  2026-10-15  [Bugfix] Engage indexer TP row sharding on total rows, not per-rank rows (#61647)\n404c2b510  2026-10-23  [Perf][Kernel] Size cooperative_topk's single pass by row length, not stride (#62171)\nbde4d0011  2026-10-19  [Bugfix][Kernel] persistent_topk: don't select float4 tail lanes past the row length (#62467)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c390",
+     "name": "submit",
+     "args": {
+      "pr_number": 63614,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][Kernel] hadacore: fix skipped wait_group on partial-chunk warp for odd row counts\" was merged 2026-11-03, the day after the report. It fixes the odd-row overflow in hadacore_transform."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2633,
+    "output_tokens": 96,
+    "malformed_calls": 0,
+    "gen_ms": 7931
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c390",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

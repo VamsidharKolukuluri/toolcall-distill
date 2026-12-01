@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:65945",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 65949,
+  "confidence": "high",
+  "reason": "Commit 3ac8ba9fa, \"Map compressed-tensors KV-cache scale names for GPT-J\", was merged 2026-11-09, the day after the report. It maps the FP8 KV-cache scale names for GPT-J, which is exactly the missing piece in the report."
+ },
+ "failed": null,
+ "seconds": 13.67,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c509",
+     "name": "search_commits",
+     "args": {
+      "query": "FP8 k_scale v_scale compressed-tensors",
+      "after": "2026-01-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2083,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 5484
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c509",
+     "name": "search_commits",
+     "content": "984c242ed  2026-10-14  [Quantization] Support compressed-tensors MXFP4 MoE with FP8 activations via Mxfp4MoEMethod (#59815)\ne10ef091b  2026-10-28  [Quantization] Keep deleted and renamed params registered after process_weights_after_loading (#62407)\n26d198bd5  2026-11-02  [Model Loader] Refill weight-derived tensors in place on every post-load rerun (#64692)\nb33cb8123  2026-10-13  [Bugfix] Keep compressed-tensors wNa16 linear layers batch invariant (#60524)\nb079d74bd  2026-11-09  [Quantization] Support compressed-tensors MXFP6 (mxfp6-pack-quantized) (#61666)\nfc377f777  2026-10-21  [Quantization] Use replace_parameter for params re-created in process_weights_after_loading (#62405)\n994b8b77b  2026-10-08  [Bugfix][ROCm] RDNA3 W4A16 MoE: handle the N-first CT weight layout (#60388)\n3ac8ba9fa  2026-11-09  [Bugfix] Map compressed-tensors KV-cache scale names for GPT-J (#65949)\n5cf5c8fa6  2026-10-29  [Bugfix][Quantization] Fix Humming FP8 linear for per-tensor/per-channel FP8 weights (#60163)\n23b898419  2026-11-02  [Perf][FlashAttention] FA4: pass no FP8 descale for a unit per-tensor scale (#63232)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c510",
+     "name": "submit",
+     "args": {
+      "pr_number": 65949,
+      "confidence": "high",
+      "reason": "Commit 3ac8ba9fa, \"Map compressed-tensors KV-cache scale names for GPT-J\", was merged 2026-11-09, the day after the report. It maps the FP8 KV-cache scale names for GPT-J, which is exactly the missing piece in the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2614,
+    "output_tokens": 105,
+    "malformed_calls": 0,
+    "gen_ms": 8163
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c510",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

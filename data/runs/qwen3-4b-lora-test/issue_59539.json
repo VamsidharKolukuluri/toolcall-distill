@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:59539",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 59565,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for this report: \"Size the image encoder cache from the exact token ceiling\" for GLM-5.3-Flash. It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 15.39,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c1",
+     "name": "search_commits",
+     "args": {
+      "query": "Glm5Next encoder cache size 8000",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2365,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "gen_ms": 6613
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c1",
+     "name": "search_commits",
+     "content": "5688a4dd4  2026-10-02  [Bugfix][GLM-5.3] Size the image encoder cache from the exact token ceiling (#59565)\n36fa72d2d  2026-09-19  [GLM5.3 Perf] Size the GLM-5 sparse indexer decode workspace, 3072 MiB GPU memory saved (#57701)\nb048630a1  2026-10-19  [Bugfix] Size the HiSparse hot buffer from the rounded sparse top-k width (#60805)\n08b3e67b6  2026-09-09  [ROCm][Perf] Fix Qwen3-vLLM audio encoder TP when heads are not divisible by TP size (#45900)\nf26d9f432  2026-10-11  [Bugfix][GLM-5.3-Flash] Honor `--mamba-ssm-cache-dtype` for the KDA recurrent state (#59147)\n49d634bd6  2026-10-24  [Perf][Multimodal] Make encoder cache free linear in items per request (#62850)\n9465d04af  2026-11-06  [Bugfix][Qwen3-Omni] Size the video encoder budget from the processor's video limits (#66017)\n3e75ccba2  2026-10-26  [Bugfix][DCP] Finalize the NIXL DCP interleave size before profiling (#62330)\nbbc4ddeca  2026-09-24  [Bugfix][V1] Reject encoder-cache hits with mismatched embedding counts (#57696)\n97bd8c74e  2026-10-05  [ROCm][DSv4.1][Perf] One-pass dequantize and a gather-sized grid for the compressed K cache (#56720)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c2",
+     "name": "submit",
+     "args": {
+      "pr_number": 59565,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for this report: \"Size the image encoder cache from the exact token ceiling\" for GLM-5.3-Flash. It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2928,
+    "output_tokens": 80,
+    "malformed_calls": 0,
+    "gen_ms": 8751
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c2",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

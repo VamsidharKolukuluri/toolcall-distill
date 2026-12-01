@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:59681",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 59751,
+  "confidence": "high",
+  "reason": "Commit 59751, \"[Bugfix][Attention] Restrict FlashInfer sparse MLA FULL graphs to decode\", was merged after the report was filed. It prevents FULL CUDA graphs from being captured for prefill, which is the reported failure. I did not open the diff."
+ },
+ "failed": null,
+ "seconds": 14.16,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c31",
+     "name": "search_commits",
+     "args": {
+      "query": "cudagraph_mode FULL FlashInfer MLA",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2067,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 5851
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c31",
+     "name": "search_commits",
+     "content": "54d93af9f  2026-10-05  [Bugfix][HiSparse] Reject cudagraph_mode=FULL at startup (#59688)\n2691c6cc5  2026-09-02  [Bugfix][CI] Set cudagraph_mode=FULL for the Ernie4.5-VL ViT cudagraph test (#54957)\n30ab42823  2026-10-06  [Bugfix][Attention] Restrict FlashInfer sparse MLA FULL graphs to decode (#59751)\n8977b13a1  2026-10-27  [Bugfix][Attention] Keep DSV4.1 sparse prefill out of FULL cudagraphs (#59986)\n66b431888  2026-10-19  [PCP] Allow decode-only full CUDA graphs for DSv3.2/GLM-5.2/5.3 sparse MLA with DCP=1 (#62377)\n8697bbae4  2026-10-27  [Bugfix][Attention] Fix FlashInfer MLA DCP decode on ragged spec-decode batches (#59392)\n836bb3839  2026-09-15  [Bugfix] Prevent out-of-bounds access in FlashInfer SM90 sparse MLA mixed batches (#56969)\n4da2a82a2  2026-10-28  [Bugfix][Attention] FlashInfer sparse MLA: launch at most 65535 tokens per trtllm-gen call  (#63791)\nc8d7a7dd1  2026-09-27  [Perf][Attention] Remove D2H sync from FlashInfer SM90 sparse MLA plan under async scheduling (#58684)\nc843f0cab  2026-09-23  [Bugfix][SM120][MLA] Support NoPE sparse MLA (GLM-5.3-Flash) on the FlashInfer SM120 backend (#55277)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c32",
+     "name": "submit",
+     "args": {
+      "pr_number": 59751,
+      "confidence": "high",
+      "reason": "Commit 59751, \"[Bugfix][Attention] Restrict FlashInfer sparse MLA FULL graphs to decode\", was merged after the report was filed. It prevents FULL CUDA graphs from being captured for prefill, which is the reported failure. I did not open the diff."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2649,
+    "output_tokens": 98,
+    "malformed_calls": 0,
+    "gen_ms": 8298
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c32",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

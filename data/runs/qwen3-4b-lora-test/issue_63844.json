@@ -1,0 +1,333 @@
+{
+ "task_id": "issue:63844",
+ "backend": "qwen3-4b-lora",
+ "answer": null,
+ "failed": null,
+ "seconds": 170.22,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c420",
+     "name": "search_commits",
+     "args": {
+      "query": "validate_mamba_block_size max_model_len",
+      "after": "2026-09-27"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2058,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 5362
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c420",
+     "name": "search_commits",
+     "content": "fd7701142  2026-11-06  [Bugfix][Frontend] Count prompts over max_model_len in Anthropic count_tokens (#65697)\n92e379001  2026-10-20  [Rust Frontend] Cap request token histogram buckets at max_model_len (#62644)\n2b08392a5  2026-10-27  [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)\n97a82d3c9  2026-10-20  [Rust Frontend] Truncate prompts against max_model_len like Python (#62642)\ne0ca7d9cc  2026-10-21  [Rust Frontend] Report prompts over max_model_len like Python (#62824)\n2186b89a9  2026-10-09  [Bugfix][Model] Voxtral realtime: fix boot OOM and engine crash at max_model_len (#45022)\nb1c66e554  2026-10-23  [ROCm][Model] Muse Spark: share one RoPE cache sized by max_model_len (#62757)\ne4c2afdc1  2026-10-28  [Rust Frontend] Reject max_tokens above max_model_len like Python (#63964)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c421",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/config/vllm.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2476,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 6111
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c421",
+     "name": "file_history",
+     "content": "e3dc02e56  2026-11-10  [Spec Decode][MRV2] Add prefill_context_kv_only for P/D prefill instances (#65217)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\nc3a347a54  2026-11-08  [Model] Muse Spark Open Cleanup (#66334)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n0e7ce4596  2026-11-07  [Bugfix][Step5][Spec Decode] Skip VllmConfig re-validation for the MTP draft config (#66000)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n03bd3c684  2026-11-05  [Model] Add Ricursive Ripple-65B support (#65745)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ne5d9bad98  2026-11-04  [ROCm][HY4] Use breakable graphs without torch.compile (#64763)\nae525e95b  2026-11-03  [HiSparse] Remove dead code, unused custom-op arguments, and a stale connector check (#64559)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n4c4541113  2026-11-02  [Core] Add watermark_config.enforce to override request opt-outs in EngineCore (#62966)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\nb5755c3ba  2026-10-31  [RL][Mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c422",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/config/vllm.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3444,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 8355
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c422",
+     "name": "file_history",
+     "content": "e3dc02e56  2026-11-10  [Spec Decode][MRV2] Add prefill_context_kv_only for P/D prefill instances (#65217)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\nc3a347a54  2026-11-08  [Model] Muse Spark Open Cleanup (#66334)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n0e7ce4596  2026-11-07  [Bugfix][Step5][Spec Decode] Skip VllmConfig re-validation for the MTP draft config (#66000)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n03bd3c684  2026-11-05  [Model] Add Ricursive Ripple-65B support (#65745)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ne5d9bad98  2026-11-04  [ROCm][HY4] Use breakable graphs without torch.compile (#64763)\nae525e95b  2026-11-03  [HiSparse] Remove dead code, unused custom-op arguments, and a stale connector check (#64559)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n4c4541113  2026-11-02  [Core] Add watermark_config.enforce to override request opt-outs in EngineCore (#62966)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\nb5755c3ba  2026-10-31  [RL][Mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c423",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/config/vllm.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 4412,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 10787
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c423",
+     "name": "file_history",
+     "content": "e3dc02e56  2026-11-10  [Spec Decode][MRV2] Add prefill_context_kv_only for P/D prefill instances (#65217)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\nc3a347a54  2026-11-08  [Model] Muse Spark Open Cleanup (#66334)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n0e7ce4596  2026-11-07  [Bugfix][Step5][Spec Decode] Skip VllmConfig re-validation for the MTP draft config (#66000)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n03bd3c684  2026-11-05  [Model] Add Ricursive Ripple-65B support (#65745)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ne5d9bad98  2026-11-04  [ROCm][HY4] Use breakable graphs without torch.compile (#64763)\nae525e95b  2026-11-03  [HiSparse] Remove dead code, unused custom-op arguments, and a stale connector check (#64559)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n4c4541113  2026-11-02  [Core] Add watermark_config.enforce to override request opt-outs in EngineCore (#62966)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\nb5755c3ba  2026-10-31  [RL][Mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c424",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/config/vllm.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 5380,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 13373
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c424",
+     "name": "file_history",
+     "content": "e3dc02e56  2026-11-10  [Spec Decode][MRV2] Add prefill_context_kv_only for P/D prefill instances (#65217)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\nc3a347a54  2026-11-08  [Model] Muse Spark Open Cleanup (#66334)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n0e7ce4596  2026-11-07  [Bugfix][Step5][Spec Decode] Skip VllmConfig re-validation for the MTP draft config (#66000)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n03bd3c684  2026-11-05  [Model] Add Ricursive Ripple-65B support (#65745)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ne5d9bad98  2026-11-04  [ROCm][HY4] Use breakable graphs without torch.compile (#64763)\nae525e95b  2026-11-03  [HiSparse] Remove dead code, unused custom-op arguments, and a stale connector check (#64559)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n4c4541113  2026-11-02  [Core] Add watermark_config.enforce to override request opt-outs in EngineCore (#62966)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\nb5755c3ba  2026-10-31  [RL][Mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c425",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/config/vllm.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 6348,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 16046
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c425",
+     "name": "file_history",
+     "content": "e3dc02e56  2026-11-10  [Spec Decode][MRV2] Add prefill_context_kv_only for P/D prefill instances (#65217)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\nc3a347a54  2026-11-08  [Model] Muse Spark Open Cleanup (#66334)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n0e7ce4596  2026-11-07  [Bugfix][Step5][Spec Decode] Skip VllmConfig re-validation for the MTP draft config (#66000)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n03bd3c684  2026-11-05  [Model] Add Ricursive Ripple-65B support (#65745)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ne5d9bad98  2026-11-04  [ROCm][HY4] Use breakable graphs without torch.compile (#64763)\nae525e95b  2026-11-03  [HiSparse] Remove dead code, unused custom-op arguments, and a stale connector check (#64559)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n4c4541113  2026-11-02  [Core] Add watermark_config.enforce to override request opt-outs in EngineCore (#62966)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\nb5755c3ba  2026-10-31  [RL][Mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c426",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/config/vllm.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7316,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 18802
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c426",
+     "name": "file_history",
+     "content": "e3dc02e56  2026-11-10  [Spec Decode][MRV2] Add prefill_context_kv_only for P/D prefill instances (#65217)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\nc3a347a54  2026-11-08  [Model] Muse Spark Open Cleanup (#66334)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n0e7ce4596  2026-11-07  [Bugfix][Step5][Spec Decode] Skip VllmConfig re-validation for the MTP draft config (#66000)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n03bd3c684  2026-11-05  [Model] Add Ricursive Ripple-65B support (#65745)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ne5d9bad98  2026-11-04  [ROCm][HY4] Use breakable graphs without torch.compile (#64763)\nae525e95b  2026-11-03  [HiSparse] Remove dead code, unused custom-op arguments, and a stale connector check (#64559)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n4c4541113  2026-11-02  [Core] Add watermark_config.enforce to override request opt-outs in EngineCore (#62966)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\nb5755c3ba  2026-10-31  [RL][Mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c427",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/config/vllm.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7007,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 17902
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c427",
+     "name": "file_history",
+     "content": "e3dc02e56  2026-11-10  [Spec Decode][MRV2] Add prefill_context_kv_only for P/D prefill instances (#65217)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\nc3a347a54  2026-11-08  [Model] Muse Spark Open Cleanup (#66334)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n0e7ce4596  2026-11-07  [Bugfix][Step5][Spec Decode] Skip VllmConfig re-validation for the MTP draft config (#66000)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n03bd3c684  2026-11-05  [Model] Add Ricursive Ripple-65B support (#65745)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ne5d9bad98  2026-11-04  [ROCm][HY4] Use breakable graphs without torch.compile (#64763)\nae525e95b  2026-11-03  [HiSparse] Remove dead code, unused custom-op arguments, and a stale connector check (#64559)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n4c4541113  2026-11-02  [Core] Add watermark_config.enforce to override request opt-outs in EngineCore (#62966)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\nb5755c3ba  2026-10-31  [RL][Mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c428",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/config/vllm.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7057,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 18064
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c428",
+     "name": "file_history",
+     "content": "e3dc02e56  2026-11-10  [Spec Decode][MRV2] Add prefill_context_kv_only for P/D prefill instances (#65217)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\nc3a347a54  2026-11-08  [Model] Muse Spark Open Cleanup (#66334)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n0e7ce4596  2026-11-07  [Bugfix][Step5][Spec Decode] Skip VllmConfig re-validation for the MTP draft config (#66000)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n03bd3c684  2026-11-05  [Model] Add Ricursive Ripple-65B support (#65745)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ne5d9bad98  2026-11-04  [ROCm][HY4] Use breakable graphs without torch.compile (#64763)\nae525e95b  2026-11-03  [HiSparse] Remove dead code, unused custom-op arguments, and a stale connector check (#64559)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n4c4541113  2026-11-02  [Core] Add watermark_config.enforce to override request opt-outs in EngineCore (#62966)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\nb5755c3ba  2026-10-31  [RL][Mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c429",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/config/vllm.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7107,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 18238
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c429",
+     "name": "file_history",
+     "content": "e3dc02e56  2026-11-10  [Spec Decode][MRV2] Add prefill_context_kv_only for P/D prefill instances (#65217)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\nc3a347a54  2026-11-08  [Model] Muse Spark Open Cleanup (#66334)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n0e7ce4596  2026-11-07  [Bugfix][Step5][Spec Decode] Skip VllmConfig re-validation for the MTP draft config (#66000)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n03bd3c684  2026-11-05  [Model] Add Ricursive Ripple-65B support (#65745)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ne5d9bad98  2026-11-04  [ROCm][HY4] Use breakable graphs without torch.compile (#64763)\nae525e95b  2026-11-03  [HiSparse] Remove dead code, unused custom-op arguments, and a stale connector check (#64559)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n4c4541113  2026-11-02  [Core] Add watermark_config.enforce to override request opt-outs in EngineCore (#62966)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\nb5755c3ba  2026-10-31  [RL][Mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c430",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/config/vllm.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7157,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 18419
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c430",
+     "name": "file_history",
+     "content": "e3dc02e56  2026-11-10  [Spec Decode][MRV2] Add prefill_context_kv_only for P/D prefill instances (#65217)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\nc3a347a54  2026-11-08  [Model] Muse Spark Open Cleanup (#66334)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n0e7ce4596  2026-11-07  [Bugfix][Step5][Spec Decode] Skip VllmConfig re-validation for the MTP draft config (#66000)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n03bd3c684  2026-11-05  [Model] Add Ricursive Ripple-65B support (#65745)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ne5d9bad98  2026-11-04  [ROCm][HY4] Use breakable graphs without torch.compile (#64763)\nae525e95b  2026-11-03  [HiSparse] Remove dead code, unused custom-op arguments, and a stale connector check (#64559)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n4c4541113  2026-11-02  [Core] Add watermark_config.enforce to override request opt-outs in EngineCore (#62966)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\nb5755c3ba  2026-10-31  [RL][Mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c431",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/config/vllm.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 7228,
+    "output_tokens": 37,
+    "malformed_calls": 0,
+    "gen_ms": 18545
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c431",
+     "name": "file_history",
+     "content": "e3dc02e56  2026-11-10  [Spec Decode][MRV2] Add prefill_context_kv_only for P/D prefill instances (#65217)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\nc3a347a54  2026-11-08  [Model] Muse Spark Open Cleanup (#66334)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n0e7ce4596  2026-11-07  [Bugfix][Step5][Spec Decode] Skip VllmConfig re-validation for the MTP draft config (#66000)\n9c345f095  2026-11-07  [Model] Kimi K3.1: model files and NVIDIA specialized decode (Kimi K3.1 split 1/5) (#66030)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n03bd3c684  2026-11-05  [Model] Add Ricursive Ripple-65B support (#65745)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ne5d9bad98  2026-11-04  [ROCm][HY4] Use breakable graphs without torch.compile (#64763)\nae525e95b  2026-11-03  [HiSparse] Remove dead code, unused custom-op arguments, and a stale connector check (#64559)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n8ba4fe5f1  2026-11-03  [HiSparse] Support the extensible KV cache (#65214)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n8cf127736  2026-11-03  [Bugfix] Pad extensible KV cache segments instead of rounding the block count (#65225)\n75be13842  2026-11-02  [KV Connector][Spec Decode] Support lookahead block hashes in KV connectors (#64096)\n4c4541113  2026-11-02  [Core] Add watermark_config.enforce to override request opt-outs in EngineCore (#62966)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\nb5755c3ba  2026-10-31  [RL][Mo\n... (truncated)"
+    }
+   ]
+  }
+ ]
+}

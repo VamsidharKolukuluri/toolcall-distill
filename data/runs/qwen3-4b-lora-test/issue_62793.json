@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:62793",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 65041,
+  "confidence": "high",
+  "reason": "Commit #65041, \"Keep P/D prompt tails on FULL graphs with adaptive verification\", matches the report exactly: it keeps prompt tails on FULL graphs, which is the mismatch the report describes. It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 13.42,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c342",
+     "name": "search_commits",
+     "args": {
+      "query": "MRV2 adaptive verification draft-prefill CUDA graph padding",
+      "after": "2026-09-22"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2127,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "gen_ms": 5639
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c342",
+     "name": "search_commits",
+     "content": "fbe133ff3  2026-10-23  [Bugfix][MRV2] Don't count adaptive verification profiling cache as CUDA graph memory (#61509)\n4135590ff  2026-10-26  [Bugfix][MRV2] Skip adaptive verification cost profiling in the CUDA graph memory-profiling pass (#63431)\n5118d990f  2026-10-28  [Bugfix][Spec Decode] Align adaptive draft prefill graph padding (#62796)\n74ea8d37c  2026-11-02  [Bugfix][MRV2][Spec Decode] Keep P/D prompt tails on FULL graphs with adaptive verification (#65041)\n41f5146b5  2026-10-26  [Spec Decode] Replace torch.compile'd AV draft-budget selection with a Triton kernel (#63421)\ndc4d977d9  2026-10-27  [MRV2] Let the runner decide whether to profile CUDA graph memory (#63778)\nffdde24f5  2026-10-09  [Docs] Document adaptive verification without a confidence head (#60913)\n202d497aa  2026-10-02  [Bugfix][Watermarking] Keep draft prompt lengths valid under CUDA graphs (#59779)\nb18775f89  2026-11-02  [Core][MRV2] Warm up the sampler after CUDA graph capture to stop memory growth under load (#62560)\n04730e827  2026-09-24  [DFlash] Capture the context K/V precompute in the draft CUDA graph (#57632)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c343",
+     "name": "submit",
+     "args": {
+      "pr_number": 65041,
+      "confidence": "high",
+      "reason": "Commit #65041, \"Keep P/D prompt tails on FULL graphs with adaptive verification\", matches the report exactly: it keeps prompt tails on FULL graphs, which is the mismatch the report describes. It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2637,
+    "output_tokens": 89,
+    "malformed_calls": 0,
+    "gen_ms": 7766
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c343",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

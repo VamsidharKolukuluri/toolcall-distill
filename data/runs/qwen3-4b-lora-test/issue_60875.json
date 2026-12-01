@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60875",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 60876,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][Frontend] Reject beam search with echo and logprobs in /v1/completions\" was merged on 2026-10-09, the same day the report was filed. It matches the report exactly: the 500 response becomes 400, and the prompt logprobs are rejected for use_beam_search + echo + logprobs."
+ },
+ "failed": null,
+ "seconds": 13.68,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c231",
+     "name": "search_commits",
+     "args": {
+      "query": "use_beam_search echo logprobs 400",
+      "after": "2026-09-10"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1976,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "gen_ms": 5265
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c231",
+     "name": "search_commits",
+     "content": "c81194313  2026-10-09  [Bugfix][Frontend] Reject beam search with echo and logprobs in /v1/completions (#60876)\nd8a794579  2026-10-30  [Rust Frontend] Report prompt logprobs on streamed completions echo like Python (#64220)\nd74f4180c  2026-10-17  [Bugfix][Frontend] Detokenize echoed prompts after truncation (#61876)\n47c091b10  2026-10-22  [Bugfix][Frontend] Accept and echo prompt-cache and safety_identifier fields in the Responses API (#62856)\nc1249873a  2026-10-22  [CI] Expect 400 from /v1/embeddings for bge-m3 token_embed (#63067)\nd81d6a93c  2026-10-27  [Bugfix][Multimodal] Return 400 for corrupt AVIF and BLP images (#63433)\n49dbf7c44  2026-10-22  [Bugfix][Multimodal] Return 400 for structurally-corrupted PNG images (#62704)\n0bebae99a  2026-11-06  [Bugfix][Frontend] Return 400 for images rejected by Pillow's bomb check (#60308)\n9bf4e5103  2026-10-06  [Bugfix][Frontend] Malformed `$defs` in a tool schema should be a 400, not a 500 (#54850)\ndb7f2d7c4  2026-11-02  [Build] Fetch `triton_kernels` from a source tarball instead of a `git clone` (avoiding +400 MB pull) (#65162)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c232",
+     "name": "submit",
+     "args": {
+      "pr_number": 60876,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][Frontend] Reject beam search with echo and logprobs in /v1/completions\" was merged on 2026-10-09, the same day the report was filed. It matches the report exactly: the 500 response becomes 400, and the prompt logprobs are rejected for use_beam_search + echo + logprobs."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2539,
+    "output_tokens": 124,
+    "malformed_calls": 0,
+    "gen_ms": 8399
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c232",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

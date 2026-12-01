@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:61486",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 62675,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][ROCm] Pad Qwen4Exp PLE n-gram inputs for piecewise CUDA graph replays\" was merged 2026-11-08, after the report. It matches the suggested fix exactly: it pads the PLE n-gram inputs for piecewise CUDA graph replays, which is the stale query_start_loc overflow the report describes."
+ },
+ "failed": null,
+ "seconds": 13.91,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c285",
+     "name": "search_commits",
+     "args": {
+      "query": "PLE query_start_loc num_reqs padded overflow",
+      "after": "2026-09-14"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2057,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 5436
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c285",
+     "name": "search_commits",
+     "content": "c6b2d6ecb  2026-11-08  [Bugfix][ROCm] Pad Qwen4Exp PLE n-gram inputs for piecewise CUDA graph replays (#62675)\n33a73daf1  2026-10-26  [2/N][Bugfix] Make persistent TopK exact on candidate overflow (#62936)\n612e92801  2026-10-20  [Bugfix] Make cooperative TopK exact on candidate overflow (#59645)\n4d7230955  2026-11-05  [Perf][Qwen4Exp] Route the PLE shard copy through copy_weight_ (#65692)\n20b52e9f5  2026-09-28  [Perf][Qwen3.8] Reduce PLE metadata construction overhead (#58114)\ne2414ec1d  2026-10-08  [ROCm][Qwen4Exp] Use fused PLE Triton kernels on the AMD backend (#60021)\n91dab0eb7  2026-09-30  [ROCm][Perf] Allocate the pinned PLE prefetch buffer lazily (#58797)\n4f52fa35e  2026-10-05  [Bugfix] Fix Qwen4Exp PLE embedding rejecting INC (AutoRound) checkpoints (#59990)\nedca360f1  2026-10-05  [Bugfix][Qwen4Exp] Load PLE tables unquantized under Quark checkpoints (#59443)\n3f55ad2f0  2026-09-14  [Qwen3.8-Flash-Next] Fuse PLE residual and QSA output gate (#55309)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c286",
+     "name": "submit",
+     "args": {
+      "pr_number": 62675,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][ROCm] Pad Qwen4Exp PLE n-gram inputs for piecewise CUDA graph replays\" was merged 2026-11-08, after the report. It matches the suggested fix exactly: it pads the PLE n-gram inputs for piecewise CUDA graph replays, which is the stale query_start_loc overflow the report describes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2575,
+    "output_tokens": 120,
+    "malformed_calls": 0,
+    "gen_ms": 8460
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c286",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

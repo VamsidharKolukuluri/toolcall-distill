@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:65035",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 65036,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][Frontend] Report the prompt cache split in the first streamed usage\" was merged 2026-11-04, the day after the report. It changes the prompt cache split in message_start, which is the report's first line."
+ },
+ "failed": null,
+ "seconds": 10.77,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c478",
+     "name": "search_commits",
+     "args": {
+      "query": "anthropic prompt tokens message_start input_tokens prompt_tokens_details",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1504,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "gen_ms": 4216
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c478",
+     "name": "search_commits",
+     "content": "fd7701142  2026-11-06  [Bugfix][Frontend] Count prompts over max_model_len in Anthropic count_tokens (#65697)\n47e2b610b  2026-10-22  [Bugfix][Core] Validate prompt token ids when skip_tokenizer_init is set (#62911)\nc215f1483  2026-11-02  [Bugfix][Frontend] Fix tool_reference results on DeepSeek V4.1 and /v1/messages (#64971)\n92dc3dd39  2026-10-16  [Bugfix] Honor OPT token embedding width for prompt embeddings (#61736)\naa59a1967  2026-11-03  [Bugfix][Frontend] Report the prompt cache split in the first streamed usage (#65036)\n0c63ce9f0  2026-10-31  [Bugfix][Frontend] Report prompt_tokens_details in batched chat completions (#64757)\n2eae5ee9b  2026-11-05  [Bugfix][ROCm] Stop AITER FA from skipping 1-token prompts in prefill/extend (#65722)\ne517bc134  2026-11-04  [Rust Frontend] Omit unset usage prompt_tokens_details and message annotations like Python (#65374)\n5fa7b7b01  2026-10-22  [Bugfix][Pooling] Keep the JinaVL score token when truncating score prompts (#62783)\nf60edccd0  2026-10-28  [Bugfix] Omit null `annotations` and `usage.prompt_tokens_details` in chat completions (#64177)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c479",
+     "name": "submit",
+     "args": {
+      "pr_number": 65036,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][Frontend] Report the prompt cache split in the first streamed usage\" was merged 2026-11-04, the day after the report. It changes the prompt cache split in message_start, which is the report's first line."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2023,
+    "output_tokens": 96,
+    "malformed_calls": 0,
+    "gen_ms": 6535
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c479",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

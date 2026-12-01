@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:65573",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 65577,
+  "confidence": "high",
+  "reason": "The commit subject is an exact match for the report: \"Support mm_device_do_normalize for Gemma 4\". It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 10.13,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c495",
+     "name": "search_commits",
+     "args": {
+      "query": "mm_device_do_normalize Gemma 4",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1533,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 4203
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c495",
+     "name": "search_commits",
+     "content": "495c61cfd  2026-11-05  [MM] Support mm_device_do_normalize for Gemma 4 (#65577)\nbec08b701  2026-11-10  [MM] Support mm_device_do_normalize for Gemma 4 Unified (#65724)\n1eec157dc  2026-11-03  [MM] Support mm_device_do_normalize for gemma3. (#64487)\n7abe72472  2026-11-10  [MM] Support mm_device_do_normalize for Qwen2.5-Omni (#66690)\n34b780fe6  2026-11-08  [Transformers backend] Migrate Gemma and StableLM (#66393)\nde05fd1db  2026-11-06  [Model] Support data-parallel multimodal encoder for Gemma-4 (#60314)\n268e54951  2026-10-22  [Bugfix][Model] Fix Gemma 4 image/audio placeholder strings (#61196)\nb689feb9f  2026-10-22  [Benchmark] benchmark_moe: read Gemma 4's MoE shape from its text config (#62526)\n5fd62688f  2026-10-19  [Docs] Add Gemma-2, Granite SWA, Qwen3-0.6B to batch invariance validated models (#61254)\nafd07e4dd  2026-10-23  [Rust Frontend] Accept Gemma 4 tool calls without the call prefix like Python (#63059)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c496",
+     "name": "submit",
+     "args": {
+      "pr_number": 65577,
+      "confidence": "high",
+      "reason": "The commit subject is an exact match for the report: \"Support mm_device_do_normalize for Gemma 4\". It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2026,
+    "output_tokens": 71,
+    "malformed_calls": 0,
+    "gen_ms": 5912
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c496",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

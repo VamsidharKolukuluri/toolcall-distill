@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:66006",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 66012,
+  "confidence": "high",
+  "reason": "Commit \"Do not retry safetensors metadata lookup in offline mode\" was merged 2026-11-06, the day after the report. It removes the retry on the Hub ID lookup, which is the retry the report describes."
+ },
+ "failed": null,
+ "seconds": 12.95,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c511",
+     "name": "search_commits",
+     "args": {
+      "query": "HF_HUB_OFFLINE retry draft model",
+      "after": "2026-10-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2042,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 5356
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c511",
+     "name": "search_commits",
+     "content": "8b9a4341d  2026-10-30  [Bugfix] Retry incomplete HTTP response bodies (#62674)\nf29cbad49  2026-11-06  [Bugfix] Do not retry safetensors metadata lookup in offline mode (#66012)\nbc713cf8c  2026-10-09  [Bugfix]MooncakeConnect add query timeout and retry (#55923)\n38127f629  2026-10-19  [Multimodal][Docs] State that retried media downloads count toward the request budget (#62204)\n31f84f6b9  2026-11-04  [GLM 5.3 Perf] Align draft model kv cache dtype align with target, 50% GPU Memory saved for each draft model (#65198)\n9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\n3bf25c509  2026-10-17  [CI][Bugfix] Ignore AMD CI webhook no-op builds in /amd-ci run and retry (#62087)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\nd8fad9202  2026-10-31  [Bugfix][Spec Decode] Honor draft moe/attention backend overrides for MRV2 standalone draft model (#64751)\n2b08392a5  2026-10-27  [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c512",
+     "name": "submit",
+     "args": {
+      "pr_number": 66012,
+      "confidence": "high",
+      "reason": "Commit \"Do not retry safetensors metadata lookup in offline mode\" was merged 2026-11-06, the day after the report. It removes the retry on the Hub ID lookup, which is the retry the report describes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2554,
+    "output_tokens": 90,
+    "malformed_calls": 0,
+    "gen_ms": 7577
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c512",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

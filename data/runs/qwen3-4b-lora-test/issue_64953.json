@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:64953",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 65127,
+  "confidence": "high",
+  "reason": "Commit 82a48b7c1, \"[Bugfix] Validate global model seed range\", merged 2026-11-03, matches the report exactly: seed=-1 is now rejected at config time, and the error is the same as the one the report describes."
+ },
+ "failed": null,
+ "seconds": 12.96,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c476",
+     "name": "search_commits",
+     "args": {
+      "query": "seed -1 validation",
+      "after": "2026-01-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2015,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "gen_ms": 5155
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c476",
+     "name": "search_commits",
+     "content": "82a48b7c1  2026-11-03  [Bugfix] Validate global model seed range (#65127)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n3d6853b32  2026-10-07  [Bugfix] Seed hybrid mamba state index with mamba_block_size on prefix-cache hits (#55601)\n6e4efafc6  2026-10-02  [Model] Migrate GPT-NeoX, Phi, Seed-OSS and Jais2 to the Transformers modeling backend (#59701)\n94a29d316  2026-10-25  [Fast Start] Add daemon-to-daemon warmup cache seeding for Preload (#63088)\n0d96fb658  2026-11-10  [Fast Start] Seed compiled caches through the D2D transport (#63753)\n47e2b610b  2026-10-22  [Bugfix][Core] Validate prompt token ids when skip_tokenizer_init is set (#62911)\nad8a6065f  2026-10-09  [Bugfix] Validate guidance tokenizer compatibility before EngineCore (#52298)\nf48cc6262  2026-11-02  [Bugfix][Benchmark] Keep numeric-string prompts as strings in CustomDataset (#65083)\n38dc8ee50  2026-10-07  [Bugfix] Validate tool-parser/tokenizer compatibility at startup (#59749)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c477",
+     "name": "submit",
+     "args": {
+      "pr_number": 65127,
+      "confidence": "high",
+      "reason": "Commit 82a48b7c1, \"[Bugfix] Validate global model seed range\", merged 2026-11-03, matches the report exactly: seed=-1 is now rejected at config time, and the error is the same as the one the report describes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2506,
+    "output_tokens": 102,
+    "malformed_calls": 0,
+    "gen_ms": 7783
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c477",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

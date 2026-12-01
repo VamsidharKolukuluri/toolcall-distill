@@ -67,6 +67,28 @@
     "file_history": 32
    }
   },
+  "qwen3-4b-lora": {
+   "n": 120,
+   "accuracy": 0.6916666666666667,
+   "accuracy_ci": [
+    0.6083333333333333,
+    0.775
+   ],
+   "answered": 116,
+   "precision_when_answered": 0.7155172413793104,
+   "no_submit": 4,
+   "failed": 1,
+   "mean_turns": 4.333333333333333,
+   "mean_tool_calls": 3.316666666666667,
+   "mean_seconds": 33.810249999999996,
+   "turns_with_valid_call": 0.9884615384615385,
+   "malformed_calls": 6,
+   "tools_used": {
+    "search_commits": 121,
+    "submit": 116,
+    "file_history": 277
+   }
+  },
   "teacher claude-opus-5-5-medium": {
    "n": 120,
    "accuracy": 0.9583333333333334,
@@ -118,6 +140,16 @@
    "a_only": 0,
    "b_only": 55
   },
+  "qwen2.5-1.5b-base - qwen3-4b-lora": {
+   "n": 120,
+   "diff": -0.6916666666666667,
+   "ci": [
+    -0.775,
+    -0.6083333333333333
+   ],
+   "a_only": 0,
+   "b_only": 83
+  },
   "qwen2.5-1.5b-base - teacher claude-opus-5-5-medium": {
    "n": 120,
    "diff": -0.9583333333333334,
@@ -148,6 +180,16 @@
    "a_only": 20,
    "b_only": 28
   },
+  "qwen2.5-1.5b-lora - qwen3-4b-lora": {
+   "n": 120,
+   "diff": -0.3,
+   "ci": [
+    -0.4,
+    -0.2
+   ],
+   "a_only": 7,
+   "b_only": 43
+  },
   "qwen2.5-1.5b-lora - teacher claude-opus-5-5-medium": {
    "n": 120,
    "diff": -0.5666666666666667,
@@ -168,6 +210,16 @@
    "a_only": 22,
    "b_only": 30
   },
+  "qwen3-4b-base - qwen3-4b-lora": {
+   "n": 120,
+   "diff": -0.23333333333333334,
+   "ci": [
+    -0.3333333333333333,
+    -0.13333333333333333
+   ],
+   "a_only": 7,
+   "b_only": 35
+  },
   "qwen3-4b-base - teacher claude-opus-5-5-medium": {
    "n": 120,
    "diff": -0.5,
@@ -187,6 +239,26 @@
    ],
    "a_only": 24,
    "b_only": 24
+  },
+  "qwen3-4b-lora - teacher claude-opus-5-5-medium": {
+   "n": 120,
+   "diff": -0.26666666666666666,
+   "ci": [
+    -0.35,
+    -0.18333333333333332
+   ],
+   "a_only": 1,
+   "b_only": 33
+  },
+  "qwen3-4b-lora - bm25": {
+   "n": 120,
+   "diff": 0.23333333333333334,
+   "ci": [
+    0.13333333333333333,
+    0.3416666666666667
+   ],
+   "a_only": 37,
+   "b_only": 9
   },
   "teacher claude-opus-5-5-medium - bm25": {
    "n": 120,

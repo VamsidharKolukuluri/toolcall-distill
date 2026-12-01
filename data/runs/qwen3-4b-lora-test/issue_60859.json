@@ -1,0 +1,99 @@
+{
+ "task_id": "issue:60859",
+ "backend": "qwen3-4b-lora",
+ "answer": null,
+ "failed": "no_tool_calls",
+ "seconds": 46.05,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c229",
+     "name": "search_commits",
+     "args": {
+      "query": "flash_attn validate kv_cache_dtype model dtype",
+      "after": "2026-09-10"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2073,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 5440
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c229",
+     "name": "search_commits",
+     "content": "a37c402f3  2026-10-01  [weight loader] add dtype equality validation between parameter and weight (#51792)\nf26d9f432  2026-10-11  [Bugfix][GLM-5.3-Flash] Honor `--mamba-ssm-cache-dtype` for the KDA recurrent state (#59147)\nae66f9a97  2026-09-30  [Hardware][PowerPC] Prioritize bfloat16 for auto dtype on PowerPC (#58528)\n78161c28d  2026-10-31  [Bugfix][Model] Fix CohereASR FP16 attention bias dtype (#54399)\n0c90804c0  2026-09-20  [Bugfix] DiffusionGemma: cast the self-conditioning soft embed to the buffer dtype (#57462)\n52a8cc531  2026-10-14  [ROCm][CI] Add dtype to the KDA metadata test's fake model config (#61650)\n155488d85  2026-10-04  [Bugfix][Determinism] Preserve output dtype in batch-invariant mean (#59106)\n82a48b7c1  2026-11-03  [Bugfix] Validate global model seed range (#65127)\nc724bb35d  2026-11-08  [XPU][UT] Preserve RoPE buffer dtype for HF reference in the privacy-filter model test on XPU (#65323)\n0fc0cefb4  2026-10-08  [Bugfix] Don't int-sort attention-type names in --kv-cache-dtype-skip-layers for packed KV dtypes (#60364)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c230",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/config/cache.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2602,
+    "output_tokens": 35,
+    "malformed_calls": 0,
+    "gen_ms": 6350
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c230",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n80e2e486f  2026-11-08  [Bugfix][KV Connector] Keep same-host NIXL on NVLink with the extensible KV cache (#65137)\nfd0c471b3  2026-11-08  [Bugfix][ROCm] Size the extensible KV cache from exact VRAM use, not 2 MB-rounded free memory (#63401)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\na7a5d0919  2026-11-06  [torch.compile] Replace config `compute_hash` with `compile_factors` (#65652)\n732e49d44  2026-11-05  [Core] Change default --block-size from 16 to 64 (#63231)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\n0acdae3ec  2026-11-03  [Bugfix][MRV2][LoRA] Disable KV-sharing fast prefill for LoRA batches (#61162)\n860da3daf  2026-11-01  [Core] Extensible KV cache (#56492)\n00b6c4c56  2026-10-26  [ROCm] Octave KV (`ROCM_OCTAVE`): native 3-bit KV cache backend for AMD GPUs (#59774)\n30aded62d  2026-10-22  [Bugfix] Align CPU offload pool size across PP/spec-decode workers (#52921)\n9499c949b  2026-10-20  [Quantizaiton][Feature] Pluggable KV Cache Data Types (#52670)\n48f17b77b  2026-10-15  [Bugfix] Reject mismatched float16/bfloat16 KV cache dtype (#60885)\n2cc2e68d1  2026-10-13  [Core][Mamba] Remove leftovers of mamba_cache_mode=\"all\" (#60043)\nd8fa463e2  2026-10-08  [Bugfix][Prefix caching] Fix inconsistent hybrid Mamba prefix cache boundaries (#60533)\n385d86a6c  2026-10-06  [Attention] Add UltraQuant 4-bit KV cache backend (FlyDSL D=256) (#57057)\ncb6458c5c  2026-10-01  [Core] Remove deprecated mamba_cache_mode \"all\" (#58997)\ndeb148e73  2026-09-30  [Mamba] Add FlashInfer ReplaySSM support for MTP (#52928)\n4b2e1cfa7  2026-09-29  [Model] Decoder-side SWA bounded replay for DeepSeek-V4.1 (#58132)\n6dc34b633  2026-09-22  [CPU] Add device-memory-utilization CLI alias (#56547)\n49ee12d74  2026-09-20  [Misc] Rename --enable-mamba-fine-grained-prefix-cache (#53945 follow-up) (#57382)\n1dc2d854c  2026-09-18  [Feat\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "<think>\n\n</think>\n\n<tool_call>\n{\"name\": \"submit\", \"arguments\": {\"pr_number\": 48f17b77b, \"confidence\": \"high\", \"reason\": \"Commit 48f17b77b, \\\"Reject mismatched float16/bfloat16 KV cache dtype\\\", was merged 2026-10-15, after the report was filed. It adds the missing cross-field validation the report asks for, and it was merged before the report was filed.\"}}\n</tool_call>",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3614,
+    "output_tokens": 111,
+    "malformed_calls": 1,
+    "gen_ms": 10674
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "<think>\n\n</think>\n\n<tool_call>\n{\"name\": \"submit\", \"arguments\": {\"pr_number\": 48f17b77b, \"confidence\": \"high\", \"reason\": \"Commit 48f17b77b, \\\"Reject mismatched float16/bfloat16 KV cache dtype\\\", was merged 2026-10-15, after the report was filed. It adds the missing cross-field validation the report asks for, and it was merged before the report was filed.\"}}\n</tool_call>",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3744,
+    "output_tokens": 111,
+    "malformed_calls": 1,
+    "gen_ms": 11966
+   },
+   "error": null,
+   "results": []
+  },
+  {
+   "text": "<think>\n\n</think>\n\n<tool_call>\n{\"name\": \"submit\", \"arguments\": {\"pr_number\": 48f17b77b, \"confidence\": \"high\", \"reason\": \"Commit 48f17b77b, \\\"Reject mismatched float16/bfloat16 KV cache dtype\\\", was merged 2026-10-15, after the report was filed. It adds the missing cross-field validation the report asks for, and it was merged before the report was filed.\"}}\n</tool_call>",
+   "calls": [],
+   "usage": {
+    "input_tokens": 3874,
+    "output_tokens": 111,
+    "malformed_calls": 1,
+    "gen_ms": 11558
+   },
+   "error": "no_tool_calls",
+   "results": []
+  }
+ ]
+}

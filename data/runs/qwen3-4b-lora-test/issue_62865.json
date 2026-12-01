@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:62865",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 64279,
+  "confidence": "high",
+  "reason": "Commit #64279, \"Fix KV-cache corruption under whole-graph compile (revert #42129)\", is the exact fix the report asks for. It reverts the fallback path that Inductor adds to the vllm::unified_kv_cache_update op, which is the layout mismatch the report describes."
+ },
+ "failed": null,
+ "seconds": 13.27,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c346",
+     "name": "search_commits",
+     "args": {
+      "query": "compile mode 2 Inductor layout",
+      "after": "2026-09-22"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2049,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "gen_ms": 5283
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c346",
+     "name": "search_commits",
+     "content": "b9767299d  2026-10-07  [Bugfix] Respect Inductor deterministic mode in combo-kernel defaults (#59074)\n03e8300d2  2026-10-17  [Bugfix] Enable inductor batch-invariant mode under VLLM_BATCH_INVARIANT (#61118)\n2fab35893  2026-10-30  [Bugfix] Fix depyf incompatibility with Inductor's set_sys_modules (#60873)\nd1ad431de  2026-10-29  [Bugfix][Compile] Fix KV-cache corruption under whole-graph compile (revert #42129) (#64279)\n01e15bc94  2026-09-22  [Bugfix] Backport Inductor custom-op pattern matching fix (#58189)\ncd947f5c6  2026-09-29  [MM] Fix compiled ViT attention output layouts (#58182)\n4e59d53ab  2026-09-28  [MRV2] Support stock torch.compile mode (#59079)\n68363d64e  2026-09-22  [ROCm][Perf] Avoid extra reshape kernel in Qwen GDN output norm (#47842)\n82a24bb82  2026-10-18  [Bugfix][ROCm] Only set inductor batch_invariant when torch has it (#62274)\n5e56e9af2  2026-10-04  [Feature] Release the CUDA graph pool on sleep (#59160)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c347",
+     "name": "submit",
+     "args": {
+      "pr_number": 64279,
+      "confidence": "high",
+      "reason": "Commit #64279, \"Fix KV-cache corruption under whole-graph compile (revert #42129)\", is the exact fix the report asks for. It reverts the fallback path that Inductor adds to the vllm::unified_kv_cache_update op, which is the layout mismatch the report describes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2537,
+    "output_tokens": 107,
+    "malformed_calls": 0,
+    "gen_ms": 7975
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c347",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

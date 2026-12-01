@@ -1,0 +1,67 @@
+{
+ "task_id": "issue:60305",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 60310,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][Frontend] Log the full request body when max_log_len is unset\" matches the report exactly. It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 10.47,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c162",
+     "name": "search_commits",
+     "args": {
+      "query": "request_logger max_log_len None close brace"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1672,
+    "output_tokens": 31,
+    "malformed_calls": 0,
+    "gen_ms": 4190
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c162",
+     "name": "search_commits",
+     "content": "db6e3cd8c  2026-10-07  [Bugfix][Frontend] Log the full request body when max_log_len is unset (#60310)\nc7a683bde  2026-10-31  [Bugfix][Parser] Parse closed Qwen3 tool parameters once while streaming (#64675)\n9bbc58156  2026-10-08  [Bugfix] Close MessageQueue zmq resources via finalizer to avoid exit (#60472)\n255431b5e  2026-10-29  [Bugfix][Parser] Parse closed GLM-4.7 tool arguments once while streaming (#64535)\n94848eda6  2026-09-09  [Bugfix] Fix unreachable None guard in Molmo2 get_candidate_target_fps (#55893)\n97df49e94  2026-11-09  [Bugfix][Frontend] Close the parent's listening sockets after launching the Rust frontend (#65156)\ne0301afb2  2026-09-16  [Bugfix][Responses] Clean up MCP tool sessions once before closing them (#56988)\nbacbbe187  2026-10-09  [Bugfix][NIXL] Guard record_transfer against None telemetry (#57734)\nf4fd1ab68  2026-10-28  [Bugfix][KV Offload][P2P] Stop DEALER monitor before closing its reader (#63207)\naa0c433a3  2026-10-14  [Frontend] Accept `--reasoning-parser none` as the unset default (#61525)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c163",
+     "name": "submit",
+     "args": {
+      "pr_number": 60310,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][Frontend] Log the full request body when max_log_len is unset\" matches the report exactly. It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2152,
+    "output_tokens": 73,
+    "malformed_calls": 0,
+    "gen_ms": 6270
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c163",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

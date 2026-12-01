@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60048",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 60053,
+  "confidence": "high",
+  "reason": "Commit \"[Docs] Fix VLLM_CPU_KVCACHE_SPACE default and units\" was merged 2026-10-09, the day after the report. It changes the docs to match the code: default 0, unit GiB, and removes the 4GB default."
+ },
+ "failed": null,
+ "seconds": 10.87,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c89",
+     "name": "search_commits",
+     "args": {
+      "query": "VLLM_CPU_KVCACHE_SPACE default 4GB",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1501,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "gen_ms": 4242
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c89",
+     "name": "search_commits",
+     "content": "1c47ebfc5  2026-10-09  [Docs] Fix VLLM_CPU_KVCACHE_SPACE default and units (#60053)\nd77cf8115  2026-10-07  [Bugfix][Frontend] Honor default penalties in batch chat completions (#60307)\n89d9fd83e  2026-09-23  [CI] Disable JIT warmup by default in VllmRunner (#58452)\n0f09c4b7c  2026-10-22  [Bugfix] Apply default multimodal LoRA per batch conversation (#62906)\na982c81e3  2026-10-07  [Bugfix] Limit GlmMoeDsaForCausalLM fp8 KV cache default to SM100 (#60281)\nf3b77eff6  2026-10-01  [Rust][Benchmark] Warn when temperature is left to the server default (#59247)\na205fb317  2026-10-10  [Bugfix][Model] Restore AXK1 config defaults dropped with the vendored config (#60954)\ncf3f6405b  2026-10-29  [Bugfix] Default Nemotron Omni mamba_ssm_cache_dtype to float32 (#63218)\n8cf9de908  2026-09-13  [Test][Determinism] Cover VLM batch invariance in default execution mode (#56528)\naa0c433a3  2026-10-14  [Frontend] Accept `--reasoning-parser none` as the unset default (#61525)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c90",
+     "name": "submit",
+     "args": {
+      "pr_number": 60053,
+      "confidence": "high",
+      "reason": "Commit \"[Docs] Fix VLLM_CPU_KVCACHE_SPACE default and units\" was merged 2026-10-09, the day after the report. It changes the docs to match the code: default 0, unit GiB, and removes the 4GB default."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2005,
+    "output_tokens": 101,
+    "malformed_calls": 0,
+    "gen_ms": 6610
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c90",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

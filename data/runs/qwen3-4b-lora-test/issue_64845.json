@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:64845",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 64885,
+  "confidence": "high",
+  "reason": "Commit \"[Bugfix][Pooling] Enable Matryoshka dimensions for EmbeddingGemma 2\" was merged after the report, and it sets the Matryoshka dimensions in the config, so users don't need to pass --hf-overrides."
+ },
+ "failed": null,
+ "seconds": 12.86,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c472",
+     "name": "search_commits",
+     "args": {
+      "query": "EmbeddingGemma2 Matryoshka dimensions override",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1999,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "gen_ms": 5331
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c472",
+     "name": "search_commits",
+     "content": "fce61a05a  2026-11-06  [Bugfix][Pooling] Enable Matryoshka dimensions for EmbeddingGemma 2 (#64885)\nae19af883  2026-10-06  [CI] Require transformers 5.19 for the EmbeddingGemma2 registry test (#60295)\n96b5b0ee4  2026-10-15  [Model] Enable torch.compile and CUDA graphs for EmbeddingGemma2 (#61572)\n3ca00a826  2026-10-07  [CI] Skip EmbeddingGemma2 pooling tests needing transformers >= 5.19.0 (#60371)\nb70de5296  2026-10-25  [Bugfix][Model] Borrow Gemma4 _get_max_soft_tokens in EmbeddingGemma2 and DiffusionGemma (#63538)\n3fe0d4421  2026-11-06  [CI][Bugfix] Fix EmbeddingGemma2 encoder contract test after Gemma-4 DP encoder (#66079)\n02b83919a  2026-10-06  [Model] Support EmbeddingGemma2 multimodal pooling architecture (#60254)\n4ea0c28bc  2026-10-06  [Bugfix] Warn only on per-request do_normalize/do_rescale overrides (#60240)\n047f6bfbb  2026-11-06  [Bugfix] Preserve embedding size overrides (#66123)\nb10a8c2c8  2026-11-02  [Model] Remove redundant Muse Spark configuration overrides (#65045)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c473",
+     "name": "submit",
+     "args": {
+      "pr_number": 64885,
+      "confidence": "high",
+      "reason": "Commit \"[Bugfix][Pooling] Enable Matryoshka dimensions for EmbeddingGemma 2\" was merged after the report, and it sets the Matryoshka dimensions in the config, so users don't need to pass --hf-overrides."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2502,
+    "output_tokens": 91,
+    "malformed_calls": 0,
+    "gen_ms": 7512
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c473",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

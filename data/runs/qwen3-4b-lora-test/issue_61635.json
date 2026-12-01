@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:61635",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 61636,
+  "confidence": "high",
+  "reason": "Commit 14d593115, \"[Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing\", was merged on 2026-10-26, the day after the report. It touches model_manager.py, which is the file the report points to."
+ },
+ "failed": null,
+ "seconds": 11.99,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c289",
+     "name": "search_commits",
+     "args": {
+      "query": "3D MoE LoRA gate_up pin",
+      "after": "2026-09-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1667,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "gen_ms": 4570
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c289",
+     "name": "search_commits",
+     "content": "14d593115  2026-10-26  [Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing (#61636)\ne58f8dde7  2026-10-08  [Bugfix] Use FusedMoEWithLoRA for shared MoE LoRAs on 3D models (#60098)\nb6ed63d2a  2026-11-09  [Bugfix][LoRA] Use 3D MoE LoRA wrapper for Gemma4 (#64437)\n8c60714da  2026-10-02  [Bugfix][LoRA] Fall back for high-rank MoE LoRA (#55161)\n042f30f6e  2026-10-31  [Perf][LoRA][MoE] Use the shrink/expand kernels for MoE-LoRA batches of up to 64 tokens (#64653)\ncd1effa2e  2026-11-03  [Bugfix][LoRA][XPU] Skip MoE-LoRA shrink/expand when no LoRA is active (#65051)\n2f1cb151f  2026-10-26  [Bugfix] Preserve fp16 in legacy fused MoE LoRA (#59931)\n837e87e1c  2026-10-17  [Feature][LoRA][MoE] Expert LoRA for FlashInfer TRTLLM MXFP4 experts (#61979)\n7dc44a001  2026-10-24  [Bugfix][LoRA][MoE] Process reloaded weights of LoRA-wrapped MoE layers (#63319)\nef2f382fd  2026-10-27  [Bugfix][LoRA] Avoid double rounding in fused MoE expand (#63894)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c290",
+     "name": "submit",
+     "args": {
+      "pr_number": 61636,
+      "confidence": "high",
+      "reason": "Commit 14d593115, \"[Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing\", was merged on 2026-10-26, the day after the report. It touches model_manager.py, which is the file the report points to."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2219,
+    "output_tokens": 113,
+    "malformed_calls": 0,
+    "gen_ms": 7402
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c290",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

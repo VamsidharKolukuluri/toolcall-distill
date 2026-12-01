@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:60303",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 60308,
+  "confidence": "high",
+  "reason": "Commit 60308, \"[Bugfix][Frontend] Return 400 for images rejected by Pillow's bomb check\", was merged after the report was filed. It matches the report exactly: the 400 response for oversized images that trigger Pillow's decompression bomb check."
+ },
+ "failed": null,
+ "seconds": 13.35,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c157",
+     "name": "search_commits",
+     "args": {
+      "query": "Pillow DecompressionBomb 400 500",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2024,
+    "output_tokens": 51,
+    "malformed_calls": 0,
+    "gen_ms": 5447
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c157",
+     "name": "search_commits",
+     "content": "0bebae99a  2026-11-06  [Bugfix][Frontend] Return 400 for images rejected by Pillow's bomb check (#60308)\n114abd1c1  2026-09-09  [Bugfix][Frontend] Reject unsupported Responses API input items with 400 instead of 500 (#55974)\n9bf4e5103  2026-10-06  [Bugfix][Frontend] Malformed `$defs` in a tool schema should be a 400, not a 500 (#54850)\n323a29d8f  2026-09-16  [Bugfix] Unreadable `prompt_embeds` payload should be a 400, not a 500 (#55451)\n710ac56e6  2026-10-05  [Security] Restrict Pillow image formats on untrusted media paths (#60022)\neec2a86b1  2026-09-29  [Security] Bump nltk, aiohttp, pillow, and datamodel-code-generator (#59249)\n5af272e53  2026-10-22  [Bugfix][Pooling] Fix HTTP 500 from max_tokens_per_doc when the query\u2026 (#61871)\nc1249873a  2026-10-22  [CI] Expect 400 from /v1/embeddings for bge-m3 token_embed (#63067)\nd81d6a93c  2026-10-27  [Bugfix][Multimodal] Return 400 for corrupt AVIF and BLP images (#63433)\n49dbf7c44  2026-10-22  [Bugfix][Multimodal] Return 400 for structurally-corrupted PNG images (#62704)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c158",
+     "name": "submit",
+     "args": {
+      "pr_number": 60308,
+      "confidence": "high",
+      "reason": "Commit 60308, \"[Bugfix][Frontend] Return 400 for images rejected by Pillow's bomb check\", was merged after the report was filed. It matches the report exactly: the 400 response for oversized images that trigger Pillow's decompression bomb check."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2578,
+    "output_tokens": 100,
+    "malformed_calls": 0,
+    "gen_ms": 7889
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c158",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:62855",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 62856,
+  "confidence": "high",
+  "reason": "Commit 47c091b10, \"[Bugfix][Frontend] Accept and echo prompt-cache and safety_identifier fields in the Responses API\", merged 2026-10-22, the day after the report. It touches ResponsesRequest and ResponsesResponse, which is exactly what the report asks for."
+ },
+ "failed": null,
+ "seconds": 11.56,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c344",
+     "name": "search_commits",
+     "args": {
+      "query": "ResponsesRequest prompt_cache_key safety_identifier prompt_cache_retention prompt_cache_options",
+      "after": "2026-09-22"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1791,
+    "output_tokens": 52,
+    "malformed_calls": 0,
+    "gen_ms": 4946
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c344",
+     "name": "search_commits",
+     "content": "47c091b10  2026-10-22  [Bugfix][Frontend] Accept and echo prompt-cache and safety_identifier fields in the Responses API (#62856)\nad451c228  2026-11-05  [Rust Frontend] Echo prompt-cache and safety_identifier fields in Responses (#65863)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c345",
+     "name": "submit",
+     "args": {
+      "pr_number": 62856,
+      "confidence": "high",
+      "reason": "Commit 47c091b10, \"[Bugfix][Frontend] Accept and echo prompt-cache and safety_identifier fields in the Responses API\", merged 2026-10-22, the day after the report. It touches ResponsesRequest and ResponsesResponse, which is exactly what the report asks for."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1944,
+    "output_tokens": 108,
+    "malformed_calls": 0,
+    "gen_ms": 6594
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c345",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

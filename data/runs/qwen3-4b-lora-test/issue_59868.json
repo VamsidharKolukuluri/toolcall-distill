@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:59868",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 60142,
+  "confidence": "high",
+  "reason": "Commit subject is an exact match for the report: \"Fix Qwen4Exp FP8 PLE pinned lookup kernel failing to compile below SM89\". It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 13.19,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c52",
+     "name": "search_commits",
+     "args": {
+      "query": "PLE FP8 lookup sm_86",
+      "after": "2026-09-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2068,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 5508
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c52",
+     "name": "search_commits",
+     "content": "b0b23a48d  2026-10-06  [Bugfix] Fix Qwen4Exp FP8 PLE pinned lookup kernel failing to compile below SM89 (#60142)\nbc3ddb198  2026-10-13  [Model][Qwen4Exp] FP8 QSA main KV cache on Ampere (sm_80, sm_86) (#60602)\nd4d703caf  2026-09-03  [Bugfix][Model] Fix FP8 PLE loading in mixed ModelOpt checkpoints (#54882)\n28e605fb3  2026-09-05  [Bugfix][Qwen4Exp] fix state index strides in fused PLE conv (#55375)\n4d7230955  2026-11-05  [Perf][Qwen4Exp] Route the PLE shard copy through copy_weight_ (#65692)\n20b52e9f5  2026-09-28  [Perf][Qwen3.8] Reduce PLE metadata construction overhead (#58114)\ne2414ec1d  2026-10-08  [ROCm][Qwen4Exp] Use fused PLE Triton kernels on the AMD backend (#60021)\n91dab0eb7  2026-09-30  [ROCm][Perf] Allocate the pinned PLE prefetch buffer lazily (#58797)\nedca360f1  2026-10-05  [Bugfix][Qwen4Exp] Load PLE tables unquantized under Quark checkpoints (#59443)\n4f52fa35e  2026-10-05  [Bugfix] Fix Qwen4Exp PLE embedding rejecting INC (AutoRound) checkpoints (#59990)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c53",
+     "name": "submit",
+     "args": {
+      "pr_number": 60142,
+      "confidence": "high",
+      "reason": "Commit subject is an exact match for the report: \"Fix Qwen4Exp FP8 PLE pinned lookup kernel failing to compile below SM89\". It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2598,
+    "output_tokens": 79,
+    "malformed_calls": 0,
+    "gen_ms": 7650
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c53",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:62965",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 63155,
+  "confidence": "high",
+  "reason": "Commit \"[Perf][DSv4.1] Capture the decoder replay graphs on the model graphs' stream\" was merged after the report was filed. It matches the proposal exactly: the model graphs' stream is passed to the decoder replay graphs."
+ },
+ "failed": null,
+ "seconds": 13.55,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c348",
+     "name": "search_commits",
+     "args": {
+      "query": "decoder replay cudagraph stream model graph pool",
+      "after": "2026-09-22"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2147,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "gen_ms": 5612
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c348",
+     "name": "search_commits",
+     "content": "274a5e19a  2026-10-27  [Perf][DSv4.1] Capture the decoder replay graphs on the model graphs' stream (#63155)\neb2901b73  2026-10-05  [Perf][DSv4.1] Run decoder replay layers in CUDA graphs and trim in PIECEWISE graphs (#59532)\n45fc9fd04  2026-11-03  [Bugfix][MM] Keep FlashInfer cu_seqlens halves aligned in Qwen3-VL encoder CUDA graph replay (#64984)\n02d8a94e6  2026-10-07  [CI][ROCm] Skip DSv4.1 decoder replay graph test on ROCm (#60378)\n71f9a7492  2026-10-07  [CI][ROCm] Re-enable the DSv4.1 decoder replay graph test on ROCm (#60392)\n7d8c5fe9a  2026-09-26  [Bugfix][DSV4.1] Avoid host sync in ViT CUDA graph replay metadata (#58499)\n325bc507b  2026-11-08  [Perf][Multimodal] Encoder CUDA graphs: one replay per batch, finer grid up to one max budget (#65227)\nffec22127  2026-10-12  [Bugfix][DSv4.1] Match decoder-replay input_ids dtype for FlashInfer MegaMoE (#61041)\nabf98672c  2026-11-03  [Core][CUDA Graph] Separate prefill (token) and decode (request) CUDA graph capture sizes (#63406)\n7128f568a  2026-10-26  [Bugfix][MRV2] Reserve encoder graph memory without decoder graphs (#58243)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c349",
+     "name": "submit",
+     "args": {
+      "pr_number": 63155,
+      "confidence": "high",
+      "reason": "Commit \"[Perf][DSv4.1] Capture the decoder replay graphs on the model graphs' stream\" was merged after the report was filed. It matches the proposal exactly: the model graphs' stream is passed to the decoder replay graphs."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2699,
+    "output_tokens": 89,
+    "malformed_calls": 0,
+    "gen_ms": 7921
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c349",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

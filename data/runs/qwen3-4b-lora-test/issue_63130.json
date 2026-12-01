@@ -1,0 +1,68 @@
+{
+ "task_id": "issue:63130",
+ "backend": "qwen3-4b-lora",
+ "answer": {
+  "pr_number": 63137,
+  "confidence": "high",
+  "reason": "Commit 30565c393, \"[Rust Frontend] Accept duplicate reasoning aliases in chat messages\", merged 2026-11-02, matches the report exactly: it allows the duplicate `reasoning` and `reasoning_content` fields in the chat message. It was merged after the report was filed."
+ },
+ "failed": null,
+ "seconds": 12.88,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c371",
+     "name": "search_commits",
+     "args": {
+      "query": "rust frontend duplicate field reasoning",
+      "after": "2026-09-23"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1924,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "gen_ms": 5035
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c371",
+     "name": "search_commits",
+     "content": "30565c393  2026-11-02  [Rust Frontend] Accept duplicate reasoning aliases in chat messages (#63137)\nad451c228  2026-11-05  [Rust Frontend] Echo prompt-cache and safety_identifier fields in Responses (#65863)\n574084bfe  2026-10-23  [Rust Frontend] Serialize unset chat response fields as null like Python (#63061)\n51ef23976  2026-10-09  [Rust Frontend] Carry reasoning controls over gRPC (#59836)\n87b804f09  2026-10-22  [Rust Frontend] Match reasoning delimiters by token identity (#62892)\n00d4b7822  2026-10-28  [Rust Frontend] Count gpt-oss reasoning tokens like Python (#63960)\n4e3463c87  2026-11-10  [Bugfix][Rust Frontend] Don't reopen reasoning after the prompt closed it (#66380)\n803bc13cf  2026-10-27  [Rust Frontend] Add --reasoning-effort-map to rewrite request reasoning efforts (#62312)\n255e3a310  2026-10-20  [Rust Frontend] Reject silently dropped request fields on chat, completions, and generate (#62434)\n5dc9bcd8c  2026-10-09  [Rust Frontend] Pass reasoning controls through render -> generate (#60546)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c372",
+     "name": "submit",
+     "args": {
+      "pr_number": 63137,
+      "confidence": "high",
+      "reason": "Commit 30565c393, \"[Rust Frontend] Accept duplicate reasoning aliases in chat messages\", merged 2026-11-02, matches the report exactly: it allows the duplicate `reasoning` and `reasoning_content` fields in the chat message. It was merged after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2409,
+    "output_tokens": 112,
+    "malformed_calls": 0,
+    "gen_ms": 7829
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c372",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}
