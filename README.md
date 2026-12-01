@@ -90,7 +90,7 @@ else or submit, in place of the same tool result.
   The first search missed, and the model has no working way to recover: it asks for the history
   of a path it guessed, and when pushed off that it re-runs nearly the same search with a
   path filter. Breaking the loop makes it give up sooner, not search better.
-- When the first search does surface the fix, it is right on 35 of 39 dev reports.
+- When it searches once and submits, it is right on 35 of 39 dev reports.
 - The guard is off by default and was not run on the test reports. A further 47 never-used
   test-period reports are kept in `data/tasks/test2.jsonl` for whatever is tried next.
 

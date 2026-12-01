@@ -71,7 +71,7 @@ the test traces, so a fix could not be tuned on them. The task pools held report
 had used: 60 from the train period (`data/tasks/dev.jsonl`) and 47 from the test period
 (`data/tasks/test2.jsonl`), rebuilt with the same seed and checked to reproduce the committed
 samples exactly. The guard (one design, written before its dev run) replaces what the model
-reads for a repeated identical call with a fixed message. Rule set before the dev run: take it
-to the test reports only if it helps on dev. It did not (40 → 41 of 60), so it was not run on
-either test set, and `test2.jsonl` is still unused.
+reads for a repeated identical call with a fixed message. The plan was to freeze it on dev and
+then run it on the test reports. On dev it made no difference (40 → 41 of 60), so I decided
+after seeing that not to spend a test run on it; `test2.jsonl` is still unused.
 
