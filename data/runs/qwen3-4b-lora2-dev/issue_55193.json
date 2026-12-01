@@ -1,0 +1,356 @@
+{
+ "task_id": "issue:55193",
+ "backend": "qwen3-4b-lora2",
+ "answer": null,
+ "failed": null,
+ "seconds": 104.78,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c216",
+     "name": "search_commits",
+     "args": {
+      "query": "lora target_modules expected_lora_modules",
+      "after": "2026-08-04"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2032,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5289
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c216",
+     "name": "search_commits",
+     "content": "c81eb3e69  2026-09-16  [LoRA] Support modules_to_save for sequence classification (#53555)\n14d593115  2026-10-26  [Bugfix][LoRA] Fix double pinning of 3D MoE LoRA and EP dummy LoRA sizing (#61636)\n4c36d2128  2026-10-12  [Bugfix][LoRA] Apply PEFT rank_pattern / alpha_pattern scaling per module (#59801)\ncd1effa2e  2026-11-03  [Bugfix][LoRA][XPU] Skip MoE-LoRA shrink/expand when no LoRA is active (#65051)\nf5aa164b5  2026-10-29  [Bugfix][LoRA] Refuse adapters with LoRA on modules vLLM does not wrap (#63489)\n83ded8d83  2026-08-14  [Test][LoRA] Speed up the LoRA test job (#52331)\n8c60714da  2026-10-02  [Bugfix][LoRA] Fall back for high-rank MoE LoRA (#55161)\n7dc170543  2026-10-19  [Bugfix][LoRA] Apply text-only LoRAs to the LM of multimodal wrappers (#62224)\neecf8dbb2  2026-11-02  [Bugfix][LoRA] Fix KeyError crash when a LoRA name is reloaded with requests in flight (#64616)\nbc09e63d7  2026-11-02  [Bugfix][LoRA] respect `attention_k_eq_v=True` QKK LoRA layers (#61267)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c217",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/lora/worker_manager.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2556,
+    "output_tokens": 31,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6104
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c217",
+     "name": "file_history",
+     "content": "f5aa164b5  2026-10-29  [Bugfix][LoRA] Refuse adapters with LoRA on modules vLLM does not wrap (#63489)\ne8e43c6a0  2026-10-21  [LoRA] Support BERT token classification heads (#61391)\n201e537d9  2026-10-09  [Bugfix][LoRA] Validate incompatible MoE adapter formats (#59924)\nf9c9e8ac2  2026-10-05  [LoRA] Remove tensorizer (#60024)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\nc81eb3e69  2026-09-16  [LoRA] Support modules_to_save for sequence classification (#53555)\n1fe3a1571  2026-08-20  Reduce `AutoWeightsLoader` kwargs (#53106)\n615d4cfad  2026-08-14  [Core] Check for GPU<->CPU syncs during CI (#43107)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c218",
+     "name": "show_commit",
+     "args": {
+      "ref": "53555"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2970,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6942
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c218",
+     "name": "show_commit",
+     "content": "commit c81eb3e69\nmerged 2026-09-16T07:15:42-07:00\nauthor linitra24\nsubject [LoRA] Support modules_to_save for sequence classification (#53555)\n\nSigned-off-by: linitra24 <Joy25810@foxmail.com>\nSigned-off-by: linitra24 <renshuang.zhou@daocloud.io>\nCo-authored-by: Jee Jee Li <pandaleefree@gmail.com>\n\nfiles changed (20):\n  .buildkite/test_areas/lora.yaml\n  docs/features/lora.md\n  examples/pooling/classify/classification_with_lora_offline.py\n  tests/entrypoints/serve/lora/test_lora_adapters.py\n  tests/lora/conftest.py\n  tests/lora/test_peft_helper.py\n  tests/lora/test_sequence_classification.py\n  vllm/lora/layers/__init__.py\n  vllm/lora/layers/classifier.py\n  vllm/lora/lora_model.py\n  vllm/lora/lora_weights.py\n  vllm/lora/model_manager.py\n  vllm/lora/peft_helper.py\n  vllm/lora/punica_wrapper/punica_base.py\n  vllm/lora/punica_wrapper/punica_cpu.py\n  vllm/lora/punica_wrapper/punica_gpu.py\n  vllm/lora/punica_wrapper/punica_xpu.py\n  vllm/lora/utils.py\n  vllm/lora/worker_manager.py\n  vllm/model_executor/layers/pooler/special.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c219",
+     "name": "show_commit",
+     "args": {
+      "ref": "53555",
+      "diff_path": "vllm/lora/worker_manager.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3383,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8301
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c219",
+     "name": "show_commit",
+     "content": "commit c81eb3e69\nmerged 2026-09-16T07:15:42-07:00\nauthor linitra24\nsubject [LoRA] Support modules_to_save for sequence classification (#53555)\n\nSigned-off-by: linitra24 <Joy25810@foxmail.com>\nSigned-off-by: linitra24 <renshuang.zhou@daocloud.io>\nCo-authored-by: Jee Jee Li <pandaleefree@gmail.com>\n\nfiles changed (20):\n  .buildkite/test_areas/lora.yaml\n  docs/features/lora.md\n  examples/pooling/classify/classification_with_lora_offline.py\n  tests/entrypoints/serve/lora/test_lora_adapters.py\n  tests/lora/conftest.py\n  tests/lora/test_peft_helper.py\n  tests/lora/test_sequence_classification.py\n  vllm/lora/layers/__init__.py\n  vllm/lora/layers/classifier.py\n  vllm/lora/lora_model.py\n  vllm/lora/lora_weights.py\n  vllm/lora/model_manager.py\n  vllm/lora/peft_helper.py\n  vllm/lora/punica_wrapper/punica_base.py\n  vllm/lora/punica_wrapper/punica_cpu.py\n  vllm/lora/punica_wrapper/punica_gpu.py\n  vllm/lora/punica_wrapper/punica_xpu.py\n  vllm/lora/utils.py\n  vllm/lora/worker_manager.py\n  vllm/model_executor/layers/pooler/special.py\n\ndiff of vllm/lora/worker_manager.py:\ndiff --git a/vllm/lora/worker_manager.py b/vllm/lora/worker_manager.py\nindex 4c00c6531..93624523e 100644\n--- a/vllm/lora/worker_manager.py\n+++ b/vllm/lora/worker_manager.py\n@@ -157,6 +157,10 @@ class WorkerLoRAManager:\n             # 3D->2D conversion when running under the universal 2D wrapper.\n             lora.is_3d_lora_weight = lora_request.is_3d_lora_weight\n \n+            # Validate classification-head weights.\n+            self._adapter_manager._validate_modules_to_save(lora)\n+            self._adapter_manager._validate_token_classification_lora(lora)\n+\n         except FileNotFoundError as e:\n             # FileNotFoundError should be raised if both\n             # - No adapter found to download from huggingface (or in\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c220",
+     "name": "search_commits",
+     "args": {
+      "query": "expected_lora_modules target_modules",
+      "after": "2026-08-04"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3566,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8811
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c220",
+     "name": "search_commits",
+     "content": "No commits match (searched 5545 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c221",
+     "name": "search_commits",
+     "args": {
+      "query": "expected_lora_modules target_modules",
+      "after": "2026-08-04",
+      "path": "vllm/lora/worker_manager.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3635,
+    "output_tokens": 58,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9325
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c221",
+     "name": "search_commits",
+     "content": "No commits match (searched 9 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c222",
+     "name": "search_commits",
+     "args": {
+      "query": "expected_lora_modules target_modules",
+      "after": "2026-08-04",
+      "path": "vllm/lora/worker_manager.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3715,
+    "output_tokens": 65,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9743
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c222",
+     "name": "search_commits",
+     "content": "No commits match (searched 9 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c223",
+     "name": "search_commits",
+     "args": {
+      "query": "expected_lora_modules target_modules",
+      "after": "2026-08-04",
+      "path": "vllm/lora/worker_manager.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3802,
+    "output_tokens": 65,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9916
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c223",
+     "name": "search_commits",
+     "content": "No commits match (searched 9 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c224",
+     "name": "search_commits",
+     "args": {
+      "query": "expected_lora_modules target_modules",
+      "after": "2026-08-04",
+      "path": "vllm/lora/worker_manager.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3889,
+    "output_tokens": 65,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10140
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c224",
+     "name": "search_commits",
+     "content": "No commits match (searched 9 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c225",
+     "name": "search_commits",
+     "args": {
+      "query": "expected_lora_modules target_modules",
+      "after": "2026-08-04",
+      "path": "vllm/lora/worker_manager.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3976,
+    "output_tokens": 65,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10367
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c225",
+     "name": "search_commits",
+     "content": "No commits match (searched 9 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c226",
+     "name": "search_commits",
+     "args": {
+      "query": "expected_lora_modules target_modules",
+      "after": "2026-08-04",
+      "path": "vllm/lora/worker_manager.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3693,
+    "output_tokens": 65,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9653
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c226",
+     "name": "search_commits",
+     "content": "No commits match (searched 9 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c227",
+     "name": "search_commits",
+     "args": {
+      "query": "expected_lora_modules target_modules",
+      "after": "2026-08-04",
+      "path": "vllm/lora/worker_manager.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3801,
+    "output_tokens": 65,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9907
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c227",
+     "name": "search_commits",
+     "content": "No commits match (searched 9 commits in the window)."
+    }
+   ]
+  }
+ ]
+}

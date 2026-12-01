@@ -1,0 +1,344 @@
+{
+ "task_id": "issue:57981",
+ "backend": "qwen3-4b-lora2",
+ "answer": null,
+ "failed": null,
+ "seconds": 93.41,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c316",
+     "name": "search_commits",
+     "args": {
+      "query": "humming json loads",
+      "after": "2026-08-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2003,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5132
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c316",
+     "name": "search_commits",
+     "content": "f69cc7c17  2026-09-23  [Quantization][Bugfix] Bump humming-kernels to 0.1.16 (#58054)\nfe98d90a9  2026-10-14  [Dependency] Update Humming and remove NVFP4 scale workaround (#61556)\n7d99c2c4f  2026-09-20  [Feature][Humming] Humming feature integration (#56685)\n4d9a8d6a4  2026-10-15  [Bugfix] Make Humming DeviceInfo lookups traceable under torch.compile (#61858)\n687c607fa  2026-11-06  [Quantization] Avoid importing humming when resolving quantization configs (#65955)\n674c284db  2026-08-27  Fix Humming MoE activation_output aliasing (#54056)\nb4411f58a  2026-10-22  [Quantization] Bump humming-kernels to 0.1.18 and remove DeviceInfo workaround (#62816)\n11a363409  2026-10-27  [CI] Shard Humming B200/H100 evals and two entrypoints AMD mirrors automatically (#62513)\n32fbfa15e  2026-10-07  [Bugfix][Quantization] Accept folded NVFP4 scales for Humming A16 (#60337)\n9f07d023d  2026-09-23  [Quantization] Enable humming wNaM asymmetric quant (zero_point) with compressed-tensors (#46528)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c317",
+     "name": "show_commit",
+     "args": {
+      "ref": "58054"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2501,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5908
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c317",
+     "name": "show_commit",
+     "content": "commit f69cc7c17\nmerged 2026-09-23T08:22:45-07:00\nauthor Jinzhen Lin\nsubject [Quantization][Bugfix] Bump humming-kernels to 0.1.16 (#58054)\n\nSigned-off-by: jinzhen.ljz <jinzhen.ljz@antgroup.com>\nCo-authored-by: Codex <noreply@openai.com>\nCo-authored-by: Misha Goin <mgoin64@gmail.com>\n\nfiles changed (3):\n  requirements/cuda.txt\n  tests/evals/gsm8k/configs/humming/Qwen3-0.6B-MXFP8-humming.yaml\n  tests/evals/gsm8k/configs/humming/Qwen3-30B-A3B-FP8-block-humming.yaml"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c318",
+     "name": "show_commit",
+     "args": {
+      "ref": "58054",
+      "diff_path": "vllm/model_executor/kernels/linear/ops/humming_ops.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2736,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6972
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c318",
+     "name": "show_commit",
+     "content": "commit f69cc7c17\nmerged 2026-09-23T08:22:45-07:00\nauthor Jinzhen Lin\nsubject [Quantization][Bugfix] Bump humming-kernels to 0.1.16 (#58054)\n\nSigned-off-by: jinzhen.ljz <jinzhen.ljz@antgroup.com>\nCo-authored-by: Codex <noreply@openai.com>\nCo-authored-by: Misha Goin <mgoin64@gmail.com>\n\nfiles changed (3):\n  requirements/cuda.txt\n  tests/evals/gsm8k/configs/humming/Qwen3-0.6B-MXFP8-humming.yaml\n  tests/evals/gsm8k/configs/humming/Qwen3-30B-A3B-FP8-block-humming.yaml\n\ndiff of vllm/model_executor/kernels/linear/ops/humming_ops.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c319",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/kernels/linear/ops/h",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3021,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7433
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c319",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/model_executor/kernels/linear/ops/h'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c320",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/kernels/linear/ops",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3098,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7549
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c320",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/model_executor/kernels/linear/ops'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c321",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/kernels/ops",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3173,
+    "output_tokens": 38,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7740
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c321",
+     "name": "file_history",
+     "content": "No commits in the window changed 'vllm/model_executor/kernels/ops'. Check the path with find_files."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c322",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/kernels",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3244,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7841
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c322",
+     "name": "file_history",
+     "content": "738fc72f7  2026-11-10  [Bugfix][DSv4.1] Avoid runtime JIT of two prefill sparse-attention kernels (#66654)\n87431e48d  2026-11-09  [Quantization] Support ModelOpt INT8_PB_WO (per-block INT8 weight-only) linear layers (#65272)\n9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\n57d8e025e  2026-11-07  [CPU][Refactor] Move CPU ops wrappers to vllm/_cpu_ops.py (#66100)\n6b3c7ce72  2026-11-07  [Refactor] Remove dead code kernels (#65743)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\n2feae41cd  2026-11-06  [Perf][Kernel] Add the bias in the SM120 NVFP4 CUTLASS GEMM epilogue (#61821)\n405aaa3d5  2026-11-06  [ROCm][Perf][MiniMax-M3.1] Retune the MXFP8 dot_scaled GEMM tiles for M=17-256 (#65530)\n9901ffcb4  2026-11-05  [Online quantization] Support activation quant key override for online MXFP4 linear/MOE quant methods (#51808)\ne826fa88b  2026-11-04  [Perf][DCP] Sparse indexer: key only significant bits in the DCP top-k merge (#64129)\nff9b7d3ae  2026-11-04  [Kernel] Marlin: remove 8-bit (INT8/FP8) activation support, rely on Humming (#65542)\nc126ebf15  2026-11-04  [Bugfix][Kernel] Sync cluster before DSMEM stores in ll_bf16 split-K router GEMM (#61463)\n7871c62b6  2026-11-04  [ROCm][DSv4.1][Perf] Overlap the mHC gate projection with attention and FFN (#59802)\n37753d9dd  2026-11-03  [Quantization] Remove QuTLASS and fp_quant, run QuIP NVFP4 on Humming (#65230)\n44965a109  2026-11-03  [Fast Start] Support online FP8 and CUTLASS NVFP4 weight-cache restarts (#63672)\na11d3a15f  2026-11-02  [Perf][DCP] Sparse indexer: read the rank-major DCP top-k gather in place (#65178)\n3c01fae69  2026-11-02  [Perf] Skip custom-op dispatch for FlashInfer dense GEMMs in eager (#64417)\nb5814faa2  2026-11-02  [Perf][MXFP8] Keep DeepSeek-V4.1 fusions on the torch._scaled_mm kernel (#64815)\n26d198bd5  2026-11-02  [Model Loader] Refill weight-derived tensors in place on every post-loa\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c323",
+     "name": "search_commits",
+     "args": {
+      "query": "humming json loads",
+      "after": "2026-09-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3801,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9339
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c323",
+     "name": "search_commits",
+     "content": "f69cc7c17  2026-09-23  [Quantization][Bugfix] Bump humming-kernels to 0.1.16 (#58054)\nfe98d90a9  2026-10-14  [Dependency] Update Humming and remove NVFP4 scale workaround (#61556)\n7d99c2c4f  2026-09-20  [Feature][Humming] Humming feature integration (#56685)\n4d9a8d6a4  2026-10-15  [Bugfix] Make Humming DeviceInfo lookups traceable under torch.compile (#61858)\n687c607fa  2026-11-06  [Quantization] Avoid importing humming when resolving quantization configs (#65955)\nb4411f58a  2026-10-22  [Quantization] Bump humming-kernels to 0.1.18 and remove DeviceInfo workaround (#62816)\n11a363409  2026-10-27  [CI] Shard Humming B200/H100 evals and two entrypoints AMD mirrors automatically (#62513)\n32fbfa15e  2026-10-07  [Bugfix][Quantization] Accept folded NVFP4 scales for Humming A16 (#60337)\n9f07d023d  2026-09-23  [Quantization] Enable humming wNaM asymmetric quant (zero_point) with compressed-tensors (#46528)\nb5c862707  2026-11-10  [Perf][Quantization] Use fast SiLU intrinsics in Humming MoE activations (#65975)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c324",
+     "name": "show_commit",
+     "args": {
+      "ref": "58054"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3892,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9178
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c324",
+     "name": "show_commit",
+     "content": "commit f69cc7c17\nmerged 2026-09-23T08:22:45-07:00\nauthor Jinzhen Lin\nsubject [Quantization][Bugfix] Bump humming-kernels to 0.1.16 (#58054)\n\nSigned-off-by: jinzhen.ljz <jinzhen.ljz@antgroup.com>\nCo-authored-by: Codex <noreply@openai.com>\nCo-authored-by: Misha Goin <mgoin64@gmail.com>\n\nfiles changed (3):\n  requirements/cuda.txt\n  tests/evals/gsm8k/configs/humming/Qwen3-0.6B-MXFP8-humming.yaml\n  tests/evals/gsm8k/configs/humming/Qwen3-30B-A3B-FP8-block-humming.yaml"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c325",
+     "name": "show_commit",
+     "args": {
+      "ref": "58054",
+      "diff_path": "vllm/model_executor/kernels/ops/humming_ops.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3111,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7830
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c325",
+     "name": "show_commit",
+     "content": "commit f69cc7c17\nmerged 2026-09-23T08:22:45-07:00\nauthor Jinzhen Lin\nsubject [Quantization][Bugfix] Bump humming-kernels to 0.1.16 (#58054)\n\nSigned-off-by: jinzhen.ljz <jinzhen.ljz@antgroup.com>\nCo-authored-by: Codex <noreply@openai.com>\nCo-authored-by: Misha Goin <mgoin64@gmail.com>\n\nfiles changed (3):\n  requirements/cuda.txt\n  tests/evals/gsm8k/configs/humming/Qwen3-0.6B-MXFP8-humming.yaml\n  tests/evals/gsm8k/configs/humming/Qwen3-30B-A3B-FP8-block-humming.yaml\n\ndiff of vllm/model_executor/kernels/ops/humming_ops.py:\n(no changes to that path in this commit)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c326",
+     "name": "search_commits",
+     "args": {
+      "query": "humming json loads",
+      "after": "2026-09-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3392,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8293
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c326",
+     "name": "search_commits",
+     "content": "f69cc7c17  2026-09-23  [Quantization][Bugfix] Bump humming-kernels to 0.1.16 (#58054)\nfe98d90a9  2026-10-14  [Dependency] Update Humming and remove NVFP4 scale workaround (#61556)\n7d99c2c4f  2026-09-20  [Feature][Humming] Humming feature integration (#56685)\n4d9a8d6a4  2026-10-15  [Bugfix] Make Humming DeviceInfo lookups traceable under torch.compile (#61858)\n687c607fa  2026-11-06  [Quantization] Avoid importing humming when resolving quantization configs (#65955)\nb4411f58a  2026-10-22  [Quantization] Bump humming-kernels to 0.1.18 and remove DeviceInfo workaround (#62816)\n11a363409  2026-10-27  [CI] Shard Humming B200/H100 evals and two entrypoints AMD mirrors automatically (#62513)\n32fbfa15e  2026-10-07  [Bugfix][Quantization] Accept folded NVFP4 scales for Humming A16 (#60337)\n9f07d023d  2026-09-23  [Quantization] Enable humming wNaM asymmetric quant (zero_point) with compressed-tensors (#46528)\nb5c862707  2026-11-10  [Perf][Quantization] Use fast SiLU intrinsics in Humming MoE activations (#65975)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c327",
+     "name": "search_commits",
+     "args": {
+      "query": "humming json loads",
+      "after": "2026-09-20",
+      "path": "humming"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3922,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9802
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c327",
+     "name": "search_commits",
+     "content": "f69cc7c17  2026-09-23  [Quantization][Bugfix] Bump humming-kernels to 0.1.16 (#58054)\nfe98d90a9  2026-10-14  [Dependency] Update Humming and remove NVFP4 scale workaround (#61556)\n7d99c2c4f  2026-09-20  [Feature][Humming] Humming feature integration (#56685)\n4d9a8d6a4  2026-10-15  [Bugfix] Make Humming DeviceInfo lookups traceable under torch.compile (#61858)\n687c607fa  2026-11-06  [Quantization] Avoid importing humming when resolving quantization configs (#65955)\nb4411f58a  2026-10-22  [Quantization] Bump humming-kernels to 0.1.18 and remove DeviceInfo workaround (#62816)\n11a363409  2026-10-27  [CI] Shard Humming B200/H100 evals and two entrypoints AMD mirrors automatically (#62513)\n32fbfa15e  2026-10-07  [Bugfix][Quantization] Accept folded NVFP4 scales for Humming A16 (#60337)\n9f07d023d  2026-09-23  [Quantization] Enable humming wNaM asymmetric quant (zero_point) with compressed-tensors (#46528)\nb5c862707  2026-11-10  [Perf][Quantization] Use fast SiLU intrinsics in Humming MoE activations (#65975)"
+    }
+   ]
+  }
+ ]
+}

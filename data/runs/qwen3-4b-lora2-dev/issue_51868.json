@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:51868",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 53036,
+  "confidence": "high",
+  "reason": "The commit subject matches the feature request exactly: it enables varlen Mamba2 decode for adaptive verification, which is the feature request for the report."
+ },
+ "failed": null,
+ "seconds": 8.54,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c37",
+     "name": "search_commits",
+     "args": {
+      "query": "varlen",
+      "after": "2026-07-12"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1327,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 3711
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c37",
+     "name": "search_commits",
+     "content": "3dc6def36  2026-10-16  [Attention][Spec Decode] Enable varlen Mamba2 decode for adaptive verification (#53036)\n39724758e  2026-09-25  [Bugfix] GLM-5.3-Flash: launch the kpool paged MQA logits in the varlen mode its schedule was built with (#55270)\n6a9c69fa8  2026-08-24  [Attention][Spec Decode] Support varlen trtllm-gen decode for adaptive verification (#52157)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c38",
+     "name": "submit",
+     "args": {
+      "pr_number": 53036,
+      "confidence": "high",
+      "reason": "The commit subject matches the feature request exactly: it enables varlen Mamba2 decode for adaptive verification, which is the feature request for the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1525,
+    "output_tokens": 68,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 4815
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c38",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

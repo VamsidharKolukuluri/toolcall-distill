@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:57030",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 60736,
+  "confidence": "high",
+  "reason": "The commit subject matches the fix exactly: it uses int64 index mappings to fix row-offset overflow in MRV2, and it changes buffer_utils.py, where the report's failure occurs."
+ },
+ "failed": null,
+ "seconds": 27.77,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c260",
+     "name": "search_commits",
+     "args": {
+      "query": "StagedWriteTensor row offset int64",
+      "after": "2026-08-16"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1906,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5027
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c260",
+     "name": "search_commits",
+     "content": "58f245c69  2026-10-31  [Kernel] Qwen4Exp: compute HyperConnection and PLE gate row offsets in int64 (#64820)\ned7ae705a  2026-10-09  [Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)\n283d76d56  2026-10-07  [Bugfix] Widen ep_gather output offset to int64 (#58373)\n16070ed7e  2026-09-24  [Minimax-M3][Perf] Use triton_mrope for vision tower + int64 offset fix for triton_mrope (#58526)\n1ff5edb02  2026-09-04  [Bug-fix] Fix MoE fused sum row offsets (#50220)\nf81a414fa  2026-10-30  [Bugfix][ROCm] Use 64-bit row offsets in the Triton W4A16 GEMM (#63054)\n3d23773f1  2026-11-02  [Bugfix][ROCm] Use 64-bit row offsets in the RDNA hybrid W4A16 GEMM (#64614)\n4ebf61ebd  2026-09-09  [Cohere] Bound remaining request priorities to the MessagePack int64 range (#56146)\n2f6f7861b  2026-10-30  [Bugfix] Fix int32 token offset overflows in Qwen3.5 attention and GDN prefill kernels (#63761)\n53624fc95  2026-10-30  [Perf][DSv4.1] Bump FlashMLA to pass int64 positions to MegaAttn (#61971)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c261",
+     "name": "show_commit",
+     "args": {
+      "ref": "60736"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2458,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5763
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c261",
+     "name": "show_commit",
+     "content": "commit ed7ae705a\nmerged 2026-10-09T14:38:11-07:00\nauthor Nick Hill\nsubject [Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)\n\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: vllmellm <vllm.ellm@embeddedllm.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\n\nfiles changed (10):\n  tests/v1/worker/test_gpu_row_offsets_i64.py\n  vllm/v1/worker/gpu/buffer_utils.py\n  vllm/v1/worker/gpu/input_batch.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/pcp_manager.py\n  vllm/v1/worker/gpu/sample/batch_shard.py\n  vllm/v1/worker/gpu/sample/penalties.py\n  vllm/v1/worker/gpu/spec_decode/dflash/speculator.py\n  vllm/v1/worker/gpu/spec_decode/speculator.py\n  vllm/v1/worker/gpu/spec_decode/standalone_ar/speculator.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c262",
+     "name": "show_commit",
+     "args": {
+      "ref": "60736",
+      "diff_path": "vllm/v1/worker/gpu/buffer_utils.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2790,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7044
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c262",
+     "name": "show_commit",
+     "content": "commit ed7ae705a\nmerged 2026-10-09T14:38:11-07:00\nauthor Nick Hill\nsubject [Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)\n\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\nCo-authored-by: vllmellm <vllm.ellm@embeddedllm.com>\nCo-authored-by: Claude Opus 5.5 (1M context) <noreply@anthropic.com>\n\nfiles changed (10):\n  tests/v1/worker/test_gpu_row_offsets_i64.py\n  vllm/v1/worker/gpu/buffer_utils.py\n  vllm/v1/worker/gpu/input_batch.py\n  vllm/v1/worker/gpu/model_runner.py\n  vllm/v1/worker/gpu/pcp_manager.py\n  vllm/v1/worker/gpu/sample/batch_shard.py\n  vllm/v1/worker/gpu/sample/penalties.py\n  vllm/v1/worker/gpu/spec_decode/dflash/speculator.py\n  vllm/v1/worker/gpu/spec_decode/speculator.py\n  vllm/v1/worker/gpu/spec_decode/standalone_ar/speculator.py\n\ndiff of vllm/v1/worker/gpu/buffer_utils.py:\ndiff --git a/vllm/v1/worker/gpu/buffer_utils.py b/vllm/v1/worker/gpu/buffer_utils.py\nindex 32d997358..736415684 100644\n--- a/vllm/v1/worker/gpu/buffer_utils.py\n+++ b/vllm/v1/worker/gpu/buffer_utils.py\n@@ -310,7 +310,7 @@ def _apply_write_kernel(\n     MULTI_GROUP: tl.constexpr,\n ):\n     pid = tl.program_id(0)\n-    row_idx = tl.load(write_indices_ptr + pid)\n+    row_idx = tl.load(write_indices_ptr + pid).to(tl.int64)\n     start_idx = tl.load(write_starts_ptr + pid)\n \n     cu_start = tl.load(write_cu_lens_ptr + pid - 1) if pid > 0 else 0\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c263",
+     "name": "submit",
+     "args": {
+      "pr_number": 60736,
+      "confidence": "high",
+      "reason": "The commit subject matches the fix exactly: it uses int64 index mappings to fix row-offset overflow in MRV2, and it changes buffer_utils.py, where the report's failure occurs."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3359,
+    "output_tokens": 77,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9143
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c263",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

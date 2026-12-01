@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:57974",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 57988,
+  "confidence": "high",
+  "reason": "The commit subject matches the bug exactly: it releases the prompt_embeds tensor when its InputBatch slot is freed. It changes gpu_input_batch.py and its tests, and was merged on 2026-09-25, after the report was filed."
+ },
+ "failed": null,
+ "seconds": 27.62,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c312",
+     "name": "search_commits",
+     "args": {
+      "query": "InputBatch prompt_embeds stale stale prompt embeddings",
+      "after": "2026-08-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1978,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5247
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c312",
+     "name": "search_commits",
+     "content": "7833ff25d  2026-09-25  Release prompt_embeds tensor when its InputBatch slot is freed (#57988)\nfba47397f  2026-09-27  [Bugfix] V1: clear stale allowed_token_ids mask in InputBatch.condense (#43931)\n323a29d8f  2026-09-16  [Bugfix] Unreadable `prompt_embeds` payload should be a 400, not a 500 (#55451)\n92dc3dd39  2026-10-16  [Bugfix] Honor OPT token embedding width for prompt embeddings (#61736)\n8ec00ec2b  2026-09-21  [Tests] Release HF embedding weights after prompt extraction (#57868)\nd8e6fbe46  2026-10-29  [Bugfix] Consume prompt embedding sentinel IDs before model execution (#64367)\n5abf85d27  2026-09-22  [Bugfix][Frontend] Validate mixed prompt embedding mask lengths (#57006)\n0cf266a46  2026-09-13  [Pooling] Support prompt embeddings in MRV2 decoder pooling (#56639)\n974cb6515  2026-09-25  [Bugfix] V1: fix allowed_token_ids_mask aliasing in InputBatch.swap_states (#48419)\nb2e178eaa  2026-10-23  [Bugfix] Skip prompt_embeds passthrough items in set_active_mm_loras (#63190)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c313",
+     "name": "show_commit",
+     "args": {
+      "ref": "57988"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2465,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5782
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c313",
+     "name": "show_commit",
+     "content": "commit 7833ff25d\nmerged 2026-09-25T00:00:44Z\nauthor Khushali Desai\nsubject Release prompt_embeds tensor when its InputBatch slot is freed (#57988)\n\nSigned-off-by: khushali9 <khushali.desai9@gmail.com>\n\nfiles changed (2):\n  tests/v1/worker/test_gpu_input_batch.py\n  vllm/v1/worker/gpu_input_batch.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c314",
+     "name": "show_commit",
+     "args": {
+      "ref": "57988",
+      "diff_path": "vllm/v1/worker/gpu_input_batch.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2611,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6578
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c314",
+     "name": "show_commit",
+     "content": "commit 7833ff25d\nmerged 2026-09-25T00:00:44Z\nauthor Khushali Desai\nsubject Release prompt_embeds tensor when its InputBatch slot is freed (#57988)\n\nSigned-off-by: khushali9 <khushali.desai9@gmail.com>\n\nfiles changed (2):\n  tests/v1/worker/test_gpu_input_batch.py\n  vllm/v1/worker/gpu_input_batch.py\n\ndiff of vllm/v1/worker/gpu_input_batch.py:\ndiff --git a/vllm/v1/worker/gpu_input_batch.py b/vllm/v1/worker/gpu_input_batch.py\nindex 79db440cf..d4abbae2d 100644\n--- a/vllm/v1/worker/gpu_input_batch.py\n+++ b/vllm/v1/worker/gpu_input_batch.py\n@@ -541,6 +541,7 @@ class InputBatch:\n         self.req_output_token_ids[req_index] = None\n         self.spec_token_ids[req_index].clear()\n         self.block_table.clear_row(req_index)\n+        self.req_prompt_embeds.pop(req_index, None)\n \n         # LoRA\n         lora_id = self.request_lora_mapping[req_index]\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c315",
+     "name": "submit",
+     "args": {
+      "pr_number": 57988,
+      "confidence": "high",
+      "reason": "The commit subject matches the bug exactly: it releases the prompt_embeds tensor when its InputBatch slot is freed. It changes gpu_input_batch.py and its tests, and was merged on 2026-09-25, after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2959,
+    "output_tokens": 93,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8650
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c315",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

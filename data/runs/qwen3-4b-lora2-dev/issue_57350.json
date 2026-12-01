@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:57350",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 57528,
+  "confidence": "high",
+  "reason": "The diff changes the streaming derender paths to use the renderer executor for detokenize_delta, which is the non-async path the report describes. It also adds a comment explaining why the replay is O(n) per chunk, so it must not run on the event loop. It changes the streaming derender paths to use the renderer executor, which is the fix the report proposes."
+ },
+ "failed": null,
+ "seconds": 28.09,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c268",
+     "name": "search_commits",
+     "args": {
+      "query": "derender streaming renderer thread pool",
+      "after": "2026-08-18"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1966,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5092
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c268",
+     "name": "search_commits",
+     "content": "5747d4500  2026-09-24  [Perf][Frontend] Offload streaming derender detokenization (#57528)\n024c5188b  2026-10-16  [Frontend] Resolve logprobs on the parsed streaming derender path (#60437)\n5ea2c7ff1  2026-10-21  [Frontend] Share ChatStreamProcessor between chat streaming and derender (#62706)\n26cc01901  2026-10-22  [Bugfix][Frontend] Keep completion derender stream logprob offsets aligned with tokens (#62163)\n4dc57d44c  2026-09-29  [Frontend] Attach resolved logprobs to streaming derender chunks (#55029)\n70164bdad  2026-09-18  [Frontend] Add stream reasoning and tool calls from the derender endpoint (#50550)\n5a92788a1  2026-11-06  [Bugfix] Read generate usage.prompt_tokens in non-streaming derender (#64781)\na8a0520e4  2026-10-30  [Bugfix] [Frontend] Preserve prompt_logprobs in /v1/completions/derender (#57990)\nb7b20b1b8  2026-10-15  [Bugfix][Frontend] Leave the final stop token out of chat derender text (#61757)\ne879223b5  2026-10-23  [Frontend] Share non-streaming chat message assembly with batch derender (#63148)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c269",
+     "name": "show_commit",
+     "args": {
+      "ref": "57528"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2465,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5764
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c269",
+     "name": "show_commit",
+     "content": "commit 5747d4500\nmerged 2026-09-24T10:39:21Z\nauthor SHREY GAJJAR\nsubject [Perf][Frontend] Offload streaming derender detokenization (#57528)\n\nSigned-off-by: Shrey Gajjar <shreygajjar007@gmail.com>\n\nfiles changed (2):\n  tests/entrypoints/scale_out/derender/test_derender_stream.py\n  vllm/renderers/online_derenderer.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c270",
+     "name": "show_commit",
+     "args": {
+      "ref": "57528",
+      "diff_path": "vllm/renderers/online_derenderer.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2623,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6544
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c270",
+     "name": "show_commit",
+     "content": "commit 5747d4500\nmerged 2026-09-24T10:39:21Z\nauthor SHREY GAJJAR\nsubject [Perf][Frontend] Offload streaming derender detokenization (#57528)\n\nSigned-off-by: Shrey Gajjar <shreygajjar007@gmail.com>\n\nfiles changed (2):\n  tests/entrypoints/scale_out/derender/test_derender_stream.py\n  vllm/renderers/online_derenderer.py\n\ndiff of vllm/renderers/online_derenderer.py:\ndiff --git a/vllm/renderers/online_derenderer.py b/vllm/renderers/online_derenderer.py\nindex 9dfa0c412..6f7cd1075 100644\n--- a/vllm/renderers/online_derenderer.py\n+++ b/vllm/renderers/online_derenderer.py\n@@ -101,8 +101,10 @@ class OnlineDerenderer:\n         self._derender_completion_async = make_async(\n             self._derender_completion, executor=renderer._executor\n         )\n-        # Replay is O(n) per chunk (unlike the O(delta) detok-only paths),\n-        # so it must not run on the event loop either.\n+        self._detokenize_delta_async = make_async(\n+            self._detokenize_delta, executor=renderer._executor\n+        )\n+        # Replay is O(n) per chunk, so it must not run on the event loop.\n         self._derender_chat_stream_parsed_async = make_async(\n             self._derender_chat_stream_parsed, executor=renderer._executor\n         )\n@@ -362,7 +364,7 @@ class OnlineDerenderer:\n \n         for choice in generate_chunk.choices:\n             delta_tids = choice.token_ids or []\n-            new_text, updated_state = self._detokenize_delta(\n+            new_text, updated_state = await self._detokenize_delta_async(\n                 tokenizer, delta_tids, updated_state, skip_special_tokens=skip_special\n             )\n \n@@ -716,7 +718,7 @@ class OnlineDerenderer:\n \n         for choice in generate_chunk.choices:\n             delta_tids = choice.token_ids or []\n-            new_text, updated_state = self._detokenize_delta(\n+            new_text, updated_state = await self._detokenize_delta_async(\n                 tokenizer, delta_tids, updated_state, skip_special_tokens=skip_special\n             )\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c271",
+     "name": "submit",
+     "args": {
+      "pr_number": 57528,
+      "confidence": "high",
+      "reason": "The diff changes the streaming derender paths to use the renderer executor for detokenize_delta, which is the non-async path the report describes. It also adds a comment explaining why the replay is O(n) per chunk, so it must not run on the event loop. It changes the streaming derender paths to use the renderer executor, which is the fix the report proposes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3245,
+    "output_tokens": 115,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9870
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c271",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

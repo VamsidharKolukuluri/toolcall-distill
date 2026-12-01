@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:52808",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 61390,
+  "confidence": "high",
+  "reason": "The commit treats an already-published fs block as stored, which is the fix the report proposes."
+ },
+ "failed": null,
+ "seconds": 28.13,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c95",
+     "name": "search_commits",
+     "args": {
+      "query": "PD Multi Tier store request producer already holds blocks",
+      "after": "2026-07-19"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2055,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5442
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c95",
+     "name": "search_commits",
+     "content": "1757f6720  2026-10-25  [Bugfix][KV Offload] Treat an already-published fs block as stored (#61390)\naea0513a3  2026-10-24  [Bugfix][AuxOutput] Retain routed experts while a KV cache tier holds their blocks (#62591)\n47236ef76  2026-11-10  [Perf][KV Connector][ROCm] MoRIIO WRITE: skip blocks the decoder prefix cache already holds (#65822)\n7cb9a88f5  2026-09-01  [Bugfix][Mooncake] Offload producer partial tails on request finish (#52832)\n17e675965  2026-11-01  [KV Offload] Carry request context on raw stored events (#63695)\n7115b70c0  2026-10-14  [Bugfix][KV Offload][P2P] Drop a timed-out store job's blocks from the round's parked supply (#59329)\nd8de4ae32  2026-08-31  [Bugfix][KVOffload] P2P tier declares REQUEST_LEVEL on the producer leg (#52912)\n14aefcd4f  2026-10-26  [Bugfix][KV Offload] Hold promotions after a cache reset until jobs report (#62929)\n2b1f75c80  2026-10-25  [Bugfix][KV Offload] Treat failed secondary-tier stores as back-pressure (#61780)\n3986b967b  2026-08-01  (feat): optionally disable lookup on PD decode (#50498)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c96",
+     "name": "show_commit",
+     "args": {
+      "ref": "61390"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2566,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6122
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c96",
+     "name": "show_commit",
+     "content": "commit 1757f6720\nmerged 2026-10-25T17:41:55+02:00\nauthor Shreyansh Jain\nsubject [Bugfix][KV Offload] Treat an already-published fs block as stored (#61390)\n\nSigned-off-by: Shreyansh Jain <shreyanshjain646@gmail.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\nCo-authored-by: Or Ozeri <oro@il.ibm.com>\n\nfiles changed (3):\n  csrc/fs_io.cpp\n  tests/v1/kv_offload/tiering/test_fs_tier.py\n  vllm/v1/kv_offload/tiering/fs/io.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c97",
+     "name": "show_commit",
+     "args": {
+      "ref": "61390",
+      "diff_path": "vllm/v1/kv_offload/tiering/fs/io.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2773,
+    "output_tokens": 48,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7136
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c97",
+     "name": "show_commit",
+     "content": "commit 1757f6720\nmerged 2026-10-25T17:41:55+02:00\nauthor Shreyansh Jain\nsubject [Bugfix][KV Offload] Treat an already-published fs block as stored (#61390)\n\nSigned-off-by: Shreyansh Jain <shreyanshjain646@gmail.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\nCo-authored-by: Or Ozeri <oro@il.ibm.com>\n\nfiles changed (3):\n  csrc/fs_io.cpp\n  tests/v1/kv_offload/tiering/test_fs_tier.py\n  vllm/v1/kv_offload/tiering/fs/io.py\n\ndiff of vllm/v1/kv_offload/tiering/fs/io.py:\ndiff --git a/vllm/v1/kv_offload/tiering/fs/io.py b/vllm/v1/kv_offload/tiering/fs/io.py\nindex cda7e46e5..6ee5d9db5 100644\n--- a/vllm/v1/kv_offload/tiering/fs/io.py\n+++ b/vllm/v1/kv_offload/tiering/fs/io.py\n@@ -121,7 +121,15 @@ def _store_block(\n                 )\n         finally:\n             os.close(fd)\n-        os.replace(tmp_path, dest_path)\n+        try:\n+            os.replace(tmp_path, dest_path)\n+        except FileExistsError:\n+            # Another writer published this block after the check above; some\n+            # shared filesystems fail the rename with EEXIST instead of\n+            # replacing. File names are content hashes, so the file already in\n+            # place holds this block and the store is done.\n+            with contextlib.suppress(OSError):\n+                os.remove(tmp_path)\n     except Exception:\n         try:\n             os.remove(tmp_path)\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c98",
+     "name": "submit",
+     "args": {
+      "pr_number": 61390,
+      "confidence": "high",
+      "reason": "The commit treats an already-published fs block as stored, which is the fix the report proposes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3267,
+    "output_tokens": 58,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8611
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c98",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

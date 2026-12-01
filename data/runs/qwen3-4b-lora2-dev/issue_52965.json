@@ -1,0 +1,153 @@
+{
+ "task_id": "issue:52965",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 53011,
+  "confidence": "high",
+  "reason": "The commit removes the eager torch.compile decorator in Kimi K2.5 vision helper, which is the root cause of the report."
+ },
+ "failed": null,
+ "seconds": 38.6,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c126",
+     "name": "search_commits",
+     "args": {
+      "query": "bare torch.compile get_rope_shape",
+      "after": "2026-07-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2070,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5357
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c126",
+     "name": "search_commits",
+     "content": "93477454f  2026-07-29  [torch.compile] Compile `CustomOp.forward_native` for ReLU^2 to avoid raw torch ops inside opaque custom ops (#50244)\nd5ee30931  2026-09-30  [UX] Tag torch.compile log lines with the component being compiled (#48133)\ncb4f016c5  2026-09-29  [Bugfix] Fix standalone torch.compile cache loading after relocation (#52142)\nb39f760cc  2026-09-28  [torch.compile] Canonicalize functionalized split slices for fusion pa\u2026 (#57299)\n653ebb52d  2026-08-08  Add torch compile for qwen3_vl encoder (#40116)\n0ca531ba6  2026-10-20  [Perf][Model] Support torch.compile for the PaddleOCR-VL vision encoder (#61838)\n613ab20f7  2026-09-08  [Model] Enable torch.compile for Sarvam MLA (#55817)\nda55494a1  2026-09-03  docs: note that enforce_eager also disables torch.compile (#55271)\n0d3ede3e3  2026-09-03  [Bugfix][Model] Enable torch.compile for StableLM (#54969)\n19406fae2  2026-08-25  [Bugfix][Tokenizer] Replace bare asserts in the DeepSeek V4 encoder (#53747)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c127",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/model_executor/models/kimi_k25_vit.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2544,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6382
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c127",
+     "name": "file_history",
+     "content": "604b96164  2026-10-29  [Bugfix] Avoid eager torch.compile in Kimi K2.5 vision helper (#53011)\n2c99ee933  2026-10-09  [Chore] Remove vendored code made redundant by Transformers 5.16.1 (#60623)\n0e468adb4  2026-10-05  [Model] Extend device-side mm normalization to Kimi K2.5 / K3 (#59278)\n7b44aad5d  2026-10-01  [MyPy] Fix mypy errors in `vllm/model_executor/models/[kK]*` (#59402)\n39d49539d  2026-09-27  [KimiViT][Perf] Fuse per-layer QK RoPE into one in-place kernel (#58651)\nade1056ee  2026-09-24  [Kimi-K3][Perf] Dispatch GEMM for vision patch embedder (#58527)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n46a83642f  2026-08-28  [Perf] Pin CPU tensors before non_blocking H2D in three MM paths (#54292)\nc8de51991  2026-08-20  [Kernel][Kimi] fused vision q/k roper kernel (#50400)\ncba06764d  2026-08-19  [Platform] Fill in the missing backend parameter for torch.compile (#51781)\n7f58e8294  2026-08-08  [Kimi][MM] disable kimi_vit's dynamic torch.compile for TPU (#51196)\naeeb36b1f  2026-07-30  [New model] Kimi K3 (#50000)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c128",
+     "name": "show_commit",
+     "args": {
+      "ref": "53011"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3127,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7309
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c128",
+     "name": "show_commit",
+     "content": "commit 604b96164\nmerged 2026-10-29T11:18:21-05:00\nauthor saipakalapati\nsubject [Bugfix] Avoid eager torch.compile in Kimi K2.5 vision helper (#53011)\n\nSigned-off-by: sai <saikumar@sais-MacBook-Pro.local>\nSigned-off-by: saipakalapati <79748893+saichowdary007@users.noreply.github.com>\nSigned-off-by: Rohan Potdar <rohanpotdar138@gmail.com>\nCo-authored-by: sai <saikumar@sais-MacBook-Pro.local>\nCo-authored-by: OpenAI Codex <noreply@openai.com>\nCo-authored-by: Rohan Potdar <rohan.potdar@amd.com>\nCo-authored-by: Rohan Potdar <rohanpotdar138@gmail.com>\n\nfiles changed (1):\n  vllm/model_executor/models/kimi_k25_vit.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c129",
+     "name": "show_commit",
+     "args": {
+      "ref": "53011",
+      "diff_path": "vllm/model_executor/models/kimi_k25_vit.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3399,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8500
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c129",
+     "name": "show_commit",
+     "content": "commit 604b96164\nmerged 2026-10-29T11:18:21-05:00\nauthor saipakalapati\nsubject [Bugfix] Avoid eager torch.compile in Kimi K2.5 vision helper (#53011)\n\nSigned-off-by: sai <saikumar@sais-MacBook-Pro.local>\nSigned-off-by: saipakalapati <79748893+saichowdary007@users.noreply.github.com>\nSigned-off-by: Rohan Potdar <rohanpotdar138@gmail.com>\nCo-authored-by: sai <saikumar@sais-MacBook-Pro.local>\nCo-authored-by: OpenAI Codex <noreply@openai.com>\nCo-authored-by: Rohan Potdar <rohan.potdar@amd.com>\nCo-authored-by: Rohan Potdar <rohanpotdar138@gmail.com>\n\nfiles changed (1):\n  vllm/model_executor/models/kimi_k25_vit.py\n\ndiff of vllm/model_executor/models/kimi_k25_vit.py:\ndiff --git a/vllm/model_executor/models/kimi_k25_vit.py b/vllm/model_executor/models/kimi_k25_vit.py\nindex bb1be1ba3..902e5eb34 100644\n--- a/vllm/model_executor/models/kimi_k25_vit.py\n+++ b/vllm/model_executor/models/kimi_k25_vit.py\n@@ -40,7 +40,6 @@ from vllm.model_executor.models.vision import (\n     is_vit_use_data_parallel,\n     run_dp_sharded_mrope_vision_model,\n )\n-from vllm.platforms import current_platform\n from vllm.transformers_utils.configs.kimi_k3 import KimiK3VisionConfig\n from vllm.triton_utils import HAS_TRITON\n from vllm.utils.torch_utils import async_tensor_h2d\n@@ -63,25 +62,6 @@ def _apply_rope_input_validation(x, freqs_cis):\n     assert freqs_cis.dtype == torch.complex64, freqs_cis.dtype\n \n \n-def get_rope_shape_decorate(func):\n-    _get_rope_shape_first_call_flag = set()\n-\n-    def wrapper(org, interpolation_mode, shape):\n-        key = (org.requires_grad, torch.is_grad_enabled(), interpolation_mode)\n-        if key not in _get_rope_shape_first_call_flag:\n-            _get_rope_shape_first_call_flag.add(key)\n-            _ = func(org, interpolation_mode, shape=(64, 64))\n-        return func(org, interpolation_mode, shape)\n-\n-    return wrapper\n-\n-\n-@get_rope_shape_decorate\n-@torch.compile(\n-    dynamic=True,\n-    backend=current_platform.simple_compile_backend,\n-    disable=current_platform.\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c130",
+     "name": "submit",
+     "args": {
+      "pr_number": 53011,
+      "confidence": "high",
+      "reason": "The commit removes the eager torch.compile decorator in Kimi K2.5 vision helper, which is the root cause of the report."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3691,
+    "output_tokens": 65,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9726
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c130",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

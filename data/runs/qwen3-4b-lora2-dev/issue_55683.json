@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:55683",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 55897,
+  "confidence": "high",
+  "reason": "The commit subject matches the feature request exactly: LoRA support for DeepSeek-V4 Flash Vision. It adds SupportsLoRA to the DeepseekV4 model and changes the packed_modules_mapping for the visual encoder, which is the vision tower."
+ },
+ "failed": null,
+ "seconds": 21.41,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c240",
+     "name": "search_commits",
+     "args": {
+      "query": "DeepSeek V4 flash vision LoRA",
+      "after": "2026-08-08"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1212,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 3499
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c240",
+     "name": "search_commits",
+     "content": "dd4c84107  2026-09-13  [LoRA] Add LoRA support for DeepSeek-V4 Flash Vision (#55897)\n3ff10ddeb  2026-10-19  [Doc] Document DeepSeek-V4.1-Flash Dynamo sidecar serving / \u8bb0\u5f55 DeepSeek-V4.1-Flash Dynamo sidecar \u90e8\u7f72 (#62534)\n864844651  2026-09-07  [XPU][LoRA] Support LoRA for DeepSeek V4 on XPU (#53689)\n27757dde0  2026-09-20  [DSV4.1] Add encoder cuda graph support for deepseek-v4.1-flash (#56625)\n0eeae6a47  2026-11-03  [Perf][Model] DeepSeek V4/V4.1 Vision: encode a call's images in packed passes (#65030)\n7822663cb  2026-10-24  [DeepSeek][ROCm] V4.1-Flash: enable --monokernel on MI325X (#62713)\n542bc671b  2026-11-02  [Docs] Add DeepSeek-V4.1-Flash MI325X AgentX preset (#64589)\n702e1d718  2026-08-24  [LoRA] feat: Support LoRA for DeepSeek V4 (#53361)\nac7f3e11e  2026-09-29  [Bugfix] Profile maximum DeepSeek V4.1 vision features (#57898)\n2296c12e4  2026-10-20  [Doc] Document DeepSeek-V4.1-Flash B300 Dynamo disaggregated profile (#62561)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c241",
+     "name": "show_commit",
+     "args": {
+      "ref": "55897"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1751,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 4214
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c241",
+     "name": "show_commit",
+     "content": "commit dd4c84107\nmerged 2026-09-13T07:10:54-07:00\nauthor linitra24\nsubject [LoRA] Add LoRA support for DeepSeek-V4 Flash Vision (#55897)\n\nSigned-off-by: linitra24 <renshuang.zhou@daocloud.io>\n\nfiles changed (3):\n  docs/models/supported_models.md\n  vllm/lora/ops/triton_ops/lora_shrink_op.py\n  vllm/models/deepseek_v4/common/vl_model.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c242",
+     "name": "show_commit",
+     "args": {
+      "ref": "55897",
+      "diff_path": "vllm/models/deepseek_v4/common/vl_model.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1923,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5091
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c242",
+     "name": "show_commit",
+     "content": "commit dd4c84107\nmerged 2026-09-13T07:10:54-07:00\nauthor linitra24\nsubject [LoRA] Add LoRA support for DeepSeek-V4 Flash Vision (#55897)\n\nSigned-off-by: linitra24 <renshuang.zhou@daocloud.io>\n\nfiles changed (3):\n  docs/models/supported_models.md\n  vllm/lora/ops/triton_ops/lora_shrink_op.py\n  vllm/models/deepseek_v4/common/vl_model.py\n\ndiff of vllm/models/deepseek_v4/common/vl_model.py:\ndiff --git a/vllm/models/deepseek_v4/common/vl_model.py b/vllm/models/deepseek_v4/common/vl_model.py\nindex 4cccb85a8..97701cc2d 100644\n--- a/vllm/models/deepseek_v4/common/vl_model.py\n+++ b/vllm/models/deepseek_v4/common/vl_model.py\n@@ -25,9 +25,11 @@ from torch import nn\n from vllm.model_executor.models.interfaces import (\n     MultiModalEmbeddings,\n     SupportsEagle3,\n+    SupportsLoRA,\n     SupportsMultiModal,\n     SupportsPP,\n )\n+from vllm.model_executor.models.module_mapping import MultiModelKeys\n from vllm.model_executor.models.utils import (\n     AutoWeightsLoader,\n     WeightsMapper,\n@@ -35,6 +37,7 @@ from vllm.model_executor.models.utils import (\n     maybe_prefix,\n )\n from vllm.multimodal import MULTIMODAL_REGISTRY\n+from vllm.multimodal.inputs import MultiModalKwargsItem\n \n from .mm_preprocess import (\n     IMAGE_PLACEHOLDER,\n@@ -81,7 +84,7 @@ def _make_deepseek_v4_vl_weights_mapper(\n     dummy_inputs=DeepseekV4VLDummyInputsBuilder,\n )\n class DeepseekV4ForConditionalGeneration(\n-    nn.Module, SupportsMultiModal, SupportsPP, SupportsEagle3\n+    nn.Module, SupportsMultiModal, SupportsPP, SupportsEagle3, SupportsLoRA\n ):\n     \"\"\"Multimodal entry point for DeepSeek-V4 checkpoints with a vision tower.\n \n@@ -89,9 +92,19 @@ class DeepseekV4ForConditionalGeneration(\n     delegates through ``language_model`` via the protocol defaults.\n     \"\"\"\n \n+    packed_modules_mapping = {\n+        \"gate_up_proj\": [\"w1\", \"w3\"],\n+        \"fused_wqa_wkv\": [\"wq_a\", \"wkv\"],\n+        \"fused_wkv_wgate\": [\"wkv\", \"wgate\"],\n+        # for visual encoder\n+        \"wqkv\": [\"wqkv\"],\n+        \"w1\": [\"w1\"],\n\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c243",
+     "name": "submit",
+     "args": {
+      "pr_number": 55897,
+      "confidence": "high",
+      "reason": "The commit subject matches the feature request exactly: LoRA support for DeepSeek-V4 Flash Vision. It adds SupportsLoRA to the DeepseekV4 model and changes the packed_modules_mapping for the visual encoder, which is the vision tower."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2623,
+    "output_tokens": 87,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7591
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c243",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

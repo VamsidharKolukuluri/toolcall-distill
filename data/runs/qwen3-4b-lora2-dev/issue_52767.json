@@ -1,0 +1,359 @@
+{
+ "task_id": "issue:52767",
+ "backend": "qwen3-4b-lora2",
+ "answer": null,
+ "failed": null,
+ "seconds": 106.83,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c83",
+     "name": "search_commits",
+     "args": {
+      "query": "mtp structural tag grammar matcher speculative decode",
+      "after": "2026-07-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2019,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5382
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c83",
+     "name": "search_commits",
+     "content": "ac9126e58  2026-10-01  [Rust Frontend] Snapshot structural-tag grammars as readable outlines (#59393)\n405276b8f  2026-10-27  [Rust Frontend] Detect Lark grammars like the Python engine (#63709)\n4ac1f8d2a  2026-10-16  [Bugfix][Structured Output] Mask grammar-invalid implicit reasoning ends (#61574)\nc23ca06b6  2026-10-08  [Bugfix][Structured Output] Feed the token that implicitly ends reasoning to the grammar (#59627)\n6540d5c8f  2026-10-18  [Bugfix][Spec Decode][Structured Output] Drive grammar masks from GPU logit counts (#52477)\n0416dab27  2026-07-23  [Bugfix][Structured Output][Spec Decode] Advance grammar across reasoning boundary (#44993)\n2e06395fd  2026-10-05  [Bugfix][Frontend] Build tool-call grammars from the tools the prompt renders (#59879)\nc6e19b3be  2026-08-21  [Bugfix][Structured Output] Avoid spurious FSM errors after speculative reasoning end (#53046)\nb2d3a3b9a  2026-10-01  [Rust Frontend] Split argument grammars into schema resolution and per-model rendering (#59395)\n4d2a68d64  2026-08-16  [Bugfix][Spec Decode][Structured Output] DSpark: fix the grammar bitmask mapping when the draft budget is zero (#52436)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c84",
+     "name": "show_commit",
+     "args": {
+      "ref": "59393"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2525,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5988
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c84",
+     "name": "show_commit",
+     "content": "commit ac9126e58\nmerged 2026-10-01T05:09:43Z\nauthor Bugen Zhao\nsubject [Rust Frontend] Snapshot structural-tag grammars as readable outlines (#59393)\n\nSigned-off-by: Bugen Zhao <i@bugenzhao.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (18):\n  rust/src/chat/Cargo.toml\n  rust/src/chat/tests/grammar_replay/DeepSeek-V3.2-Exp.txt\n  rust/src/chat/tests/grammar_replay/DeepSeek-V4-Flash.txt\n  rust/src/chat/tests/grammar_replay/DeepSeek-V4.1-Flash.txt\n  rust/src/chat/tests/grammar_replay/GLM-4.7-Flash.txt\n  rust/src/chat/tests/grammar_replay/GLM-5.2-FP8.txt\n  rust/src/chat/tests/grammar_replay/Hy3.txt\n  rust/src/chat/tests/grammar_replay/Kimi-K2.5.txt\n  rust/src/chat/tests/grammar_replay/Kimi-K3.txt\n  rust/src/chat/tests/grammar_replay/MiMo-V2.6-Flash-RL.txt\n  rust/src/chat/tests/grammar_replay/MiniMax-M2.5.txt\n  rust/src/chat/tests/grammar_replay/Qwen3-0.6B.txt\n  rust/src/chat/tests/grammar_replay/Qwen3.5-4B.txt\n  rust/src/chat/tests/roundtrip.rs\n  rust/src/parser/src/output_grammar.rs\n  rust/src/parser/src/output_grammar/test_utils.rs\n  rust/src/parser/src/tool/hy/structural_tag.rs\n  rust/src/parser/src/unified/kimi_k3/structural_tag.rs"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c85",
+     "name": "search_commits",
+     "args": {
+      "query": "spec decode grammar",
+      "after": "2026-07-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2986,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7458
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c85",
+     "name": "search_commits",
+     "content": "4d2a68d64  2026-08-16  [Bugfix][Spec Decode][Structured Output] DSpark: fix the grammar bitmask mapping when the draft budget is zero (#52436)\n0416dab27  2026-07-23  [Bugfix][Structured Output][Spec Decode] Advance grammar across reasoning boundary (#44993)\nc4f2bb4ab  2026-10-27  [Bugfix][Spec Decode] Preserve grammar-invalid drafts for rejection sampling (#61557)\n6540d5c8f  2026-10-18  [Bugfix][Spec Decode][Structured Output] Drive grammar masks from GPU logit counts (#52477)\n322f90a2a  2026-10-30  [Bugfix][Spec Decode] Per-request draft retention for structured output under PP (#63219)\n4ac1f8d2a  2026-10-16  [Bugfix][Structured Output] Mask grammar-invalid implicit reasoning ends (#61574)\nc23ca06b6  2026-10-08  [Bugfix][Structured Output] Feed the token that implicitly ends reasoning to the grammar (#59627)\n87228cff0  2026-09-30  [Rust Frontend] Replay roundtrip output grammars through XGrammar (#59143)\n5a0906263  2026-10-12  [Rust Frontend] Compose answer constraints into parser-owned output grammars (#60781)\nac9126e58  2026-10-01  [Rust Frontend] Snapshot structural-tag grammars as readable outlines (#59393)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c86",
+     "name": "show_commit",
+     "args": {
+      "ref": "59393"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3480,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8238
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c86",
+     "name": "show_commit",
+     "content": "commit ac9126e58\nmerged 2026-10-01T05:09:43Z\nauthor Bugen Zhao\nsubject [Rust Frontend] Snapshot structural-tag grammars as readable outlines (#59393)\n\nSigned-off-by: Bugen Zhao <i@bugenzhao.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (18):\n  rust/src/chat/Cargo.toml\n  rust/src/chat/tests/grammar_replay/DeepSeek-V3.2-Exp.txt\n  rust/src/chat/tests/grammar_replay/DeepSeek-V4-Flash.txt\n  rust/src/chat/tests/grammar_replay/DeepSeek-V4.1-Flash.txt\n  rust/src/chat/tests/grammar_replay/GLM-4.7-Flash.txt\n  rust/src/chat/tests/grammar_replay/GLM-5.2-FP8.txt\n  rust/src/chat/tests/grammar_replay/Hy3.txt\n  rust/src/chat/tests/grammar_replay/Kimi-K2.5.txt\n  rust/src/chat/tests/grammar_replay/Kimi-K3.txt\n  rust/src/chat/tests/grammar_replay/MiMo-V2.6-Flash-RL.txt\n  rust/src/chat/tests/grammar_replay/MiniMax-M2.5.txt\n  rust/src/chat/tests/grammar_replay/Qwen3-0.6B.txt\n  rust/src/chat/tests/grammar_replay/Qwen3.5-4B.txt\n  rust/src/chat/tests/roundtrip.rs\n  rust/src/parser/src/output_grammar.rs\n  rust/src/parser/src/output_grammar/test_utils.rs\n  rust/src/parser/src/tool/hy/structural_tag.rs\n  rust/src/parser/src/unified/kimi_k3/structural_tag.rs"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c87",
+     "name": "search_commits",
+     "args": {
+      "query": "spec decode grammar",
+      "after": "2026-07-01",
+      "path": "vllm/grammar_matcher.cc",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3941,
+    "output_tokens": 61,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 10331
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c87",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c88",
+     "name": "search_commits",
+     "args": {
+      "query": "spec decode grammar",
+      "after": "2026-07-01",
+      "path": "vllm/grammar_matcher.cc",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3577,
+    "output_tokens": 61,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9400
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c88",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c89",
+     "name": "search_commits",
+     "args": {
+      "query": "spec decode grammar",
+      "after": "2026-07-01",
+      "path": "vllm/grammar_matcher.cc",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3660,
+    "output_tokens": 61,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9622
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c89",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c90",
+     "name": "search_commits",
+     "args": {
+      "query": "spec decode grammar",
+      "after": "2026-07-01",
+      "path": "vllm/grammar_matcher.cc",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3743,
+    "output_tokens": 61,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9765
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c90",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c91",
+     "name": "search_commits",
+     "args": {
+      "query": "spec decode grammar",
+      "after": "2026-07-01",
+      "path": "vllm/grammar_matcher.cc",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3826,
+    "output_tokens": 61,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10024
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c91",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c92",
+     "name": "search_commits",
+     "args": {
+      "query": "spec decode grammar",
+      "after": "2026-07-01",
+      "path": "vllm/grammar_matcher.cc",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3909,
+    "output_tokens": 61,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10269
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c92",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c93",
+     "name": "search_commits",
+     "args": {
+      "query": "spec decode grammar",
+      "after": "2026-07-01",
+      "path": "vllm/grammar_matcher.cc",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3992,
+    "output_tokens": 61,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10461
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c93",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c94",
+     "name": "search_commits",
+     "args": {
+      "query": "spec decode grammar",
+      "after": "2026-07-01",
+      "path": "vllm/grammar_matcher.cc",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3675,
+    "output_tokens": 61,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9671
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c94",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  }
+ ]
+}

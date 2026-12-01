@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:52667",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 52692,
+  "confidence": "high",
+  "reason": "The commit subject matches the report exactly: it removes the stale image embedding scaling for PaliGemma, which is the fix the report proposes."
+ },
+ "failed": null,
+ "seconds": 29.1,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c79",
+     "name": "search_commits",
+     "args": {
+      "query": "paligemma image embeddings inverse scale",
+      "after": "2026-07-19"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2155,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5654
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c79",
+     "name": "search_commits",
+     "content": "f9f066d19  2026-08-18  [Bugfix][PaliGemma] Remove stale image embedding scaling (#52692)\nb7486648b  2026-11-03  [Bugfix][LoRA] Scale embedding LoRA deltas by the base layer's embed_scale (#62470)\nc191787a6  2026-09-11  [Bugfix] Align vLLM YaRN with Transformers and stop re-scaling max_model_len (#56446)\n23fbc2ec2  2026-10-14  [Model] Support precomputed image embeddings for LightOnOCR (#61585)\nf9dce295c  2026-09-23  [ROCm][DSv4][Perf] Fuse the inverse RoPE into the sparse decode reduce (#57451)\nf4e613614  2026-09-02  [Kimi-K3] Bump FlashKDA to fix unstable inverse (#54859)\nb3b13c129  2026-09-16  [ROCm][CI] Fix MLA RoPE fused-kernel tests for TheRock image (#57112)\n6a7de3ba3  2026-09-17  [Bugfix][GDN] Fix CuteDSL BF16 KKT inversion divergence (#53864)\nca831d1c5  2026-09-22  [ROCm][DSv4.1][Perf] Fuse the inverse RoPE into the sparse decode reduce (#57435)\n3d18166d4  2026-11-02  [Perf][DSpark][DSv4.1] Fuse the Markov sampling loop on NVIDIA by inverse CDF (#64442)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c80",
+     "name": "show_commit",
+     "args": {
+      "ref": "52692"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2677,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6355
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c80",
+     "name": "show_commit",
+     "content": "commit f9f066d19\nmerged 2026-08-18T16:00:55Z\nauthor Jikui Xie\nsubject [Bugfix][PaliGemma] Remove stale image embedding scaling (#52692)\n\nSigned-off-by: jikuixie <jikuixie@gmail.com>\nSigned-off-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\nCo-authored-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\n\nfiles changed (1):\n  vllm/model_executor/models/paligemma.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c81",
+     "name": "show_commit",
+     "args": {
+      "ref": "52692",
+      "diff_path": "vllm/model_executor/models/paligemma.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2882,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7314
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c81",
+     "name": "show_commit",
+     "content": "commit f9f066d19\nmerged 2026-08-18T16:00:55Z\nauthor Jikui Xie\nsubject [Bugfix][PaliGemma] Remove stale image embedding scaling (#52692)\n\nSigned-off-by: jikuixie <jikuixie@gmail.com>\nSigned-off-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\nCo-authored-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\n\nfiles changed (1):\n  vllm/model_executor/models/paligemma.py\n\ndiff of vllm/model_executor/models/paligemma.py:\ndiff --git a/vllm/model_executor/models/paligemma.py b/vllm/model_executor/models/paligemma.py\nindex d7b8e77c6..c6c2eb64e 100644\n--- a/vllm/model_executor/models/paligemma.py\n+++ b/vllm/model_executor/models/paligemma.py\n@@ -378,8 +378,6 @@ class PaliGemmaForConditionalGeneration(\n         if image_input is None:\n             return []\n         vision_embeddings = self._process_image_input(image_input)\n-        # https://github.com/huggingface/transformers/blob/main/src/transformers/models/paligemma/modeling_paligemma.py#L294 # noqa\n-        vision_embeddings = vision_embeddings * (self.config.hidden_size**-0.5)\n         return vision_embeddings\n \n     def forward(\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c82",
+     "name": "submit",
+     "args": {
+      "pr_number": 52692,
+      "confidence": "high",
+      "reason": "The commit subject matches the report exactly: it removes the stale image embedding scaling for PaliGemma, which is the fix the report proposes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3312,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8940
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c82",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

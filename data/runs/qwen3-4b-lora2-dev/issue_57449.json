@@ -1,0 +1,351 @@
+{
+ "task_id": "issue:57449",
+ "backend": "qwen3-4b-lora2",
+ "answer": null,
+ "failed": null,
+ "seconds": 110.8,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c276",
+     "name": "search_commits",
+     "args": {
+      "query": "MLA workspace OOM",
+      "after": "2026-08-18"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2484,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6226
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c276",
+     "name": "search_commits",
+     "content": "b5ea0c710  2026-09-23  [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n624a5ddaf  2026-10-13  [Attention] Fetch MLA prefill workspace at use instead of init (#60654)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\n689effee6  2026-10-18  [Bugfix][Attention] Fix Triton MLA decode int32 overflow and logits workspace accounting (#61938)\n1afb02983  2026-10-08  [Bugfix][HiSparse] Route by swap-row capacity, not the index-group workspace (#60682)\nc37f86e57  2026-09-29  [Bugfix] GLM-5.3-Flash: fp8 plan dtype on SM90 sparse MLA, and right-size the indexer prefill workspace (#55222)\n4da2a82a2  2026-10-28  [Bugfix][Attention] FlashInfer sparse MLA: launch at most 65535 tokens per trtllm-gen call  (#63791)\n9cede34a6  2026-10-15  [Bugfix] Create cuBLAS handles before memory profiling to avoid OOM (#61044)\n6748217fb  2026-09-07  [Bugfix] Fix Kimi K3 NVFP4 MoE weight conversion OOM (#55407)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c277",
+     "name": "show_commit",
+     "args": {
+      "ref": "57923"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3003,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7006
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c277",
+     "name": "show_commit",
+     "content": "commit b5ea0c710\nmerged 2026-09-23T11:44:12-05:00\nauthor Simon Danielsson\nsubject [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n\nSigned-off-by: simondanielsson <simon.danielsson99@hotmail.com>\n\nfiles changed (1):\n  vllm/v1/attention/backends/mla/rocm_aiter_mla.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c278",
+     "name": "show_commit",
+     "args": {
+      "ref": "57923",
+      "diff_path": "vllm/v1/attention/backends/mla/rocm_aiter_mla.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3157,
+    "output_tokens": 53,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8042
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c278",
+     "name": "show_commit",
+     "content": "commit b5ea0c710\nmerged 2026-09-23T11:44:12-05:00\nauthor Simon Danielsson\nsubject [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n\nSigned-off-by: simondanielsson <simon.danielsson99@hotmail.com>\n\nfiles changed (1):\n  vllm/v1/attention/backends/mla/rocm_aiter_mla.py\n\ndiff of vllm/v1/attention/backends/mla/rocm_aiter_mla.py:\ndiff --git a/vllm/v1/attention/backends/mla/rocm_aiter_mla.py b/vllm/v1/attention/backends/mla/rocm_aiter_mla.py\nindex bad6ed201..3728a451a 100644\n--- a/vllm/v1/attention/backends/mla/rocm_aiter_mla.py\n+++ b/vllm/v1/attention/backends/mla/rocm_aiter_mla.py\n@@ -772,9 +772,18 @@ class AiterMLAMetadataBuilder(MLACommonMetadataBuilder[AiterMLAMetadata]):\n             device=device,\n         )\n \n+        from vllm.platforms import current_platform\n         from vllm.v1.worker.workspace import current_workspace_manager\n \n-        max_num_partial_tiles = reduce_partial_map_size\n+        # AITER metadata sizing assumes all requests can carry max_prefill_qlen tokens,\n+        # which is a loose worst case in the number of QO tiles. Rather, the sum of\n+        # qlens is bounded by max_num_batched_tokens. Manually compute the number of\n+        # qo tiles to avoid OOM at startup.\n+        # TODO: AITER should give us this budget constrained value\n+        qo_tile_cnt = (\n+            cdiv(max_num_batched_tokens, _FP8_PREFILL_TILE_Q) + max_num_reqs - 1\n+        )\n+        max_num_partial_tiles = qo_tile_cnt + current_platform.num_compute_units()\n         reservations: list[tuple[tuple[int, ...], torch.dtype]] = [\n             (\n                 (max_num_partial_tiles * _FP8_PREFILL_TILE_Q, num_head_k, v_head_dim),\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c279",
+     "name": "search_commits",
+     "args": {
+      "query": "MLA workspace stale views",
+      "after": "2026-09-17"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3746,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9279
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c279",
+     "name": "search_commits",
+     "content": "9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nb5ea0c710  2026-09-23  [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n624a5ddaf  2026-10-13  [Attention] Fetch MLA prefill workspace at use instead of init (#60654)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\n689effee6  2026-10-18  [Bugfix][Attention] Fix Triton MLA decode int32 overflow and logits workspace accounting (#61938)\n1afb02983  2026-10-08  [Bugfix][HiSparse] Route by swap-row capacity, not the index-group workspace (#60682)\nc37f86e57  2026-09-29  [Bugfix] GLM-5.3-Flash: fp8 plan dtype on SM90 sparse MLA, and right-size the indexer prefill workspace (#55222)\n4da2a82a2  2026-10-28  [Bugfix][Attention] FlashInfer sparse MLA: launch at most 65535 tokens per trtllm-gen call  (#63791)\n876d5da83  2026-10-22  [Bugfix][EPLB] Move 1-byte expert tensors as uint8 views (#61786)\n826e300cd  2026-09-23  [Bugfix] Skip VllmConfig re-validation for with_hf_config submodel views (#58212)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c280",
+     "name": "search_commits",
+     "args": {
+      "query": "MLA workspace stale views",
+      "after": "2026-09-17"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3807,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9362
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c280",
+     "name": "search_commits",
+     "content": "9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nb5ea0c710  2026-09-23  [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n624a5ddaf  2026-10-13  [Attention] Fetch MLA prefill workspace at use instead of init (#60654)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\n689effee6  2026-10-18  [Bugfix][Attention] Fix Triton MLA decode int32 overflow and logits workspace accounting (#61938)\n1afb02983  2026-10-08  [Bugfix][HiSparse] Route by swap-row capacity, not the index-group workspace (#60682)\nc37f86e57  2026-09-29  [Bugfix] GLM-5.3-Flash: fp8 plan dtype on SM90 sparse MLA, and right-size the indexer prefill workspace (#55222)\n4da2a82a2  2026-10-28  [Bugfix][Attention] FlashInfer sparse MLA: launch at most 65535 tokens per trtllm-gen call  (#63791)\n876d5da83  2026-10-22  [Bugfix][EPLB] Move 1-byte expert tensors as uint8 views (#61786)\n826e300cd  2026-09-23  [Bugfix] Skip VllmConfig re-validation for with_hf_config submodel views (#58212)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c281",
+     "name": "search_commits",
+     "args": {
+      "query": "MLA workspace stale views",
+      "after": "2026-09-17",
+      "path": "vllm/v1/attention/backends/mla/rocm_aiter_mla.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3694,
+    "output_tokens": 68,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9728
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c281",
+     "name": "search_commits",
+     "content": "b5ea0c710  2026-09-23  [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n805529335  2026-10-12  [ROCm][MLA] Cut ~21x host dispatch from the MLA metadata build (#58381)\ne534024e4  2026-10-14  [ROCm][Bugfix][MLA] Fix FP8 MLA prefill unpad for interleave-padded heads (#60907)\n7187c01de  2026-11-05  [ROCm][Perf][MLA] Add opt-in FlyDSL FP8 prefill attention for AITER MLA (#59124)\n39504080e  2026-10-24  [ROCm][MLA][DCP] Drop VLLM_ROCM_AITER_MLA_DCP_VERIFY (#61628)\n4fb767ff0  2026-09-23  [Kernel] Resubmit PR 48666 - Gemma4 FP8 KV FA4 head dim 512 backend selection (#53175)\nc6566bb9f  2026-10-13  [ROCm][MLA] Keep DCP prefill context in FP8 through AllGather (#59070)\na1f51a022  2026-10-14  [ROCm][MLA] Route gfx942 DCP causal multi-token verify to Triton split-KV decode (#58555)\n88aa0d287  2026-09-22  [Spec decode] Support variable-length decode for Kimi-K3 adaptive ver (#52988)\n889d635dd  2026-10-27  [Perf][ROCm][Attention] Fuse Kimi-K3 MLA chunked-context gather on AITER (#53166)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c282",
+     "name": "search_commits",
+     "args": {
+      "query": "MLA stale views",
+      "after": "2026-09-17",
+      "path": "vllm/v1/attention/backends/mla/rocm_aiter_mla.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3809,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9979
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c282",
+     "name": "search_commits",
+     "content": "805529335  2026-10-12  [ROCm][MLA] Cut ~21x host dispatch from the MLA metadata build (#58381)\ne534024e4  2026-10-14  [ROCm][Bugfix][MLA] Fix FP8 MLA prefill unpad for interleave-padded heads (#60907)\n7187c01de  2026-11-05  [ROCm][Perf][MLA] Add opt-in FlyDSL FP8 prefill attention for AITER MLA (#59124)\n39504080e  2026-10-24  [ROCm][MLA][DCP] Drop VLLM_ROCM_AITER_MLA_DCP_VERIFY (#61628)\n4fb767ff0  2026-09-23  [Kernel] Resubmit PR 48666 - Gemma4 FP8 KV FA4 head dim 512 backend selection (#53175)\nc6566bb9f  2026-10-13  [ROCm][MLA] Keep DCP prefill context in FP8 through AllGather (#59070)\na1f51a022  2026-10-14  [ROCm][MLA] Route gfx942 DCP causal multi-token verify to Triton split-KV decode (#58555)\n88aa0d287  2026-09-22  [Spec decode] Support variable-length decode for Kimi-K3 adaptive ver (#52988)\n889d635dd  2026-10-27  [Perf][ROCm][Attention] Fuse Kimi-K3 MLA chunked-context gather on AITER (#53166)\ndb914cad5  2026-11-05  [Bugfix][ROCm] Take the AITER MLA KV cache dtype from the group's spec (#63117)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c283",
+     "name": "search_commits",
+     "args": {
+      "query": "MLA stale views",
+      "after": "2026-09-17",
+      "path": "vllm/v1/attention/backends/mla/rocm_aiter_mla.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3920,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10281
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c283",
+     "name": "search_commits",
+     "content": "805529335  2026-10-12  [ROCm][MLA] Cut ~21x host dispatch from the MLA metadata build (#58381)\ne534024e4  2026-10-14  [ROCm][Bugfix][MLA] Fix FP8 MLA prefill unpad for interleave-padded heads (#60907)\n7187c01de  2026-11-05  [ROCm][Perf][MLA] Add opt-in FlyDSL FP8 prefill attention for AITER MLA (#59124)\n39504080e  2026-10-24  [ROCm][MLA][DCP] Drop VLLM_ROCM_AITER_MLA_DCP_VERIFY (#61628)\n4fb767ff0  2026-09-23  [Kernel] Resubmit PR 48666 - Gemma4 FP8 KV FA4 head dim 512 backend selection (#53175)\nc6566bb9f  2026-10-13  [ROCm][MLA] Keep DCP prefill context in FP8 through AllGather (#59070)\na1f51a022  2026-10-14  [ROCm][MLA] Route gfx942 DCP causal multi-token verify to Triton split-KV decode (#58555)\n88aa0d287  2026-09-22  [Spec decode] Support variable-length decode for Kimi-K3 adaptive ver (#52988)\n889d635dd  2026-10-27  [Perf][ROCm][Attention] Fuse Kimi-K3 MLA chunked-context gather on AITER (#53166)\ndb914cad5  2026-11-05  [Bugfix][ROCm] Take the AITER MLA KV cache dtype from the group's spec (#63117)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c284",
+     "name": "search_commits",
+     "args": {
+      "query": "MLA stale views",
+      "after": "2026-09-17",
+      "path": "vllm/v1/attention/backends/mla/rocm_aiter_mla.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3997,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10445
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c284",
+     "name": "search_commits",
+     "content": "805529335  2026-10-12  [ROCm][MLA] Cut ~21x host dispatch from the MLA metadata build (#58381)\ne534024e4  2026-10-14  [ROCm][Bugfix][MLA] Fix FP8 MLA prefill unpad for interleave-padded heads (#60907)\n7187c01de  2026-11-05  [ROCm][Perf][MLA] Add opt-in FlyDSL FP8 prefill attention for AITER MLA (#59124)\n39504080e  2026-10-24  [ROCm][MLA][DCP] Drop VLLM_ROCM_AITER_MLA_DCP_VERIFY (#61628)\n4fb767ff0  2026-09-23  [Kernel] Resubmit PR 48666 - Gemma4 FP8 KV FA4 head dim 512 backend selection (#53175)\nc6566bb9f  2026-10-13  [ROCm][MLA] Keep DCP prefill context in FP8 through AllGather (#59070)\na1f51a022  2026-10-14  [ROCm][MLA] Route gfx942 DCP causal multi-token verify to Triton split-KV decode (#58555)\n88aa0d287  2026-09-22  [Spec decode] Support variable-length decode for Kimi-K3 adaptive ver (#52988)\n889d635dd  2026-10-27  [Perf][ROCm][Attention] Fuse Kimi-K3 MLA chunked-context gather on AITER (#53166)\ndb914cad5  2026-11-05  [Bugfix][ROCm] Take the AITER MLA KV cache dtype from the group's spec (#63117)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c285",
+     "name": "search_commits",
+     "args": {
+      "query": "MLA stale views",
+      "after": "2026-09-17",
+      "path": "vllm/v1/attention/backends/mla/rocm_aiter_mla.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3578,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9438
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c285",
+     "name": "search_commits",
+     "content": "805529335  2026-10-12  [ROCm][MLA] Cut ~21x host dispatch from the MLA metadata build (#58381)\ne534024e4  2026-10-14  [ROCm][Bugfix][MLA] Fix FP8 MLA prefill unpad for interleave-padded heads (#60907)\n7187c01de  2026-11-05  [ROCm][Perf][MLA] Add opt-in FlyDSL FP8 prefill attention for AITER MLA (#59124)\n39504080e  2026-10-24  [ROCm][MLA][DCP] Drop VLLM_ROCM_AITER_MLA_DCP_VERIFY (#61628)\n4fb767ff0  2026-09-23  [Kernel] Resubmit PR 48666 - Gemma4 FP8 KV FA4 head dim 512 backend selection (#53175)\nc6566bb9f  2026-10-13  [ROCm][MLA] Keep DCP prefill context in FP8 through AllGather (#59070)\na1f51a022  2026-10-14  [ROCm][MLA] Route gfx942 DCP causal multi-token verify to Triton split-KV decode (#58555)\n88aa0d287  2026-09-22  [Spec decode] Support variable-length decode for Kimi-K3 adaptive ver (#52988)\n889d635dd  2026-10-27  [Perf][ROCm][Attention] Fuse Kimi-K3 MLA chunked-context gather on AITER (#53166)\ndb914cad5  2026-11-05  [Bugfix][ROCm] Take the AITER MLA KV cache dtype from the group's spec (#63117)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c286",
+     "name": "search_commits",
+     "args": {
+      "query": "MLA stale views",
+      "after": "2026-09-17",
+      "path": "vllm/v1/attention/backends/mla/rocm_aiter_mla.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3658,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9632
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c286",
+     "name": "search_commits",
+     "content": "805529335  2026-10-12  [ROCm][MLA] Cut ~21x host dispatch from the MLA metadata build (#58381)\ne534024e4  2026-10-14  [ROCm][Bugfix][MLA] Fix FP8 MLA prefill unpad for interleave-padded heads (#60907)\n7187c01de  2026-11-05  [ROCm][Perf][MLA] Add opt-in FlyDSL FP8 prefill attention for AITER MLA (#59124)\n39504080e  2026-10-24  [ROCm][MLA][DCP] Drop VLLM_ROCM_AITER_MLA_DCP_VERIFY (#61628)\n4fb767ff0  2026-09-23  [Kernel] Resubmit PR 48666 - Gemma4 FP8 KV FA4 head dim 512 backend selection (#53175)\nc6566bb9f  2026-10-13  [ROCm][MLA] Keep DCP prefill context in FP8 through AllGather (#59070)\na1f51a022  2026-10-14  [ROCm][MLA] Route gfx942 DCP causal multi-token verify to Triton split-KV decode (#58555)\n88aa0d287  2026-09-22  [Spec decode] Support variable-length decode for Kimi-K3 adaptive ver (#52988)\n889d635dd  2026-10-27  [Perf][ROCm][Attention] Fuse Kimi-K3 MLA chunked-context gather on AITER (#53166)\ndb914cad5  2026-11-05  [Bugfix][ROCm] Take the AITER MLA KV cache dtype from the group's spec (#63117)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c287",
+     "name": "search_commits",
+     "args": {
+      "query": "MLA stale views",
+      "after": "2026-09-17",
+      "path": "vllm/v1/attention/backends/mla/rocm_aiter_mla.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3759,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9865
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c287",
+     "name": "search_commits",
+     "content": "805529335  2026-10-12  [ROCm][MLA] Cut ~21x host dispatch from the MLA metadata build (#58381)\ne534024e4  2026-10-14  [ROCm][Bugfix][MLA] Fix FP8 MLA prefill unpad for interleave-padded heads (#60907)\n7187c01de  2026-11-05  [ROCm][Perf][MLA] Add opt-in FlyDSL FP8 prefill attention for AITER MLA (#59124)\n39504080e  2026-10-24  [ROCm][MLA][DCP] Drop VLLM_ROCM_AITER_MLA_DCP_VERIFY (#61628)\n4fb767ff0  2026-09-23  [Kernel] Resubmit PR 48666 - Gemma4 FP8 KV FA4 head dim 512 backend selection (#53175)\nc6566bb9f  2026-10-13  [ROCm][MLA] Keep DCP prefill context in FP8 through AllGather (#59070)\na1f51a022  2026-10-14  [ROCm][MLA] Route gfx942 DCP causal multi-token verify to Triton split-KV decode (#58555)\n88aa0d287  2026-09-22  [Spec decode] Support variable-length decode for Kimi-K3 adaptive ver (#52988)\n889d635dd  2026-10-27  [Perf][ROCm][Attention] Fuse Kimi-K3 MLA chunked-context gather on AITER (#53166)\ndb914cad5  2026-11-05  [Bugfix][ROCm] Take the AITER MLA KV cache dtype from the group's spec (#63117)"
+    }
+   ]
+  }
+ ]
+}

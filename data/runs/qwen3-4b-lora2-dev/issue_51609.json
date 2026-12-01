@@ -1,0 +1,69 @@
+{
+ "task_id": "issue:51609",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 51611,
+  "confidence": "high",
+  "reason": "The commit subject matches the report exactly: it fixes the stale rejection_sample_method and synthetic_acceptance_rate in the speculative decoding README."
+ },
+ "failed": null,
+ "seconds": 10.3,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c33",
+     "name": "search_commits",
+     "args": {
+      "query": "docs speculative rejection_sample_method synthetic_acceptance_rate"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1675,
+    "output_tokens": 32,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 4274
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c33",
+     "name": "search_commits",
+     "content": "443fa5aca  2026-08-13  [Doc] Fix stale rejection_sample_method and synthetic_acceptance_rate (#51611)\n529d01035  2026-08-11  [Doc] Fix typos in speculative decoding docs (#51500)\n4ee9702be  2026-07-31  Add Understanding the Latency Metrics docs (#50600)\naac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n5d88c034f  2026-10-14  [Security] Reject local verifier references in Speculators metadata (#61587)\nffdde24f5  2026-10-09  [Docs] Document adaptive verification without a confidence head (#60913)\n190df0b90  2026-11-03  [Spec Decode][MRV2] Suffix decoding speculator for Model Runner V2 (#60339)\n37cf71255  2026-10-23  [Spec Decode] Keep drafters within their rotary cache on the V2 model runner (#63251)\nb78fbab4b  2026-09-17  [Docs] Fix the typos in the document (#57190)\n952694e38  2026-08-04  [Bugfix] Validate NIXL speculative config compatibility (#49230)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c34",
+     "name": "submit",
+     "args": {
+      "pr_number": 51611,
+      "confidence": "high",
+      "reason": "The commit subject matches the report exactly: it fixes the stale rejection_sample_method and synthetic_acceptance_rate in the speculative decoding README."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2107,
+    "output_tokens": 64,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6007
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c34",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

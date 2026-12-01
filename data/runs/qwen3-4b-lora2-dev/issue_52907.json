@@ -1,0 +1,361 @@
+{
+ "task_id": "issue:52907",
+ "backend": "qwen3-4b-lora2",
+ "answer": null,
+ "failed": null,
+ "seconds": 95.58,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c102",
+     "name": "search_commits",
+     "args": {
+      "query": "in_the_same_node_as deadlock gloo barrier",
+      "after": "2026-07-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2178,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5786
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c102",
+     "name": "search_commits",
+     "content": "3090266d8  2026-10-26  [Bugfix][Kernel] persistent_topk: sync the CTA around radix barrier arrivals (#63475)\n77b519912  2026-08-04  [CI][Bugfix] Fix `test_shutdown_on_engine_failure` startup deadlock (#51050)\n47228db84  2026-08-07  [Bugfix][KV-transfer] MoRIIO: per-layer READ-completion barrier in wait_for_layer_load (#48534)\n4aba9bf3a  2026-10-31  [Bugfix] Flashinfer attention warmup deadlock under PP>1 (#64338)\n4c58a0c39  2026-08-31  [Bugfix][KV Offload] Unlink /dev/shm region after all workers map it (barrier variant of #51317) (#52596)\n1641765ff  2026-10-19  [Bugfix][Scheduler] Fix encoder cache deadlock with drafter look-ahead (#60553)\nd04d3e0a0  2026-08-27  [Bugfix] Revert renderer warmup overlap to avoid fork deadlock (#54023)\n7c9042c05  2026-10-17  [Bugfix][MRV2] Fix speculative warmup deadlock with pipeline parallelism (#62129)\n72d4d8315  2026-09-12  [ROCm][Bugfix] Fix elastic EP scaling deadlock (#56610)\n3403e0f17  2026-10-06  [Bugfix] Persist FlashInfer autotune cache per rank to fix the rank-0-only cache-hit deadlock (#57635)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c103",
+     "name": "show_commit",
+     "args": {
+      "ref": "51050"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2703,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6424
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c103",
+     "name": "show_commit",
+     "content": "commit 77b519912\nmerged 2026-08-04T20:29:35-05:00\nauthor Nick Hill\nsubject [CI][Bugfix] Fix `test_shutdown_on_engine_failure` startup deadlock (#51050)\n\nSigned-off-by: Nick Hill <nickhill123@gmail.com>\n\nfiles changed (1):\n  tests/entrypoints/openai/completion/test_shutdown.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c104",
+     "name": "search_commits",
+     "args": {
+      "query": "in_the_same_node_as",
+      "after": "2026-07-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2840,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7137
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c104",
+     "name": "search_commits",
+     "content": "No commits match (searched 6167 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c105",
+     "name": "search_commits",
+     "args": {
+      "query": "in_the_same_node_as",
+      "after": "2026-07-20",
+      "path": "in_the_same_node_as"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2908,
+    "output_tokens": 53,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7547
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c105",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c106",
+     "name": "search_commits",
+     "args": {
+      "query": "in_the_same_node_as",
+      "after": "2026-07-20",
+      "path": "in_the_same_node_as",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2983,
+    "output_tokens": 60,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7946
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c106",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c107",
+     "name": "search_commits",
+     "args": {
+      "query": "in_the_same_node_as",
+      "after": "2026-07-20",
+      "path": "in_the_same_node_as",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3065,
+    "output_tokens": 75,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8364
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c107",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c108",
+     "name": "search_commits",
+     "args": {
+      "query": "in_the_same_node_as",
+      "after": "2026-07-20",
+      "path": "in_the_same_node_as",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3147,
+    "output_tokens": 60,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8234
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c108",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c109",
+     "name": "search_commits",
+     "args": {
+      "query": "in_the_same_node_as",
+      "after": "2026-07-20",
+      "path": "in_the_same_node_as",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3229,
+    "output_tokens": 60,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8374
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c109",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c110",
+     "name": "search_commits",
+     "args": {
+      "query": "in_the_same_node_as",
+      "after": "2026-07-20",
+      "path": "in_the_same_node_as",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3311,
+    "output_tokens": 60,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8600
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c110",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c111",
+     "name": "search_commits",
+     "args": {
+      "query": "in_the_same_node_as",
+      "after": "2026-07-20",
+      "path": "in_the_same_node_as",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3393,
+    "output_tokens": 60,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8765
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c111",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c112",
+     "name": "search_commits",
+     "args": {
+      "query": "in_the_same_node_as",
+      "after": "2026-07-20",
+      "path": "in_the_same_node_as",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3475,
+    "output_tokens": 60,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8973
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c112",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c113",
+     "name": "search_commits",
+     "args": {
+      "query": "in_the_same_node_as",
+      "after": "2026-07-20",
+      "path": "in_the_same_node_as",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3578,
+    "output_tokens": 60,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9227
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c113",
+     "name": "search_commits",
+     "content": "No commits match (searched 0 commits in the window)."
+    }
+   ]
+  }
+ ]
+}

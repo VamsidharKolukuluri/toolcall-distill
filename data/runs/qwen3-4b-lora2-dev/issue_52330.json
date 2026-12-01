@@ -1,0 +1,353 @@
+{
+ "task_id": "issue:52330",
+ "backend": "qwen3-4b-lora2",
+ "answer": null,
+ "failed": null,
+ "seconds": 104.43,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c55",
+     "name": "search_commits",
+     "args": {
+      "query": "startup_omp_num_threads data parallel",
+      "after": "2026-07-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2080,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5453
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c55",
+     "name": "search_commits",
+     "content": "654d9b5ad  2026-11-04  [Rust Frontend] Stop binding --data-parallel-rank to VLLM_DP_RANK (#65369)\n453f01783  2026-07-24  [UX] Improve data-parallel launch validation (#49124)\n22a175921  2026-08-08  [BugFix] Reject invalid data-parallel RPC ports (#51469)\n5d4d47047  2026-08-20  [CI] Fix nonexistent dependency for data-parallel example test selection (#53026)\n64ca614fe  2026-08-13  [Bugfix] Fix `--data-parallel-start-rank 0` being treated as unset in `create_engine_config` (#47692)\ned3050add  2026-10-15  [Core] Apply prefill_schedule_interval outside data parallelism (#54627)\nd36cc4254  2026-08-19  [Bugfix][Elastic EP] Reject scale below the minimum data parallel size (#52702)\nde05fd1db  2026-11-06  [Model] Support data-parallel multimodal encoder for Gemma-4 (#60314)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\nc024cfdb0  2026-09-22  [Fast Start] Support data parallelism in the weight cache daemon  (#57386)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c56",
+     "name": "show_commit",
+     "args": {
+      "ref": "65369"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2562,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6123
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c56",
+     "name": "show_commit",
+     "content": "commit 654d9b5ad\nmerged 2026-11-04T12:00:25+08:00\nauthor Bugen Zhao\nsubject [Rust Frontend] Stop binding --data-parallel-rank to VLLM_DP_RANK (#65369)\n\nSigned-off-by: Bugen Zhao <i@bugenzhao.com>\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>\n\nfiles changed (1):\n  rust/src/managed-engine/src/data_parallel.rs"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c57",
+     "name": "search_commits",
+     "args": {
+      "query": "data parallel startup_omp_num_threads",
+      "after": "2026-07-15"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2737,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6975
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c57",
+     "name": "search_commits",
+     "content": "654d9b5ad  2026-11-04  [Rust Frontend] Stop binding --data-parallel-rank to VLLM_DP_RANK (#65369)\n453f01783  2026-07-24  [UX] Improve data-parallel launch validation (#49124)\n22a175921  2026-08-08  [BugFix] Reject invalid data-parallel RPC ports (#51469)\n5d4d47047  2026-08-20  [CI] Fix nonexistent dependency for data-parallel example test selection (#53026)\n64ca614fe  2026-08-13  [Bugfix] Fix `--data-parallel-start-rank 0` being treated as unset in `create_engine_config` (#47692)\ned3050add  2026-10-15  [Core] Apply prefill_schedule_interval outside data parallelism (#54627)\nd36cc4254  2026-08-19  [Bugfix][Elastic EP] Reject scale below the minimum data parallel size (#52702)\nde05fd1db  2026-11-06  [Model] Support data-parallel multimodal encoder for Gemma-4 (#60314)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\nc024cfdb0  2026-09-22  [Fast Start] Support data parallelism in the weight cache daemon  (#57386)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c58",
+     "name": "search_commits",
+     "args": {
+      "query": "data parallel startup_omp_num_threads",
+      "after": "2026-07-15",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3219,
+    "output_tokens": 52,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8282
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c58",
+     "name": "search_commits",
+     "content": "654d9b5ad  2026-11-04  [Rust Frontend] Stop binding --data-parallel-rank to VLLM_DP_RANK (#65369)\n453f01783  2026-07-24  [UX] Improve data-parallel launch validation (#49124)\n22a175921  2026-08-08  [BugFix] Reject invalid data-parallel RPC ports (#51469)\n5d4d47047  2026-08-20  [CI] Fix nonexistent dependency for data-parallel example test selection (#53026)\n64ca614fe  2026-08-13  [Bugfix] Fix `--data-parallel-start-rank 0` being treated as unset in `create_engine_config` (#47692)\ned3050add  2026-10-15  [Core] Apply prefill_schedule_interval outside data parallelism (#54627)\nd36cc4254  2026-08-19  [Bugfix][Elastic EP] Reject scale below the minimum data parallel size (#52702)\nde05fd1db  2026-11-06  [Model] Support data-parallel multimodal encoder for Gemma-4 (#60314)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\nc024cfdb0  2026-09-22  [Fast Start] Support data parallelism in the weight cache daemon  (#57386)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\ne6dc16ceb  2026-09-23  [PCP] Support prefill context parallelism with data parallelism (#57075)\ndc479a2d8  2026-09-21  [Bugfix] Fix external LB DP rank handling when replicas share nodes (#53743)\ncd64c2dea  2026-09-07  [Docs] Clarify admission control limits apply server-wide, not per DP rank (#55124)\nf9a0f629b  2026-08-12  [KV Offload] Expose data-parallel topology to offloading backends (#51879)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c59",
+     "name": "search_commits",
+     "args": {
+      "query": "data parallel startup_omp_num_threads",
+      "after": "2026-07-15",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3920,
+    "output_tokens": 52,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10006
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c59",
+     "name": "search_commits",
+     "content": "654d9b5ad  2026-11-04  [Rust Frontend] Stop binding --data-parallel-rank to VLLM_DP_RANK (#65369)\n453f01783  2026-07-24  [UX] Improve data-parallel launch validation (#49124)\n22a175921  2026-08-08  [BugFix] Reject invalid data-parallel RPC ports (#51469)\n5d4d47047  2026-08-20  [CI] Fix nonexistent dependency for data-parallel example test selection (#53026)\n64ca614fe  2026-08-13  [Bugfix] Fix `--data-parallel-start-rank 0` being treated as unset in `create_engine_config` (#47692)\ned3050add  2026-10-15  [Core] Apply prefill_schedule_interval outside data parallelism (#54627)\nd36cc4254  2026-08-19  [Bugfix][Elastic EP] Reject scale below the minimum data parallel size (#52702)\nde05fd1db  2026-11-06  [Model] Support data-parallel multimodal encoder for Gemma-4 (#60314)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\nc024cfdb0  2026-09-22  [Fast Start] Support data parallelism in the weight cache daemon  (#57386)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\ne6dc16ceb  2026-09-23  [PCP] Support prefill context parallelism with data parallelism (#57075)\ndc479a2d8  2026-09-21  [Bugfix] Fix external LB DP rank handling when replicas share nodes (#53743)\ncd64c2dea  2026-09-07  [Docs] Clarify admission control limits apply server-wide, not per DP rank (#55124)\nf9a0f629b  2026-08-12  [KV Offload] Expose data-parallel topology to offloading backends (#51879)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c60",
+     "name": "search_commits",
+     "args": {
+      "query": "data parallel startup_omp_num_threads",
+      "after": "2026-07-15",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3638,
+    "output_tokens": 52,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9310
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c60",
+     "name": "search_commits",
+     "content": "654d9b5ad  2026-11-04  [Rust Frontend] Stop binding --data-parallel-rank to VLLM_DP_RANK (#65369)\n453f01783  2026-07-24  [UX] Improve data-parallel launch validation (#49124)\n22a175921  2026-08-08  [BugFix] Reject invalid data-parallel RPC ports (#51469)\n5d4d47047  2026-08-20  [CI] Fix nonexistent dependency for data-parallel example test selection (#53026)\n64ca614fe  2026-08-13  [Bugfix] Fix `--data-parallel-start-rank 0` being treated as unset in `create_engine_config` (#47692)\ned3050add  2026-10-15  [Core] Apply prefill_schedule_interval outside data parallelism (#54627)\nd36cc4254  2026-08-19  [Bugfix][Elastic EP] Reject scale below the minimum data parallel size (#52702)\nde05fd1db  2026-11-06  [Model] Support data-parallel multimodal encoder for Gemma-4 (#60314)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\nc024cfdb0  2026-09-22  [Fast Start] Support data parallelism in the weight cache daemon  (#57386)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\ne6dc16ceb  2026-09-23  [PCP] Support prefill context parallelism with data parallelism (#57075)\ndc479a2d8  2026-09-21  [Bugfix] Fix external LB DP rank handling when replicas share nodes (#53743)\ncd64c2dea  2026-09-07  [Docs] Clarify admission control limits apply server-wide, not per DP rank (#55124)\nf9a0f629b  2026-08-12  [KV Offload] Expose data-parallel topology to offloading backends (#51879)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c61",
+     "name": "search_commits",
+     "args": {
+      "query": "data parallel startup_omp_num_threads",
+      "after": "2026-07-15",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3703,
+    "output_tokens": 52,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9457
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c61",
+     "name": "search_commits",
+     "content": "654d9b5ad  2026-11-04  [Rust Frontend] Stop binding --data-parallel-rank to VLLM_DP_RANK (#65369)\n453f01783  2026-07-24  [UX] Improve data-parallel launch validation (#49124)\n22a175921  2026-08-08  [BugFix] Reject invalid data-parallel RPC ports (#51469)\n5d4d47047  2026-08-20  [CI] Fix nonexistent dependency for data-parallel example test selection (#53026)\n64ca614fe  2026-08-13  [Bugfix] Fix `--data-parallel-start-rank 0` being treated as unset in `create_engine_config` (#47692)\ned3050add  2026-10-15  [Core] Apply prefill_schedule_interval outside data parallelism (#54627)\nd36cc4254  2026-08-19  [Bugfix][Elastic EP] Reject scale below the minimum data parallel size (#52702)\nde05fd1db  2026-11-06  [Model] Support data-parallel multimodal encoder for Gemma-4 (#60314)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\nc024cfdb0  2026-09-22  [Fast Start] Support data parallelism in the weight cache daemon  (#57386)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\ne6dc16ceb  2026-09-23  [PCP] Support prefill context parallelism with data parallelism (#57075)\ndc479a2d8  2026-09-21  [Bugfix] Fix external LB DP rank handling when replicas share nodes (#53743)\ncd64c2dea  2026-09-07  [Docs] Clarify admission control limits apply server-wide, not per DP rank (#55124)\nf9a0f629b  2026-08-12  [KV Offload] Expose data-parallel topology to offloading backends (#51879)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c62",
+     "name": "search_commits",
+     "args": {
+      "query": "data parallel startup_omp_num_threads",
+      "after": "2026-07-15",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3768,
+    "output_tokens": 52,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9619
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c62",
+     "name": "search_commits",
+     "content": "654d9b5ad  2026-11-04  [Rust Frontend] Stop binding --data-parallel-rank to VLLM_DP_RANK (#65369)\n453f01783  2026-07-24  [UX] Improve data-parallel launch validation (#49124)\n22a175921  2026-08-08  [BugFix] Reject invalid data-parallel RPC ports (#51469)\n5d4d47047  2026-08-20  [CI] Fix nonexistent dependency for data-parallel example test selection (#53026)\n64ca614fe  2026-08-13  [Bugfix] Fix `--data-parallel-start-rank 0` being treated as unset in `create_engine_config` (#47692)\ned3050add  2026-10-15  [Core] Apply prefill_schedule_interval outside data parallelism (#54627)\nd36cc4254  2026-08-19  [Bugfix][Elastic EP] Reject scale below the minimum data parallel size (#52702)\nde05fd1db  2026-11-06  [Model] Support data-parallel multimodal encoder for Gemma-4 (#60314)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\nc024cfdb0  2026-09-22  [Fast Start] Support data parallelism in the weight cache daemon  (#57386)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\ne6dc16ceb  2026-09-23  [PCP] Support prefill context parallelism with data parallelism (#57075)\ndc479a2d8  2026-09-21  [Bugfix] Fix external LB DP rank handling when replicas share nodes (#53743)\ncd64c2dea  2026-09-07  [Docs] Clarify admission control limits apply server-wide, not per DP rank (#55124)\nf9a0f629b  2026-08-12  [KV Offload] Expose data-parallel topology to offloading backends (#51879)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c63",
+     "name": "search_commits",
+     "args": {
+      "query": "data parallel startup_omp_num_threads",
+      "after": "2026-07-15",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3833,
+    "output_tokens": 52,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9827
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c63",
+     "name": "search_commits",
+     "content": "654d9b5ad  2026-11-04  [Rust Frontend] Stop binding --data-parallel-rank to VLLM_DP_RANK (#65369)\n453f01783  2026-07-24  [UX] Improve data-parallel launch validation (#49124)\n22a175921  2026-08-08  [BugFix] Reject invalid data-parallel RPC ports (#51469)\n5d4d47047  2026-08-20  [CI] Fix nonexistent dependency for data-parallel example test selection (#53026)\n64ca614fe  2026-08-13  [Bugfix] Fix `--data-parallel-start-rank 0` being treated as unset in `create_engine_config` (#47692)\ned3050add  2026-10-15  [Core] Apply prefill_schedule_interval outside data parallelism (#54627)\nd36cc4254  2026-08-19  [Bugfix][Elastic EP] Reject scale below the minimum data parallel size (#52702)\nde05fd1db  2026-11-06  [Model] Support data-parallel multimodal encoder for Gemma-4 (#60314)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\nc024cfdb0  2026-09-22  [Fast Start] Support data parallelism in the weight cache daemon  (#57386)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\ne6dc16ceb  2026-09-23  [PCP] Support prefill context parallelism with data parallelism (#57075)\ndc479a2d8  2026-09-21  [Bugfix] Fix external LB DP rank handling when replicas share nodes (#53743)\ncd64c2dea  2026-09-07  [Docs] Clarify admission control limits apply server-wide, not per DP rank (#55124)\nf9a0f629b  2026-08-12  [KV Offload] Expose data-parallel topology to offloading backends (#51879)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c64",
+     "name": "search_commits",
+     "args": {
+      "query": "data parallel startup_omp_num_threads",
+      "after": "2026-07-15",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3898,
+    "output_tokens": 52,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9945
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c64",
+     "name": "search_commits",
+     "content": "654d9b5ad  2026-11-04  [Rust Frontend] Stop binding --data-parallel-rank to VLLM_DP_RANK (#65369)\n453f01783  2026-07-24  [UX] Improve data-parallel launch validation (#49124)\n22a175921  2026-08-08  [BugFix] Reject invalid data-parallel RPC ports (#51469)\n5d4d47047  2026-08-20  [CI] Fix nonexistent dependency for data-parallel example test selection (#53026)\n64ca614fe  2026-08-13  [Bugfix] Fix `--data-parallel-start-rank 0` being treated as unset in `create_engine_config` (#47692)\ned3050add  2026-10-15  [Core] Apply prefill_schedule_interval outside data parallelism (#54627)\nd36cc4254  2026-08-19  [Bugfix][Elastic EP] Reject scale below the minimum data parallel size (#52702)\nde05fd1db  2026-11-06  [Model] Support data-parallel multimodal encoder for Gemma-4 (#60314)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\nc024cfdb0  2026-09-22  [Fast Start] Support data parallelism in the weight cache daemon  (#57386)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\ne6dc16ceb  2026-09-23  [PCP] Support prefill context parallelism with data parallelism (#57075)\ndc479a2d8  2026-09-21  [Bugfix] Fix external LB DP rank handling when replicas share nodes (#53743)\ncd64c2dea  2026-09-07  [Docs] Clarify admission control limits apply server-wide, not per DP rank (#55124)\nf9a0f629b  2026-08-12  [KV Offload] Expose data-parallel topology to offloading backends (#51879)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c65",
+     "name": "search_commits",
+     "args": {
+      "query": "data parallel startup_omp_num_threads",
+      "after": "2026-07-15",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3963,
+    "output_tokens": 52,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10128
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c65",
+     "name": "search_commits",
+     "content": "654d9b5ad  2026-11-04  [Rust Frontend] Stop binding --data-parallel-rank to VLLM_DP_RANK (#65369)\n453f01783  2026-07-24  [UX] Improve data-parallel launch validation (#49124)\n22a175921  2026-08-08  [BugFix] Reject invalid data-parallel RPC ports (#51469)\n5d4d47047  2026-08-20  [CI] Fix nonexistent dependency for data-parallel example test selection (#53026)\n64ca614fe  2026-08-13  [Bugfix] Fix `--data-parallel-start-rank 0` being treated as unset in `create_engine_config` (#47692)\ned3050add  2026-10-15  [Core] Apply prefill_schedule_interval outside data parallelism (#54627)\nd36cc4254  2026-08-19  [Bugfix][Elastic EP] Reject scale below the minimum data parallel size (#52702)\nde05fd1db  2026-11-06  [Model] Support data-parallel multimodal encoder for Gemma-4 (#60314)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\nc024cfdb0  2026-09-22  [Fast Start] Support data parallelism in the weight cache daemon  (#57386)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\ne6dc16ceb  2026-09-23  [PCP] Support prefill context parallelism with data parallelism (#57075)\ndc479a2d8  2026-09-21  [Bugfix] Fix external LB DP rank handling when replicas share nodes (#53743)\ncd64c2dea  2026-09-07  [Docs] Clarify admission control limits apply server-wide, not per DP rank (#55124)\nf9a0f629b  2026-08-12  [KV Offload] Expose data-parallel topology to offloading backends (#51879)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c66",
+     "name": "search_commits",
+     "args": {
+      "query": "data parallel startup_omp_num_threads",
+      "after": "2026-07-15",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3413,
+    "output_tokens": 52,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8773
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c66",
+     "name": "search_commits",
+     "content": "654d9b5ad  2026-11-04  [Rust Frontend] Stop binding --data-parallel-rank to VLLM_DP_RANK (#65369)\n453f01783  2026-07-24  [UX] Improve data-parallel launch validation (#49124)\n22a175921  2026-08-08  [BugFix] Reject invalid data-parallel RPC ports (#51469)\n5d4d47047  2026-08-20  [CI] Fix nonexistent dependency for data-parallel example test selection (#53026)\n64ca614fe  2026-08-13  [Bugfix] Fix `--data-parallel-start-rank 0` being treated as unset in `create_engine_config` (#47692)\ned3050add  2026-10-15  [Core] Apply prefill_schedule_interval outside data parallelism (#54627)\nd36cc4254  2026-08-19  [Bugfix][Elastic EP] Reject scale below the minimum data parallel size (#52702)\nde05fd1db  2026-11-06  [Model] Support data-parallel multimodal encoder for Gemma-4 (#60314)\nd09ff7763  2026-10-05  [Bugfix] Give each data-parallel engine its own global RNG streams (#59788)\nc024cfdb0  2026-09-22  [Fast Start] Support data parallelism in the weight cache daemon  (#57386)\nf1d17fe83  2026-11-09  [Core] Simplify `prefill_schedule_interval` outside data parallelism (#66224)\ne6dc16ceb  2026-09-23  [PCP] Support prefill context parallelism with data parallelism (#57075)\ndc479a2d8  2026-09-21  [Bugfix] Fix external LB DP rank handling when replicas share nodes (#53743)\ncd64c2dea  2026-09-07  [Docs] Clarify admission control limits apply server-wide, not per DP rank (#55124)\nf9a0f629b  2026-08-12  [KV Offload] Expose data-parallel topology to offloading backends (#51879)"
+    }
+   ]
+  }
+ ]
+}

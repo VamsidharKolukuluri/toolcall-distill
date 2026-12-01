@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:59222",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 54844,
+  "confidence": "high",
+  "reason": "The commit subject matches the report exactly: Mistral pre-v11: don't fail requests on unexpected tool call JSON."
+ },
+ "failed": null,
+ "seconds": 11.29,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c376",
+     "name": "search_commits",
+     "args": {
+      "query": "mistral tool parser",
+      "after": "2026-08-30"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1857,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 4770
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c376",
+     "name": "search_commits",
+     "content": "a3e0243b1  2026-10-06  [Bugfix][Parser] Mistral pre-v11: don't fail requests on unexpected tool call JSON (#54844)\n3fbc8d8b4  2026-11-02  [Bugfix][Mistral] Keep skip_special_tokens for MistralTokenizer in Responses / legacy parser path (#65118)\ne5571b97f  2026-10-29  [Mistral] Use get_grammar_for_chat_request in MistralParser and require mistral-common 1.13.0 (#64169)\ndb9277766  2026-11-04  [Rust Frontend] Drop incomplete tool-call markup at the end of output like Python (#65375)\n5cd8a2626  2026-10-06  [Bugfix][Structured Output] Cap JSON schema nesting to prevent 500s and API-server stalls (#60036)\nfc9b7e654  2026-10-21  [XPU][Test] Relax streaming/non-streaming equality in mistral tool_choice=none test (#62638)\n6968d8313  2026-10-22  [Rust Frontend] Pass attributed deltas and the tokenizer to tool parsers (#62874)\na0544b13f  2026-10-23  [Docs][Mistral] Note that required and named tool choice may not produce a call (#63178)\nfc6b6e1fe  2026-09-09  [Rust Frontend] Correctly parse whitespace framing in model output (#55417)\ne347836d6  2026-10-19  [Bugfix][Tool Parser] Parse multi-line JSON arguments in the DeepSeek V3 and V3.1 parsers (#60362)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c377",
+     "name": "submit",
+     "args": {
+      "pr_number": 54844,
+      "confidence": "high",
+      "reason": "The commit subject matches the report exactly: Mistral pre-v11: don't fail requests on unexpected tool call JSON."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2396,
+    "output_tokens": 63,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6492
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c377",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

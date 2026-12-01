@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:56527",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 56576,
+  "confidence": "high",
+  "reason": "The commit subject matches the report exactly: it tolerates malformed EXIF metadata during hashing, and it changes the MultiModalHasher.serialize_item method to fall back to the raw image data when the EXIF is invalid."
+ },
+ "failed": null,
+ "seconds": 28.09,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c256",
+     "name": "search_commits",
+     "args": {
+      "query": "multi modal hasher serialize_item getexif",
+      "after": "2026-08-12"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2045,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5287
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c256",
+     "name": "search_commits",
+     "content": "a8d1aa9c9  2026-09-18  [Bugfix][Multimodal] Frame the multi-modal hash digest input (#54283)\n537a79f0f  2026-10-26  [CI] Add missing `&&` in the Multi-Modal Models (Standard) 3 command (#63422)\n6e85feb1b  2026-08-20  [3/N] Harden Transformers modelling backend multi-modal path (#51827)\n1f1f62885  2026-09-01  [Feat][MM Hashing]  include media_io_kwargs in multi-modal hashes (#54241)\nec32f669b  2026-09-01  [Feature][MM_UUIDs] Allow empty video URLs when using multi-modal UUIDs (#54220)\nfa1b3b192  2026-09-13  [Bugfix][EPD] Preserve explicit multimodal UUIDs with caches disabled (#56432)\n1cc332ee8  2026-10-22  [Frontend] Use VLLMValidationError for client input errors in renderers base (#62738)\n9ca6dbba7  2026-09-16  fix(multimodal): tolerate malformed EXIF metadata during hashing (#[this-report]) (#56576)\n4666a8ba9  2026-08-20  [Refactor] Remove InputPreprocessor (#53064)\nc6bca6e58  2026-09-02  [Bugfix][Multimodal] Scope cache hash kwargs by modality (#54918)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c257",
+     "name": "show_commit",
+     "args": {
+      "ref": "56576"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2531,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5974
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c257",
+     "name": "show_commit",
+     "content": "commit 9ca6dbba7\nmerged 2026-09-16T07:56:50Z\nauthor Ama Senevirathne\nsubject fix(multimodal): tolerate malformed EXIF metadata during hashing (#[this-report]) (#56576)\n\nSigned-off-by: amasen02 <amasen02@users.noreply.github.com>\nCo-authored-by: amasen02 <amasen02@users.noreply.github.com>\n\nfiles changed (2):\n  tests/multimodal/test_hasher.py\n  vllm/multimodal/hasher.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c258",
+     "name": "show_commit",
+     "args": {
+      "ref": "56576",
+      "diff_path": "vllm/multimodal/hasher.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2706,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6725
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c258",
+     "name": "show_commit",
+     "content": "commit 9ca6dbba7\nmerged 2026-09-16T07:56:50Z\nauthor Ama Senevirathne\nsubject fix(multimodal): tolerate malformed EXIF metadata during hashing (#[this-report]) (#56576)\n\nSigned-off-by: amasen02 <amasen02@users.noreply.github.com>\nCo-authored-by: amasen02 <amasen02@users.noreply.github.com>\n\nfiles changed (2):\n  tests/multimodal/test_hasher.py\n  vllm/multimodal/hasher.py\n\ndiff of vllm/multimodal/hasher.py:\ndiff --git a/vllm/multimodal/hasher.py b/vllm/multimodal/hasher.py\nindex a432afdc9..3750ae162 100644\n--- a/vllm/multimodal/hasher.py\n+++ b/vllm/multimodal/hasher.py\n@@ -48,6 +48,19 @@ def _get_hasher_factory(\n         raise ValueError(f\"Unsupported hash algorithm: {algorithm}\")\n \n \n+def _get_image_id_bytes(image: Image.Image) -> bytes | None:\n+    try:\n+        exif = image.getexif()\n+        image_id = exif.get(Image.ExifTags.Base.ImageID)\n+        if isinstance(image_id, uuid.UUID):\n+            return image_id.bytes\n+    except Exception:\n+        # Tolerate malformed EXIF metadata (e.g. invalid TIFF header)\n+        # and fall back to serializing raw image data or bytes.\n+        pass\n+    return None\n+\n+\n class MultiModalHasher:\n     @classmethod\n     def serialize_item(cls, obj: object) -> Iterable[bytes | memoryview]:\n@@ -60,11 +73,9 @@ class MultiModalHasher:\n             return (np.array(obj).tobytes(),)\n \n         if isinstance(obj, Image.Image):\n-            exif = obj.getexif()\n-            if Image.ExifTags.Base.ImageID in exif and isinstance(\n-                exif[Image.ExifTags.Base.ImageID], uuid.UUID\n-            ):\n-                return (exif[Image.ExifTags.Base.ImageID].bytes,)\n+            image_id = _get_image_id_bytes(obj)\n+            if image_id is not None:\n+                return (image_id,)\n \n             data = {\"mode\": obj.mode, \"data\": np.asarray(obj)}\n             palette = obj.palette\n@@ -76,11 +87,9 @@ class MultiModalHasher:\n             return cls.iter_item_to_bytes(\"image\", data)\n \n         if isinstance(obj, MediaWithBytes) and\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c259",
+     "name": "submit",
+     "args": {
+      "pr_number": 56576,
+      "confidence": "high",
+      "reason": "The commit subject matches the report exactly: it tolerates malformed EXIF metadata during hashing, and it changes the MultiModalHasher.serialize_item method to fall back to the raw image data when the EXIF is invalid."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3362,
+    "output_tokens": 82,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9303
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c259",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

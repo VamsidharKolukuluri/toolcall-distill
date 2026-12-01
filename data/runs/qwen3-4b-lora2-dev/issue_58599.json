@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:58599",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 60917,
+  "confidence": "high",
+  "reason": "The commit adds _ipc_handle_to_bytes and _ipc_handle_from_bytes, which copy the raw handle bytes instead of reserved, for cuda-bindings >= 13.4. It changes lamport_workspace.py, where the report says the report's root cause is reserved gone from cudaIpcMemHandle_t."
+ },
+ "failed": null,
+ "seconds": 28.67,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c359",
+     "name": "search_commits",
+     "args": {
+      "query": "minimax fused allreduce RMSNorm Lamport workspace",
+      "after": "2026-08-25"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2066,
+    "output_tokens": 48,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5425
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c359",
+     "name": "search_commits",
+     "content": "cc9b0f097  2026-10-11  [Fix] MiniMax: fix CUDA IPC handle exchange on cuda-bindings >= 13.4 (#60917)\ne336407a3  2026-11-06  [ROCm][Perf][MiniMax-M3.1] Fuse the FFN-side MXFP8 activation quant into the post-attention norm and swiglu (#65478)\n8c1d1c297  2026-09-11  [Misc] Log FlashInfer allreduce workspace init failure as error (#55127)\n1dfe9fbda  2026-10-10  [Core] Release FlashInfer allreduce workspace with --enable-nccl-comm-suspend (#59360)\nd9dabfa35  2026-08-28  [Kimi-K3][Kernel] Optimize the low-M fused latent MoE tail (#54168)\ne4e6bcaae  2026-10-21  [Model][Perf] Fuse Beam's TP all-reduce with its sandwich norms and MoE finalize (#62366)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\n1cb31be70  2026-10-28  [ROCm][MiniMax-M3.1] Fuse MXFP8 activation quant into the Gemma input_layernorm for qkv_proj (#63637)\nce6c241dd  2026-09-08  [ROCm][Perf][M3] Fused allreduce+GemmaRMSNorm fast path (#54787)\n5bbc58c0a  2026-08-27  [Bugfix] Remove race in fused groupwise RMSNorm quantization (#54111)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c360",
+     "name": "show_commit",
+     "args": {
+      "ref": "60917"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2613,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6133
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c360",
+     "name": "show_commit",
+     "content": "commit cc9b0f097\nmerged 2026-10-11T20:38:56-04:00\nauthor Laith Sakka\nsubject [Fix] MiniMax: fix CUDA IPC handle exchange on cuda-bindings >= 13.4 (#60917)\n\nSigned-off-by: Laith Sakka <lsakka@meta.com>\n\nfiles changed (1):\n  vllm/model_executor/layers/minimax_rms_norm/lamport_workspace.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c361",
+     "name": "show_commit",
+     "args": {
+      "ref": "60917",
+      "diff_path": "vllm/model_executor/layers/minimax_rms_norm/lamport_workspace.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2762,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7069
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c361",
+     "name": "show_commit",
+     "content": "commit cc9b0f097\nmerged 2026-10-11T20:38:56-04:00\nauthor Laith Sakka\nsubject [Fix] MiniMax: fix CUDA IPC handle exchange on cuda-bindings >= 13.4 (#60917)\n\nSigned-off-by: Laith Sakka <lsakka@meta.com>\n\nfiles changed (1):\n  vllm/model_executor/layers/minimax_rms_norm/lamport_workspace.py\n\ndiff of vllm/model_executor/layers/minimax_rms_norm/lamport_workspace.py:\ndiff --git a/vllm/model_executor/layers/minimax_rms_norm/lamport_workspace.py b/vllm/model_executor/layers/minimax_rms_norm/lamport_workspace.py\nindex 0b2ef3a6a..eac2a64a0 100644\n--- a/vllm/model_executor/layers/minimax_rms_norm/lamport_workspace.py\n+++ b/vllm/model_executor/layers/minimax_rms_norm/lamport_workspace.py\n@@ -4,6 +4,7 @@\n \n import array\n import contextlib\n+import ctypes\n import struct\n import sys\n import threading\n@@ -16,6 +17,7 @@ except ImportError:\n     from cuda import cudart\n \n _ALIGN = 1 << 21  # 2 MiB \u2014 CUDA IPC allocation alignment\n+_IPC_HANDLE_SIZE = 64  # sizeof(cudaIpcMemHandle_t)\n \n \n # ---------------------------------------------------------------------------\n@@ -30,6 +32,20 @@ def _check(error):\n         raise RuntimeError(f\"CUDA runtime error: {error}\")\n \n \n+# cuda-bindings >= 13.4 no longer exposes cudaIpcMemHandle_t.reserved, so\n+# copy the raw handle bytes through getPtr() instead. This is safe because the\n+# CUDA ABI fixes the handle as an opaque 64-byte struct (char reserved[64]).\n+def _ipc_handle_to_bytes(handle) -> bytes:\n+    return ctypes.string_at(handle.getPtr(), _IPC_HANDLE_SIZE)\n+\n+\n+def _ipc_handle_from_bytes(raw: bytes):\n+    assert len(raw) == _IPC_HANDLE_SIZE, len(raw)\n+    handle = cudart.cudaIpcMemHandle_t()\n+    ctypes.memmove(handle.getPtr(), raw, _IPC_HANDLE_SIZE)\n+    return handle\n+\n+\n def _cuda_malloc(size: int):\n     aligned = ((size + _ALIGN - 1) >> 21) << 21\n     err, ptr = cudart.cudaMalloc(aligned)\n@@ -84,15 +100,16 @@ class IpcBuffer:\n \n         all_handles: list[bytes | None] = [None] * world_size\n         torch.distributed.all_gather_object(\n-     \n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c362",
+     "name": "submit",
+     "args": {
+      "pr_number": 60917,
+      "confidence": "high",
+      "reason": "The commit adds _ipc_handle_to_bytes and _ipc_handle_from_bytes, which copy the raw handle bytes instead of reserved, for cuda-bindings >= 13.4. It changes lamport_workspace.py, where the report says the report's root cause is reserved gone from cudaIpcMemHandle_t."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3438,
+    "output_tokens": 101,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9944
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c362",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

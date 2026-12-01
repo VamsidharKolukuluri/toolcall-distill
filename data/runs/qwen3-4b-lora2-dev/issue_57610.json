@@ -1,0 +1,354 @@
+{
+ "task_id": "issue:57610",
+ "backend": "qwen3-4b-lora2",
+ "answer": null,
+ "failed": null,
+ "seconds": 101.5,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c288",
+     "name": "search_commits",
+     "args": {
+      "query": "sliding window prefix cache",
+      "after": "2026-08-19"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1977,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5082
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c288",
+     "name": "search_commits",
+     "content": "f98d1fc49  2026-10-04  [ROCm][Bugfix] Fix ROCM_ATTN sliding-window boundary (#59550)\n07ea9350b  2026-08-31  [Kernel][Gemma4] Prune Triton sliding-window tiles for multimodal prefixes (#53147)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\n19b0efce3  2026-10-15  [Perf][Core] Skip the null head of sliding-window block tables (#61724)\n2339bd39d  2026-10-11  [Bugfix][Mooncake] Use the EAGLE replay boundary when retaining sliding-window tails (#61012)\n5093e4844  2026-09-04  [Bugfix][Spec Decode] Drop FlashAttention's AOT schedule for a sliding-window DFlash drafter (#54374)\nd1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n435c96f9d  2026-09-14  [V1][Metrics] Support Sliding Window Attention (SWA) and hybrid layers in MFU/MBU estimation (#55624)\ne45bb4398  2026-09-15  [Bugfix][KV Offload] Ignore pending chunks in invalid sliding windows (#56486)\n961c5b6b7  2026-09-16  [Bugfix][KV Offload] Restore MTP-retained sliding-window history (#56709)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c289",
+     "name": "show_commit",
+     "args": {
+      "ref": "59550"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2490,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5837
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c289",
+     "name": "show_commit",
+     "content": "commit f98d1fc49\nmerged 2026-10-04T13:48:46Z\nauthor 00CC\nsubject [ROCm][Bugfix] Fix ROCM_ATTN sliding-window boundary (#59550)\n\nSigned-off-by: tangzzycc <3081129260@qq.com>\n\nfiles changed (2):\n  tests/kernels/attention/test_prefix_prefill.py\n  vllm/v1/attention/backends/rocm_attn.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c290",
+     "name": "search_commits",
+     "args": {
+      "query": "sliding window prefix cache",
+      "after": "2026-08-19",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2644,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6760
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c290",
+     "name": "search_commits",
+     "content": "f98d1fc49  2026-10-04  [ROCm][Bugfix] Fix ROCM_ATTN sliding-window boundary (#59550)\n07ea9350b  2026-08-31  [Kernel][Gemma4] Prune Triton sliding-window tiles for multimodal prefixes (#53147)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\n19b0efce3  2026-10-15  [Perf][Core] Skip the null head of sliding-window block tables (#61724)\n2339bd39d  2026-10-11  [Bugfix][Mooncake] Use the EAGLE replay boundary when retaining sliding-window tails (#61012)\n5093e4844  2026-09-04  [Bugfix][Spec Decode] Drop FlashAttention's AOT schedule for a sliding-window DFlash drafter (#54374)\nd1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n435c96f9d  2026-09-14  [V1][Metrics] Support Sliding Window Attention (SWA) and hybrid layers in MFU/MBU estimation (#55624)\ne45bb4398  2026-09-15  [Bugfix][KV Offload] Ignore pending chunks in invalid sliding windows (#56486)\n961c5b6b7  2026-09-16  [Bugfix][KV Offload] Restore MTP-retained sliding-window history (#56709)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)\nef63c23d3  2026-10-07  [Bugfix][DSv4.1] Skip SWA bounded replay for KV loads that carry the window (#59197)\nb1f9ebc0c  2026-09-16  [Test][Core] Add hybrid model prefix cache hit-rate coverage (#57127)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c291",
+     "name": "search_commits",
+     "args": {
+      "query": "sliding window prefix cache",
+      "after": "2026-08-19",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3389,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8522
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c291",
+     "name": "search_commits",
+     "content": "f98d1fc49  2026-10-04  [ROCm][Bugfix] Fix ROCM_ATTN sliding-window boundary (#59550)\n07ea9350b  2026-08-31  [Kernel][Gemma4] Prune Triton sliding-window tiles for multimodal prefixes (#53147)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\n19b0efce3  2026-10-15  [Perf][Core] Skip the null head of sliding-window block tables (#61724)\n2339bd39d  2026-10-11  [Bugfix][Mooncake] Use the EAGLE replay boundary when retaining sliding-window tails (#61012)\n5093e4844  2026-09-04  [Bugfix][Spec Decode] Drop FlashAttention's AOT schedule for a sliding-window DFlash drafter (#54374)\nd1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n435c96f9d  2026-09-14  [V1][Metrics] Support Sliding Window Attention (SWA) and hybrid layers in MFU/MBU estimation (#55624)\ne45bb4398  2026-09-15  [Bugfix][KV Offload] Ignore pending chunks in invalid sliding windows (#56486)\n961c5b6b7  2026-09-16  [Bugfix][KV Offload] Restore MTP-retained sliding-window history (#56709)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)\nef63c23d3  2026-10-07  [Bugfix][DSv4.1] Skip SWA bounded replay for KV loads that carry the window (#59197)\nb1f9ebc0c  2026-09-16  [Test][Core] Add hybrid model prefix cache hit-rate coverage (#57127)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c292",
+     "name": "search_commits",
+     "args": {
+      "query": "sliding window prefix cache",
+      "after": "2026-08-19",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3677,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9216
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c292",
+     "name": "search_commits",
+     "content": "f98d1fc49  2026-10-04  [ROCm][Bugfix] Fix ROCM_ATTN sliding-window boundary (#59550)\n07ea9350b  2026-08-31  [Kernel][Gemma4] Prune Triton sliding-window tiles for multimodal prefixes (#53147)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\n19b0efce3  2026-10-15  [Perf][Core] Skip the null head of sliding-window block tables (#61724)\n2339bd39d  2026-10-11  [Bugfix][Mooncake] Use the EAGLE replay boundary when retaining sliding-window tails (#61012)\n5093e4844  2026-09-04  [Bugfix][Spec Decode] Drop FlashAttention's AOT schedule for a sliding-window DFlash drafter (#54374)\nd1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n435c96f9d  2026-09-14  [V1][Metrics] Support Sliding Window Attention (SWA) and hybrid layers in MFU/MBU estimation (#55624)\ne45bb4398  2026-09-15  [Bugfix][KV Offload] Ignore pending chunks in invalid sliding windows (#56486)\n961c5b6b7  2026-09-16  [Bugfix][KV Offload] Restore MTP-retained sliding-window history (#56709)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)\nef63c23d3  2026-10-07  [Bugfix][DSv4.1] Skip SWA bounded replay for KV loads that carry the window (#59197)\nb1f9ebc0c  2026-09-16  [Test][Core] Add hybrid model prefix cache hit-rate coverage (#57127)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c293",
+     "name": "search_commits",
+     "args": {
+      "query": "sliding window prefix cache",
+      "after": "2026-08-19",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3626,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9113
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c293",
+     "name": "search_commits",
+     "content": "f98d1fc49  2026-10-04  [ROCm][Bugfix] Fix ROCM_ATTN sliding-window boundary (#59550)\n07ea9350b  2026-08-31  [Kernel][Gemma4] Prune Triton sliding-window tiles for multimodal prefixes (#53147)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\n19b0efce3  2026-10-15  [Perf][Core] Skip the null head of sliding-window block tables (#61724)\n2339bd39d  2026-10-11  [Bugfix][Mooncake] Use the EAGLE replay boundary when retaining sliding-window tails (#61012)\n5093e4844  2026-09-04  [Bugfix][Spec Decode] Drop FlashAttention's AOT schedule for a sliding-window DFlash drafter (#54374)\nd1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n435c96f9d  2026-09-14  [V1][Metrics] Support Sliding Window Attention (SWA) and hybrid layers in MFU/MBU estimation (#55624)\ne45bb4398  2026-09-15  [Bugfix][KV Offload] Ignore pending chunks in invalid sliding windows (#56486)\n961c5b6b7  2026-09-16  [Bugfix][KV Offload] Restore MTP-retained sliding-window history (#56709)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)\nef63c23d3  2026-10-07  [Bugfix][DSv4.1] Skip SWA bounded replay for KV loads that carry the window (#59197)\nb1f9ebc0c  2026-09-16  [Test][Core] Add hybrid model prefix cache hit-rate coverage (#57127)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c294",
+     "name": "search_commits",
+     "args": {
+      "query": "sliding window prefix cache",
+      "after": "2026-08-19",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3689,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9273
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c294",
+     "name": "search_commits",
+     "content": "f98d1fc49  2026-10-04  [ROCm][Bugfix] Fix ROCM_ATTN sliding-window boundary (#59550)\n07ea9350b  2026-08-31  [Kernel][Gemma4] Prune Triton sliding-window tiles for multimodal prefixes (#53147)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\n19b0efce3  2026-10-15  [Perf][Core] Skip the null head of sliding-window block tables (#61724)\n2339bd39d  2026-10-11  [Bugfix][Mooncake] Use the EAGLE replay boundary when retaining sliding-window tails (#61012)\n5093e4844  2026-09-04  [Bugfix][Spec Decode] Drop FlashAttention's AOT schedule for a sliding-window DFlash drafter (#54374)\nd1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n435c96f9d  2026-09-14  [V1][Metrics] Support Sliding Window Attention (SWA) and hybrid layers in MFU/MBU estimation (#55624)\ne45bb4398  2026-09-15  [Bugfix][KV Offload] Ignore pending chunks in invalid sliding windows (#56486)\n961c5b6b7  2026-09-16  [Bugfix][KV Offload] Restore MTP-retained sliding-window history (#56709)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)\nef63c23d3  2026-10-07  [Bugfix][DSv4.1] Skip SWA bounded replay for KV loads that carry the window (#59197)\nb1f9ebc0c  2026-09-16  [Test][Core] Add hybrid model prefix cache hit-rate coverage (#57127)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c295",
+     "name": "search_commits",
+     "args": {
+      "query": "sliding window prefix cache",
+      "after": "2026-08-19",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3752,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9475
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c295",
+     "name": "search_commits",
+     "content": "f98d1fc49  2026-10-04  [ROCm][Bugfix] Fix ROCM_ATTN sliding-window boundary (#59550)\n07ea9350b  2026-08-31  [Kernel][Gemma4] Prune Triton sliding-window tiles for multimodal prefixes (#53147)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\n19b0efce3  2026-10-15  [Perf][Core] Skip the null head of sliding-window block tables (#61724)\n2339bd39d  2026-10-11  [Bugfix][Mooncake] Use the EAGLE replay boundary when retaining sliding-window tails (#61012)\n5093e4844  2026-09-04  [Bugfix][Spec Decode] Drop FlashAttention's AOT schedule for a sliding-window DFlash drafter (#54374)\nd1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n435c96f9d  2026-09-14  [V1][Metrics] Support Sliding Window Attention (SWA) and hybrid layers in MFU/MBU estimation (#55624)\ne45bb4398  2026-09-15  [Bugfix][KV Offload] Ignore pending chunks in invalid sliding windows (#56486)\n961c5b6b7  2026-09-16  [Bugfix][KV Offload] Restore MTP-retained sliding-window history (#56709)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)\nef63c23d3  2026-10-07  [Bugfix][DSv4.1] Skip SWA bounded replay for KV loads that carry the window (#59197)\nb1f9ebc0c  2026-09-16  [Test][Core] Add hybrid model prefix cache hit-rate coverage (#57127)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c296",
+     "name": "search_commits",
+     "args": {
+      "query": "sliding window prefix cache",
+      "after": "2026-08-19",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3815,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9593
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c296",
+     "name": "search_commits",
+     "content": "f98d1fc49  2026-10-04  [ROCm][Bugfix] Fix ROCM_ATTN sliding-window boundary (#59550)\n07ea9350b  2026-08-31  [Kernel][Gemma4] Prune Triton sliding-window tiles for multimodal prefixes (#53147)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\n19b0efce3  2026-10-15  [Perf][Core] Skip the null head of sliding-window block tables (#61724)\n2339bd39d  2026-10-11  [Bugfix][Mooncake] Use the EAGLE replay boundary when retaining sliding-window tails (#61012)\n5093e4844  2026-09-04  [Bugfix][Spec Decode] Drop FlashAttention's AOT schedule for a sliding-window DFlash drafter (#54374)\nd1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n435c96f9d  2026-09-14  [V1][Metrics] Support Sliding Window Attention (SWA) and hybrid layers in MFU/MBU estimation (#55624)\ne45bb4398  2026-09-15  [Bugfix][KV Offload] Ignore pending chunks in invalid sliding windows (#56486)\n961c5b6b7  2026-09-16  [Bugfix][KV Offload] Restore MTP-retained sliding-window history (#56709)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)\nef63c23d3  2026-10-07  [Bugfix][DSv4.1] Skip SWA bounded replay for KV loads that carry the window (#59197)\nb1f9ebc0c  2026-09-16  [Test][Core] Add hybrid model prefix cache hit-rate coverage (#57127)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c297",
+     "name": "search_commits",
+     "args": {
+      "query": "sliding window prefix cache",
+      "after": "2026-08-19",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3878,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9751
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c297",
+     "name": "search_commits",
+     "content": "f98d1fc49  2026-10-04  [ROCm][Bugfix] Fix ROCM_ATTN sliding-window boundary (#59550)\n07ea9350b  2026-08-31  [Kernel][Gemma4] Prune Triton sliding-window tiles for multimodal prefixes (#53147)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\n19b0efce3  2026-10-15  [Perf][Core] Skip the null head of sliding-window block tables (#61724)\n2339bd39d  2026-10-11  [Bugfix][Mooncake] Use the EAGLE replay boundary when retaining sliding-window tails (#61012)\n5093e4844  2026-09-04  [Bugfix][Spec Decode] Drop FlashAttention's AOT schedule for a sliding-window DFlash drafter (#54374)\nd1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n435c96f9d  2026-09-14  [V1][Metrics] Support Sliding Window Attention (SWA) and hybrid layers in MFU/MBU estimation (#55624)\ne45bb4398  2026-09-15  [Bugfix][KV Offload] Ignore pending chunks in invalid sliding windows (#56486)\n961c5b6b7  2026-09-16  [Bugfix][KV Offload] Restore MTP-retained sliding-window history (#56709)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)\nef63c23d3  2026-10-07  [Bugfix][DSv4.1] Skip SWA bounded replay for KV loads that carry the window (#59197)\nb1f9ebc0c  2026-09-16  [Test][Core] Add hybrid model prefix cache hit-rate coverage (#57127)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c298",
+     "name": "search_commits",
+     "args": {
+      "query": "sliding window prefix cache",
+      "after": "2026-08-19",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3941,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9907
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c298",
+     "name": "search_commits",
+     "content": "f98d1fc49  2026-10-04  [ROCm][Bugfix] Fix ROCM_ATTN sliding-window boundary (#59550)\n07ea9350b  2026-08-31  [Kernel][Gemma4] Prune Triton sliding-window tiles for multimodal prefixes (#53147)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\n19b0efce3  2026-10-15  [Perf][Core] Skip the null head of sliding-window block tables (#61724)\n2339bd39d  2026-10-11  [Bugfix][Mooncake] Use the EAGLE replay boundary when retaining sliding-window tails (#61012)\n5093e4844  2026-09-04  [Bugfix][Spec Decode] Drop FlashAttention's AOT schedule for a sliding-window DFlash drafter (#54374)\nd1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n435c96f9d  2026-09-14  [V1][Metrics] Support Sliding Window Attention (SWA) and hybrid layers in MFU/MBU estimation (#55624)\ne45bb4398  2026-09-15  [Bugfix][KV Offload] Ignore pending chunks in invalid sliding windows (#56486)\n961c5b6b7  2026-09-16  [Bugfix][KV Offload] Restore MTP-retained sliding-window history (#56709)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)\nef63c23d3  2026-10-07  [Bugfix][DSv4.1] Skip SWA bounded replay for KV loads that carry the window (#59197)\nb1f9ebc0c  2026-09-16  [Test][Core] Add hybrid model prefix cache hit-rate coverage (#57127)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c299",
+     "name": "search_commits",
+     "args": {
+      "query": "sliding window prefix cache",
+      "after": "2026-08-19",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3343,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8449
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c299",
+     "name": "search_commits",
+     "content": "f98d1fc49  2026-10-04  [ROCm][Bugfix] Fix ROCM_ATTN sliding-window boundary (#59550)\n07ea9350b  2026-08-31  [Kernel][Gemma4] Prune Triton sliding-window tiles for multimodal prefixes (#53147)\ne1f314164  2026-10-19  [Bugfix][V1] Null sliding-window block-table entries below the window (#60767)\n19b0efce3  2026-10-15  [Perf][Core] Skip the null head of sliding-window block tables (#61724)\n2339bd39d  2026-10-11  [Bugfix][Mooncake] Use the EAGLE replay boundary when retaining sliding-window tails (#61012)\n5093e4844  2026-09-04  [Bugfix][Spec Decode] Drop FlashAttention's AOT schedule for a sliding-window DFlash drafter (#54374)\nd1879210a  2026-11-08  [Bugfix][Attention] Keep FA sliding window active under batch invariance (#65627)\n435c96f9d  2026-09-14  [V1][Metrics] Support Sliding Window Attention (SWA) and hybrid layers in MFU/MBU estimation (#55624)\ne45bb4398  2026-09-15  [Bugfix][KV Offload] Ignore pending chunks in invalid sliding windows (#56486)\n961c5b6b7  2026-09-16  [Bugfix][KV Offload] Restore MTP-retained sliding-window history (#56709)\n5b62a2853  2026-11-05  [Bugfix][KV Offload] Keep whole-chunk max_load_tokens caps with sliding window groups (#65631)\n09109f962  2026-11-06  [Spec Decode] DSpark: sliding-window MLA draft layers (#63795)\n1d3f05aad  2026-10-26  [Bugfix][KV Offload] Do not store sliding-window chunks with null blocks (#63652)\nef63c23d3  2026-10-07  [Bugfix][DSv4.1] Skip SWA bounded replay for KV loads that carry the window (#59197)\nb1f9ebc0c  2026-09-16  [Test][Core] Add hybrid model prefix cache hit-rate coverage (#57127)"
+    }
+   ]
+  }
+ ]
+}

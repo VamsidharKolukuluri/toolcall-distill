@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:57324",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 57693,
+  "confidence": "high",
+  "reason": "The diff adds Anthropic tool_addition and tool_removal content blocks to the AnthropicContentBlock model, and rejects tool changes without a tool reference. It also adds a validator that checks the tool is present, and rejects tool changes without a tool reference. It also adds a _reject_tool_changes function that checks the content for tool changes, and rejects them if they're not valid. It was merged on 2026-10-01, after the report was filed."
+ },
+ "failed": null,
+ "seconds": 29.91,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c264",
+     "name": "search_commits",
+     "args": {
+      "query": "anthropic tool search tool_addition",
+      "after": "2026-08-18"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2048,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5276
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c264",
+     "name": "search_commits",
+     "content": "28c57456d  2026-10-01  [Bugfix][Frontend] Accept Anthropic tool_addition and tool_removal content blocks (#57693)\n329e6eee3  2026-09-30  [Bugfix][Frontend] Report named Anthropic tool calls as tool_use (#47598)\n5829ca82e  2026-10-31  [Frontend] Reject Anthropic-defined tools by type in /v1/messages (#64575)\nca67438c0  2026-09-15  [Bugfix][Frontend] Handle aborted requests in beam search (#56249)\nff01a6b14  2026-10-18  [Bugfix][Frontend] Stop beam search on generation config EOS tokens (#62072)\n7d5335936  2026-10-22  [Bugfix][Frontend] Normalize beam search scores by generated length (#62928)\n20f0890b6  2026-11-03  [Bugfix] Stop offline beam search at the context limit (#64728)\neb8de8d1a  2026-10-17  [Bugfix][OpenAI] Respect allowed_token_ids in beam search (#47630)\n10e8d5614  2026-09-14  [Bugfix][Beam Search] Respect skip_special_tokens during decoding (#56211)\n283d48f4e  2026-10-19  [Bugfix][Frontend] Preserve scheduling priority for online and offline beam search (#62253)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c265",
+     "name": "show_commit",
+     "args": {
+      "ref": "57693"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2534,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5989
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c265",
+     "name": "show_commit",
+     "content": "commit 28c57456d\nmerged 2026-10-01T20:03:36-04:00\nauthor Anurag Singh\nsubject [Bugfix][Frontend] Accept Anthropic tool_addition and tool_removal content blocks (#57693)\n\nSigned-off-by: Anurag Singh <dr.anuragkr@gmail.com>\nSigned-off-by: sfeng33 <4florafeng@gmail.com>\nCo-authored-by: Antigravity <antigravity@google.com>\nCo-authored-by: sfeng33 <4florafeng@gmail.com>\n\nfiles changed (3):\n  tests/entrypoints/anthropic/test_anthropic_messages_conversion.py\n  vllm/entrypoints/anthropic/protocol.py\n  vllm/entrypoints/anthropic/serving.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c266",
+     "name": "show_commit",
+     "args": {
+      "ref": "57693",
+      "diff_path": "vllm/entrypoints/anthropic/protocol.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2759,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6952
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c266",
+     "name": "show_commit",
+     "content": "commit 28c57456d\nmerged 2026-10-01T20:03:36-04:00\nauthor Anurag Singh\nsubject [Bugfix][Frontend] Accept Anthropic tool_addition and tool_removal content blocks (#57693)\n\nSigned-off-by: Anurag Singh <dr.anuragkr@gmail.com>\nSigned-off-by: sfeng33 <4florafeng@gmail.com>\nCo-authored-by: Antigravity <antigravity@google.com>\nCo-authored-by: sfeng33 <4florafeng@gmail.com>\n\nfiles changed (3):\n  tests/entrypoints/anthropic/test_anthropic_messages_conversion.py\n  vllm/entrypoints/anthropic/protocol.py\n  vllm/entrypoints/anthropic/serving.py\n\ndiff of vllm/entrypoints/anthropic/protocol.py:\ndiff --git a/vllm/entrypoints/anthropic/protocol.py b/vllm/entrypoints/anthropic/protocol.py\nindex 9bd40a916..5abfaffed 100644\n--- a/vllm/entrypoints/anthropic/protocol.py\n+++ b/vllm/entrypoints/anthropic/protocol.py\n@@ -44,6 +44,8 @@ class AnthropicContentBlock(BaseModel):\n         \"tool_reference\",\n         \"thinking\",\n         \"redacted_thinking\",\n+        \"tool_addition\",\n+        \"tool_removal\",\n     ]\n     text: str | None = None\n     # For image content\n@@ -62,6 +64,28 @@ class AnthropicContentBlock(BaseModel):\n     signature: str | None = None\n     # For redacted thinking content (safety-filtered by the API)\n     data: str | None = None\n+    # For tool_addition/tool_removal content\n+    tool: \"AnthropicToolChange | None\" = None\n+\n+    @model_validator(mode=\"after\")\n+    def validate_tool_change(self) -> \"AnthropicContentBlock\":\n+        if self.type not in (\"tool_addition\", \"tool_removal\"):\n+            return self\n+        if self.tool is None:\n+            raise ValueError(f\"tool is required for {self.type} blocks\")\n+        if self.type == \"tool_removal\" and self.tool.type != \"tool_reference\":\n+            raise ValueError(\"tool_removal only accepts a tool_reference\")\n+        return self\n+\n+\n+def _reject_tool_changes(content: str | list[AnthropicContentBlock] | None) -> None:\n+    if content is None or isinstance(content, str):\n+        return\n+    for block in content:\n+        \n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c267",
+     "name": "submit",
+     "args": {
+      "pr_number": 57693,
+      "confidence": "high",
+      "reason": "The diff adds Anthropic tool_addition and tool_removal content blocks to the AnthropicContentBlock model, and rejects tool changes without a tool reference. It also adds a validator that checks the tool is present, and rejects tool changes without a tool reference. It also adds a _reject_tool_changes function that checks the content for tool changes, and rejects them if they're not valid. It was merged on 2026-10-01, after the report was filed."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3420,
+    "output_tokens": 139,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 10860
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c267",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "task_id": "issue:51912",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 52098,
+  "confidence": "high",
+  "reason": "The diff changes request_logger.py, where the report's request for logging output token IDs at DEBUG level is implemented. It also adds a max_log_len check for output_token_ids, which is the fix the report proposes."
+ },
+ "failed": null,
+ "seconds": 24.59,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c39",
+     "name": "search_commits",
+     "args": {
+      "query": "log output token ids"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1741,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 4290
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c39",
+     "name": "search_commits",
+     "content": "152c913a6  2026-08-13  [Frontend] Log output token IDs at DEBUG level (#52098)\n187a0eb98  2026-10-10  [Bugfix][Frontend] Forward --enable-log-outputs to the Anthropic handler (#60982)\nd9a543c50  2026-10-13  [Bugfix][Frontend] Forward --enable-log-outputs to the Cohere Chat v2 (#61089)\n62195e978  2026-08-01  [Rust][Benchmark] Prevent invalid token IDs in random benchmarks (#50058)\ne319f86f1  2026-10-03  [Feature] Per-row candidate IDs for prefill token scoring (M2 of #56860) (#56984)\nc7e9816c6  2026-09-09  [Bugfix][Rust Frontend] Skip undefined token ids in decode and anchor them zero-width (#55240)\nb216db3ed  2026-08-14  [Bugfix] Reject negative token ids as out-of-vocabulary (#51795)\neab6a8b27  2026-11-03  [Bugfix][Mistral] Carry token ids in stream state for byte-fallback tokens (#64743)\n47e2b610b  2026-10-22  [Bugfix][Core] Validate prompt token ids when skip_tokenizer_init is set (#62911)\nb05ede561  2026-10-17  [Bugfix][Frontend] Preserve token IDs in completion derender responses (#62114)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c40",
+     "name": "show_commit",
+     "args": {
+      "ref": "52098"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2230,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5344
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c40",
+     "name": "show_commit",
+     "content": "commit 152c913a6\nmerged 2026-08-13T13:11:51Z\nauthor yang rui\nsubject [Frontend] Log output token IDs at DEBUG level (#52098)\n\nSigned-off-by: ruirui6946 <142162413+ruirui6946@users.noreply.github.com>\n\nfiles changed (3):\n  tests/entrypoints/serve/utils/test_request_logger.py\n  vllm/entrypoints/openai/cli_args.py\n  vllm/entrypoints/serve/utils/request_logger.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c41",
+     "name": "show_commit",
+     "args": {
+      "ref": "52098",
+      "diff_path": "vllm/entrypoints/serve/utils/request_logger.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2407,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6227
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c41",
+     "name": "show_commit",
+     "content": "commit 152c913a6\nmerged 2026-08-13T13:11:51Z\nauthor yang rui\nsubject [Frontend] Log output token IDs at DEBUG level (#52098)\n\nSigned-off-by: ruirui6946 <142162413+ruirui6946@users.noreply.github.com>\n\nfiles changed (3):\n  tests/entrypoints/serve/utils/test_request_logger.py\n  vllm/entrypoints/openai/cli_args.py\n  vllm/entrypoints/serve/utils/request_logger.py\n\ndiff of vllm/entrypoints/serve/utils/request_logger.py:\ndiff --git a/vllm/entrypoints/serve/utils/request_logger.py b/vllm/entrypoints/serve/utils/request_logger.py\nindex c2a77fbb4..ac10feab1 100644\n--- a/vllm/entrypoints/serve/utils/request_logger.py\n+++ b/vllm/entrypoints/serve/utils/request_logger.py\n@@ -77,24 +77,28 @@ class RequestLogger:\n         delta: bool = False,\n     ) -> None:\n         max_log_len = self.max_log_len\n-        if max_log_len is not None:\n-            if outputs is not None:\n-                outputs = outputs[:max_log_len]\n-\n-            if output_token_ids is not None:\n-                # Convert to list and apply truncation\n-                output_token_ids = list(output_token_ids)[:max_log_len]\n+        if max_log_len is not None and outputs is not None:\n+            outputs = outputs[:max_log_len]\n \n         stream_info = \"\"\n         if is_streaming:\n             stream_info = \" (streaming delta)\" if delta else \" (streaming complete)\"\n \n+        if logger.isEnabledFor(logging.DEBUG):\n+            if max_log_len is not None and output_token_ids is not None:\n+                output_token_ids = list(output_token_ids)[:max_log_len]\n+\n+            logger.debug(\n+                \"Generated response %s%s details: output_token_ids: %s\",\n+                request_id,\n+                stream_info,\n+                output_token_ids,\n+            )\n+\n         logger.info(\n-            \"Generated response %s%s: output: %r, \"\n-            \"output_token_ids: %s, finish_reason: %s\",\n+            \"Generated response %s%s: output: %r, finish_reason: %s\",\n             request_id,\n             stream_i\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c42",
+     "name": "submit",
+     "args": {
+      "pr_number": 52098,
+      "confidence": "high",
+      "reason": "The diff changes request_logger.py, where the report's request for logging output token IDs at DEBUG level is implemented. It also adds a max_log_len check for output_token_ids, which is the fix the report proposes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3015,
+    "output_tokens": 82,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8650
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c42",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

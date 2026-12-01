@@ -1,0 +1,359 @@
+{
+ "task_id": "issue:51439",
+ "backend": "qwen3-4b-lora2",
+ "answer": null,
+ "failed": null,
+ "seconds": 107.75,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c21",
+     "name": "search_commits",
+     "args": {
+      "query": "tiered offloading lookup retry",
+      "after": "2026-07-08"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1912,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5039
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c21",
+     "name": "search_commits",
+     "content": "5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\n1b0ce31f3  2026-08-09  [KV Offload] Fix failed-load livelock by marking the lookup verdict as a miss (#49328)\nfc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\nc612e2bff  2026-09-14  [Bugfix][KV Offload] Reuse in-flight async lookup probes (#55823)\n35faf957d  2026-09-02  [Bugfix][KV Offload] Ignore stale async lookup results (#54872)\n503e4e16a  2026-10-25  [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\n9afb878a5  2026-09-06  [Bugfix][KV Offload] Skip cleaned-up async lookup batches (#55075)\n821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)\n3f1bcfd82  2026-10-15  [Bugfix][KV Offload] Bound unanswered P2P lookup waits (#56836)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c22",
+     "name": "show_commit",
+     "args": {
+      "ref": "fc8e08a2a"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2398,
+    "output_tokens": 30,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5787
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c22",
+     "name": "show_commit",
+     "content": "commit fc8e08a2a\nmerged 2026-10-15T10:57:46+03:00\nauthor Sohom chakraborty\nsubject [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n\nSigned-off-by: Sohom Chakraborty <16609933+sohom-cs@users.noreply.github.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Kevin H. Luu <khluu000@gmail.com>\n\nfiles changed (3):\n  tests/v1/kv_offload/tiering/test_async_lookup.py\n  tests/v1/kv_offload/tiering/test_fs_tier.py\n  vllm/v1/kv_offload/tiering/async_lookup.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c23",
+     "name": "show_commit",
+     "args": {
+      "ref": "fc8e08a2a",
+      "diff_path": "vllm/v1/kv_offload/tiering/async_lookup.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2636,
+    "output_tokens": 52,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6921
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c23",
+     "name": "show_commit",
+     "content": "commit fc8e08a2a\nmerged 2026-10-15T10:57:46+03:00\nauthor Sohom chakraborty\nsubject [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n\nSigned-off-by: Sohom Chakraborty <16609933+sohom-cs@users.noreply.github.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Kevin H. Luu <khluu000@gmail.com>\n\nfiles changed (3):\n  tests/v1/kv_offload/tiering/test_async_lookup.py\n  tests/v1/kv_offload/tiering/test_fs_tier.py\n  vllm/v1/kv_offload/tiering/async_lookup.py\n\ndiff of vllm/v1/kv_offload/tiering/async_lookup.py:\ndiff --git a/vllm/v1/kv_offload/tiering/async_lookup.py b/vllm/v1/kv_offload/tiering/async_lookup.py\nindex 4cb06e2a3..168a194cf 100644\n--- a/vllm/v1/kv_offload/tiering/async_lookup.py\n+++ b/vllm/v1/kv_offload/tiering/async_lookup.py\n@@ -220,12 +220,14 @@ class AsyncLookupManager(ABC):\n     def mark_miss(self, keys: Collection[OffloadKey]) -> None:\n         \"\"\"Force the cached verdict for ``keys`` to False after a failed load, so\n         the scheduler stops re-issuing the doomed promotion (livelock, #49176).\n-        Keys with no cached entry are skipped.\"\"\"\n+        Keys with no cached entry are skipped, and so are keys whose entry is\n+        a newer probe still PENDING or IN_FLIGHT: its own result will land,\n+        and forcing it to RESOLVED here would trip the phase asserts in\n+        flush() / drain_results() on the scheduler thread.\"\"\"\n         for key in keys:\n             state = self._lookup_state.get(key)\n-            if state is not None:\n+            if state is not None and state.phase is LookupPhase.RESOLVED:\n                 state.result = False\n-                state.phase = LookupPhase.RESOLVED\n \n     def cleanup(self, req_id: str) -> None:\n         \"\"\"Release request references, retaining in-flight lookups.\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c24",
+     "name": "search_commits",
+     "args": {
+      "query": "tiered offloading lookup retry",
+      "after": "2026-08-07"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3260,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8159
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c24",
+     "name": "search_commits",
+     "content": "5cdeea9b1  2026-11-02  [Bugfix][KV Offload] Publish successful stores to lookup state (#64444)\n1b0ce31f3  2026-08-09  [KV Offload] Fix failed-load livelock by marking the lookup verdict as a miss (#49328)\nfc8e08a2a  2026-10-15  [Bugfix][KV Offload] Do not let mark_miss() flip a pending or in-flight async lookup probe (#59096)\n9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\n503e4e16a  2026-10-25  [Bugfix][KV Offload] Catch async lookup iterator errors (#63126)\nc612e2bff  2026-09-14  [Bugfix][KV Offload] Reuse in-flight async lookup probes (#55823)\n35faf957d  2026-09-02  [Bugfix][KV Offload] Ignore stale async lookup results (#54872)\n9afb878a5  2026-09-06  [Bugfix][KV Offload] Skip cleaned-up async lookup batches (#55075)\n821038729  2026-11-03  [Perf][KV Offload] Publish async lookup results per request group (#57474)\n3f1bcfd82  2026-10-15  [Bugfix][KV Offload] Bound unanswered P2P lookup waits (#56836)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c25",
+     "name": "search_commits",
+     "args": {
+      "query": "tiered offloading lookup retry",
+      "after": "2026-08-07",
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3746,
+    "output_tokens": 67,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 10009
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c25",
+     "name": "search_commits",
+     "content": "9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\nc5f8adc0b  2026-10-15  [KV Offload] Expose OffloadingManager.lock()/unlock() and service the tiering control plane off the scheduler thread (#58168)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\n138d137b5  2026-09-09  [Refactor][kv_offload]: rename `block`\u2192`chunk` (#52615)\n01b6a05b7  2026-11-02  [Bugfix][KV Offload] Anchor the partial-tail lookup on the full-attention prefix (#58618)\n775fefa80  2026-10-14  [Metrics][KV Offload] Add vllm:kv_offload_config_info - generic info metrics for offloading the offloading connector (#56867)\n14aefcd4f  2026-10-26  [Bugfix][KV Offload] Hold promotions after a cache reset until jobs report (#62929)\nf12fe10c5  2026-09-16  [Bugfix][KV Offload] Track cache recency once per request (#51787)\n5b06b5f8e  2026-10-26  [Metrics][KV Offload] Fill vllm:kv_offload_config_info with the CPU cache capacity (#53902)\ne37e51dd2  2026-10-06  [Metrics] Expose cached prompt tokens by cache tier (#56318)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c26",
+     "name": "search_commits",
+     "args": {
+      "query": "tiered offloading lookup retry",
+      "after": "2026-08-07",
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3859,
+    "output_tokens": 74,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 10467
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c26",
+     "name": "search_commits",
+     "content": "9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\nc5f8adc0b  2026-10-15  [KV Offload] Expose OffloadingManager.lock()/unlock() and service the tiering control plane off the scheduler thread (#58168)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\n138d137b5  2026-09-09  [Refactor][kv_offload]: rename `block`\u2192`chunk` (#52615)\n01b6a05b7  2026-11-02  [Bugfix][KV Offload] Anchor the partial-tail lookup on the full-attention prefix (#58618)\n775fefa80  2026-10-14  [Metrics][KV Offload] Add vllm:kv_offload_config_info - generic info metrics for offloading the offloading connector (#56867)\n14aefcd4f  2026-10-26  [Bugfix][KV Offload] Hold promotions after a cache reset until jobs report (#62929)\nf12fe10c5  2026-09-16  [Bugfix][KV Offload] Track cache recency once per request (#51787)\n5b06b5f8e  2026-10-26  [Metrics][KV Offload] Fill vllm:kv_offload_config_info with the CPU cache capacity (#53902)\ne37e51dd2  2026-10-06  [Metrics] Expose cached prompt tokens by cache tier (#56318)\nfe5fe8ba5  2026-10-26  [KV Offload] Load small CPU-tier hits synchronously within the step (#61961)\n986e21715  2026-09-21  [Feature] Add first-class KV hints request envelope for programmatic KV management (#53423)\neb24bc38c  2026-08-09  [Bugfix][KV Offload] Handle chunked local attention in offloading scheduler (#51161)\ndc02934a0  2026-09-06  [Bugfix][KV Offload] Stop offloading the final sampled token's KV slot (#54288)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c27",
+     "name": "search_commits",
+     "args": {
+      "query": "tiered offloading lookup retry",
+      "after": "2026-08-07",
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3881,
+    "output_tokens": 74,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10552
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c27",
+     "name": "search_commits",
+     "content": "9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\nc5f8adc0b  2026-10-15  [KV Offload] Expose OffloadingManager.lock()/unlock() and service the tiering control plane off the scheduler thread (#58168)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\n138d137b5  2026-09-09  [Refactor][kv_offload]: rename `block`\u2192`chunk` (#52615)\n01b6a05b7  2026-11-02  [Bugfix][KV Offload] Anchor the partial-tail lookup on the full-attention prefix (#58618)\n775fefa80  2026-10-14  [Metrics][KV Offload] Add vllm:kv_offload_config_info - generic info metrics for offloading the offloading connector (#56867)\n14aefcd4f  2026-10-26  [Bugfix][KV Offload] Hold promotions after a cache reset until jobs report (#62929)\nf12fe10c5  2026-09-16  [Bugfix][KV Offload] Track cache recency once per request (#51787)\n5b06b5f8e  2026-10-26  [Metrics][KV Offload] Fill vllm:kv_offload_config_info with the CPU cache capacity (#53902)\ne37e51dd2  2026-10-06  [Metrics] Expose cached prompt tokens by cache tier (#56318)\nfe5fe8ba5  2026-10-26  [KV Offload] Load small CPU-tier hits synchronously within the step (#61961)\n986e21715  2026-09-21  [Feature] Add first-class KV hints request envelope for programmatic KV management (#53423)\neb24bc38c  2026-08-09  [Bugfix][KV Offload] Handle chunked local attention in offloading scheduler (#51161)\ndc02934a0  2026-09-06  [Bugfix][KV Offload] Stop offloading the final sampled token's KV slot (#54288)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c28",
+     "name": "search_commits",
+     "args": {
+      "query": "tiered offloading lookup retry",
+      "after": "2026-08-07",
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3766,
+    "output_tokens": 74,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10282
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c28",
+     "name": "search_commits",
+     "content": "9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\nc5f8adc0b  2026-10-15  [KV Offload] Expose OffloadingManager.lock()/unlock() and service the tiering control plane off the scheduler thread (#58168)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\n138d137b5  2026-09-09  [Refactor][kv_offload]: rename `block`\u2192`chunk` (#52615)\n01b6a05b7  2026-11-02  [Bugfix][KV Offload] Anchor the partial-tail lookup on the full-attention prefix (#58618)\n775fefa80  2026-10-14  [Metrics][KV Offload] Add vllm:kv_offload_config_info - generic info metrics for offloading the offloading connector (#56867)\n14aefcd4f  2026-10-26  [Bugfix][KV Offload] Hold promotions after a cache reset until jobs report (#62929)\nf12fe10c5  2026-09-16  [Bugfix][KV Offload] Track cache recency once per request (#51787)\n5b06b5f8e  2026-10-26  [Metrics][KV Offload] Fill vllm:kv_offload_config_info with the CPU cache capacity (#53902)\ne37e51dd2  2026-10-06  [Metrics] Expose cached prompt tokens by cache tier (#56318)\nfe5fe8ba5  2026-10-26  [KV Offload] Load small CPU-tier hits synchronously within the step (#61961)\n986e21715  2026-09-21  [Feature] Add first-class KV hints request envelope for programmatic KV management (#53423)\neb24bc38c  2026-08-09  [Bugfix][KV Offload] Handle chunked local attention in offloading scheduler (#51161)\ndc02934a0  2026-09-06  [Bugfix][KV Offload] Stop offloading the final sampled token's KV slot (#54288)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c29",
+     "name": "search_commits",
+     "args": {
+      "query": "tiered offloading lookup retry",
+      "after": "2026-08-07",
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3853,
+    "output_tokens": 74,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10491
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c29",
+     "name": "search_commits",
+     "content": "9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\nc5f8adc0b  2026-10-15  [KV Offload] Expose OffloadingManager.lock()/unlock() and service the tiering control plane off the scheduler thread (#58168)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\n138d137b5  2026-09-09  [Refactor][kv_offload]: rename `block`\u2192`chunk` (#52615)\n01b6a05b7  2026-11-02  [Bugfix][KV Offload] Anchor the partial-tail lookup on the full-attention prefix (#58618)\n775fefa80  2026-10-14  [Metrics][KV Offload] Add vllm:kv_offload_config_info - generic info metrics for offloading the offloading connector (#56867)\n14aefcd4f  2026-10-26  [Bugfix][KV Offload] Hold promotions after a cache reset until jobs report (#62929)\nf12fe10c5  2026-09-16  [Bugfix][KV Offload] Track cache recency once per request (#51787)\n5b06b5f8e  2026-10-26  [Metrics][KV Offload] Fill vllm:kv_offload_config_info with the CPU cache capacity (#53902)\ne37e51dd2  2026-10-06  [Metrics] Expose cached prompt tokens by cache tier (#56318)\nfe5fe8ba5  2026-10-26  [KV Offload] Load small CPU-tier hits synchronously within the step (#61961)\n986e21715  2026-09-21  [Feature] Add first-class KV hints request envelope for programmatic KV management (#53423)\neb24bc38c  2026-08-09  [Bugfix][KV Offload] Handle chunked local attention in offloading scheduler (#51161)\ndc02934a0  2026-09-06  [Bugfix][KV Offload] Stop offloading the final sampled token's KV slot (#54288)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c30",
+     "name": "search_commits",
+     "args": {
+      "query": "tiered offloading lookup retry",
+      "after": "2026-08-07",
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3940,
+    "output_tokens": 74,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10735
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c30",
+     "name": "search_commits",
+     "content": "9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\nc5f8adc0b  2026-10-15  [KV Offload] Expose OffloadingManager.lock()/unlock() and service the tiering control plane off the scheduler thread (#58168)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\n138d137b5  2026-09-09  [Refactor][kv_offload]: rename `block`\u2192`chunk` (#52615)\n01b6a05b7  2026-11-02  [Bugfix][KV Offload] Anchor the partial-tail lookup on the full-attention prefix (#58618)\n775fefa80  2026-10-14  [Metrics][KV Offload] Add vllm:kv_offload_config_info - generic info metrics for offloading the offloading connector (#56867)\n14aefcd4f  2026-10-26  [Bugfix][KV Offload] Hold promotions after a cache reset until jobs report (#62929)\nf12fe10c5  2026-09-16  [Bugfix][KV Offload] Track cache recency once per request (#51787)\n5b06b5f8e  2026-10-26  [Metrics][KV Offload] Fill vllm:kv_offload_config_info with the CPU cache capacity (#53902)\ne37e51dd2  2026-10-06  [Metrics] Expose cached prompt tokens by cache tier (#56318)\nfe5fe8ba5  2026-10-26  [KV Offload] Load small CPU-tier hits synchronously within the step (#61961)\n986e21715  2026-09-21  [Feature] Add first-class KV hints request envelope for programmatic KV management (#53423)\neb24bc38c  2026-08-09  [Bugfix][KV Offload] Handle chunked local attention in offloading scheduler (#51161)\ndc02934a0  2026-09-06  [Bugfix][KV Offload] Stop offloading the final sampled token's KV slot (#54288)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c31",
+     "name": "search_commits",
+     "args": {
+      "query": "tiered offloading lookup retry",
+      "after": "2026-08-07",
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3338,
+    "output_tokens": 74,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9204
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c31",
+     "name": "search_commits",
+     "content": "9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\nc5f8adc0b  2026-10-15  [KV Offload] Expose OffloadingManager.lock()/unlock() and service the tiering control plane off the scheduler thread (#58168)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\n138d137b5  2026-09-09  [Refactor][kv_offload]: rename `block`\u2192`chunk` (#52615)\n01b6a05b7  2026-11-02  [Bugfix][KV Offload] Anchor the partial-tail lookup on the full-attention prefix (#58618)\n775fefa80  2026-10-14  [Metrics][KV Offload] Add vllm:kv_offload_config_info - generic info metrics for offloading the offloading connector (#56867)\n14aefcd4f  2026-10-26  [Bugfix][KV Offload] Hold promotions after a cache reset until jobs report (#62929)\nf12fe10c5  2026-09-16  [Bugfix][KV Offload] Track cache recency once per request (#51787)\n5b06b5f8e  2026-10-26  [Metrics][KV Offload] Fill vllm:kv_offload_config_info with the CPU cache capacity (#53902)\ne37e51dd2  2026-10-06  [Metrics] Expose cached prompt tokens by cache tier (#56318)\nfe5fe8ba5  2026-10-26  [KV Offload] Load small CPU-tier hits synchronously within the step (#61961)\n986e21715  2026-09-21  [Feature] Add first-class KV hints request envelope for programmatic KV management (#53423)\neb24bc38c  2026-08-09  [Bugfix][KV Offload] Handle chunked local attention in offloading scheduler (#51161)\ndc02934a0  2026-09-06  [Bugfix][KV Offload] Stop offloading the final sampled token's KV slot (#54288)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c32",
+     "name": "search_commits",
+     "args": {
+      "query": "tiered offloading lookup retry",
+      "after": "2026-08-07",
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3446,
+    "output_tokens": 74,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9473
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c32",
+     "name": "search_commits",
+     "content": "9b38c833e  2026-11-10  [Bugfix][KV Offload] Preserve confirmed junction after lookup retry (#66544)\nc5f8adc0b  2026-10-15  [KV Offload] Expose OffloadingManager.lock()/unlock() and service the tiering control plane off the scheduler thread (#58168)\n43067f6df  2026-11-03  [Bugfix][KV Offload] Preserve SWA null-page offsets after store retry (#65279)\n138d137b5  2026-09-09  [Refactor][kv_offload]: rename `block`\u2192`chunk` (#52615)\n01b6a05b7  2026-11-02  [Bugfix][KV Offload] Anchor the partial-tail lookup on the full-attention prefix (#58618)\n775fefa80  2026-10-14  [Metrics][KV Offload] Add vllm:kv_offload_config_info - generic info metrics for offloading the offloading connector (#56867)\n14aefcd4f  2026-10-26  [Bugfix][KV Offload] Hold promotions after a cache reset until jobs report (#62929)\nf12fe10c5  2026-09-16  [Bugfix][KV Offload] Track cache recency once per request (#51787)\n5b06b5f8e  2026-10-26  [Metrics][KV Offload] Fill vllm:kv_offload_config_info with the CPU cache capacity (#53902)\ne37e51dd2  2026-10-06  [Metrics] Expose cached prompt tokens by cache tier (#56318)\nfe5fe8ba5  2026-10-26  [KV Offload] Load small CPU-tier hits synchronously within the step (#61961)\n986e21715  2026-09-21  [Feature] Add first-class KV hints request envelope for programmatic KV management (#53423)\neb24bc38c  2026-08-09  [Bugfix][KV Offload] Handle chunked local attention in offloading scheduler (#51161)\ndc02934a0  2026-09-06  [Bugfix][KV Offload] Stop offloading the final sampled token's KV slot (#54288)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)"
+    }
+   ]
+  }
+ ]
+}

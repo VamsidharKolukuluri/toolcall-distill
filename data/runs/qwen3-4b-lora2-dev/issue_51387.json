@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:51387",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 49876,
+  "confidence": "high",
+  "reason": "The commit confirms reasoning end when an Inkling content block opens, so the tool parser gets the trailing end-message marker. It also adds the content-start event to the content parser, which is the report's root cause."
+ },
+ "failed": null,
+ "seconds": 27.3,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c17",
+     "name": "search_commits",
+     "args": {
+      "query": "inkling trailing end_message content",
+      "after": "2026-07-08"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1928,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5123
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c17",
+     "name": "search_commits",
+     "content": "1c1077c6c  2026-08-08  [Bugfix][Parser] Confirm reasoning end when an Inkling content block opens (#49876)\nfdcce47e9  2026-09-26  [Bugfix][Frontend] Fix Inkling tool name leaking into content after reasoning (#58792)\n1bd56eaef  2026-10-24  [CI][Kimi-K3] Expect no trailing-block drop in DSpark resend tests (#63449)\n7b544ecb5  2026-08-14  [Spec Decode][Perf] Fuse the MTP trailing all-reduce; local-argmax draft tokens (#49793)\n59d7fc92e  2026-08-25  [Bugfix][DeepSeek V4] Handle trailing system messages in prompt rendering (#51262)\n090612395  2026-07-27  [ROCm] [Model] Enable TML inkling (#48841)\n21ef2e5b0  2026-11-09  [Bugfix][Model] Fix Inkling NVIDIA sconv cache block-size mismatch (#51951)\nfb5ec0dc9  2026-07-16  [Model] Add Inkling MTP=1 support [3/N] (#48869)\nd65acd83d  2026-07-23  [Model] Support llm-compressor Inkling NVFP4 weights (#49258)\nedbc4969a  2026-08-04  [Kernel][Inkling] Fuse shared-expert partial addition into the Lamport collective (#50697)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c18",
+     "name": "show_commit",
+     "args": {
+      "ref": "49876"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2419,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5763
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c18",
+     "name": "show_commit",
+     "content": "commit 1c1077c6c\nmerged 2026-08-08T18:07:39-04:00\nauthor Vegetog\nsubject [Bugfix][Parser] Confirm reasoning end when an Inkling content block opens (#49876)\n\nSigned-off-by: Vegetog <110553275+Vegetog@users.noreply.github.com>\n\nfiles changed (2):\n  tests/parser/engine/test_inkling.py\n  vllm/parser/inkling.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c19",
+     "name": "show_commit",
+     "args": {
+      "ref": "49876",
+      "diff_path": "vllm/parser/inkling.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2576,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6503
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c19",
+     "name": "show_commit",
+     "content": "commit 1c1077c6c\nmerged 2026-08-08T18:07:39-04:00\nauthor Vegetog\nsubject [Bugfix][Parser] Confirm reasoning end when an Inkling content block opens (#49876)\n\nSigned-off-by: Vegetog <110553275+Vegetog@users.noreply.github.com>\n\nfiles changed (2):\n  tests/parser/engine/test_inkling.py\n  vllm/parser/inkling.py\n\ndiff of vllm/parser/inkling.py:\ndiff --git a/vllm/parser/inkling.py b/vllm/parser/inkling.py\nindex 994382539..9f33d6449 100644\n--- a/vllm/parser/inkling.py\n+++ b/vllm/parser/inkling.py\n@@ -189,9 +189,14 @@ def inkling_config() -> ParserEngineConfig:\n             ParserState.MESSAGE_HEADER,\n             (),\n         ),\n+        # Opening a block that renders as visible content proves no reasoning\n+        # is still open. Confirming that here is what lets DelegatingParser\n+        # hand the following blocks to the tool pass: the reasoning pass only\n+        # leaves its reasoning phase on an explicit reasoning-end event, and a\n+        # response with no thinking block never emits one otherwise.\n         (ParserState.CONTENT, \"TEXT_START\"): Transition(\n             ParserState.CONTENT,\n-            (),\n+            (EventType.REASONING_END,),\n         ),\n         (ParserState.CONTENT, \"THINK_START\"): Transition(\n             ParserState.REASONING,\n@@ -204,11 +209,11 @@ def inkling_config() -> ParserEngineConfig:\n         # Raw / error tool blocks render as visible text.\n         (ParserState.CONTENT, \"TOOL_TEXT\"): Transition(\n             ParserState.CONTENT,\n-            (),\n+            (EventType.REASONING_END,),\n         ),\n         (ParserState.CONTENT, \"TOOL_ERROR\"): Transition(\n             ParserState.CONTENT,\n-            (),\n+            (EventType.REASONING_END,),\n         ),\n         # The optional function name between the model-role and content-kind\n         # markers is metadata, not visible assistant content.\n@@ -218,7 +223,7 @@ def inkling_config() -> ParserEngineConfig:\n         ),\n         (ParserState.MESSAGE_HEADER, \"TEXT_START\"): Transition\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c20",
+     "name": "submit",
+     "args": {
+      "pr_number": 49876,
+      "confidence": "high",
+      "reason": "The commit confirms reasoning end when an Inkling content block opens, so the tool parser gets the trailing end-message marker. It also adds the content-start event to the content parser, which is the report's root cause."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3169,
+    "output_tokens": 82,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8936
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c20",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

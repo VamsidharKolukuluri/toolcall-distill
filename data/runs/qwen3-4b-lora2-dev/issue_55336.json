@@ -1,0 +1,351 @@
+{
+ "task_id": "issue:55336",
+ "backend": "qwen3-4b-lora2",
+ "answer": null,
+ "failed": null,
+ "seconds": 94.16,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c228",
+     "name": "search_commits",
+     "args": {
+      "query": "workspace lock",
+      "after": "2026-08-05"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1956,
+    "output_tokens": 40,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5008
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c228",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\nbd2d7ae7c  2026-09-17  [Perf] Reuse MoE workspace for DeepGEMM warmup (#57268)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nbdea2777e  2026-09-10  [Bugfix][MoE] Fix batched CUTLASS workspace overallocation (#55579)\ne96b490b1  2026-10-28  [Bugfix][Kimi-K3] Reserve KDA prefill workspace before profiling (#63989)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\n8c1d1c297  2026-09-11  [Misc] Log FlashInfer allreduce workspace init failure as error (#55127)\nf9b40a5d4  2026-11-04  [Bugfix] Keep the HiSparse FlashInfer all-reduce backend on lazy workspace creation (#65522)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c229",
+     "name": "show_commit",
+     "args": {
+      "ref": "53755"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2455,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5768
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c229",
+     "name": "show_commit",
+     "content": "commit 75dea9b4a\nmerged 2026-08-27T13:37:29Z\nauthor Matthew Bonanni\nsubject [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\n\nfiles changed (1):\n  cmake/external_projects/flashmla.cmake"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c230",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/v1/worker/gpu_model_runner.py",
+      "limit": 40
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2599,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6470
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c230",
+     "name": "file_history",
+     "content": "aac1b2a4f  2026-11-07  [Core] Remove Model Runner V1 (#63373)\n750cad197  2026-11-04  [Mamba] Unify FI ReplaySSM STP/MTP/Prefix Caching Lifecycle (#55688)\ncf3161799  2026-11-03  [Mamba][MRV2] Plan Triton ReplaySSM decode on the GPU and support Model Runner V2 (#65033)\n40941f2c4  2026-11-03  [Bugfix][CI/Build] Use compilation config to control breakable cuda graph (#65091)\n4c38b653a  2026-10-30  [Bugfix][Core] Keep offline DP ranks' collectives aligned with async scheduling (#64457)\ne7bb7e2f2  2026-10-22  [bug-fix] Fix KV block leak with fault tolerance enabled in P/D disaggregation (#56430)\nb3b0bc305  2026-10-22  [Refactor][Multimodal] Refactor and unify mm prefix range computation (#56937)\nc1dc2e9cf  2026-10-19  [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding (#53987)\nc3de0b37e  2026-10-17  [Core][Spec Decode] Replace EAGLE group heuristics with explicit draft-layer tags (#61455)\nb54458740  2026-10-16  [Core][Feat] Pluggable KVCacheConfigBuilder for platform/model-specific KV cache planning (#53558)\n5d5c3d7c4  2026-10-15  [Bugfix] Preserve padding token types for cross encoders (#58143)\nb965ee564  2026-10-15  [Chore] Use upstream Transformers DeepseekV4Config (#61392)\n8530aed2b  2026-10-14  [Spec Decode] Remove Medusa and MLP speculator support (#61701)\ndf6c7ad03  2026-10-13  [Core][Refactor] Move KV cache planning logic to kv_cache_planning.py (#61183)\ne1a508625  2026-10-12  [Attention] Remove cascade attention (#61126)\na281ad32f  2026-10-12  [EPLB] Add EPLB support to dspark draft models (DeepSeekV4) (#57549)\nf8471164b  2026-10-10  [MRV2] Detatch weight-reload logic from MRV1 (#60937)\nf2376cdc4  2026-10-10  [Fast Start] Preload the FlashInfer autotune table on the weight cache daemon (#60085)\n02e55d2af  2026-10-09  [KV Cache] GLM-5.3-Flash: use the generic packed KV layout; CircularBufferSpec tail with speculative ring slots (#57169)\n702ce313f  2026-10-09  [Perf][Multimodal] Sort multimodal encoder inputs by mo\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c231",
+     "name": "search_commits",
+     "args": {
+      "query": "workspace lock",
+      "after": "2026-08-05",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3542,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8815
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c231",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\nbd2d7ae7c  2026-09-17  [Perf] Reuse MoE workspace for DeepGEMM warmup (#57268)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nbdea2777e  2026-09-10  [Bugfix][MoE] Fix batched CUTLASS workspace overallocation (#55579)\ne96b490b1  2026-10-28  [Bugfix][Kimi-K3] Reserve KDA prefill workspace before profiling (#63989)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\n8c1d1c297  2026-09-11  [Misc] Log FlashInfer allreduce workspace init failure as error (#55127)\nf9b40a5d4  2026-11-04  [Bugfix] Keep the HiSparse FlashInfer all-reduce backend on lazy workspace creation (#65522)\n7a877ae34  2026-09-27  [Qwen3.8-Flash-Next] Avoid memory fragmentation in QSA indexer logits workspace (#57105)\n70732942c  2026-08-28  [Bugfix][ROCm] Pre-allocate `wvSplitKrc` static workspaces before KV init (#54247)\nb5ea0c710  2026-09-23  [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n643bbef55  2026-09-30  [Refactor] Share workspace and model runner init between GPU and XPU workers (#59200)\n0d5306aac  2026-11-06  [CI] Recompile the KV connector lock against the raised opentelemetry floors (#66175)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n0719975ce  2026-10-06  [CI][Rust Frontend] Pass `--locked` to cargo binstall (#60182)\nb3466364b  2026-10-25  [Bugfix] Release cached cuBLAS workspaces after daemon warmup (#63451)\n764413559  2026-09-28  [Bugfix] Don't sync-police or retry FlashInfer all-reduce worksp\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c232",
+     "name": "show_commit",
+     "args": {
+      "ref": "53755"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3965,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9321
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c232",
+     "name": "show_commit",
+     "content": "commit 75dea9b4a\nmerged 2026-08-27T13:37:29Z\nauthor Matthew Bonanni\nsubject [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\n\nfiles changed (1):\n  cmake/external_projects/flashmla.cmake"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c233",
+     "name": "search_commits",
+     "args": {
+      "query": "workspace lock",
+      "after": "2026-08-05",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3220,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8047
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c233",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\nbd2d7ae7c  2026-09-17  [Perf] Reuse MoE workspace for DeepGEMM warmup (#57268)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nbdea2777e  2026-09-10  [Bugfix][MoE] Fix batched CUTLASS workspace overallocation (#55579)\ne96b490b1  2026-10-28  [Bugfix][Kimi-K3] Reserve KDA prefill workspace before profiling (#63989)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\n8c1d1c297  2026-09-11  [Misc] Log FlashInfer allreduce workspace init failure as error (#55127)\nf9b40a5d4  2026-11-04  [Bugfix] Keep the HiSparse FlashInfer all-reduce backend on lazy workspace creation (#65522)\n7a877ae34  2026-09-27  [Qwen3.8-Flash-Next] Avoid memory fragmentation in QSA indexer logits workspace (#57105)\n70732942c  2026-08-28  [Bugfix][ROCm] Pre-allocate `wvSplitKrc` static workspaces before KV init (#54247)\nb5ea0c710  2026-09-23  [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n643bbef55  2026-09-30  [Refactor] Share workspace and model runner init between GPU and XPU workers (#59200)\n0d5306aac  2026-11-06  [CI] Recompile the KV connector lock against the raised opentelemetry floors (#66175)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n0719975ce  2026-10-06  [CI][Rust Frontend] Pass `--locked` to cargo binstall (#60182)\nb3466364b  2026-10-25  [Bugfix] Release cached cuBLAS workspaces after daemon warmup (#63451)\n764413559  2026-09-28  [Bugfix] Don't sync-police or retry FlashInfer all-reduce worksp\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c234",
+     "name": "search_commits",
+     "args": {
+      "query": "workspace lock",
+      "after": "2026-08-05",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3280,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8186
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c234",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\nbd2d7ae7c  2026-09-17  [Perf] Reuse MoE workspace for DeepGEMM warmup (#57268)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nbdea2777e  2026-09-10  [Bugfix][MoE] Fix batched CUTLASS workspace overallocation (#55579)\ne96b490b1  2026-10-28  [Bugfix][Kimi-K3] Reserve KDA prefill workspace before profiling (#63989)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\n8c1d1c297  2026-09-11  [Misc] Log FlashInfer allreduce workspace init failure as error (#55127)\nf9b40a5d4  2026-11-04  [Bugfix] Keep the HiSparse FlashInfer all-reduce backend on lazy workspace creation (#65522)\n7a877ae34  2026-09-27  [Qwen3.8-Flash-Next] Avoid memory fragmentation in QSA indexer logits workspace (#57105)\n70732942c  2026-08-28  [Bugfix][ROCm] Pre-allocate `wvSplitKrc` static workspaces before KV init (#54247)\nb5ea0c710  2026-09-23  [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n643bbef55  2026-09-30  [Refactor] Share workspace and model runner init between GPU and XPU workers (#59200)\n0d5306aac  2026-11-06  [CI] Recompile the KV connector lock against the raised opentelemetry floors (#66175)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n0719975ce  2026-10-06  [CI][Rust Frontend] Pass `--locked` to cargo binstall (#60182)\nb3466364b  2026-10-25  [Bugfix] Release cached cuBLAS workspaces after daemon warmup (#63451)\n764413559  2026-09-28  [Bugfix] Don't sync-police or retry FlashInfer all-reduce worksp\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c235",
+     "name": "search_commits",
+     "args": {
+      "query": "workspace lock",
+      "after": "2026-08-05",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3236,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8115
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c235",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\nbd2d7ae7c  2026-09-17  [Perf] Reuse MoE workspace for DeepGEMM warmup (#57268)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nbdea2777e  2026-09-10  [Bugfix][MoE] Fix batched CUTLASS workspace overallocation (#55579)\ne96b490b1  2026-10-28  [Bugfix][Kimi-K3] Reserve KDA prefill workspace before profiling (#63989)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\n8c1d1c297  2026-09-11  [Misc] Log FlashInfer allreduce workspace init failure as error (#55127)\nf9b40a5d4  2026-11-04  [Bugfix] Keep the HiSparse FlashInfer all-reduce backend on lazy workspace creation (#65522)\n7a877ae34  2026-09-27  [Qwen3.8-Flash-Next] Avoid memory fragmentation in QSA indexer logits workspace (#57105)\n70732942c  2026-08-28  [Bugfix][ROCm] Pre-allocate `wvSplitKrc` static workspaces before KV init (#54247)\nb5ea0c710  2026-09-23  [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n643bbef55  2026-09-30  [Refactor] Share workspace and model runner init between GPU and XPU workers (#59200)\n0d5306aac  2026-11-06  [CI] Recompile the KV connector lock against the raised opentelemetry floors (#66175)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n0719975ce  2026-10-06  [CI][Rust Frontend] Pass `--locked` to cargo binstall (#60182)\nb3466364b  2026-10-25  [Bugfix] Release cached cuBLAS workspaces after daemon warmup (#63451)\n764413559  2026-09-28  [Bugfix] Don't sync-police or retry FlashInfer all-reduce worksp\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c236",
+     "name": "search_commits",
+     "args": {
+      "query": "workspace lock",
+      "after": "2026-08-05",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3296,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8240
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c236",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\nbd2d7ae7c  2026-09-17  [Perf] Reuse MoE workspace for DeepGEMM warmup (#57268)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nbdea2777e  2026-09-10  [Bugfix][MoE] Fix batched CUTLASS workspace overallocation (#55579)\ne96b490b1  2026-10-28  [Bugfix][Kimi-K3] Reserve KDA prefill workspace before profiling (#63989)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\n8c1d1c297  2026-09-11  [Misc] Log FlashInfer allreduce workspace init failure as error (#55127)\nf9b40a5d4  2026-11-04  [Bugfix] Keep the HiSparse FlashInfer all-reduce backend on lazy workspace creation (#65522)\n7a877ae34  2026-09-27  [Qwen3.8-Flash-Next] Avoid memory fragmentation in QSA indexer logits workspace (#57105)\n70732942c  2026-08-28  [Bugfix][ROCm] Pre-allocate `wvSplitKrc` static workspaces before KV init (#54247)\nb5ea0c710  2026-09-23  [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n643bbef55  2026-09-30  [Refactor] Share workspace and model runner init between GPU and XPU workers (#59200)\n0d5306aac  2026-11-06  [CI] Recompile the KV connector lock against the raised opentelemetry floors (#66175)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n0719975ce  2026-10-06  [CI][Rust Frontend] Pass `--locked` to cargo binstall (#60182)\nb3466364b  2026-10-25  [Bugfix] Release cached cuBLAS workspaces after daemon warmup (#63451)\n764413559  2026-09-28  [Bugfix] Don't sync-police or retry FlashInfer all-reduce worksp\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c237",
+     "name": "search_commits",
+     "args": {
+      "query": "workspace lock",
+      "after": "2026-08-05",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3356,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8374
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c237",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\nbd2d7ae7c  2026-09-17  [Perf] Reuse MoE workspace for DeepGEMM warmup (#57268)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nbdea2777e  2026-09-10  [Bugfix][MoE] Fix batched CUTLASS workspace overallocation (#55579)\ne96b490b1  2026-10-28  [Bugfix][Kimi-K3] Reserve KDA prefill workspace before profiling (#63989)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\n8c1d1c297  2026-09-11  [Misc] Log FlashInfer allreduce workspace init failure as error (#55127)\nf9b40a5d4  2026-11-04  [Bugfix] Keep the HiSparse FlashInfer all-reduce backend on lazy workspace creation (#65522)\n7a877ae34  2026-09-27  [Qwen3.8-Flash-Next] Avoid memory fragmentation in QSA indexer logits workspace (#57105)\n70732942c  2026-08-28  [Bugfix][ROCm] Pre-allocate `wvSplitKrc` static workspaces before KV init (#54247)\nb5ea0c710  2026-09-23  [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n643bbef55  2026-09-30  [Refactor] Share workspace and model runner init between GPU and XPU workers (#59200)\n0d5306aac  2026-11-06  [CI] Recompile the KV connector lock against the raised opentelemetry floors (#66175)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n0719975ce  2026-10-06  [CI][Rust Frontend] Pass `--locked` to cargo binstall (#60182)\nb3466364b  2026-10-25  [Bugfix] Release cached cuBLAS workspaces after daemon warmup (#63451)\n764413559  2026-09-28  [Bugfix] Don't sync-police or retry FlashInfer all-reduce worksp\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c238",
+     "name": "search_commits",
+     "args": {
+      "query": "workspace lock",
+      "after": "2026-08-05",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3416,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8502
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c238",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\nbd2d7ae7c  2026-09-17  [Perf] Reuse MoE workspace for DeepGEMM warmup (#57268)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nbdea2777e  2026-09-10  [Bugfix][MoE] Fix batched CUTLASS workspace overallocation (#55579)\ne96b490b1  2026-10-28  [Bugfix][Kimi-K3] Reserve KDA prefill workspace before profiling (#63989)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\n8c1d1c297  2026-09-11  [Misc] Log FlashInfer allreduce workspace init failure as error (#55127)\nf9b40a5d4  2026-11-04  [Bugfix] Keep the HiSparse FlashInfer all-reduce backend on lazy workspace creation (#65522)\n7a877ae34  2026-09-27  [Qwen3.8-Flash-Next] Avoid memory fragmentation in QSA indexer logits workspace (#57105)\n70732942c  2026-08-28  [Bugfix][ROCm] Pre-allocate `wvSplitKrc` static workspaces before KV init (#54247)\nb5ea0c710  2026-09-23  [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n643bbef55  2026-09-30  [Refactor] Share workspace and model runner init between GPU and XPU workers (#59200)\n0d5306aac  2026-11-06  [CI] Recompile the KV connector lock against the raised opentelemetry floors (#66175)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n0719975ce  2026-10-06  [CI][Rust Frontend] Pass `--locked` to cargo binstall (#60182)\nb3466364b  2026-10-25  [Bugfix] Release cached cuBLAS workspaces after daemon warmup (#63451)\n764413559  2026-09-28  [Bugfix] Don't sync-police or retry FlashInfer all-reduce worksp\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c239",
+     "name": "search_commits",
+     "args": {
+      "query": "workspace lock",
+      "after": "2026-08-05",
+      "limit": 25
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3497,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8734
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c239",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\nbd2d7ae7c  2026-09-17  [Perf] Reuse MoE workspace for DeepGEMM warmup (#57268)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nbdea2777e  2026-09-10  [Bugfix][MoE] Fix batched CUTLASS workspace overallocation (#55579)\ne96b490b1  2026-10-28  [Bugfix][Kimi-K3] Reserve KDA prefill workspace before profiling (#63989)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n90309f6b7  2026-10-27  [Bugfix][Qwen4Exp] Reserve QSA indexer prefill workspace during memory profiling (#60490)\n8c1d1c297  2026-09-11  [Misc] Log FlashInfer allreduce workspace init failure as error (#55127)\nf9b40a5d4  2026-11-04  [Bugfix] Keep the HiSparse FlashInfer all-reduce backend on lazy workspace creation (#65522)\n7a877ae34  2026-09-27  [Qwen3.8-Flash-Next] Avoid memory fragmentation in QSA indexer logits workspace (#57105)\n70732942c  2026-08-28  [Bugfix][ROCm] Pre-allocate `wvSplitKrc` static workspaces before KV init (#54247)\nb5ea0c710  2026-09-23  [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\n643bbef55  2026-09-30  [Refactor] Share workspace and model runner init between GPU and XPU workers (#59200)\n0d5306aac  2026-11-06  [CI] Recompile the KV connector lock against the raised opentelemetry floors (#66175)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n0719975ce  2026-10-06  [CI][Rust Frontend] Pass `--locked` to cargo binstall (#60182)\nb3466364b  2026-10-25  [Bugfix] Release cached cuBLAS workspaces after daemon warmup (#63451)\n764413559  2026-09-28  [Bugfix] Don't sync-police or retry FlashInfer all-reduce worksp\n... (truncated)"
+    }
+   ]
+  }
+ ]
+}

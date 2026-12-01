@@ -1,0 +1,352 @@
+{
+ "task_id": "issue:53413",
+ "backend": "qwen3-4b-lora2",
+ "answer": null,
+ "failed": null,
+ "seconds": 100.69,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c151",
+     "name": "search_commits",
+     "args": {
+      "query": "flashmla sparse_decode_fwd OOM",
+      "after": "2026-07-23"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2081,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5371
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c151",
+     "name": "search_commits",
+     "content": "9cede34a6  2026-10-15  [Bugfix] Create cuBLAS handles before memory profiling to avoid OOM (#61044)\n6748217fb  2026-09-07  [Bugfix] Fix Kimi K3 NVFP4 MoE weight conversion OOM (#55407)\nb5ea0c710  2026-09-23  [Bugfix][ROCm] Fix startup OOM in AITER MLA FP8 prefill workspace sizing (#57923)\nec8b20fbf  2026-10-17  [Bugfix] Fix Gemma 4 encoder CUDA graph capture OOM at startup (#61365)\n6b153463a  2026-09-12  [Build] Define _USE_MATH_DEFINES for FlashMLA targets (#54007)\n2186b89a9  2026-10-09  [Bugfix][Model] Voxtral realtime: fix boot OOM and engine crash at max_model_len (#45022)\ne43db1f5e  2026-10-06  Pad to 64 not 128 Q heads in flashMLA sparse (#60029)\nb579949ed  2026-10-22  [Perf] Enable small-head FlashMLA sparse prefill for DS V4.1 on SM90 (#61615)\n75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c152",
+     "name": "show_commit",
+     "args": {
+      "ref": "53755"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2589,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6056
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c152",
+     "name": "show_commit",
+     "content": "commit 75dea9b4a\nmerged 2026-08-27T13:37:29Z\nauthor Matthew Bonanni\nsubject [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\n\nfiles changed (1):\n  cmake/external_projects/flashmla.cmake"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c153",
+     "name": "show_commit",
+     "args": {
+      "ref": "53755",
+      "diff_path": "cmake/external_projects/flashmla.cmake"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2733,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6850
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c153",
+     "name": "show_commit",
+     "content": "commit 75dea9b4a\nmerged 2026-08-27T13:37:29Z\nauthor Matthew Bonanni\nsubject [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\n\nSigned-off-by: Matthew Bonanni <mbonanni@redhat.com>\nCo-authored-by: OpenAI Codex <codex@openai.com>\n\nfiles changed (1):\n  cmake/external_projects/flashmla.cmake\n\ndiff of cmake/external_projects/flashmla.cmake:\ndiff --git a/cmake/external_projects/flashmla.cmake b/cmake/external_projects/flashmla.cmake\nindex 4d8c2d74c..d5e2625d3 100644\n--- a/cmake/external_projects/flashmla.cmake\n+++ b/cmake/external_projects/flashmla.cmake\n@@ -19,7 +19,7 @@ else()\n   FetchContent_Declare(\n         flashmla\n         GIT_REPOSITORY https://github.com/vllm-project/FlashMLA\n-        GIT_TAG a8f794d1251cbfd88a5011445dd5582289c727e4\n+        GIT_TAG 0397728d511c4e3d94ea3a01d8dda8654525a611\n         GIT_PROGRESS TRUE\n         CONFIGURE_COMMAND \"\"\n         BUILD_COMMAND \"\"\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c154",
+     "name": "search_commits",
+     "args": {
+      "query": "flashmla sparse decode workspace",
+      "after": "2026-08-22"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3133,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7735
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c154",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\n36fa72d2d  2026-09-19  [GLM5.3 Perf] Size the GLM-5 sparse indexer decode workspace, 3072 MiB GPU memory saved (#57701)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\ne43db1f5e  2026-10-06  Pad to 64 not 128 Q heads in flashMLA sparse (#60029)\nbca1bc651  2026-11-02  [Attention][DCP] Support DCP on the FlashMLA sparse bf16 KV path (#61609)\n7dca18e20  2026-11-05  [Perf] Enable native small-head kernels in SM90 sparse FlashMLA (#64510)\n86b1c2ef1  2026-10-13  [Attention][DCP] Support a2a DCP comm backend for FlashMLA sparse (#61285)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c155",
+     "name": "search_commits",
+     "args": {
+      "query": "flashmla sparse decode workspace",
+      "after": "2026-08-22",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3643,
+    "output_tokens": 51,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9153
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c155",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\n36fa72d2d  2026-09-19  [GLM5.3 Perf] Size the GLM-5 sparse indexer decode workspace, 3072 MiB GPU memory saved (#57701)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\ne43db1f5e  2026-10-06  Pad to 64 not 128 Q heads in flashMLA sparse (#60029)\nbca1bc651  2026-11-02  [Attention][DCP] Support DCP on the FlashMLA sparse bf16 KV path (#61609)\n7dca18e20  2026-11-05  [Perf] Enable native small-head kernels in SM90 sparse FlashMLA (#64510)\n86b1c2ef1  2026-10-13  [Attention][DCP] Support a2a DCP comm backend for FlashMLA sparse (#61285)\nb579949ed  2026-10-22  [Perf] Enable small-head FlashMLA sparse prefill for DS V4.1 on SM90 (#61615)\n699e180df  2026-08-31  [Bugfix][SM120] DSv4: pass contiguous C128A decode topk indices on SM120 (#53574)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n62af3df73  2026-09-18  [Bugfix][MLA] Reserve sparse prefill buffers before KV cache sizing (#57575)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c156",
+     "name": "search_commits",
+     "args": {
+      "query": "flashmla sparse decode workspace",
+      "after": "2026-08-22",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3959,
+    "output_tokens": 51,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9936
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c156",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\n36fa72d2d  2026-09-19  [GLM5.3 Perf] Size the GLM-5 sparse indexer decode workspace, 3072 MiB GPU memory saved (#57701)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\ne43db1f5e  2026-10-06  Pad to 64 not 128 Q heads in flashMLA sparse (#60029)\nbca1bc651  2026-11-02  [Attention][DCP] Support DCP on the FlashMLA sparse bf16 KV path (#61609)\n7dca18e20  2026-11-05  [Perf] Enable native small-head kernels in SM90 sparse FlashMLA (#64510)\n86b1c2ef1  2026-10-13  [Attention][DCP] Support a2a DCP comm backend for FlashMLA sparse (#61285)\nb579949ed  2026-10-22  [Perf] Enable small-head FlashMLA sparse prefill for DS V4.1 on SM90 (#61615)\n699e180df  2026-08-31  [Bugfix][SM120] DSv4: pass contiguous C128A decode topk indices on SM120 (#53574)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n62af3df73  2026-09-18  [Bugfix][MLA] Reserve sparse prefill buffers before KV cache sizing (#57575)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c157",
+     "name": "search_commits",
+     "args": {
+      "query": "flashmla sparse decode workspace",
+      "after": "2026-08-22",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3824,
+    "output_tokens": 51,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9619
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c157",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\n36fa72d2d  2026-09-19  [GLM5.3 Perf] Size the GLM-5 sparse indexer decode workspace, 3072 MiB GPU memory saved (#57701)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\ne43db1f5e  2026-10-06  Pad to 64 not 128 Q heads in flashMLA sparse (#60029)\nbca1bc651  2026-11-02  [Attention][DCP] Support DCP on the FlashMLA sparse bf16 KV path (#61609)\n7dca18e20  2026-11-05  [Perf] Enable native small-head kernels in SM90 sparse FlashMLA (#64510)\n86b1c2ef1  2026-10-13  [Attention][DCP] Support a2a DCP comm backend for FlashMLA sparse (#61285)\nb579949ed  2026-10-22  [Perf] Enable small-head FlashMLA sparse prefill for DS V4.1 on SM90 (#61615)\n699e180df  2026-08-31  [Bugfix][SM120] DSv4: pass contiguous C128A decode topk indices on SM120 (#53574)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n62af3df73  2026-09-18  [Bugfix][MLA] Reserve sparse prefill buffers before KV cache sizing (#57575)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c158",
+     "name": "search_commits",
+     "args": {
+      "query": "flashmla sparse decode workspace",
+      "after": "2026-08-22",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3888,
+    "output_tokens": 51,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9785
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c158",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\n36fa72d2d  2026-09-19  [GLM5.3 Perf] Size the GLM-5 sparse indexer decode workspace, 3072 MiB GPU memory saved (#57701)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\ne43db1f5e  2026-10-06  Pad to 64 not 128 Q heads in flashMLA sparse (#60029)\nbca1bc651  2026-11-02  [Attention][DCP] Support DCP on the FlashMLA sparse bf16 KV path (#61609)\n7dca18e20  2026-11-05  [Perf] Enable native small-head kernels in SM90 sparse FlashMLA (#64510)\n86b1c2ef1  2026-10-13  [Attention][DCP] Support a2a DCP comm backend for FlashMLA sparse (#61285)\nb579949ed  2026-10-22  [Perf] Enable small-head FlashMLA sparse prefill for DS V4.1 on SM90 (#61615)\n699e180df  2026-08-31  [Bugfix][SM120] DSv4: pass contiguous C128A decode topk indices on SM120 (#53574)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n62af3df73  2026-09-18  [Bugfix][MLA] Reserve sparse prefill buffers before KV cache sizing (#57575)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c159",
+     "name": "search_commits",
+     "args": {
+      "query": "flashmla sparse decode workspace",
+      "after": "2026-08-22",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3952,
+    "output_tokens": 51,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9946
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c159",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\n36fa72d2d  2026-09-19  [GLM5.3 Perf] Size the GLM-5 sparse indexer decode workspace, 3072 MiB GPU memory saved (#57701)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\ne43db1f5e  2026-10-06  Pad to 64 not 128 Q heads in flashMLA sparse (#60029)\nbca1bc651  2026-11-02  [Attention][DCP] Support DCP on the FlashMLA sparse bf16 KV path (#61609)\n7dca18e20  2026-11-05  [Perf] Enable native small-head kernels in SM90 sparse FlashMLA (#64510)\n86b1c2ef1  2026-10-13  [Attention][DCP] Support a2a DCP comm backend for FlashMLA sparse (#61285)\nb579949ed  2026-10-22  [Perf] Enable small-head FlashMLA sparse prefill for DS V4.1 on SM90 (#61615)\n699e180df  2026-08-31  [Bugfix][SM120] DSv4: pass contiguous C128A decode topk indices on SM120 (#53574)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n62af3df73  2026-09-18  [Bugfix][MLA] Reserve sparse prefill buffers before KV cache sizing (#57575)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c160",
+     "name": "search_commits",
+     "args": {
+      "query": "flashmla sparse decode workspace",
+      "after": "2026-08-22",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3315,
+    "output_tokens": 51,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8396
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c160",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\n36fa72d2d  2026-09-19  [GLM5.3 Perf] Size the GLM-5 sparse indexer decode workspace, 3072 MiB GPU memory saved (#57701)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\ne43db1f5e  2026-10-06  Pad to 64 not 128 Q heads in flashMLA sparse (#60029)\nbca1bc651  2026-11-02  [Attention][DCP] Support DCP on the FlashMLA sparse bf16 KV path (#61609)\n7dca18e20  2026-11-05  [Perf] Enable native small-head kernels in SM90 sparse FlashMLA (#64510)\n86b1c2ef1  2026-10-13  [Attention][DCP] Support a2a DCP comm backend for FlashMLA sparse (#61285)\nb579949ed  2026-10-22  [Perf] Enable small-head FlashMLA sparse prefill for DS V4.1 on SM90 (#61615)\n699e180df  2026-08-31  [Bugfix][SM120] DSv4: pass contiguous C128A decode topk indices on SM120 (#53574)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n62af3df73  2026-09-18  [Bugfix][MLA] Reserve sparse prefill buffers before KV cache sizing (#57575)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c161",
+     "name": "search_commits",
+     "args": {
+      "query": "flashmla sparse decode workspace",
+      "after": "2026-08-22",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3379,
+    "output_tokens": 51,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8525
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c161",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\n36fa72d2d  2026-09-19  [GLM5.3 Perf] Size the GLM-5 sparse indexer decode workspace, 3072 MiB GPU memory saved (#57701)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\ne43db1f5e  2026-10-06  Pad to 64 not 128 Q heads in flashMLA sparse (#60029)\nbca1bc651  2026-11-02  [Attention][DCP] Support DCP on the FlashMLA sparse bf16 KV path (#61609)\n7dca18e20  2026-11-05  [Perf] Enable native small-head kernels in SM90 sparse FlashMLA (#64510)\n86b1c2ef1  2026-10-13  [Attention][DCP] Support a2a DCP comm backend for FlashMLA sparse (#61285)\nb579949ed  2026-10-22  [Perf] Enable small-head FlashMLA sparse prefill for DS V4.1 on SM90 (#61615)\n699e180df  2026-08-31  [Bugfix][SM120] DSv4: pass contiguous C128A decode topk indices on SM120 (#53574)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n62af3df73  2026-09-18  [Bugfix][MLA] Reserve sparse prefill buffers before KV cache sizing (#57575)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c162",
+     "name": "search_commits",
+     "args": {
+      "query": "flashmla sparse decode workspace",
+      "after": "2026-08-22",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3464,
+    "output_tokens": 51,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8757
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c162",
+     "name": "search_commits",
+     "content": "75dea9b4a  2026-08-27  [Bugfix] Update FlashMLA for sparse decode workspace fix (#53755)\n9612f7707  2026-09-17  [Bugfix] Release stale FlashMLA workspace views after growth (#56902)\nd6aca837c  2026-10-12  [Attention] Make the sparse MLA prefill workspace size configurable (#61023)\n36fa72d2d  2026-09-19  [GLM5.3 Perf] Size the GLM-5 sparse indexer decode workspace, 3072 MiB GPU memory saved (#57701)\nd76fe936a  2026-11-08  [Bugfix][ROCm] Reserve kpool decode indexer logits in workspace during profiling (#65092)\n6a6f80479  2026-11-05  [Bugfix][MiniMax-M3.1] Reserve MSA Q8KV4 prefill workspace (#64856)\ne43db1f5e  2026-10-06  Pad to 64 not 128 Q heads in flashMLA sparse (#60029)\nbca1bc651  2026-11-02  [Attention][DCP] Support DCP on the FlashMLA sparse bf16 KV path (#61609)\n7dca18e20  2026-11-05  [Perf] Enable native small-head kernels in SM90 sparse FlashMLA (#64510)\n86b1c2ef1  2026-10-13  [Attention][DCP] Support a2a DCP comm backend for FlashMLA sparse (#61285)\nb579949ed  2026-10-22  [Perf] Enable small-head FlashMLA sparse prefill for DS V4.1 on SM90 (#61615)\n699e180df  2026-08-31  [Bugfix][SM120] DSv4: pass contiguous C128A decode topk indices on SM120 (#53574)\n9bd5c2a05  2026-10-23  [Bugfix][DSv4.1] Seed the -1 sentinel in the prefill sparse index workspace (#60613)\n7fbd44cbe  2026-09-05  [Bugfix][DSv4] Seed the -1 sentinel in the prefill sparse index workspace (#55299)\n62af3df73  2026-09-18  [Bugfix][MLA] Reserve sparse prefill buffers before KV cache sizing (#57575)"
+    }
+   ]
+  }
+ ]
+}

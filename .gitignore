@@ -6,3 +6,4 @@ __pycache__/
 .ruff_cache/
 data/adapters/*/0*_adapters.safetensors
 build/
+data/adapters/qwen3-4b-lora2/*.safetensors

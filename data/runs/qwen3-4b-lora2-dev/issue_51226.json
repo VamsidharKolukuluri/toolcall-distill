@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:51226",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 51866,
+  "confidence": "high",
+  "reason": "The commit subject matches the report exactly: \"Fix seed loss when batch contains unseeded requests\"."
+ },
+ "failed": null,
+ "seconds": 14.25,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c15",
+     "name": "search_commits",
+     "args": {
+      "query": "seed sampling params batch",
+      "after": "2026-07-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2511,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6362
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c15",
+     "name": "search_commits",
+     "content": "2f41c894e  2026-08-20  Fix seed loss when batch contains unseeded requests (#51866)\ned051fab5  2026-07-07  [Bugfix] Reject sampling params unsupported by diffusion models (#45418)\n8040ef242  2026-07-27  [Frontend] expose stream_interval as req sampling param (#49754)\n5db652225  2026-09-08  [Bugfix] Validate extension integers before engine serialization (#55606)\na556f3fcc  2026-08-21  Forward Anthropic vllm_xargs to sampling params (#53308)\ne4340e41c  2026-09-22  [Feat][XPU] VLLM_BATCH_INVARIANT support for Dense/MoE models (#55881)\n7050ef881  2026-10-24  [Sampling] Add adaptive verification support to batch-sharded sampling (#58466)\n4d07e9065  2026-09-28  [Bugfix][Frontend] Sample batched chat completions from the adjusted requests (#58929)\n7c3545509  2026-11-09  [Transformers backend] Support batch-sharded sampling (#66545)\n7039c7f17  2026-10-12  [Bugfix][Rust Frontend] Omit unset sampling params in render output (#61220)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c16",
+     "name": "submit",
+     "args": {
+      "pr_number": 51866,
+      "confidence": "high",
+      "reason": "The commit subject matches the report exactly: \"Fix seed loss when batch contains unseeded requests\"."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2972,
+    "output_tokens": 59,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7877
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c16",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

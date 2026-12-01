@@ -1,0 +1,353 @@
+{
+ "task_id": "issue:54101",
+ "backend": "qwen3-4b-lora2",
+ "answer": null,
+ "failed": null,
+ "seconds": 101.68,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c194",
+     "name": "search_commits",
+     "args": {
+      "query": "bench serve latency max-concurrency semaphore",
+      "after": "2026-07-28"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1941,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5056
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c194",
+     "name": "search_commits",
+     "content": "a1e212757  2026-10-29  [Bugfix][Rust Frontend] Rust vllm-bench accepts --max-concurrency 0 and hangs forever (Python rejects it since #54887) (#64390)\n3284af6bf  2026-09-04  [Bugfix] Reject 0 or non-positive max concurrency (#54887)\nc54dca96b  2026-10-15  [Bugfix][Benchmark] Fix probe latency and duration in bench serve (#60511)\nf83ea61cf  2026-09-25  [Benchmark] Record model_id in bench latency/throughput --output-json (#58112)\n31ec1c3aa  2026-10-01  [Bugfix][Rust Frontend] Stop vllm-bench chat latency at the last token (#59251)\n372477d2d  2026-09-12  [Bugfix][Examples] Launch prefill and decode concurrently in NixlPushConnector demo (#55088)\n63e78ce36  2026-08-01  [Benchmark] Add probe requests to vllm bench serve (#49611)\n2e3154aa1  2026-10-05  [HiSparse] Log steady-state max concurrency and expose host-tier utilization gauges (#58949)\n713ec0765  2026-09-30  [Frontend][RL] Track HTTP weight operation outcomes and concurrency (#55781)\ne07532b03  2026-08-06  [MISC][Bench] refactor throughput and reuse serve's get samples (#50981)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c195",
+     "name": "show_commit",
+     "args": {
+      "ref": "54887"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2449,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5764
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c195",
+     "name": "show_commit",
+     "content": "commit 3284af6bf\nmerged 2026-09-04T15:59:29-04:00\nauthor Taneem Ibrahim\nsubject [Bugfix] Reject 0 or non-positive max concurrency (#54887)\n\nSigned-off-by: Taneem Ibrahim <taneem.ibrahim@gmail.com>\n\nfiles changed (1):\n  vllm/benchmarks/serve.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c196",
+     "name": "show_commit",
+     "args": {
+      "ref": "54887",
+      "diff_path": "vllm/benchmarks/serve.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2583,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6426
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c196",
+     "name": "show_commit",
+     "content": "commit 3284af6bf\nmerged 2026-09-04T15:59:29-04:00\nauthor Taneem Ibrahim\nsubject [Bugfix] Reject 0 or non-positive max concurrency (#54887)\n\nSigned-off-by: Taneem Ibrahim <taneem.ibrahim@gmail.com>\n\nfiles changed (1):\n  vllm/benchmarks/serve.py\n\ndiff of vllm/benchmarks/serve.py:\ndiff --git a/vllm/benchmarks/serve.py b/vllm/benchmarks/serve.py\nindex 70d13770d..aef7c7e7b 100644\n--- a/vllm/benchmarks/serve.py\n+++ b/vllm/benchmarks/serve.py\n@@ -2014,6 +2014,9 @@ def main(args: argparse.Namespace) -> dict[str, Any]:\n \n async def main_async(args: argparse.Namespace) -> dict[str, Any]:\n     print(args)\n+    if args.max_concurrency is not None and args.max_concurrency <= 0:\n+        raise ValueError(\"--max-concurrency must be greater than 0\")\n+\n     random.seed(args.seed)\n     np.random.seed(args.seed)\n \n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c197",
+     "name": "search_commits",
+     "args": {
+      "query": "bench serve latency client queue",
+      "after": "2026-08-27"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2918,
+    "output_tokens": 43,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7256
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c197",
+     "name": "search_commits",
+     "content": "9e905f745  2026-09-01  [Bugfix] Account for client queue time in serve benchmarks (#54136)\nc54dca96b  2026-10-15  [Bugfix][Benchmark] Fix probe latency and duration in bench serve (#60511)\nae43d045c  2026-10-22  [Bench] Save server queue time and TTFT in detailed results (#55809)\nf83ea61cf  2026-09-25  [Benchmark] Record model_id in bench latency/throughput --output-json (#58112)\n31ec1c3aa  2026-10-01  [Bugfix][Rust Frontend] Stop vllm-bench chat latency at the last token (#59251)\n3e182185a  2026-10-06  [Deprecation] Deprecate sonet dataset as scheduled (#60129)\nc20fc8a85  2026-10-30  [Rust Frontend] Let the handshake owner serve a range of DP ranks (#64450)\naf7f9488c  2026-09-28  [Benchmark] Add Responses API backend to vllm bench serve (#54628)\ndafbef15a  2026-08-31  [Core] Add `max_num_queued_reqs` and `max_num_queued_tokens` for queue size management (#49445)\nb205750fe  2026-09-02  [Bugfix][ROCm][Build] fix profiler hang due to queue interposition bug (#54171)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c198",
+     "name": "show_commit",
+     "args": {
+      "ref": "54136"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3407,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7993
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c198",
+     "name": "show_commit",
+     "content": "commit 9e905f745\nmerged 2026-09-01T03:40:51-07:00\nauthor maithilijoshi20\nsubject [Bugfix] Account for client queue time in serve benchmarks (#54136)\n\nSigned-off-by: maithilijoshi20 <maithilijoshi2003@gmail.com>\nSigned-off-by: maithilijoshi20 <97733343+maithilijoshi20@users.noreply.github.com>\nSigned-off-by: maithilijoshi20 <maithilij2003@gmail.com>\nCo-authored-by: maithilijoshi20 <maithilijoshi2003@gmail.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (3):\n  docs/benchmarking/cli.md\n  vllm/benchmarks/lib/endpoint_request_func.py\n  vllm/benchmarks/serve.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c199",
+     "name": "show_commit",
+     "args": {
+      "ref": "54136",
+      "diff_path": "vllm/benchmarks/serve.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3690,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9080
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c199",
+     "name": "show_commit",
+     "content": "commit 9e905f745\nmerged 2026-09-01T03:40:51-07:00\nauthor maithilijoshi20\nsubject [Bugfix] Account for client queue time in serve benchmarks (#54136)\n\nSigned-off-by: maithilijoshi20 <maithilijoshi2003@gmail.com>\nSigned-off-by: maithilijoshi20 <97733343+maithilijoshi20@users.noreply.github.com>\nSigned-off-by: maithilijoshi20 <maithilij2003@gmail.com>\nCo-authored-by: maithilijoshi20 <maithilijoshi2003@gmail.com>\nCo-authored-by: mergify[bot] <37929162+mergify[bot]@users.noreply.github.com>\n\nfiles changed (3):\n  docs/benchmarking/cli.md\n  vllm/benchmarks/lib/endpoint_request_func.py\n  vllm/benchmarks/serve.py\n\ndiff of vllm/benchmarks/serve.py:\ndiff --git a/vllm/benchmarks/serve.py b/vllm/benchmarks/serve.py\nindex 960668b93..70d13770d 100644\n--- a/vllm/benchmarks/serve.py\n+++ b/vllm/benchmarks/serve.py\n@@ -23,6 +23,7 @@ import asyncio\n import contextlib\n import importlib.util\n import json\n+import math\n import os\n import random\n import shutil\n@@ -972,11 +973,17 @@ async def benchmark(\n         else contextlib.nullcontext()\n     )\n \n-    async def limited_request_func(request_func_input, session, pbar):\n+    async def limited_request_func(\n+        request_func_input, session, pbar, request_arrival_time\n+    ):\n         async with semaphore:\n-            return await request_func(\n+            output = await request_func(\n                 request_func_input=request_func_input, session=session, pbar=pbar\n             )\n+        # Preserve start_time as the time the request was sent. It is used by\n+        # throughput calculations; record client-side semaphore delay separately.\n+        output.client_queue_time = output.start_time - request_arrival_time\n+        return output\n \n     probe_outputs: list[RequestFuncOutput] = []\n     probe_stop = asyncio.Event()\n@@ -1064,10 +1071,11 @@ async def benchmark(\n             request_id=request_id,\n             chat_messages=request.chat_messages,\n         )\n+        request_arrival_time = time.perf_counter()\n         tasks.append(\n  \n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c200",
+     "name": "search_commits",
+     "args": {
+      "query": "bench serve latency client queue",
+      "after": "2026-08-27",
+      "path": "vllm/benchmarks/serve.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3909,
+    "output_tokens": 57,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 10006
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c200",
+     "name": "search_commits",
+     "content": "9e905f745  2026-09-01  [Bugfix] Account for client queue time in serve benchmarks (#54136)\nc54dca96b  2026-10-15  [Bugfix][Benchmark] Fix probe latency and duration in bench serve (#60511)\nae43d045c  2026-10-22  [Bench] Save server queue time and TTFT in detailed results (#55809)\n3e182185a  2026-10-06  [Deprecation] Deprecate sonet dataset as scheduled (#60129)\naf7f9488c  2026-09-28  [Benchmark] Add Responses API backend to vllm bench serve (#54628)\n6fddc9b21  2026-10-06  [Profiler] Add per-session profiling controls to Python and Rust frontends (#57875)\nd636456b1  2026-09-24  [Frontend] Remove the slow tokenizer mode (#58545)\n2ddde19e8  2026-10-08  [Frontend] Support min_p in the Responses API (#48084)\n8e08cef46  2026-09-14  [Bugfix] Redact credentials from benchmark logs (#56662)\n3284af6bf  2026-09-04  [Bugfix] Reject 0 or non-positive max concurrency (#54887)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c201",
+     "name": "search_commits",
+     "args": {
+      "query": "bench serve latency client queue",
+      "after": "2026-08-27",
+      "path": "vllm/benchmarks/serve.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3570,
+    "output_tokens": 57,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9162
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c201",
+     "name": "search_commits",
+     "content": "9e905f745  2026-09-01  [Bugfix] Account for client queue time in serve benchmarks (#54136)\nc54dca96b  2026-10-15  [Bugfix][Benchmark] Fix probe latency and duration in bench serve (#60511)\nae43d045c  2026-10-22  [Bench] Save server queue time and TTFT in detailed results (#55809)\n3e182185a  2026-10-06  [Deprecation] Deprecate sonet dataset as scheduled (#60129)\naf7f9488c  2026-09-28  [Benchmark] Add Responses API backend to vllm bench serve (#54628)\n6fddc9b21  2026-10-06  [Profiler] Add per-session profiling controls to Python and Rust frontends (#57875)\nd636456b1  2026-09-24  [Frontend] Remove the slow tokenizer mode (#58545)\n2ddde19e8  2026-10-08  [Frontend] Support min_p in the Responses API (#48084)\n8e08cef46  2026-09-14  [Bugfix] Redact credentials from benchmark logs (#56662)\n3284af6bf  2026-09-04  [Bugfix] Reject 0 or non-positive max concurrency (#54887)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c202",
+     "name": "search_commits",
+     "args": {
+      "query": "bench serve latency client queue",
+      "after": "2026-08-27",
+      "path": "vllm/benchmarks/serve.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3795,
+    "output_tokens": 64,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9898
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c202",
+     "name": "search_commits",
+     "content": "9e905f745  2026-09-01  [Bugfix] Account for client queue time in serve benchmarks (#54136)\nc54dca96b  2026-10-15  [Bugfix][Benchmark] Fix probe latency and duration in bench serve (#60511)\nae43d045c  2026-10-22  [Bench] Save server queue time and TTFT in detailed results (#55809)\n3e182185a  2026-10-06  [Deprecation] Deprecate sonet dataset as scheduled (#60129)\naf7f9488c  2026-09-28  [Benchmark] Add Responses API backend to vllm bench serve (#54628)\n6fddc9b21  2026-10-06  [Profiler] Add per-session profiling controls to Python and Rust frontends (#57875)\nd636456b1  2026-09-24  [Frontend] Remove the slow tokenizer mode (#58545)\n2ddde19e8  2026-10-08  [Frontend] Support min_p in the Responses API (#48084)\n8e08cef46  2026-09-14  [Bugfix] Redact credentials from benchmark logs (#56662)\n3284af6bf  2026-09-04  [Bugfix] Reject 0 or non-positive max concurrency (#54887)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\nbafb26366  2026-10-17  [Bugfix][Benchmarks] Name the real cause when the /tokenize alignment probe fails (#59888)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n21d975845  2026-10-08  Remove Python 3.10 support now that it is EOL (#60402)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c203",
+     "name": "search_commits",
+     "args": {
+      "query": "bench serve latency client queue",
+      "after": "2026-08-27",
+      "path": "vllm/benchmarks/serve.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3858,
+    "output_tokens": 64,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10026
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c203",
+     "name": "search_commits",
+     "content": "9e905f745  2026-09-01  [Bugfix] Account for client queue time in serve benchmarks (#54136)\nc54dca96b  2026-10-15  [Bugfix][Benchmark] Fix probe latency and duration in bench serve (#60511)\nae43d045c  2026-10-22  [Bench] Save server queue time and TTFT in detailed results (#55809)\n3e182185a  2026-10-06  [Deprecation] Deprecate sonet dataset as scheduled (#60129)\naf7f9488c  2026-09-28  [Benchmark] Add Responses API backend to vllm bench serve (#54628)\n6fddc9b21  2026-10-06  [Profiler] Add per-session profiling controls to Python and Rust frontends (#57875)\nd636456b1  2026-09-24  [Frontend] Remove the slow tokenizer mode (#58545)\n2ddde19e8  2026-10-08  [Frontend] Support min_p in the Responses API (#48084)\n8e08cef46  2026-09-14  [Bugfix] Redact credentials from benchmark logs (#56662)\n3284af6bf  2026-09-04  [Bugfix] Reject 0 or non-positive max concurrency (#54887)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\nbafb26366  2026-10-17  [Bugfix][Benchmarks] Name the real cause when the /tokenize alignment probe fails (#59888)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n21d975845  2026-10-08  Remove Python 3.10 support now that it is EOL (#60402)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c204",
+     "name": "search_commits",
+     "args": {
+      "query": "bench serve latency client queue",
+      "after": "2026-08-27",
+      "path": "vllm/benchmarks/serve.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3739,
+    "output_tokens": 64,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9723
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c204",
+     "name": "search_commits",
+     "content": "9e905f745  2026-09-01  [Bugfix] Account for client queue time in serve benchmarks (#54136)\nc54dca96b  2026-10-15  [Bugfix][Benchmark] Fix probe latency and duration in bench serve (#60511)\nae43d045c  2026-10-22  [Bench] Save server queue time and TTFT in detailed results (#55809)\n3e182185a  2026-10-06  [Deprecation] Deprecate sonet dataset as scheduled (#60129)\naf7f9488c  2026-09-28  [Benchmark] Add Responses API backend to vllm bench serve (#54628)\n6fddc9b21  2026-10-06  [Profiler] Add per-session profiling controls to Python and Rust frontends (#57875)\nd636456b1  2026-09-24  [Frontend] Remove the slow tokenizer mode (#58545)\n2ddde19e8  2026-10-08  [Frontend] Support min_p in the Responses API (#48084)\n8e08cef46  2026-09-14  [Bugfix] Redact credentials from benchmark logs (#56662)\n3284af6bf  2026-09-04  [Bugfix] Reject 0 or non-positive max concurrency (#54887)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\nbafb26366  2026-10-17  [Bugfix][Benchmarks] Name the real cause when the /tokenize alignment probe fails (#59888)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n21d975845  2026-10-08  Remove Python 3.10 support now that it is EOL (#60402)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c205",
+     "name": "search_commits",
+     "args": {
+      "query": "bench serve latency client queue",
+      "after": "2026-08-27",
+      "path": "vllm/benchmarks/serve.py",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3837,
+    "output_tokens": 64,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9991
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c205",
+     "name": "search_commits",
+     "content": "9e905f745  2026-09-01  [Bugfix] Account for client queue time in serve benchmarks (#54136)\nc54dca96b  2026-10-15  [Bugfix][Benchmark] Fix probe latency and duration in bench serve (#60511)\nae43d045c  2026-10-22  [Bench] Save server queue time and TTFT in detailed results (#55809)\n3e182185a  2026-10-06  [Deprecation] Deprecate sonet dataset as scheduled (#60129)\naf7f9488c  2026-09-28  [Benchmark] Add Responses API backend to vllm bench serve (#54628)\n6fddc9b21  2026-10-06  [Profiler] Add per-session profiling controls to Python and Rust frontends (#57875)\nd636456b1  2026-09-24  [Frontend] Remove the slow tokenizer mode (#58545)\n2ddde19e8  2026-10-08  [Frontend] Support min_p in the Responses API (#48084)\n8e08cef46  2026-09-14  [Bugfix] Redact credentials from benchmark logs (#56662)\n3284af6bf  2026-09-04  [Bugfix] Reject 0 or non-positive max concurrency (#54887)\n690364833  2026-11-07  [Misc] Bump ruff to v0.17.2 and enable UP032, UP042, B007, F403 and F405 (#64528)\nbafb26366  2026-10-17  [Bugfix][Benchmarks] Name the real cause when the /tokenize alignment probe fails (#59888)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n21d975845  2026-10-08  Remove Python 3.10 support now that it is EOL (#60402)"
+    }
+   ]
+  }
+ ]
+}

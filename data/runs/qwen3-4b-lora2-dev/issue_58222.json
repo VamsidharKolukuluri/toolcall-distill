@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:58222",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 58292,
+  "confidence": "high",
+  "reason": "The commit changes the NIXL worker's reaper to _reap_expired_send_leases, which is the fix the report proposes."
+ },
+ "failed": null,
+ "seconds": 28.18,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c344",
+     "name": "search_commits",
+     "args": {
+      "query": "nixl lease reaper _reqs_to_send",
+      "after": "2026-08-24"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2034,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5355
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c344",
+     "name": "search_commits",
+     "content": "c89b5b417  2026-09-25  [Bugfix][KV Connector] Reap expired NIXL leases behind a heartbeated head (#58292)\naa738c38c  2026-10-29  [KV Connector][Mooncake] Renew prefill KV leases from the decoder (#64193)\nf1fd044b7  2026-11-02  [Mooncake] Support selective leases for prefix lookups (#63420)\ncbe1f9740  2026-10-06  [NIXL] Bump NIXL version to 1.5.0 (#56907)\n7cf31d2f1  2026-11-06  [Misc] Add NIXL team to nixl label (#65977)\na31054f5e  2026-10-13  [NIXL] Bump CUDA 12 NIXL to 1.5.0 (#60428)\n7a1ebe4ef  2026-10-26  [NIXL] Bump NIXL version to 1.5.1 (#63817)\n06f36c122  2026-10-31  [NIXL] Bump NIXL version to 1.5.2 (#64579)\nfff03267d  2026-09-26  [Bugfix][NIXL] Release a dead peer's NIXL state without waiting for TTL (#50047)\n0855defde  2026-10-27  Revert \"[NIXL] Bump NIXL version to 1.5.1\" (#63817) (#64085)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c345",
+     "name": "show_commit",
+     "args": {
+      "ref": "58292"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2554,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5996
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c345",
+     "name": "show_commit",
+     "content": "commit c89b5b417\nmerged 2026-09-25T17:23:44Z\nauthor GokayAI\nsubject [Bugfix][KV Connector] Reap expired NIXL leases behind a heartbeated head (#58292)\n\nSigned-off-by: GokayAI <60583610+gokay-ai@users.noreply.github.com>\nCo-authored-by: GokayAI <gokay-ai@users.noreply.github.com>\n\nfiles changed (2):\n  tests/v1/kv_connector/unit/test_nixl_heartbeat.py\n  vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c346",
+     "name": "show_commit",
+     "args": {
+      "ref": "58292",
+      "diff_path": "vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2748,
+    "output_tokens": 52,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7035
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c346",
+     "name": "show_commit",
+     "content": "commit c89b5b417\nmerged 2026-09-25T17:23:44Z\nauthor GokayAI\nsubject [Bugfix][KV Connector] Reap expired NIXL leases behind a heartbeated head (#58292)\n\nSigned-off-by: GokayAI <60583610+gokay-ai@users.noreply.github.com>\nCo-authored-by: GokayAI <gokay-ai@users.noreply.github.com>\n\nfiles changed (2):\n  tests/v1/kv_connector/unit/test_nixl_heartbeat.py\n  vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py\n\ndiff of vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py:\ndiff --git a/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py b/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py\nindex b0257de2e..b630dedfc 100644\n--- a/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py\n+++ b/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py\n@@ -2951,24 +2951,7 @@ class NixlBaseConnectorWorker:\n         self._sync_device_after_direct_recv(direct_device_recving)\n \n         # Handle timeout to avoid stranding blocks on remote.\n-        now = time.perf_counter()\n-        while self._reqs_to_send:\n-            req_id, expires = next(iter(self._reqs_to_send.items()))\n-            # Sorted dict, oldest requests are put first so we can exit early.\n-            if now < expires:\n-                break\n-            count = self.consumer_notification_counts_by_req.pop(req_id, 0)\n-            self.expected_consumer_notifications_by_req.pop(req_id, None)\n-            self.xfer_stats.record_kv_expired_req()\n-            logger.warning(\n-                \"Releasing expired KV blocks for request %s which were \"\n-                \"retrieved by %d remote worker(s) before lease expired.\",\n-                req_id,\n-                count,\n-            )\n-            self._reqs_to_process.remove(req_id)\n-            del self._reqs_to_send[req_id]\n-            done_sending.add(req_id)\n+        self._reap_expired_send_leases(done_sending)\n \n         return KVConnectorTransferResults(\n             finished_sending=done_sending,\n@\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c347",
+     "name": "submit",
+     "args": {
+      "pr_number": 58292,
+      "confidence": "high",
+      "reason": "The commit changes the NIXL worker's reaper to _reap_expired_send_leases, which is the fix the report proposes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3379,
+    "output_tokens": 66,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8934
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c347",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

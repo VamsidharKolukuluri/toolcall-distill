@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:54189",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 54427,
+  "confidence": "high",
+  "reason": "The commit adds a W4A16 path for weight-only NVFP4 checkpoints, which is the fix the report proposes."
+ },
+ "failed": null,
+ "seconds": 26.81,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c206",
+     "name": "search_commits",
+     "args": {
+      "query": "NVFP4 activation scale weight-only",
+      "after": "2026-07-29"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1972,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5124
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c206",
+     "name": "search_commits",
+     "content": "9d0fe9bac  2026-08-30  [Bugfix][Quantization][MoE] Route weight only NVFP4 checkpoints through W4A16 (#54427)\nb7e0cdac5  2026-09-13  [Bugfix] Detect unloaded NVFP4 weight scales with a NaN sentinel (#52501)\n13cf9e05c  2026-09-08  [Perf][Quant][NVFP4] Prefer W4A4 linear kernels over weight-only ones on SM120/121 (#55170)\nb42f25b00  2026-10-29  [Bugfix][NVFP4] Fix NaN logits and garbage output from uninitialized fused act+quant scales (#63382)\n19c0bed58  2026-10-09  [Fusion] Support 3D activation quantization fusion and enable it for Pixtral (#59612)\n6a5e8f597  2026-08-26  [DeepEPv2] Support MXFp8 Activation Scale Dispatch (#51398)\n56e3b081a  2026-10-12  [Bugfix][weight loader] Stop warning when a parameter only widens the weight (#60020)\n8170c23c4  2026-08-06  [Quantization] Share online weight scales across TP (#49764)\nf0c44cc7d  2026-10-02  [Bugfix] Fix stalled local-only Elastic EP scale-up (#57820)\n8da75d619  2026-09-18  C3x SM100 FP8 blockwise - Pad activation scales to multiple of 4 (#57377)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c207",
+     "name": "show_commit",
+     "args": {
+      "ref": "54427"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2487,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5829
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c207",
+     "name": "show_commit",
+     "content": "commit 9d0fe9bac\nmerged 2026-08-30T13:02:15-04:00\nauthor Aditya Jha\nsubject [Bugfix][Quantization][MoE] Route weight only NVFP4 checkpoints through W4A16 (#54427)\n\nSigned-off-by: Aditya Jha <4adityajha@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\n\nfiles changed (1):\n  vllm/model_executor/layers/quantization/modelopt.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c208",
+     "name": "show_commit",
+     "args": {
+      "ref": "54427",
+      "diff_path": "vllm/model_executor/layers/quantization/modelopt.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2649,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6678
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c208",
+     "name": "show_commit",
+     "content": "commit 9d0fe9bac\nmerged 2026-08-30T13:02:15-04:00\nauthor Aditya Jha\nsubject [Bugfix][Quantization][MoE] Route weight only NVFP4 checkpoints through W4A16 (#54427)\n\nSigned-off-by: Aditya Jha <4adityajha@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\n\nfiles changed (1):\n  vllm/model_executor/layers/quantization/modelopt.py\n\ndiff of vllm/model_executor/layers/quantization/modelopt.py:\ndiff --git a/vllm/model_executor/layers/quantization/modelopt.py b/vllm/model_executor/layers/quantization/modelopt.py\nindex 241a7c8ad..575c122d6 100644\n--- a/vllm/model_executor/layers/quantization/modelopt.py\n+++ b/vllm/model_executor/layers/quantization/modelopt.py\n@@ -1081,6 +1081,22 @@ class ModelOptNvFp4Config(ModelOptQuantConfigBase):\n     ) -> \"ModelOptNvFp4Config\":\n         is_checkpoint_nvfp4_serialized = \"NVFP4\" in quant_method\n \n+        # A checkpoint can declare quant_algo \"NVFP4\" yet quantize weights\n+        # only (input_activations is null in every config group). The W4A4\n+        # MoE path then folds an uninitialized input_scale that was never\n+        # loaded and can zero every expert, so route it through W4A16.\n+        if quant_method == \"NVFP4\":\n+            config_groups = original_config.get(\"config_groups\")\n+            if (\n+                isinstance(config_groups, dict)\n+                and config_groups\n+                and all(\n+                    isinstance(group, dict) and group.get(\"input_activations\") is None\n+                    for group in config_groups.values()\n+                )\n+            ):\n+                quant_method = \"W4A16_NVFP4\"\n+\n         if group_size is None:\n             group_size = 16  # Default value\n \n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c209",
+     "name": "submit",
+     "args": {
+      "pr_number": 54427,
+      "confidence": "high",
+      "reason": "The commit adds a W4A16 path for weight-only NVFP4 checkpoints, which is the fix the report proposes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3192,
+    "output_tokens": 64,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8404
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c209",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

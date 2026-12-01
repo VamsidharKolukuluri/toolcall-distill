@@ -1,0 +1,352 @@
+{
+ "task_id": "issue:57723",
+ "backend": "qwen3-4b-lora2",
+ "answer": null,
+ "failed": null,
+ "seconds": 100.88,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c300",
+     "name": "search_commits",
+     "args": {
+      "query": "outlines accept_tokens finished guide",
+      "after": "2026-08-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2058,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5291
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c300",
+     "name": "search_commits",
+     "content": "a811738a6  2026-09-24  [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n36f94d5fe  2026-09-24  [Bugfix][Outlines] Fix EOS termination and unconstrained masks after rejected drafts (#58612)\ne0cb3efce  2026-10-09  [Bugfix][Structured Output] Decode choice specs as JSON in outlines and LMFE (#60748)\n3e6704497  2026-09-21  [Doc] Refresh Kthena integration guide (#57314)\n28d76f3ba  2026-10-09  [Bugfix][Structured Output] Reject unsupported regex inside groups (#60359)\n2d8efee9a  2026-10-17  [Docs] Add train-inference consistency agent skill (#61551)\n237d99b4a  2026-10-17  Revert \"[Docs] Add train-inference consistency agent skill\" (#61551) (#62186)\n5c642796e  2026-09-10  [Docs] Add Nebius Serverless AI deployment guide (#56414)\n00e5cda92  2026-09-11  [Agents] Link Triton skill to JIT kernel warmup guide (#56499)\n165152f66  2026-10-20  [Doc] Fix Kimi-K3 GB300 disaggregated selector and guide gaps (#62710)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c301",
+     "name": "show_commit",
+     "args": {
+      "ref": "57743"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2538,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5991
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c301",
+     "name": "show_commit",
+     "content": "commit a811738a6\nmerged 2026-09-24T17:17:10-07:00\nauthor SIDDARTHA REDDY\nsubject [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n\nSigned-off-by: SIDDARTHA REDDY <75976672+SIDDARTHAREDDY8@users.noreply.github.com>\n\nfiles changed (1):\n  vllm/v1/structured_output/backend_outlines.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c302",
+     "name": "show_commit",
+     "args": {
+      "ref": "57743",
+      "diff_path": "vllm/v1/structured_output/backend_outlines.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2700,
+    "output_tokens": 45,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6792
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c302",
+     "name": "show_commit",
+     "content": "commit a811738a6\nmerged 2026-09-24T17:17:10-07:00\nauthor SIDDARTHA REDDY\nsubject [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n\nSigned-off-by: SIDDARTHA REDDY <75976672+SIDDARTHAREDDY8@users.noreply.github.com>\n\nfiles changed (1):\n  vllm/v1/structured_output/backend_outlines.py\n\ndiff of vllm/v1/structured_output/backend_outlines.py:\ndiff --git a/vllm/v1/structured_output/backend_outlines.py b/vllm/v1/structured_output/backend_outlines.py\nindex cc89ef3e8..dab4f2aa0 100644\n--- a/vllm/v1/structured_output/backend_outlines.py\n+++ b/vllm/v1/structured_output/backend_outlines.py\n@@ -241,6 +241,11 @@ def validate_structured_output_request_outlines(params: SamplingParams):\n         choices = [regex_escape(str(choice)) for choice in so_params.choice]\n         regex = \"(\" + \"|\".join(choices) + \")\"\n         validate_regex_is_buildable(regex)\n+    elif so_params.json_object:\n+        raise VLLMValidationError(\n+            \"Outlines structured outputs backend \"\n+            \"does not support json_object specifications\"\n+        )\n     elif so_params.grammar:\n         raise VLLMValidationError(\n             \"Outlines structured outputs backend \"\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c303",
+     "name": "search_commits",
+     "args": {
+      "query": "accept_tokens finished guide",
+      "after": "2026-09-24"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3103,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7629
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c303",
+     "name": "search_commits",
+     "content": "2d8efee9a  2026-10-17  [Docs] Add train-inference consistency agent skill (#61551)\n237d99b4a  2026-10-17  Revert \"[Docs] Add train-inference consistency agent skill\" (#61551) (#62186)\nc722f3a53  2026-10-22  [Docs][KV Offload] Document canonical_layout in the KV offloading usage guide (#61822)\n165152f66  2026-10-20  [Doc] Fix Kimi-K3 GB300 disaggregated selector and guide gaps (#62710)\na811738a6  2026-09-24  [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n1fc9a6fcd  2026-11-09  [Bugfix][Metrics] Periodic stats line: dead Preemptions field + Finished count (#61492)\nf5b40fcdf  2026-09-24  [CI] Report to CRCR after all jobs finish, gated on the build's long pole (#58628)\n544f182d9  2026-10-23  [Doc] Kimi-K3: document the GB300 disaggregated specialized-decode points in the guide and command builder (#63222)\n6083fdeaa  2026-10-20  [Doc] Document the DeepSeek-V4.1-Flash B200 AgentX profile in the guide and command builder (#62541)\n4d1c44780  2026-11-03  [Bugfix][KV Offload][P2P] Clean up both roles on request finish (#64686)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c304",
+     "name": "search_commits",
+     "args": {
+      "query": "accept_tokens finished guide",
+      "after": "2026-09-24",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3628,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9099
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c304",
+     "name": "search_commits",
+     "content": "2d8efee9a  2026-10-17  [Docs] Add train-inference consistency agent skill (#61551)\n237d99b4a  2026-10-17  Revert \"[Docs] Add train-inference consistency agent skill\" (#61551) (#62186)\nc722f3a53  2026-10-22  [Docs][KV Offload] Document canonical_layout in the KV offloading usage guide (#61822)\n165152f66  2026-10-20  [Doc] Fix Kimi-K3 GB300 disaggregated selector and guide gaps (#62710)\na811738a6  2026-09-24  [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n1fc9a6fcd  2026-11-09  [Bugfix][Metrics] Periodic stats line: dead Preemptions field + Finished count (#61492)\nf5b40fcdf  2026-09-24  [CI] Report to CRCR after all jobs finish, gated on the build's long pole (#58628)\n544f182d9  2026-10-23  [Doc] Kimi-K3: document the GB300 disaggregated specialized-decode points in the guide and command builder (#63222)\n6083fdeaa  2026-10-20  [Doc] Document the DeepSeek-V4.1-Flash B200 AgentX profile in the guide and command builder (#62541)\n4d1c44780  2026-11-03  [Bugfix][KV Offload][P2P] Clean up both roles on request finish (#64686)\n4643f4185  2026-10-22  [Doc] DeepSeek-V4.1-Flash: fix TP4 c32 max-num-seqs in the B200 AgentX guide (#62971)\nd48202060  2026-10-28  [Bugfix][Core] Defer async KV loads on HiSparse decoders until in-flight steps finish (#63827)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\na7b7bc1fb  2026-10-12  [Metrics] Count finished requests by watermark status (#58715)\nfc86a5fba  2026-11-02  [Bugfix][KV Offload][P2P] Avoid leaking failed IDs for finished requests (#64300)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c305",
+     "name": "search_commits",
+     "args": {
+      "query": "accept_tokens finished guide",
+      "after": "2026-09-24",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3981,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9965
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c305",
+     "name": "search_commits",
+     "content": "2d8efee9a  2026-10-17  [Docs] Add train-inference consistency agent skill (#61551)\n237d99b4a  2026-10-17  Revert \"[Docs] Add train-inference consistency agent skill\" (#61551) (#62186)\nc722f3a53  2026-10-22  [Docs][KV Offload] Document canonical_layout in the KV offloading usage guide (#61822)\n165152f66  2026-10-20  [Doc] Fix Kimi-K3 GB300 disaggregated selector and guide gaps (#62710)\na811738a6  2026-09-24  [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n1fc9a6fcd  2026-11-09  [Bugfix][Metrics] Periodic stats line: dead Preemptions field + Finished count (#61492)\nf5b40fcdf  2026-09-24  [CI] Report to CRCR after all jobs finish, gated on the build's long pole (#58628)\n544f182d9  2026-10-23  [Doc] Kimi-K3: document the GB300 disaggregated specialized-decode points in the guide and command builder (#63222)\n6083fdeaa  2026-10-20  [Doc] Document the DeepSeek-V4.1-Flash B200 AgentX profile in the guide and command builder (#62541)\n4d1c44780  2026-11-03  [Bugfix][KV Offload][P2P] Clean up both roles on request finish (#64686)\n4643f4185  2026-10-22  [Doc] DeepSeek-V4.1-Flash: fix TP4 c32 max-num-seqs in the B200 AgentX guide (#62971)\nd48202060  2026-10-28  [Bugfix][Core] Defer async KV loads on HiSparse decoders until in-flight steps finish (#63827)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\na7b7bc1fb  2026-10-12  [Metrics] Count finished requests by watermark status (#58715)\nfc86a5fba  2026-11-02  [Bugfix][KV Offload][P2P] Avoid leaking failed IDs for finished requests (#64300)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c306",
+     "name": "search_commits",
+     "args": {
+      "query": "accept_tokens finished guide",
+      "after": "2026-09-24",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3820,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9604
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c306",
+     "name": "search_commits",
+     "content": "2d8efee9a  2026-10-17  [Docs] Add train-inference consistency agent skill (#61551)\n237d99b4a  2026-10-17  Revert \"[Docs] Add train-inference consistency agent skill\" (#61551) (#62186)\nc722f3a53  2026-10-22  [Docs][KV Offload] Document canonical_layout in the KV offloading usage guide (#61822)\n165152f66  2026-10-20  [Doc] Fix Kimi-K3 GB300 disaggregated selector and guide gaps (#62710)\na811738a6  2026-09-24  [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n1fc9a6fcd  2026-11-09  [Bugfix][Metrics] Periodic stats line: dead Preemptions field + Finished count (#61492)\nf5b40fcdf  2026-09-24  [CI] Report to CRCR after all jobs finish, gated on the build's long pole (#58628)\n544f182d9  2026-10-23  [Doc] Kimi-K3: document the GB300 disaggregated specialized-decode points in the guide and command builder (#63222)\n6083fdeaa  2026-10-20  [Doc] Document the DeepSeek-V4.1-Flash B200 AgentX profile in the guide and command builder (#62541)\n4d1c44780  2026-11-03  [Bugfix][KV Offload][P2P] Clean up both roles on request finish (#64686)\n4643f4185  2026-10-22  [Doc] DeepSeek-V4.1-Flash: fix TP4 c32 max-num-seqs in the B200 AgentX guide (#62971)\nd48202060  2026-10-28  [Bugfix][Core] Defer async KV loads on HiSparse decoders until in-flight steps finish (#63827)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\na7b7bc1fb  2026-10-12  [Metrics] Count finished requests by watermark status (#58715)\nfc86a5fba  2026-11-02  [Bugfix][KV Offload][P2P] Avoid leaking failed IDs for finished requests (#64300)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c307",
+     "name": "search_commits",
+     "args": {
+      "query": "accept_tokens finished guide",
+      "after": "2026-09-24",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3882,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9744
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c307",
+     "name": "search_commits",
+     "content": "2d8efee9a  2026-10-17  [Docs] Add train-inference consistency agent skill (#61551)\n237d99b4a  2026-10-17  Revert \"[Docs] Add train-inference consistency agent skill\" (#61551) (#62186)\nc722f3a53  2026-10-22  [Docs][KV Offload] Document canonical_layout in the KV offloading usage guide (#61822)\n165152f66  2026-10-20  [Doc] Fix Kimi-K3 GB300 disaggregated selector and guide gaps (#62710)\na811738a6  2026-09-24  [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n1fc9a6fcd  2026-11-09  [Bugfix][Metrics] Periodic stats line: dead Preemptions field + Finished count (#61492)\nf5b40fcdf  2026-09-24  [CI] Report to CRCR after all jobs finish, gated on the build's long pole (#58628)\n544f182d9  2026-10-23  [Doc] Kimi-K3: document the GB300 disaggregated specialized-decode points in the guide and command builder (#63222)\n6083fdeaa  2026-10-20  [Doc] Document the DeepSeek-V4.1-Flash B200 AgentX profile in the guide and command builder (#62541)\n4d1c44780  2026-11-03  [Bugfix][KV Offload][P2P] Clean up both roles on request finish (#64686)\n4643f4185  2026-10-22  [Doc] DeepSeek-V4.1-Flash: fix TP4 c32 max-num-seqs in the B200 AgentX guide (#62971)\nd48202060  2026-10-28  [Bugfix][Core] Defer async KV loads on HiSparse decoders until in-flight steps finish (#63827)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\na7b7bc1fb  2026-10-12  [Metrics] Count finished requests by watermark status (#58715)\nfc86a5fba  2026-11-02  [Bugfix][KV Offload][P2P] Avoid leaking failed IDs for finished requests (#64300)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c308",
+     "name": "search_commits",
+     "args": {
+      "query": "accept_tokens finished guide",
+      "after": "2026-09-24",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3944,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9913
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c308",
+     "name": "search_commits",
+     "content": "2d8efee9a  2026-10-17  [Docs] Add train-inference consistency agent skill (#61551)\n237d99b4a  2026-10-17  Revert \"[Docs] Add train-inference consistency agent skill\" (#61551) (#62186)\nc722f3a53  2026-10-22  [Docs][KV Offload] Document canonical_layout in the KV offloading usage guide (#61822)\n165152f66  2026-10-20  [Doc] Fix Kimi-K3 GB300 disaggregated selector and guide gaps (#62710)\na811738a6  2026-09-24  [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n1fc9a6fcd  2026-11-09  [Bugfix][Metrics] Periodic stats line: dead Preemptions field + Finished count (#61492)\nf5b40fcdf  2026-09-24  [CI] Report to CRCR after all jobs finish, gated on the build's long pole (#58628)\n544f182d9  2026-10-23  [Doc] Kimi-K3: document the GB300 disaggregated specialized-decode points in the guide and command builder (#63222)\n6083fdeaa  2026-10-20  [Doc] Document the DeepSeek-V4.1-Flash B200 AgentX profile in the guide and command builder (#62541)\n4d1c44780  2026-11-03  [Bugfix][KV Offload][P2P] Clean up both roles on request finish (#64686)\n4643f4185  2026-10-22  [Doc] DeepSeek-V4.1-Flash: fix TP4 c32 max-num-seqs in the B200 AgentX guide (#62971)\nd48202060  2026-10-28  [Bugfix][Core] Defer async KV loads on HiSparse decoders until in-flight steps finish (#63827)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\na7b7bc1fb  2026-10-12  [Metrics] Count finished requests by watermark status (#58715)\nfc86a5fba  2026-11-02  [Bugfix][KV Offload][P2P] Avoid leaking failed IDs for finished requests (#64300)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c309",
+     "name": "search_commits",
+     "args": {
+      "query": "accept_tokens finished guide",
+      "after": "2026-09-24",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3292,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8273
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c309",
+     "name": "search_commits",
+     "content": "2d8efee9a  2026-10-17  [Docs] Add train-inference consistency agent skill (#61551)\n237d99b4a  2026-10-17  Revert \"[Docs] Add train-inference consistency agent skill\" (#61551) (#62186)\nc722f3a53  2026-10-22  [Docs][KV Offload] Document canonical_layout in the KV offloading usage guide (#61822)\n165152f66  2026-10-20  [Doc] Fix Kimi-K3 GB300 disaggregated selector and guide gaps (#62710)\na811738a6  2026-09-24  [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n1fc9a6fcd  2026-11-09  [Bugfix][Metrics] Periodic stats line: dead Preemptions field + Finished count (#61492)\nf5b40fcdf  2026-09-24  [CI] Report to CRCR after all jobs finish, gated on the build's long pole (#58628)\n544f182d9  2026-10-23  [Doc] Kimi-K3: document the GB300 disaggregated specialized-decode points in the guide and command builder (#63222)\n6083fdeaa  2026-10-20  [Doc] Document the DeepSeek-V4.1-Flash B200 AgentX profile in the guide and command builder (#62541)\n4d1c44780  2026-11-03  [Bugfix][KV Offload][P2P] Clean up both roles on request finish (#64686)\n4643f4185  2026-10-22  [Doc] DeepSeek-V4.1-Flash: fix TP4 c32 max-num-seqs in the B200 AgentX guide (#62971)\nd48202060  2026-10-28  [Bugfix][Core] Defer async KV loads on HiSparse decoders until in-flight steps finish (#63827)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\na7b7bc1fb  2026-10-12  [Metrics] Count finished requests by watermark status (#58715)\nfc86a5fba  2026-11-02  [Bugfix][KV Offload][P2P] Avoid leaking failed IDs for finished requests (#64300)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c310",
+     "name": "search_commits",
+     "args": {
+      "query": "accept_tokens finished guide",
+      "after": "2026-09-24",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3354,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8419
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c310",
+     "name": "search_commits",
+     "content": "2d8efee9a  2026-10-17  [Docs] Add train-inference consistency agent skill (#61551)\n237d99b4a  2026-10-17  Revert \"[Docs] Add train-inference consistency agent skill\" (#61551) (#62186)\nc722f3a53  2026-10-22  [Docs][KV Offload] Document canonical_layout in the KV offloading usage guide (#61822)\n165152f66  2026-10-20  [Doc] Fix Kimi-K3 GB300 disaggregated selector and guide gaps (#62710)\na811738a6  2026-09-24  [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n1fc9a6fcd  2026-11-09  [Bugfix][Metrics] Periodic stats line: dead Preemptions field + Finished count (#61492)\nf5b40fcdf  2026-09-24  [CI] Report to CRCR after all jobs finish, gated on the build's long pole (#58628)\n544f182d9  2026-10-23  [Doc] Kimi-K3: document the GB300 disaggregated specialized-decode points in the guide and command builder (#63222)\n6083fdeaa  2026-10-20  [Doc] Document the DeepSeek-V4.1-Flash B200 AgentX profile in the guide and command builder (#62541)\n4d1c44780  2026-11-03  [Bugfix][KV Offload][P2P] Clean up both roles on request finish (#64686)\n4643f4185  2026-10-22  [Doc] DeepSeek-V4.1-Flash: fix TP4 c32 max-num-seqs in the B200 AgentX guide (#62971)\nd48202060  2026-10-28  [Bugfix][Core] Defer async KV loads on HiSparse decoders until in-flight steps finish (#63827)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\na7b7bc1fb  2026-10-12  [Metrics] Count finished requests by watermark status (#58715)\nfc86a5fba  2026-11-02  [Bugfix][KV Offload][P2P] Avoid leaking failed IDs for finished requests (#64300)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c311",
+     "name": "search_commits",
+     "args": {
+      "query": "accept_tokens finished guide",
+      "after": "2026-09-24",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3437,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8683
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c311",
+     "name": "search_commits",
+     "content": "2d8efee9a  2026-10-17  [Docs] Add train-inference consistency agent skill (#61551)\n237d99b4a  2026-10-17  Revert \"[Docs] Add train-inference consistency agent skill\" (#61551) (#62186)\nc722f3a53  2026-10-22  [Docs][KV Offload] Document canonical_layout in the KV offloading usage guide (#61822)\n165152f66  2026-10-20  [Doc] Fix Kimi-K3 GB300 disaggregated selector and guide gaps (#62710)\na811738a6  2026-09-24  [Bugfix] Accept EOS after grammar finish in outlines backend; reject json_object at validation (#57743)\n1fc9a6fcd  2026-11-09  [Bugfix][Metrics] Periodic stats line: dead Preemptions field + Finished count (#61492)\nf5b40fcdf  2026-09-24  [CI] Report to CRCR after all jobs finish, gated on the build's long pole (#58628)\n544f182d9  2026-10-23  [Doc] Kimi-K3: document the GB300 disaggregated specialized-decode points in the guide and command builder (#63222)\n6083fdeaa  2026-10-20  [Doc] Document the DeepSeek-V4.1-Flash B200 AgentX profile in the guide and command builder (#62541)\n4d1c44780  2026-11-03  [Bugfix][KV Offload][P2P] Clean up both roles on request finish (#64686)\n4643f4185  2026-10-22  [Doc] DeepSeek-V4.1-Flash: fix TP4 c32 max-num-seqs in the B200 AgentX guide (#62971)\nd48202060  2026-10-28  [Bugfix][Core] Defer async KV loads on HiSparse decoders until in-flight steps finish (#63827)\n429eb2278  2026-10-29  [Bugfix][KV Offload] Do not offload the partially computed block of a request that finished with an error (#63937)\na7b7bc1fb  2026-10-12  [Metrics] Count finished requests by watermark status (#58715)\nfc86a5fba  2026-11-02  [Bugfix][KV Offload][P2P] Avoid leaking failed IDs for finished requests (#64300)"
+    }
+   ]
+  }
+ ]
+}

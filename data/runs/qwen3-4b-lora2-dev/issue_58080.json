@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:58080",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 63853,
+  "confidence": "high",
+  "reason": "The commit applies the draft's max_model_len limit before model config hooks, which is the fix the report proposes."
+ },
+ "failed": null,
+ "seconds": 26.75,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c340",
+     "name": "search_commits",
+     "args": {
+      "query": "draft model compose_draft_hf_overrides",
+      "after": "2026-08-20"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2066,
+    "output_tokens": 46,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5369
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c340",
+     "name": "search_commits",
+     "content": "31f84f6b9  2026-11-04  [GLM 5.3 Perf] Align draft model kv cache dtype align with target, 50% GPU Memory saved for each draft model (#65198)\nd8fad9202  2026-10-31  [Bugfix][Spec Decode] Honor draft moe/attention backend overrides for MRV2 standalone draft model (#64751)\n2b08392a5  2026-10-27  [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)\n2274e8684  2026-10-08  [Spec Decode][Model] Support DFlash2 draft models with GLM-5.3-Flash (#56983)\nef42093a3  2026-09-28  [Model Runner V2][Spec Decode] Support spec decode with draft model (#43091)\n9c2d21046  2026-09-08  [Bugfix][Spec Decode] Honour the draft's moe_backend on Model Runner V2 (#54788)\n252405138  2026-09-04  [Bugfix][Spec Decode] Honour the draft's attention_backend on Model Runner V2 (#54826)\nde83f5584  2026-10-29  [ROCm][DSv4.1] Lift the skinny-GEMM cap in the gfx942 draft lm_head test (#64532)\n493d4b3c0  2026-09-17  [bugfix] Mark draft tokens to rebuilt their embeddings. (#57356)\nad0f67a7e  2026-10-06  [Bugfix][Spec Decode] Keep heterogeneous-vocab draft models on Model Runner V1 (#59541)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c341",
+     "name": "show_commit",
+     "args": {
+      "ref": "63853"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2606,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6120
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c341",
+     "name": "show_commit",
+     "content": "commit 2b08392a5\nmerged 2026-10-27T01:46:57Z\nauthor Prakash Saini\nsubject [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)\n\nSigned-off-by: Prakash-sa <sainiprakash525@gmail.com>\n\nfiles changed (2):\n  tests/config/test_speculative_draft_limits_max_model_len.py\n  vllm/config/vllm.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c342",
+     "name": "show_commit",
+     "args": {
+      "ref": "63853",
+      "diff_path": "vllm/config/vllm.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2758,
+    "output_tokens": 41,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6836
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c342",
+     "name": "show_commit",
+     "content": "commit 2b08392a5\nmerged 2026-10-27T01:46:57Z\nauthor Prakash Saini\nsubject [Bugfix][Spec Decode] Apply the draft max_model_len limit before model config hooks (#63853)\n\nSigned-off-by: Prakash-sa <sainiprakash525@gmail.com>\n\nfiles changed (2):\n  tests/config/test_speculative_draft_limits_max_model_len.py\n  vllm/config/vllm.py\n\ndiff of vllm/config/vllm.py:\ndiff --git a/vllm/config/vllm.py b/vllm/config/vllm.py\nindex ff83f7d4c..bbeb12c20 100644\n--- a/vllm/config/vllm.py\n+++ b/vllm/config/vllm.py\n@@ -1536,6 +1536,9 @@ class VllmConfig:\n         if self.performance_mode != \"balanced\":\n             logger.info_once(\"Performance mode set to '%s'.\", self.performance_mode)\n \n+        # Model hooks derive values from max_model_len, so apply the draft's\n+        # limit first.\n+        self._limit_max_model_len_to_draft()\n         self.try_verify_and_update_config()\n         self._reject_mismatched_float_kv_cache()\n         self._resolve_and_verify_engram_config()\n@@ -1551,8 +1554,6 @@ class VllmConfig:\n \n             self.parallel_config.is_moe_model = self.model_config.is_moe\n \n-        self._limit_max_model_len_to_draft()\n-\n         if (\n             self.model_config is not None\n             and self.model_config.multimodal_config is not None\n"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c343",
+     "name": "submit",
+     "args": {
+      "pr_number": 63853,
+      "confidence": "high",
+      "reason": "The commit applies the draft's max_model_len limit before model config hooks, which is the fix the report proposes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3192,
+    "output_tokens": 61,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8342
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c343",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

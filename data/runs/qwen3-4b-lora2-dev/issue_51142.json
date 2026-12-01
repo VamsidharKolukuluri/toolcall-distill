@@ -1,0 +1,347 @@
+{
+ "task_id": "issue:51142",
+ "backend": "qwen3-4b-lora2",
+ "answer": null,
+ "failed": null,
+ "seconds": 104.48,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c3",
+     "name": "search_commits",
+     "args": {
+      "query": "quantization mi300 mi355 test groups",
+      "after": "2026-07-06"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2312,
+    "output_tokens": 50,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6130
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c3",
+     "name": "search_commits",
+     "content": "224b2f54f  2026-10-23  [ROCm][CI] Move NFS-affected MI300 test groups to MI355 (#62934)\n706791d51  2026-10-16  [CI][AMD] Move 17 test groups from MI300 to MI355 and test large DeepSeek/Nemotron evals on AITER (#61955)\naca582857  2026-10-20  [CI][ROCm] Mirror the Distributed Preload group on MI355 (#62646)\n88eb946cb  2026-08-21  [ROCm][CI] Stabilize MI355 FusedMoE test group (#53025)\n69d5c81fc  2026-09-29  [ROCm][CI] Mirror split kernel groups on MI355 and fix exposed tests (#58654)\nc4cfd7007  2026-09-23  [CI][ROCm] Add an MI355 Kimi-K3 unit test group (#58012)\ndd5c299fb  2026-07-06  [ROCm][Bugfix] Convert ModelOpt FP8 per-channel weights to e4m3fnuz on MI300/MI325 (#47201)\n9ac3b7c69  2026-09-24  [ROCm][CI] Mirror the DSv4-Flash disaggregated DP EP group on MI355 (#58558)\nc2ea9f1a5  2026-09-12  [Kernel][Perf][Quantization] Fix odd-row performance cliff in per-token-group quantization (#56478)\nacc2ed2a5  2026-09-17  [ROCm][CI][The Rock 10] Fix (MI355) Quantized Models failure on The Rock 10 with Triton 3.8.x (#54849)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c4",
+     "name": "show_commit",
+     "args": {
+      "ref": "62934"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2889,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6878
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c4",
+     "name": "show_commit",
+     "content": "commit 224b2f54f\nmerged 2026-10-23T13:45:27-05:00\nauthor djramic\nsubject [ROCm][CI] Move NFS-affected MI300 test groups to MI355 (#62934)\n\nSigned-off-by: Djordje Ramic <djoramic@amd.com>\n\nfiles changed (3):\n  .buildkite/test-amd.yaml\n  .buildkite/test_areas/lm_eval.yaml\n  .buildkite/test_areas/spec_decode.yaml"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c5",
+     "name": "search_commits",
+     "args": {
+      "query": "Quantization test groups",
+      "after": "2026-07-06"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3054,
+    "output_tokens": 42,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7672
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c5",
+     "name": "search_commits",
+     "content": "c2ea9f1a5  2026-09-12  [Kernel][Perf][Quantization] Fix odd-row performance cliff in per-token-group quantization (#56478)\nf550ad8bf  2026-09-25  [Kernel][Perf] Register-resident path for per-token-group 8-bit quant (#55330)\nb4b7eca0e  2026-10-14  [Bugfix][Quantization] Clamp FP8 scales before UE8M0 rounding (#58032)\nd1c15e589  2026-09-01  [CI] Speed up quantization test group (#53291)\nc19c263ac  2026-10-13  [GLM 5.3 Perf] Handle two elements at the same time for per token group quant, 2.8% E2E ITL improvement (#60927)\n6376c601e  2026-09-11  [XPU][Tests] Enable test_per_token_group_quant_int8 on XPU (#55681)\nc91dccc08  2026-10-02  [Bugfix][Quark] Pass grouped-routing arguments to OCP MX monolithic kernels (#59752)\nf472ab0a4  2026-07-28  Remove triton per group quant [ROCm] [Bugfix] (#49621)\n8278030eb  2026-11-02  [Bugfix][Core] Keep KV cache zeroing for mixed-precision UniformTypeKVCacheSpecs groups (#64472)\nbe0687319  2026-08-19  [Bugfix] compressed-tensors: restore int8 grouped WNA16 MoE support (#52002)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c6",
+     "name": "show_commit",
+     "args": {
+      "ref": "56478"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3571,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 8485
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c6",
+     "name": "show_commit",
+     "content": "commit c2ea9f1a5\nmerged 2026-09-12T20:27:08-07:00\nauthor Ayushman Singh\nsubject [Kernel][Perf][Quantization] Fix odd-row performance cliff in per-token-group quantization (#56478)\n\nSigned-off-by: Ayushman Singh <ayush1399@users.noreply.github.com>\nCo-authored-by: Ayushman Singh <ayush1399@users.noreply.github.com>\n\nfiles changed (2):\n  csrc/libtorch_stable/quantization/w8a8/fp8/per_token_group_quant.cu\n  tests/kernels/quantization/test_per_token_group_quant.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c7",
+     "name": "search_commits",
+     "args": {
+      "query": "Quantization test groups",
+      "after": "2026-07-06",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3765,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9552
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c7",
+     "name": "search_commits",
+     "content": "c2ea9f1a5  2026-09-12  [Kernel][Perf][Quantization] Fix odd-row performance cliff in per-token-group quantization (#56478)\nf550ad8bf  2026-09-25  [Kernel][Perf] Register-resident path for per-token-group 8-bit quant (#55330)\nb4b7eca0e  2026-10-14  [Bugfix][Quantization] Clamp FP8 scales before UE8M0 rounding (#58032)\nd1c15e589  2026-09-01  [CI] Speed up quantization test group (#53291)\nc19c263ac  2026-10-13  [GLM 5.3 Perf] Handle two elements at the same time for per token group quant, 2.8% E2E ITL improvement (#60927)\n6376c601e  2026-09-11  [XPU][Tests] Enable test_per_token_group_quant_int8 on XPU (#55681)\nc91dccc08  2026-10-02  [Bugfix][Quark] Pass grouped-routing arguments to OCP MX monolithic kernels (#59752)\nf472ab0a4  2026-07-28  Remove triton per group quant [ROCm] [Bugfix] (#49621)\n8278030eb  2026-11-02  [Bugfix][Core] Keep KV cache zeroing for mixed-precision UniformTypeKVCacheSpecs groups (#64472)\nbe0687319  2026-08-19  [Bugfix] compressed-tensors: restore int8 grouped WNA16 MoE support (#52002)\n5fa8ca971  2026-08-18  [ROCm][CI] Move ROCm AITER quantization tests (#40938)\n2a4792ddc  2026-11-01  [Perf][MoE] Fuse padding skipping in grouped and Muse prepared routing (#64955)\n0fae39a01  2026-10-13  [Perf] per_token_group_quant_8bit: multiply by reciprocal instead of dividing per element (#61343)\n69d5c81fc  2026-09-29  [ROCm][CI] Mirror split kernel groups on MI355 and fix exposed tests (#58654)\nbe1cb9834  2026-09-10  [Kernel] Optional Q-norm in fused DSv4 MLA epilogue; group_size=32 for packed FP8 quant (#56215)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c8",
+     "name": "search_commits",
+     "args": {
+      "query": "Quantization test group",
+      "after": "2026-07-06",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3883,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9888
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c8",
+     "name": "search_commits",
+     "content": "c2ea9f1a5  2026-09-12  [Kernel][Perf][Quantization] Fix odd-row performance cliff in per-token-group quantization (#56478)\nf550ad8bf  2026-09-25  [Kernel][Perf] Register-resident path for per-token-group 8-bit quant (#55330)\nb4b7eca0e  2026-10-14  [Bugfix][Quantization] Clamp FP8 scales before UE8M0 rounding (#58032)\nd1c15e589  2026-09-01  [CI] Speed up quantization test group (#53291)\nc19c263ac  2026-10-13  [GLM 5.3 Perf] Handle two elements at the same time for per token group quant, 2.8% E2E ITL improvement (#60927)\n6376c601e  2026-09-11  [XPU][Tests] Enable test_per_token_group_quant_int8 on XPU (#55681)\nc91dccc08  2026-10-02  [Bugfix][Quark] Pass grouped-routing arguments to OCP MX monolithic kernels (#59752)\nf472ab0a4  2026-07-28  Remove triton per group quant [ROCm] [Bugfix] (#49621)\n8278030eb  2026-11-02  [Bugfix][Core] Keep KV cache zeroing for mixed-precision UniformTypeKVCacheSpecs groups (#64472)\nbe0687319  2026-08-19  [Bugfix] compressed-tensors: restore int8 grouped WNA16 MoE support (#52002)\n5fa8ca971  2026-08-18  [ROCm][CI] Move ROCm AITER quantization tests (#40938)\n2a4792ddc  2026-11-01  [Perf][MoE] Fuse padding skipping in grouped and Muse prepared routing (#64955)\n0fae39a01  2026-10-13  [Perf] per_token_group_quant_8bit: multiply by reciprocal instead of dividing per element (#61343)\n69d5c81fc  2026-09-29  [ROCm][CI] Mirror split kernel groups on MI355 and fix exposed tests (#58654)\nbe1cb9834  2026-09-10  [Kernel] Optional Q-norm in fused DSv4 MLA epilogue; group_size=32 for packed FP8 quant (#56215)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c9",
+     "name": "show_commit",
+     "args": {
+      "ref": "53291"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3329,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 7864
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c9",
+     "name": "show_commit",
+     "content": "commit d1c15e589\nmerged 2026-09-01T13:15:24-05:00\nauthor fxmarty-amd\nsubject [CI] Speed up quantization test group (#53291)\n\nSigned-off-by: Felix Marty <Felix.Marty@amd.com>\nCo-authored-by: Andreas Karatzas <akaratza@amd.com>\n\nfiles changed (20):\n  tests/evals/gsm8k/configs/Qwen-1.5-MOE-W-MXFP4-A-MXFP6.yaml\n  tests/evals/gsm8k/configs/Qwen-1.5-MOE-W-MXFP6-A-MXFP6.yaml\n  tests/evals/gsm8k/configs/Qwen3-30B-A3B-NVFP4-quark.yaml\n  tests/evals/gsm8k/configs/models-gfx950-large.txt\n  tests/evals/gsm8k/configs/models-mi3xx.txt\n  tests/quantization/test_auto_awq.py\n  tests/quantization/test_auto_gptq.py\n  tests/quantization/test_compressed_tensors.py\n  tests/quantization/test_fp8.py\n  tests/quantization/test_fp8_per_channel.py\n  tests/quantization/test_gptq_dynamic.py\n  tests/quantization/test_lm_head.py\n  tests/quantization/test_modelopt.py\n  tests/quantization/test_online.py\n  tests/quantization/test_quark.py\n  tests/quantization/test_register_quantization_config.py\n  tests/quantization/test_torchao.py\n  tests/quantization/utils.py\n  tests/utils_/test_torch_utils.py\n  vllm/utils/torch_utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c10",
+     "name": "search_commits",
+     "args": {
+      "query": "Quantization test group",
+      "after": "2026-07-06",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3752,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9516
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c10",
+     "name": "search_commits",
+     "content": "c2ea9f1a5  2026-09-12  [Kernel][Perf][Quantization] Fix odd-row performance cliff in per-token-group quantization (#56478)\nf550ad8bf  2026-09-25  [Kernel][Perf] Register-resident path for per-token-group 8-bit quant (#55330)\nb4b7eca0e  2026-10-14  [Bugfix][Quantization] Clamp FP8 scales before UE8M0 rounding (#58032)\nd1c15e589  2026-09-01  [CI] Speed up quantization test group (#53291)\nc19c263ac  2026-10-13  [GLM 5.3 Perf] Handle two elements at the same time for per token group quant, 2.8% E2E ITL improvement (#60927)\n6376c601e  2026-09-11  [XPU][Tests] Enable test_per_token_group_quant_int8 on XPU (#55681)\nc91dccc08  2026-10-02  [Bugfix][Quark] Pass grouped-routing arguments to OCP MX monolithic kernels (#59752)\nf472ab0a4  2026-07-28  Remove triton per group quant [ROCm] [Bugfix] (#49621)\n8278030eb  2026-11-02  [Bugfix][Core] Keep KV cache zeroing for mixed-precision UniformTypeKVCacheSpecs groups (#64472)\nbe0687319  2026-08-19  [Bugfix] compressed-tensors: restore int8 grouped WNA16 MoE support (#52002)\n5fa8ca971  2026-08-18  [ROCm][CI] Move ROCm AITER quantization tests (#40938)\n2a4792ddc  2026-11-01  [Perf][MoE] Fuse padding skipping in grouped and Muse prepared routing (#64955)\n0fae39a01  2026-10-13  [Perf] per_token_group_quant_8bit: multiply by reciprocal instead of dividing per element (#61343)\n69d5c81fc  2026-09-29  [ROCm][CI] Mirror split kernel groups on MI355 and fix exposed tests (#58654)\nbe1cb9834  2026-09-10  [Kernel] Optional Q-norm in fused DSv4 MLA epilogue; group_size=32 for packed FP8 quant (#56215)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c11",
+     "name": "search_commits",
+     "args": {
+      "query": "Quantization test group",
+      "after": "2026-07-06",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3814,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9711
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c11",
+     "name": "search_commits",
+     "content": "c2ea9f1a5  2026-09-12  [Kernel][Perf][Quantization] Fix odd-row performance cliff in per-token-group quantization (#56478)\nf550ad8bf  2026-09-25  [Kernel][Perf] Register-resident path for per-token-group 8-bit quant (#55330)\nb4b7eca0e  2026-10-14  [Bugfix][Quantization] Clamp FP8 scales before UE8M0 rounding (#58032)\nd1c15e589  2026-09-01  [CI] Speed up quantization test group (#53291)\nc19c263ac  2026-10-13  [GLM 5.3 Perf] Handle two elements at the same time for per token group quant, 2.8% E2E ITL improvement (#60927)\n6376c601e  2026-09-11  [XPU][Tests] Enable test_per_token_group_quant_int8 on XPU (#55681)\nc91dccc08  2026-10-02  [Bugfix][Quark] Pass grouped-routing arguments to OCP MX monolithic kernels (#59752)\nf472ab0a4  2026-07-28  Remove triton per group quant [ROCm] [Bugfix] (#49621)\n8278030eb  2026-11-02  [Bugfix][Core] Keep KV cache zeroing for mixed-precision UniformTypeKVCacheSpecs groups (#64472)\nbe0687319  2026-08-19  [Bugfix] compressed-tensors: restore int8 grouped WNA16 MoE support (#52002)\n5fa8ca971  2026-08-18  [ROCm][CI] Move ROCm AITER quantization tests (#40938)\n2a4792ddc  2026-11-01  [Perf][MoE] Fuse padding skipping in grouped and Muse prepared routing (#64955)\n0fae39a01  2026-10-13  [Perf] per_token_group_quant_8bit: multiply by reciprocal instead of dividing per element (#61343)\n69d5c81fc  2026-09-29  [ROCm][CI] Mirror split kernel groups on MI355 and fix exposed tests (#58654)\nbe1cb9834  2026-09-10  [Kernel] Optional Q-norm in fused DSv4 MLA epilogue; group_size=32 for packed FP8 quant (#56215)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c12",
+     "name": "show_commit",
+     "args": {
+      "ref": "53291"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3493,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 8323
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c12",
+     "name": "show_commit",
+     "content": "commit d1c15e589\nmerged 2026-09-01T13:15:24-05:00\nauthor fxmarty-amd\nsubject [CI] Speed up quantization test group (#53291)\n\nSigned-off-by: Felix Marty <Felix.Marty@amd.com>\nCo-authored-by: Andreas Karatzas <akaratza@amd.com>\n\nfiles changed (20):\n  tests/evals/gsm8k/configs/Qwen-1.5-MOE-W-MXFP4-A-MXFP6.yaml\n  tests/evals/gsm8k/configs/Qwen-1.5-MOE-W-MXFP6-A-MXFP6.yaml\n  tests/evals/gsm8k/configs/Qwen3-30B-A3B-NVFP4-quark.yaml\n  tests/evals/gsm8k/configs/models-gfx950-large.txt\n  tests/evals/gsm8k/configs/models-mi3xx.txt\n  tests/quantization/test_auto_awq.py\n  tests/quantization/test_auto_gptq.py\n  tests/quantization/test_compressed_tensors.py\n  tests/quantization/test_fp8.py\n  tests/quantization/test_fp8_per_channel.py\n  tests/quantization/test_gptq_dynamic.py\n  tests/quantization/test_lm_head.py\n  tests/quantization/test_modelopt.py\n  tests/quantization/test_online.py\n  tests/quantization/test_quark.py\n  tests/quantization/test_register_quantization_config.py\n  tests/quantization/test_torchao.py\n  tests/quantization/utils.py\n  tests/utils_/test_torch_utils.py\n  vllm/utils/torch_utils.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c13",
+     "name": "search_commits",
+     "args": {
+      "query": "Quantization test group",
+      "after": "2026-07-06",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3916,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 9935
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c13",
+     "name": "search_commits",
+     "content": "c2ea9f1a5  2026-09-12  [Kernel][Perf][Quantization] Fix odd-row performance cliff in per-token-group quantization (#56478)\nf550ad8bf  2026-09-25  [Kernel][Perf] Register-resident path for per-token-group 8-bit quant (#55330)\nb4b7eca0e  2026-10-14  [Bugfix][Quantization] Clamp FP8 scales before UE8M0 rounding (#58032)\nd1c15e589  2026-09-01  [CI] Speed up quantization test group (#53291)\nc19c263ac  2026-10-13  [GLM 5.3 Perf] Handle two elements at the same time for per token group quant, 2.8% E2E ITL improvement (#60927)\n6376c601e  2026-09-11  [XPU][Tests] Enable test_per_token_group_quant_int8 on XPU (#55681)\nc91dccc08  2026-10-02  [Bugfix][Quark] Pass grouped-routing arguments to OCP MX monolithic kernels (#59752)\nf472ab0a4  2026-07-28  Remove triton per group quant [ROCm] [Bugfix] (#49621)\n8278030eb  2026-11-02  [Bugfix][Core] Keep KV cache zeroing for mixed-precision UniformTypeKVCacheSpecs groups (#64472)\nbe0687319  2026-08-19  [Bugfix] compressed-tensors: restore int8 grouped WNA16 MoE support (#52002)\n5fa8ca971  2026-08-18  [ROCm][CI] Move ROCm AITER quantization tests (#40938)\n2a4792ddc  2026-11-01  [Perf][MoE] Fuse padding skipping in grouped and Muse prepared routing (#64955)\n0fae39a01  2026-10-13  [Perf] per_token_group_quant_8bit: multiply by reciprocal instead of dividing per element (#61343)\n69d5c81fc  2026-09-29  [ROCm][CI] Mirror split kernel groups on MI355 and fix exposed tests (#58654)\nbe1cb9834  2026-09-10  [Kernel] Optional Q-norm in fused DSv4 MLA epilogue; group_size=32 for packed FP8 quant (#56215)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c14",
+     "name": "search_commits",
+     "args": {
+      "query": "Quantization test group",
+      "after": "2026-07-06",
+      "limit": 15
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3999,
+    "output_tokens": 49,
+    "malformed_calls": 0,
+    "repeated_calls": 1,
+    "gen_ms": 10111
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c14",
+     "name": "search_commits",
+     "content": "c2ea9f1a5  2026-09-12  [Kernel][Perf][Quantization] Fix odd-row performance cliff in per-token-group quantization (#56478)\nf550ad8bf  2026-09-25  [Kernel][Perf] Register-resident path for per-token-group 8-bit quant (#55330)\nb4b7eca0e  2026-10-14  [Bugfix][Quantization] Clamp FP8 scales before UE8M0 rounding (#58032)\nd1c15e589  2026-09-01  [CI] Speed up quantization test group (#53291)\nc19c263ac  2026-10-13  [GLM 5.3 Perf] Handle two elements at the same time for per token group quant, 2.8% E2E ITL improvement (#60927)\n6376c601e  2026-09-11  [XPU][Tests] Enable test_per_token_group_quant_int8 on XPU (#55681)\nc91dccc08  2026-10-02  [Bugfix][Quark] Pass grouped-routing arguments to OCP MX monolithic kernels (#59752)\nf472ab0a4  2026-07-28  Remove triton per group quant [ROCm] [Bugfix] (#49621)\n8278030eb  2026-11-02  [Bugfix][Core] Keep KV cache zeroing for mixed-precision UniformTypeKVCacheSpecs groups (#64472)\nbe0687319  2026-08-19  [Bugfix] compressed-tensors: restore int8 grouped WNA16 MoE support (#52002)\n5fa8ca971  2026-08-18  [ROCm][CI] Move ROCm AITER quantization tests (#40938)\n2a4792ddc  2026-11-01  [Perf][MoE] Fuse padding skipping in grouped and Muse prepared routing (#64955)\n0fae39a01  2026-10-13  [Perf] per_token_group_quant_8bit: multiply by reciprocal instead of dividing per element (#61343)\n69d5c81fc  2026-09-29  [ROCm][CI] Mirror split kernel groups on MI355 and fix exposed tests (#58654)\nbe1cb9834  2026-09-10  [Kernel] Optional Q-norm in fused DSv4 MLA epilogue; group_size=32 for packed FP8 quant (#56215)"
+    }
+   ]
+  }
+ ]
+}

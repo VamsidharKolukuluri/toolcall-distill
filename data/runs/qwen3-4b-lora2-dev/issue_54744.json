@@ -1,0 +1,125 @@
+{
+ "task_id": "issue:54744",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 56994,
+  "confidence": "high",
+  "reason": "The commit subject matches the report exactly: it forces the GLM-5.3 parser to always think, so the parser never turns off extraction, which is the fix the report proposes."
+ },
+ "failed": null,
+ "seconds": 27.21,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c210",
+     "name": "search_commits",
+     "args": {
+      "query": "GLM-5.3 enable_thinking parser",
+      "after": "2026-08-01"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1986,
+    "output_tokens": 48,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5257
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c210",
+     "name": "search_commits",
+     "content": "d29dc3ab8  2026-08-18  [Bugfix][Gemma4] Align parser enable_thinking default with template (#52430)\nd95d1dcfb  2026-09-29  [Bugfix][Frontend] Force reasoning mode for GLM-5.3 chat templates in the GLM MoE parser (#56994)\n255431b5e  2026-10-29  [Bugfix][Parser] Parse closed GLM-4.7 tool arguments once while streaming (#64535)\n44f0ddfd7  2026-10-12  [Bugfix][Parser] Stop re-parsing the whole GLM tool argument per chunk (#61253)\nd1a974c14  2026-10-02  [Frontend] Constrain non-strict GLM-4.7 tool calls with a shallow structural tag (#56403)\ne5d33a36e  2026-10-02  [Bugfix][Rust Frontend] Preserve whitespace in GLM string arguments (#59654)\ndc420193b  2026-10-30  [Bugfix][Frontend] Leave GLM-4.7 array and object tool arguments unpinned (#64615)\n6968d8313  2026-10-22  [Rust Frontend] Pass attributed deltas and the tokenizer to tool parsers (#62874)\nfc6b6e1fe  2026-09-09  [Rust Frontend] Correctly parse whitespace framing in model output (#55417)\n5219c4336  2026-11-10  [Rust Frontend] Write tool-call arguments in the template's JSON style (#66528)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c211",
+     "name": "show_commit",
+     "args": {
+      "ref": "56994"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2507,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5902
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c211",
+     "name": "show_commit",
+     "content": "commit d95d1dcfb\nmerged 2026-09-29T21:26:34+08:00\nauthor Shijin Zhang\nsubject [Bugfix][Frontend] Force reasoning mode for GLM-5.3 chat templates in the GLM MoE parser (#56994)\n\nSigned-off-by: Shijin Zhang <75300765+Dovis01@users.noreply.github.com>\nCo-authored-by: Chauncey <chaunceyjiang@gmail.com>\n\nfiles changed (3):\n  tests/entrypoints/anthropic/test_anthropic_messages_conversion.py\n  tests/reasoning/test_glm4_moe_reasoning_parser.py\n  vllm/parser/glm47_moe.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c212",
+     "name": "show_commit",
+     "args": {
+      "ref": "56994",
+      "diff_path": "vllm/parser/glm47_moe.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2716,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6755
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c212",
+     "name": "show_commit",
+     "content": "commit d95d1dcfb\nmerged 2026-09-29T21:26:34+08:00\nauthor Shijin Zhang\nsubject [Bugfix][Frontend] Force reasoning mode for GLM-5.3 chat templates in the GLM MoE parser (#56994)\n\nSigned-off-by: Shijin Zhang <75300765+Dovis01@users.noreply.github.com>\nCo-authored-by: Chauncey <chaunceyjiang@gmail.com>\n\nfiles changed (3):\n  tests/entrypoints/anthropic/test_anthropic_messages_conversion.py\n  tests/reasoning/test_glm4_moe_reasoning_parser.py\n  vllm/parser/glm47_moe.py\n\ndiff of vllm/parser/glm47_moe.py:\ndiff --git a/vllm/parser/glm47_moe.py b/vllm/parser/glm47_moe.py\nindex 00e517f2e..9a18228fb 100644\n--- a/vllm/parser/glm47_moe.py\n+++ b/vllm/parser/glm47_moe.py\n@@ -20,6 +20,7 @@ import regex as re\n \n from vllm.entrypoints.openai.chat_completion.protocol import ChatCompletionRequest\n from vllm.entrypoints.openai.responses.protocol import ResponsesRequest\n+from vllm.logger import init_logger\n from vllm.parser.engine.events import EventType\n from vllm.parser.engine.parser_engine import ParserEngine\n from vllm.parser.engine.parser_engine_config import (\n@@ -28,6 +29,8 @@ from vllm.parser.engine.parser_engine_config import (\n     Transition,\n )\n \n+logger = init_logger(__name__)\n+\n if TYPE_CHECKING:\n     from vllm.tokenizers import TokenizerLike\n     from vllm.tool_parsers.abstract_tool_parser import Tool\n@@ -77,6 +80,23 @@ def _glm47_arg_converter(raw_args: str, partial: bool) -> str:\n     return json.dumps(params, ensure_ascii=False)\n \n \n+def _glm53_always_thinks(tokenizer: TokenizerLike) -> bool:\n+    # GLM-5.3 keeps the GLM-4.x prompt and tool-call format but replaces the\n+    # enable_thinking toggle with an always-on \"Reasoning Effort:\" header, so\n+    # its generation prompt always opens <think> and the model output carries\n+    # no opening tag.\n+    template = getattr(tokenizer, \"chat_template\", None)\n+    return (\n+        isinstance(template, str)\n+        and \"[gMASK]<sop>\" in template\n+        and \"Reasoning Effort:\" in template\n+        and \"enable_thinking\" not in\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c213",
+     "name": "submit",
+     "args": {
+      "pr_number": 56994,
+      "confidence": "high",
+      "reason": "The commit subject matches the report exactly: it forces the GLM-5.3 parser to always think, so the parser never turns off extraction, which is the fix the report proposes."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3396,
+    "output_tokens": 76,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9237
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c213",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

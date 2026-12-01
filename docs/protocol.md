@@ -99,3 +99,7 @@ is the one evaluated. No repeat guard.
 2. Otherwise run both adapters on `test2.jsonl` (47 reports, never used) and the new one on the
    original 120. The new adapter is "better" if new minus old on all 167 test-period reports has
    a paired-bootstrap 95% CI above 0. The 47 fresh reports are also reported on their own.
+
+**Outcome (2026-12-01).** 32 of 60 on dev, below the 43 needed, so rule 1 applied: the adapter
+was not run on `test2.jsonl` or the original test reports, and `test2.jsonl` is still unused.
+

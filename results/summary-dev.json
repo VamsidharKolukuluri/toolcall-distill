@@ -44,6 +44,30 @@
     "submit": 60,
     "file_history": 121
    }
+  },
+  "qwen3-4b-lora2": {
+   "n": 60,
+   "accuracy": 0.5333333333333333,
+   "accuracy_ci": [
+    0.4,
+    0.6666666666666666
+   ],
+   "answered": 36,
+   "precision_when_answered": 0.8888888888888888,
+   "no_submit": 24,
+   "failed": 0,
+   "mean_turns": 6.833333333333333,
+   "mean_tool_calls": 6.2,
+   "mean_seconds": 52.72483333333333,
+   "turns_with_valid_call": 0.9951219512195122,
+   "malformed_calls": 2,
+   "tools_used": {
+    "search_commits": 236,
+    "submit": 36,
+    "show_commit": 88,
+    "file_history": 47,
+    "find_files": 1
+   }
   }
  },
  "paired": {
@@ -56,6 +80,26 @@
    ],
    "a_only": 0,
    "b_only": 1
+  },
+  "qwen3-4b-lora - qwen3-4b-lora2": {
+   "n": 60,
+   "diff": 0.13333333333333333,
+   "ci": [
+    0.0,
+    0.26666666666666666
+   ],
+   "a_only": 12,
+   "b_only": 4
+  },
+  "qwen3-4b-lora-guard - qwen3-4b-lora2": {
+   "n": 60,
+   "diff": 0.15,
+   "ci": [
+    0.03333333333333333,
+    0.26666666666666666
+   ],
+   "a_only": 12,
+   "b_only": 3
   }
  }
 }

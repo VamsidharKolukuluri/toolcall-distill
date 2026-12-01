@@ -1,0 +1,152 @@
+{
+ "task_id": "issue:59271",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 59373,
+  "confidence": "high",
+  "reason": "The commit subject matches the report exactly: pick the worst-case DeepSeek-V4 VL dummy image size, and it changes vllm/models/deepseek_v4/common/mm_preprocess.py, the file the report points to."
+ },
+ "failed": null,
+ "seconds": 33.93,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c380",
+     "name": "search_commits",
+     "args": {
+      "query": "deepseek_v4 get_image_size_with_most_features",
+      "after": "2026-08-30"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2050,
+    "output_tokens": 48,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5363
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c380",
+     "name": "search_commits",
+     "content": "No commits match (searched 4486 commits in the window)."
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c381",
+     "name": "file_history",
+     "args": {
+      "path": "vllm/models/deepseek_v4/common/mm_preprocess.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2123,
+    "output_tokens": 36,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5332
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c381",
+     "name": "file_history",
+     "content": "9b9bd049a  2026-11-08  [CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)\nb965ee564  2026-10-15  [Chore] Use upstream Transformers DeepseekV4Config (#61392)\n21d975845  2026-10-08  Remove Python 3.10 support now that it is EOL (#60402)\n17e9295dd  2026-09-30  [BugFix][Multimodal] Pick worst-case DeepSeek-V4 VL dummy image size (#[this-report]) (#59373)\n8a5cf5438  2026-09-18  [Multimodal] Type dummy options per modality (#57576)\n8c1557a79  2026-09-16  Add `pydocstyle` to the `ruff` rules (#52136)\n651a88c09  2026-09-16  [CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)\n1356635d8  2026-09-02  [New model][Multimodal] Add DeepSeek-V4-Flash-Vision-Exp support (#54566)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c382",
+     "name": "show_commit",
+     "args": {
+      "ref": "59373"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2533,
+    "output_tokens": 27,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6019
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c382",
+     "name": "show_commit",
+     "content": "commit 17e9295dd\nmerged 2026-09-30T15:09:11Z\nauthor Yida Weng\nsubject [BugFix][Multimodal] Pick worst-case DeepSeek-V4 VL dummy image size (#[this-report]) (#59373)\n\nSigned-off-by: Yida Weng <84164537+YidaWeng@users.noreply.github.com>\nCo-authored-by: Grok <grok@x.ai>\n\nfiles changed (2):\n  tests/models/multimodal/processing/test_deepseek_v4_vl.py\n  vllm/models/deepseek_v4/common/mm_preprocess.py"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c383",
+     "name": "show_commit",
+     "args": {
+      "ref": "59373",
+      "diff_path": "vllm/models/deepseek_v4/common/mm_preprocess.py"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2723,
+    "output_tokens": 47,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 6941
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c383",
+     "name": "show_commit",
+     "content": "commit 17e9295dd\nmerged 2026-09-30T15:09:11Z\nauthor Yida Weng\nsubject [BugFix][Multimodal] Pick worst-case DeepSeek-V4 VL dummy image size (#[this-report]) (#59373)\n\nSigned-off-by: Yida Weng <84164537+YidaWeng@users.noreply.github.com>\nCo-authored-by: Grok <grok@x.ai>\n\nfiles changed (2):\n  tests/models/multimodal/processing/test_deepseek_v4_vl.py\n  vllm/models/deepseek_v4/common/mm_preprocess.py\n\ndiff of vllm/models/deepseek_v4/common/mm_preprocess.py:\ndiff --git a/vllm/models/deepseek_v4/common/mm_preprocess.py b/vllm/models/deepseek_v4/common/mm_preprocess.py\nindex d28848bb8..62a5c2070 100644\n--- a/vllm/models/deepseek_v4/common/mm_preprocess.py\n+++ b/vllm/models/deepseek_v4/common/mm_preprocess.py\n@@ -354,15 +354,34 @@ class DeepseekV4VLProcessingInfo(BaseProcessingInfo):\n         hf_config = self.get_hf_config()\n         patch_size = hf_config.vision_patch_size\n         downsample_ratio = hf_config.vision_downsample_ratio\n-        # A square maximizes the ViT patch count (area) within the token\n-        # budget; solve the budget-derived size directly to keep the dummy\n-        # image small.\n+        max_wh_ratio = hf_config.vision_max_wh_ratio\n+        # Every aligner row costs an extra IMAGE_NEW_LINE token, so height is\n+        # more expensive than width and a square is *not* optimal: search the\n+        # LLM grids that fit the budget for the one with the most ViT patches\n+        # (ties broken by the longer sentinel block).\n         budget = hf_config.vision_max_n_token - (COMPRESS_PAD_TO - 1)\n-        side = budget * patch_size * downsample_ratio\n-        _, _, best_h, best_w, _ = solve_resize_ratio(\n-            side, side, patch_size, downsample_ratio, budget\n-        )\n-        return ImageSize(width=best_w, height=best_h)\n+        step = patch_size * downsample_ratio\n+        best_grid = (1, 1)\n+        best_key = (0, 0)\n+        for n_llm_h in range(1, budget):\n+            if (\n+                grid_tokens(n_llm_h * step, step, patch_size, downsam\n... (truncated)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c384",
+     "name": "submit",
+     "args": {
+      "pr_number": 59373,
+      "confidence": "high",
+      "reason": "The commit subject matches the report exactly: pick the worst-case DeepSeek-V4 VL dummy image size, and it changes vllm/models/deepseek_v4/common/mm_preprocess.py, the file the report points to."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 3389,
+    "output_tokens": 84,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 9380
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c384",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}

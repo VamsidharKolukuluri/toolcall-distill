@@ -94,6 +94,37 @@ else or submit, in place of the same tool result.
 - The guard is off by default and was not run on the test reports. A further 47 never-used
   test-period reports are kept in `data/tasks/test2.jsonl` for whatever is tried next.
 
+### More recovery examples made it more careful and worse
+
+The first training set dropped every example over 4000 tokens: 71 of 501, all late turns of
+long traces, which is where the teacher recovers from a missed search. For 22 of the 167
+training reports even the final `submit` was dropped. A third run kept them by blanking the
+oldest tool results until each example fits (`data/sft2`), with the same rule at inference.
+Settings and stopping rule were written first ([docs/protocol.md](docs/protocol.md)): it had to
+get 43 of the 60 dev reports (the current adapter gets 40) to be run on test reports.
+
+| on 60 dev reports, Qwen3-4B + LoRA | first dataset | with the long examples |
+|---|---:|---:|
+| named the right fix | 40 (66.7%) | 32 (53.3%) |
+| gave an answer | 56 | 36 |
+| right when it answered | 71.4% | 88.9% |
+| tool calls per report | 3.6 | 6.2 |
+| `show_commit` uses | 0 | 88 |
+
+- **It failed the rule (32 < 43), so it was not run on any test report.** Paired difference
+  −13.3 points, CI [−26.7, 0.0].
+- **It did learn what the long examples show**: it opens commits before answering and searches
+  again after a miss, and it is right 89% of the time when it answers.
+- **But it stopped finishing.** 24 reports end with no answer, 8 of them after the fix had
+  already appeared in a result. The typical run repeats one search five to ten times until the
+  turns run out, which is the untuned model's failure coming back.
+- So the two adapters sit at two ends: the first answers almost always and is right 71% of the
+  time; this one is right 89% of the time and answers 60% of the time. Neither knows when to stop
+  searching and commit. 71 extra examples were enough to change the habit and not enough to
+  teach the judgement.
+- Training: 500 iterations, 123 minutes, validation loss 3.18 → 0.62. The weights are not
+  committed (the adapter is not used); the log, settings and all 60 traces are.
+
 ### Where the 1.5B student fails
 
 | on 120 test reports | student | teacher |
@@ -157,11 +188,13 @@ tools without any training, and it works differently from the student:
 
 ## What I would try next
 
-- Teach recovery after a failed first search, which is where 23 of the 37 test misses are.
-  The teacher solves most reports in two turns, so the 430 examples under-represent it, and
-  neither student learned to open a commit before answering. More teacher traces on hard
-  reports, or weighting the long traces, is the next experiment; `dev.jsonl` and `test2.jsonl`
+- Teach when to stop searching, which both 4B adapters get wrong in opposite directions. That
+  needs more teacher traces on hard reports (only 24 of the 186 training traces contain a turn
+  after a missed search), which costs API money. `dev.jsonl` and the still-unused `test2.jsonl`
   are there to run it cleanly.
+- Sample instead of decoding greedily. After a search that finds the fix the teacher submits
+  about twice as often as it opens the commit, and greedy decoding always takes the more common
+  action, which is my reading of why the first adapter never calls `show_commit`. Not tested.
 - Constrained decoding for the tool-call JSON (6 malformed calls remain on the 4B, 21 on the 1.5B).
 
 ## Known limits
@@ -181,7 +214,7 @@ tools without any training, and it works differently from the student:
 # fixtrace must be checked out next to this repository (it provides the tools, tasks and traces)
 git clone https://github.com/VamsidharKolukuluri/fixtrace.git
 git clone https://github.com/VamsidharKolukuluri/toolcall-distill.git && cd toolcall-distill
-uv sync && uv run pytest                 # 4 offline tests
+uv sync && uv run pytest                 # 5 offline tests
 # (set up fixtrace's vLLM history first: see its README)
 uv run toolcall-distill report           # re-score from committed traces
 uv run toolcall-distill data             # rebuild the training set from teacher traces

@@ -1,0 +1,70 @@
+{
+ "task_id": "issue:56272",
+ "backend": "qwen3-4b-lora2",
+ "answer": {
+  "pr_number": 56273,
+  "confidence": "high",
+  "reason": "The commit subject matches the report exactly: it supports packed NVFP4 Qwen4Exp PLE embeddings."
+ },
+ "failed": null,
+ "seconds": 10.47,
+ "turns": [
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c254",
+     "name": "search_commits",
+     "args": {
+      "query": "ple embedding nvfp4 packed",
+      "after": "2026-08-10"
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 1678,
+    "output_tokens": 44,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 4471
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c254",
+     "name": "search_commits",
+     "content": "4e0681ed5  2026-10-14  [Quantization] Support packed NVFP4 Qwen4Exp PLE embeddings (#56273)\n4f52fa35e  2026-10-05  [Bugfix] Fix Qwen4Exp PLE embedding rejecting INC (AutoRound) checkpoints (#59990)\n267eee54b  2026-09-24  [Qwen4Exp][ROCm] PLE n-gram table CPU offload (#57497)\n91dab0eb7  2026-09-30  [ROCm][Perf] Allocate the pinned PLE prefetch buffer lazily (#58797)\nedca360f1  2026-10-05  [Bugfix][Qwen4Exp] Load PLE tables unquantized under Quark checkpoints (#59443)\n48d8880d0  2026-09-25  [Bugfix][Qwen4Exp] Keep pinned PLE prefetch ids out of the CUDA graph pool (#58489)\nb44a48cef  2026-10-30  [Qwen4Exp] PLE disk offload (#59958)\n103c419f0  2026-08-14  [Perf][Frontend] Vectorize Cohere binary embedding bit-packing (#52277)\n494663940  2026-10-18  [Qwen4Exp] Clean up HC and PLE implementations for Qwen3.8-Flash-Next (#61454)\ne2414ec1d  2026-10-08  [ROCm][Qwen4Exp] Use fused PLE Triton kernels on the AMD backend (#60021)"
+    }
+   ]
+  },
+  {
+   "text": "",
+   "calls": [
+    {
+     "id": "c255",
+     "name": "submit",
+     "args": {
+      "pr_number": 56273,
+      "confidence": "high",
+      "reason": "The commit subject matches the report exactly: it supports packed NVFP4 Qwen4Exp PLE embeddings."
+     }
+    }
+   ],
+   "usage": {
+    "input_tokens": 2190,
+    "output_tokens": 60,
+    "malformed_calls": 0,
+    "repeated_calls": 0,
+    "gen_ms": 5986
+   },
+   "error": null,
+   "results": [
+    {
+     "id": "c255",
+     "name": "submit",
+     "content": "Answer recorded."
+    }
+   ]
+  }
+ ]
+}
